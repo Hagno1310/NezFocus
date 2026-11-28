@@ -92,7 +92,7 @@
 - Mascot dùng ảnh đã tách nền trong `Des/assets/runtime-<mood>.webp` (ảnh gốc trong `Des/nez-mascot/build/moods/` có nền đặc). App thật dùng file Rive.
 - Ảnh trong ô video là ảnh stock (Unsplash) chân dung một người, chỉ để minh họa.
 
-**Board web quản trị (01/11/2026):** hàng y = 4600, x ≥ 66000 — C-42…C-50 và `C-01 · C-23 · trạng thái web`, mỗi board bản sáng (theme dẫn dắt của web) và bản tối ngay dưới.
+**Board web quản trị (01/11/2026):** hàng y ≈ −2650 (phía trên các board app), x ≥ 66000 — C-42…C-50 và `C-01 · C-23 · trạng thái web`, mỗi board bản sáng (theme dẫn dắt của web) và bản tối ngay dưới.
 
 **Trạng thái vẽ (16/10/2026):** 15 bảng component P0 ở theme tối (hàng trên, bên phải `00 · Tokens`) và bản sao theme sáng ngay bên dưới mỗi bảng. Chủ dự án duyệt 16/10/2026.
 
@@ -509,7 +509,7 @@ Chung: scrim `bg` 60%; bóng sheet/dialog theo DESIGN.md › Elevation; nút Bac
 
 ### PresenceDot
 
-Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors › Presence (Online chấm đặc · Idle trăng khuyết · DND tròn gạch ngang · Offline vòng rỗng). State: `online`, `idle`, `dnd`, `offline` × cỡ 10 / 14.
+Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors › Presence (Online chấm đặc · Idle trăng khuyết · DND tròn gạch ngang · Offline vòng rỗng). State: `online`, `idle`, `dnd`, `offline`, một cỡ chấm 10 cho mọi cỡ avatar (DESIGN.md log 12/11/2026).
 
 ### Badge
 - `count`: cao 16, đệm ngang `space-1`, `rounded.full`, nền `danger`, chữ `tab` đậm 700 màu `bg`; 1–99, "99+".
@@ -522,7 +522,7 @@ Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors ›
 - [ ] Badge "1", "12", "99+".
 - [ ] (v1.9) `count · neutral` "2", "99+" cả hai theme, đặt cạnh `Badge · count` đỏ để thấy khác nhau.
 
-**Xem ở màn (22/10/2026):** avatar có ảnh — S-ME-01 `uploading` / `crop`; `PresenceDot` cỡ 14 — avatar lớn ở hồ sơ rút gọn S-HOME-10. Bảng C-13 chỉ có chữ cái và `deleted`.
+**Xem ở màn (22/10/2026):** avatar có ảnh — S-ME-01 `uploading` / `crop`; `PresenceDot` 10 trên avatar lớn ở hồ sơ rút gọn S-HOME-10. Bảng C-13 chỉ có chữ cái và `deleted`.
 
 ---
 
@@ -691,7 +691,7 @@ Lưới 2 cột `ParticipantTile · video` (3:4), cách `space-2`; quá 6 ô th�
 | Nhóm | Ví dụ |
 |---|---|
 | Vai trò trong phiên học | "Bạn đang điều khiển" (`timer`), "Bình đang điều khiển" (`user-round`), "Chưa có người điều khiển" (`user-round-x`) |
-| Quan hệ trong hồ sơ 🆕 (v1.9, CR-25 #9, #10) | "Bạn bè" (`user-check`), "Đã gửi lời mời" (`send`), "Đã chặn" (`ban`) — đứng giữa "Nhắn tin" và ⋯ ở hàng nút S-HOME-10, cao 28 nhưng hàng vẫn căn giữa theo nút 40. Nút thật về quan hệ chỉ còn "Kết bạn" / "Chấp nhận" (`Button`) |
+| Quan hệ trong hồ sơ 🆕 (v1.9, CR-25 #9, #10) | Chỉ còn "Đã chặn" (`ban`) — đứng giữa "Nhắn tin" và ⋯ ở hàng nút S-HOME-10, cao 28 nhưng hàng vẫn căn giữa theo nút 40. **(25/11/2026)** "Bạn bè" và "Đã gửi lời mời" không còn là chip: thành ô icon 44 (`user-check` / `user-sent`, `disabled`), xem 02 S-HOME-10. Nút thật về quan hệ chỉ còn "Kết bạn" / "Chấp nhận" (`Button`) |
 | Phiên đang chạy 🆕 (v1.9, CR-23 #6) | "Đang học" (`lamp-desk`) trên `SessionRow` (C-39) |
 
 Không còn chip "Im lặng" (v1.9, CR-13 #1 bỏ Silent Room).

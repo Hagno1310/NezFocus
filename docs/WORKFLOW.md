@@ -238,6 +238,7 @@ Bản gốc của SRS, `GLOSSARY.md`, `DESIGN.md`, spec màn hình và `Des/nezf
 2. Người chốt. Thứ tự sửa: **SRS** (nếu đổi hành vi: thêm CR trong `SRS_v1.2_change_notes.md`) → **spec** → **frame** → **code**.
 3. Sửa tài liệu có thể đi chung PR với code của ticket, hoặc PR `docs` riêng nếu ảnh hưởng mảng kia (người kia phải biết).
 4. **File `.pen` chỉ một người sửa** (file lớn, git không gộp được hai bản). Người kia cần đổi frame thì nhờ người đó; không sửa `.pen` trên hai branch cùng lúc.
+5. **Không bỏ bước frame.** Mỗi chốt làm frame cũ đi ("không theo frame", "lỗi vẽ", mục "Chốt khi làm code", dòng nhật ký `DESIGN.md`, chỗ sửa khi thử máy) phải đi kèm sửa frame. Phiên chạy trên máy người cầm `.pen`: agent sửa frame qua pen.dev trước khi báo xong. Phiên khác: thêm dòng vào bảng Hoãn lại với đích "sửa frame · người cầm `.pen`", ghi frame và trạng thái cần đổi. Báo cáo cuối có dòng "Frame: đã sửa / còn nợ …".
 
 ## 9. Git
 

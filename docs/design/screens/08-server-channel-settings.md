@@ -306,7 +306,7 @@ Thứ tự: theo tên (bảng chữ cái tiếng Việt), phá hòa bằng usern
 ### Màn thành viên (`member-detail`, Khánh, góc nhìn An)
 ```
 │ ‹  Khánh                                 │
-│ (Avatar 64)● Khánh                       │
+│ (Avatar 56)● Khánh                       │
 │              khanh.le                    │  username dòng riêng (theo frame, chốt 22/11/2026)
 │ Thành viên từ 05/10/2026                 │  label
 │ VAI TRÒ                                  │

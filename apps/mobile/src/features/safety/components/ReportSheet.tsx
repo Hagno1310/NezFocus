@@ -10,6 +10,7 @@ import {
   reportFormView,
   reportReasons,
   sentAction,
+  type NamedPerson,
   type ReportTarget,
 } from '../../../domain/safety/reportForm';
 import {
@@ -30,15 +31,12 @@ import { ServerIcon } from '../../servers/components/ServerIcon';
 import { askToLeave } from '../../servers/components/LeaveServerDialogs';
 import { useReportForm } from '../hooks/useReportForm';
 
-// 10 S-MOD-02, mounted once above the tabs; "Chặn {tên}" opens the one block dialog
-// (S-DM-04 `block-confirm`), "Rời server" the one leave dialog (S-HOME-09 `leave-confirm`).
+// Mounted once above the tabs so "Chặn" / "Rời server" reuse the one block / leave dialog.
 export function ReportSheetHost() {
   const target = useStore(reportFormSheet, (s) => s.target);
   const visible = useStore(reportFormSheet, (s) => s.visible);
   const opened = useStore(reportFormSheet, (s) => s.opened);
-  const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(
-    null,
-  );
+  const [blocking, setBlocking] = useState<NamedPerson | null>(null);
   return (
     <>
       {target && (
@@ -69,11 +67,10 @@ function ReportSheet({
 }: {
   target: ReportTarget;
   visible: boolean;
-  onBlock: (user: { id: string; name: string }) => void;
+  onBlock: (user: NamedPerson) => void;
   onLeave: (serverId: string) => void;
 }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
   const { state, dispatch, submit } = useReportForm(target);
   const personId =
     target.type === 'message'
@@ -111,7 +108,7 @@ function ReportSheet({
       >
         {/* Frame `sent`: no title, the confirmation centred; nothing about who reviews it. */}
         <View style={styles.sent}>
-          <CircleCheck size={space[6]} color={colors.success} strokeWidth={2} />
+          <Icon as={CircleCheck} size="status" color="success" />
           <Text variant="title-2" accessibilityRole="header">
             {t('reportForm.sentTitle')}
           </Text>

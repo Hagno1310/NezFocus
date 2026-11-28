@@ -1,12 +1,14 @@
 import {
+  CreateReportRequest,
   ErrorCode,
+  REPORTS_PER_DAY,
   TIMEOUT_LEVELS,
   type EvidenceMessage,
   type ReportOutcome,
   type ReportPerson,
   type ReportTargetDetail,
 } from '@nezfocus/shared';
-import type { ServerReportsRepository } from '../../domain/safety/ServerReportsRepository';
+import type { ReportRepository } from '../../domain/safety/ReportRepository';
 import { ApiError } from '../api/client';
 
 const MIN = 60_000;
@@ -24,8 +26,24 @@ const TUAN = person('13', 'Tuấn', 'tuan.hoang');
 const KHANH = person('7', 'Khánh', 'khanh.le');
 const NAM = person('11', 'Nam', 'nam.ho');
 
-const fail = (status: number, code: number) =>
-  new ApiError(status, { code, message: `fake ${code}` });
+// A message id the fake treats as deleted while the sheet was open (10 S-MOD-02 edge 40401).
+export const FAKE_GONE_MESSAGE_ID = '404';
+
+// The fake's day is Asia/Ho_Chi_Minh; the backend's is user_settings.timezone (CR-07 mục 11).
+const TZ_OFFSET_MS = 7 * 60 * MIN;
+
+const fail = (status: number, code: number, extra = {}) =>
+  new ApiError(status, { code, message: `fake ${code}`, ...extra });
+
+const handledAt = (d: ReportTargetDetail) =>
+  d.result ? Date.parse(d.result.handled_at) : 0;
+
+const targetKey = (b: CreateReportRequest) =>
+  b.target_type === 'message'
+    ? `message:${b.message_id}`
+    : b.target_type === 'user'
+      ? `user:${b.user_id}:${b.server_id ?? ''}`
+      : `server:${b.server_id}`;
 
 // Spec 08 Dữ liệu mẫu P2: Nam's profile and Khánh's message pending, the 16/10 batch handled.
 function samples(now: number): ReportTargetDetail[] {
@@ -270,11 +288,14 @@ function samples(now: number): ReportTargetDetail[] {
   ];
 }
 
-export function createFakeServerReportsRepository(
+// EXPO_PUBLIC_FAKE=reports (WORKFLOW 4.2): the POST /reports rules (AC2, AC10) and the queue.
+export function createFakeReportRepository(
   delayMs = 400,
   now: () => number = () => Date.now(),
-): ServerReportsRepository {
+): ReportRepository {
   const wait = () => new Promise((r) => setTimeout(r, delayMs));
+  const pending = new Set<string>();
+  const sentOn = new Map<number, number>(); // local day → reports counted
   const byServer = new Map<string, ReportTargetDetail[]>();
   const of = (serverId: string) => {
     let list = byServer.get(serverId);
@@ -287,12 +308,39 @@ export function createFakeServerReportsRepository(
     return d;
   };
   return {
+    async submit(body) {
+      await wait();
+      if (!CreateReportRequest.safeParse(body).success)
+        throw fail(400, ErrorCode.ValidationError);
+      if (
+        body.target_type === 'message' &&
+        body.message_id === FAKE_GONE_MESSAGE_ID
+      )
+        throw fail(404, ErrorCode.NotFound);
+      const key = targetKey(body);
+      if (pending.has(key)) return;
+      const local = now() + TZ_OFFSET_MS;
+      const day = Math.floor(local / DAY);
+      const count = sentOn.get(day) ?? 0;
+      if (count >= REPORTS_PER_DAY)
+        throw fail(429, ErrorCode.RateLimited, {
+          retry_after: Math.ceil(((day + 1) * DAY - local) / 1000),
+        });
+      sentOn.set(day, count + 1);
+      pending.add(key);
+    },
     list: async (serverId, { status, messageId }) => {
       await wait();
       const all = of(serverId);
       const targets = all
         .filter((d) => d.status === status)
         .filter((d) => !messageId || d.message_id === messageId)
+        // As the backend's page(): pending oldest first, handled newest first.
+        .sort((a, b) =>
+          status === 'open'
+            ? Date.parse(a.first_reported_at) - Date.parse(b.first_reported_at)
+            : handledAt(b) - handledAt(a),
+        )
         .map(
           ({
             evidence: _e,
@@ -359,4 +407,4 @@ export function createFakeServerReportsRepository(
   };
 }
 
-export const fakeServerReportsRepository = createFakeServerReportsRepository();
+export const fakeReportRepository = createFakeReportRepository();

@@ -15,6 +15,7 @@ import type {
   MessageSheet,
   SheetRow,
 } from '../../../domain/messages/messageActions';
+import { imagesOnly } from '../../../domain/messages/content';
 import { QUICK_REACTIONS } from '../../../domain/messages/reactions';
 import { openReport } from '../../../domain/safety/reportFormSheet';
 import { radius, size, space, useTheme } from '../../../shared/theme';
@@ -86,7 +87,7 @@ export function MessageSheets({
           avatar: m.author.avatar,
         },
         time: timeOf(m),
-        content: m.content,
+        content: imagesOnly(m) ? t('chat.imageOnly') : m.content,
       });
     },
     delete: (m) => actions.askDelete({ message: m, lifted: target?.lifted }),
@@ -104,7 +105,7 @@ export function MessageSheets({
       : [];
 
   const deleting = actions.deleting?.message;
-  const reportCount = useMessageReportCount(deleting);
+  const reportCount = useMessageReportCount(serverId, deleting?.id ?? null);
   return (
     <>
       <ActionSheet

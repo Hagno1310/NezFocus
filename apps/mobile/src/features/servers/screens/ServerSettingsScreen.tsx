@@ -14,11 +14,7 @@ import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
-import {
-  pendingLabel,
-  type Translate,
-} from '../../../domain/safety/serverReports';
-import { ranked } from '../../../domain/servers/roles';
+import { topRoleName } from '../../../domain/servers/roles';
 import {
   managementLost,
   type SettingsRow as Row,
@@ -31,7 +27,7 @@ import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { showToast } from '../../../shared/ui/Toast';
-import { usePendingReportCount } from '../../safety/hooks/useServerReports';
+import { usePendingReportsBadge } from '../../safety/hooks/useServerReports';
 import { DeleteServerSheet } from '../components/DeleteServerSheet';
 import { ServerIcon } from '../components/ServerIcon';
 import { useServerAccess, useServerListLoaded } from '../hooks/useServerAccess';
@@ -46,8 +42,7 @@ const ICONS = {
   transfer: Crown,
 };
 
-// S-SET-01 `owner` / `moderator` / `offline`. Rows follow permission (Q17). Xóa server: 08
-// S-SET-08 `delete-confirm` over this screen.
+// Q17: rows follow permission; Xóa server is S-SET-08 `delete-confirm` over this screen.
 export function ServerSettingsScreen({
   serverId,
   onBack,
@@ -77,7 +72,7 @@ export function ServerSettingsScreen({
   const access = useServerAccess(serverId);
   const listLoaded = useServerListLoaded();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
-  const pending = usePendingReportCount(serverId);
+  const reportsBadge = usePendingReportsBadge(serverId);
   const rows = access?.settingsRows ?? [];
   const [deleting, setDeleting] = useState(false);
 
@@ -106,13 +101,7 @@ export function ServerSettingsScreen({
         : undefined;
   const label = (row: Row) => t(`servers.settings.${row}`);
   const managed = rows.filter((r) => r !== 'transfer' && r !== 'delete');
-  // `moderator`: "Bạn thấy các mục mà vai trò Trưởng nhóm được quản lý." (highest role).
-  const myRole =
-    !access.isOwner && roles
-      ? (ranked(server.id, roles).find(
-          (r) => access.roleIds.includes(r.id) || r.id === server.id,
-        )?.name ?? null)
-      : null;
+  const myRole = topRoleName(server.id, roles, access.roleIds, access.isOwner);
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
@@ -142,18 +131,7 @@ export function ServerSettingsScreen({
             icon={ICONS[row]}
             label={label(row)}
             value={value(row)}
-            badge={
-              row === 'reports'
-                ? {
-                    count: pending,
-                    label: pendingLabel(
-                      t as unknown as Translate,
-                      label(row),
-                      pending,
-                    ),
-                  }
-                : undefined
-            }
+            badge={row === 'reports' ? reportsBadge(label(row)) : undefined}
             onPress={() =>
               row === 'overview'
                 ? onOverview()

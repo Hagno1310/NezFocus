@@ -108,12 +108,17 @@ describe('NotificationService (e2e)', () => {
     phone.close();
   });
 
-  it('other types holding the message_id are neither deduped nor removed with the message', async () => {
+  it('a report_reviewed item about the message is neither deduped nor removed with it', async () => {
     const [an, binh] = [await signedIn(), await signedIn()];
     const data = message(binh.id);
     await service.create(an.userId, 'mention', { ...data, via: 'user' });
     expect(
-      await service.create(an.userId, 'report_reviewed', { ...data }),
+      await service.create(an.userId, 'report_reviewed', {
+        target_type: 'message',
+        subject_id: binh.id,
+        server_id: data.server_id,
+        channel_id: data.channel_id,
+      }),
     ).not.toBeNull();
 
     await service.deleteBySource({ message_id: BigInt(data.message_id) });

@@ -38,6 +38,7 @@ const READ_URL_SECONDS = 10 * 60;
 const SWEEP_EVERY_MS = 60 * 60_000;
 const UNUSED_FOR_MS = 24 * 60 * 60_000;
 const DELETED_FOR_MS = 30 * 24 * 60 * 60_000; // SRS 8.6: soft-deleted, purged after 30 days
+const REPORT_KEPT_MS = 365 * 24 * 60 * 60_000; // SRS 8.6: reports, 1 year after handled
 
 const tooBig = () =>
   new AppError(ErrorCode.FileTooLarge, 'File is too large for this purpose');
@@ -235,13 +236,18 @@ export class AttachmentsService implements OnModuleInit, OnModuleDestroy {
   }
 
   // SRS 8.2 / 8.6: files nothing points at after 24h, and those of messages deleted 30 days
-  // ago, in batches, every hour.
+  // ago, in batches, every hour; images a report still holds stay (CR-28 #43e).
   async sweep() {
     const now = this.clock.now().getTime();
     const before = new Date(now - UNUSED_FOR_MS);
     const deletedBefore = new Date(now - DELETED_FOR_MS);
+    const heldSince = new Date(now - REPORT_KEPT_MS);
     for (;;) {
-      const rows = await this.attachments.stale(before, deletedBefore);
+      const rows = await this.attachments.stale(
+        before,
+        deletedBefore,
+        heldSince,
+      );
       if (!rows.length) return;
       await this.storage.delete(rows.flatMap(keysOf));
       await this.attachments.deleteMany(rows.map((r) => r.id));

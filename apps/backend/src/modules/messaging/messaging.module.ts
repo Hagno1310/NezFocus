@@ -10,7 +10,8 @@ import { ReadStatesRepository } from './read-states.repository.js';
 import { ReadStatesService } from './read-states.service.js';
 
 // Global like FriendsModule: the Gateway reads ReadStatesService for READY; calls, reminders
-// and room sessions write system messages through MessagesService.createSystemMessage.
+// and room sessions write system messages through MessagesService.createSystemMessage; reports
+// delete a reported message through MessageActionsService (REQ-SAFE-01).
 @Global()
 @Module({
   imports: [ServersModule],
@@ -24,6 +25,6 @@ import { ReadStatesService } from './read-states.service.js';
     ReadStatesRepository,
     ReadStatesService,
   ],
-  exports: [MessagesService, ReadStatesService],
+  exports: [MessagesService, ReadStatesService, MessageActionsService],
 })
 export class MessagingModule {}

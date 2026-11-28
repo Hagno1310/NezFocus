@@ -285,7 +285,7 @@ S-ONB-02 (Bắt đầu: lời mời / tạo server / nhập mã) **đã bỏ ở
 | S-ROOM-02 | Phiên học đang chạy | focus-host, focus-participant, not-joined (xem trước), not-joined-other-session 🆕, just-joined (đang được tính giờ), late-join, short-break, long-break, paused, pending-config, no-host, no-host-paused 🆕, host-transferred, full-room, camera-available, grid-view, syncing, mod-muted, disconnected-by-mod (frame ở 08), large-text, long-focus-90, long-focus-120, focus-host · 360 | STUDY-01/11/15, VC-01 | P0 | ✅ ✅ ✅ |
 | S-ROOM-03 | Sheet Bắt đầu phiên học | default (mặc định của phòng), custom, custom-long-break, invalid, submitting, solo-confirm 🆕, conflict, custom · 360 | STUDY-01/11 | P0 | ✅ ✅ ✅ |
 | S-ROOM-04 | Sheet điều khiển phiên học (bỏ qua pha, sửa chu kỳ "áp dụng từ vòng sau", dừng) | host, moderator | STUDY-11 | P0 | ✅ ✅ ✅ |
-| S-ROOM-05 | Dialog xác nhận của phiên học (dừng, tắt Phòng học, Host rời / chuyển phòng) | stop, focus-off, host-leave 🆕, host-switch 🆕, no-successor 🆕 | STUDY-11, VC-01 | P0 | ✅ ✅ ✅ |
+| S-ROOM-05 | Dialog xác nhận của phiên học (dừng, tắt Phòng học, Host rời / chuyển phòng) | stop, focus-off (frame ở 08 `S-SET-07 · switch-off-confirm`), host-leave 🆕, host-switch 🆕, no-successor 🆕 | STUDY-11, VC-01 | P0 | ✅ ✅ ✅ |
 | S-ROOM-06 | Dialog "Vào phòng sẽ kết thúc phiên học một mình" | default | STUDY-10 | P0 | ✅ ✅ ✅ |
 | S-ROOM-07 | Notification chuyển pha (màn hình khóa) | lock-screen (một frame chứa cả 3 thông báo to-break, to-focus, solo-waiting) | STUDY-01/10 | P0 | ✅ ✅ ✅ |
 | S-ROOM-08 | Mini-player trên các tab khác | room-session, solo, solo-waiting, voice-only, camera-on, paused 🆕, voice-solo 🆕 | 3.1 | P0 | ✅ ✅ ✅ |

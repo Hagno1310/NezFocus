@@ -288,7 +288,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 | `host-switch` 🆕 (v1.9, CR-22) | "Rời phòng?" | "Bình sẽ điều khiển phiên học." | "Ở lại" · "Chuyển phòng" (`primary`) |
 | `no-successor` 🆕 (v1.9, CR-22) | "Rời phòng?" | "Phiên học vẫn chạy nhưng chưa có người điều khiển." | "Ở lại" · "Rời phòng" (`primary`); mở từ chuyển phòng thì "Chuyển phòng" |
 
-State: `default`, `loading`, `error` (theo C-09). Mở `focus-off` từ Channel Settings › Phòng học (S-SET-07). Phòng chỉ còn 1 người (chính Host): bỏ số người — "Dừng phiên học?" / "Tắt Phòng học và dừng phiên học?" (thêm 21/10/2026, 08 › Edge case).
+State: `default`, `loading`, `error` (theo C-09). Mở `focus-off` từ Channel Settings › Phòng học (S-SET-07); frame của dialog này là 08 `S-SET-07 · switch-off-confirm` (29/11/2026: bỏ frame `S-ROOM-05 · focus-off` vẽ trên nền màn phòng, vì trùng và sai nền). Phòng chỉ còn 1 người (chính Host): bỏ số người — "Dừng phiên học?" / "Tắt Phòng học và dừng phiên học?" (thêm 21/10/2026, 08 › Edge case).
 
 **Nền của ba dialog Host (lúc 21:47, An là Host của Phòng học im lặng):**
 - `host-leave`: S-ROOM-02 `focus-host`, An bấm "Rời phòng". Người kế tiếp theo REQ-STUDY-11 (ở lâu nhất và đủ quyền Start) — mẫu là Bình.

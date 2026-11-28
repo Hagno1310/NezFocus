@@ -1,15 +1,23 @@
 import {
+  IDEMPOTENCY_KEY_HEADER,
   ReportListResponse,
   ReportRoutes,
   ReportTargetDetail,
 } from '@nezfocus/shared';
-import type { ServerReportsRepository } from '../../domain/safety/ServerReportsRepository';
+import type { ReportRepository } from '../../domain/safety/ReportRepository';
 import { api } from '../api';
 
 const one = (serverId: string, targetId: string) =>
   ReportRoutes.one.replace(':id', serverId).replace(':targetId', targetId);
 
-export const remoteServerReportsRepository: ServerReportsRepository = {
+export const remoteReportRepository: ReportRepository = {
+  submit: async (body, key) => {
+    await api.request(ReportRoutes.create, {
+      method: 'POST',
+      body,
+      headers: { [IDEMPOTENCY_KEY_HEADER]: key },
+    });
+  },
   list: async (serverId, { status, messageId, after }) => {
     const params = new URLSearchParams({ status });
     if (messageId) params.set('message_id', messageId);

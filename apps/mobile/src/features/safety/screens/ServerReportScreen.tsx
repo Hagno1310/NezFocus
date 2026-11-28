@@ -4,10 +4,15 @@ import type {
   ReportTargetDetail,
 } from '@nezfocus/shared';
 import { Image } from 'expo-image';
-import { Ban, Clock3, Info, LogOut, Timer } from 'lucide-react-native';
+import { Info } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import {
+  ScrollView,
+  StyleSheet,
+  View,
+  useWindowDimensions,
+} from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import {
@@ -18,21 +23,14 @@ import {
 } from '../../../data/attachments/imageAuth';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import {
-  countText,
   detailActions,
-  handledText,
   isAlreadyHandled,
-  memberLine,
   offersDeleteBox,
-  outrankedText,
-  personName,
-  personToast,
   reportTime,
   type PersonAction,
-  type Translate,
 } from '../../../domain/safety/serverReports';
 import { moderationErrorOf } from '../../../domain/servers/moderation';
-import { radius, space, useTheme } from '../../../shared/theme';
+import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { EmptyState, SystemBanner } from '../../../shared/ui/Feedback';
 import { FormMessage } from '../../../shared/ui/FormMessage';
@@ -54,18 +52,25 @@ import {
   useReportAction,
   useServerReport,
 } from '../hooks/useServerReports';
-import { targetTitle } from './ServerReportsScreen';
+import {
+  countText,
+  handledText,
+  memberLine,
+  outrankedText,
+  personName,
+  personToast,
+  reasonText,
+  targetTitle,
+} from '../reportText';
+import { PERSON_ACTIONS } from '../personActions';
 
 const TICK_MS = 15_000;
-const EVIDENCE_HEIGHT = 360;
-const THUMB = 64;
+// Frame `evidence`: the block takes ~40% of the 844 frame, so the buttons stay pinned below.
+const EVIDENCE_SHARE = 0.4;
 
 type Open = 'act' | 'delete' | PersonAction | null;
 
-// 08 S-SET-05 `evidence`, `act-sheet`, `act-timeout`, `act-ban`, `delete-confirm`,
-// `message-gone`, `user-report`, `user-report-done`, `deleted-in-channel`, `member-status`,
-// `handled-by-other`, `handled-by-admin` (detail) and offline (buttons off). REQ-SAFE-01
-// AC5: nowhere a reporter.
+// 08 S-SET-05 detail. REQ-SAFE-01 AC5: never shows a reporter.
 export function ServerReportScreen({
   serverId,
   targetId,
@@ -77,10 +82,9 @@ export function ServerReportScreen({
   targetId: string;
   from: 'open' | 'handled';
   onBack: () => void;
-  onHandled: () => void; // bảng hỏi #25: every decision here goes back to `pending`
+  onHandled: () => void; // CR-28 #46: every decision here goes back to `pending`
 }) {
   const { t } = useTranslation();
-  const tr = t as unknown as Translate;
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
@@ -91,6 +95,8 @@ export function ServerReportScreen({
   const [open, setOpen] = useState<Open>(null);
   const [busy, setBusy] = useState(false);
   const [deleteError, setDeleteError] = useState(false);
+  // Spec 08: errors on this screen are a FormMessage, never a Toast.
+  const [dismissError, setDismissError] = useState(false);
   // My own decision: the popping screen must not flash "Báo cáo này đã được xử lý".
   const [mine, setMine] = useState(false);
   const done = useRef<ReportTargetDetail | null>(null);
@@ -116,48 +122,45 @@ export function ServerReportScreen({
       </View>
     );
 
-  const name = personName(tr, d.subject);
+  const name = personName(t, d.subject);
   const person = { id: d.subject?.id ?? '', name };
   const actions = detailActions(d, now);
-  const notice = handledText(tr, d, {
+  const notice = handledText(t, d, {
     byOther: from === 'open' && !mine,
     now,
     timeZone,
   });
-  const member = d.status === 'open' ? memberLine(tr, d, now, timeZone) : null;
+  const member = d.status === 'open' ? memberLine(t, d, now, timeZone) : null;
   const withBox = offersDeleteBox(d);
 
-  // 40901: another moderator was first → read the detail again (`handled-by-other`), close
-  // what is open, no error Toast (08 › Edge case P2, CR-18 #4).
+  // CR-18 #4: on 40901 the hook has reread the detail; close what is open, no error.
   const run = async (body: ReportActionRequest) => {
     try {
-      const result = await act(body);
+      const result = await act.mutateAsync(body);
       setMine(true);
       done.current = result;
       return result;
     } catch (err) {
-      if (isAlreadyHandled(err)) {
-        await report.refetch();
-        return null;
-      }
+      if (isAlreadyHandled(err)) return null;
       throw err;
     }
   };
-  const personDone = (action: 'timeout' | 'kick' | 'ban') => () => {
+  const personDone = (action: PersonAction) => () => {
     const result = done.current?.result;
     if (result)
       showToast({
-        message: personToast(tr, action, result, name),
-        icon: action === 'timeout' ? Timer : action === 'kick' ? LogOut : Ban,
+        message: personToast(t, PERSON_ACTIONS[action], result, name),
+        icon: PERSON_ACTIONS[action].toastIcon,
       });
     onHandled();
   };
   const dismiss = async () => {
     setBusy(true);
+    setDismissError(false);
     try {
       if (await run({ action: 'dismiss' })) onHandled();
     } catch {
-      showToast({ message: t('servers.moderation.failed') });
+      setDismissError(true);
     } finally {
       setBusy(false);
     }
@@ -182,23 +185,12 @@ export function ServerReportScreen({
 
   const ev = d.evidence;
   const isMessage = ev.kind === 'message';
-  const rowLabel = (a: PersonAction) =>
-    t(
-      a === 'timeout'
-        ? 'servers.moderation.timeout'
-        : a === 'changeTimeout'
-          ? 'servers.moderation.changeTimeout'
-          : a === 'kick'
-            ? 'servers.moderation.kick'
-            : 'servers.moderation.ban',
-    );
   const buttons =
     actions.person.length > 0 || actions.dismiss || actions.deleteMessage;
-  const half = actions.dismiss && actions.deleteMessage;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
-      <ScreenHeader title={targetTitle(tr, d, false)} onBack={onBack} />
+      <ScreenHeader title={targetTitle(t, d, false)} onBack={onBack} />
       {offline && <SystemBanner kind="offline" />}
       <ScrollView contentContainerStyle={styles.body}>
         {isMessage && (
@@ -206,9 +198,9 @@ export function ServerReportScreen({
             {ev.channel.name
               ? t('serverReports.inChannel', {
                   channel: ev.channel.name,
-                  count: countText(tr, d, now, timeZone),
+                  count: countText(t, d, now, timeZone),
                 })
-              : countText(tr, d, now, timeZone)}
+              : countText(t, d, now, timeZone)}
           </Text>
         )}
         {member && <FormMessage tone="info" icon={Info} text={member} />}
@@ -223,18 +215,20 @@ export function ServerReportScreen({
             { time: reportTime(ev.taken_at, now, timeZone) },
           )}
         </Text>
-        {ev.kind === 'message' && <MessageEvidence messages={ev.messages} />}
+        {ev.kind === 'message' && (
+          <MessageEvidence messages={ev.messages} now={now} />
+        )}
         {ev.kind === 'user' && (
           <View style={[styles.card, { backgroundColor: colors['surface-2'] }]}>
             <View style={styles.cardHead}>
               <Avatar
-                name={personName(tr, ev.user)}
+                name={personName(t, ev.user)}
                 uri={avatarUri(ev.user.avatar, '128')}
                 size={56}
               />
               <View style={styles.flex}>
                 <Text variant="headline" numberOfLines={1}>
-                  {personName(tr, ev.user)}
+                  {personName(t, ev.user)}
                 </Text>
                 {ev.user.username && (
                   <Text variant="label" color="text-secondary">
@@ -270,7 +264,7 @@ export function ServerReportScreen({
             <View key={i} style={styles.report}>
               <Text variant="label" weight="600">
                 {t('serverReports.reportLine', {
-                  reason: t(`serverReports.reasons.${r.reason}`),
+                  reason: reasonText(t, r.reason),
                   time: reportTime(r.created_at, now, timeZone),
                 })}
               </Text>
@@ -293,7 +287,10 @@ export function ServerReportScreen({
       >
         {notice && <FormMessage tone="info" icon={Info} text={notice} />}
         {actions.outranked && (
-          <FormMessage tone="info" icon={Info} text={outrankedText(tr, name)} />
+          <FormMessage tone="info" icon={Info} text={outrankedText(t, name)} />
+        )}
+        {dismissError && (
+          <FormMessage tone="error" text={t('servers.moderation.failed')} />
         )}
         {buttons && (
           <>
@@ -316,7 +313,7 @@ export function ServerReportScreen({
                   fullWidth
                   loading={busy && open === null}
                   disabled={offline || busy}
-                  style={half && styles.half}
+                  style={styles.fill}
                   onPress={() => void dismiss()}
                 />
               )}
@@ -327,7 +324,7 @@ export function ServerReportScreen({
                   size="L"
                   fullWidth
                   disabled={offline || busy}
-                  style={half && styles.half}
+                  style={styles.fill}
                   onPress={() => {
                     setDeleteError(false);
                     setOpen('delete');
@@ -345,10 +342,10 @@ export function ServerReportScreen({
         groups={[
           {
             items: actions.person.map((a) => ({
-              label: rowLabel(a),
-              icon: a === 'kick' ? LogOut : a === 'ban' ? Ban : Clock3,
-              destructive: a === 'kick' || a === 'ban',
-              chevron: a === 'changeTimeout',
+              label: t(PERSON_ACTIONS[a].label),
+              icon: PERSON_ACTIONS[a].icon,
+              destructive: PERSON_ACTIONS[a].destructive,
+              chevron: PERSON_ACTIONS[a].chevron,
               disabled: offline,
               onPress: () => setOpen(a),
             })),
@@ -370,7 +367,9 @@ export function ServerReportScreen({
             delete_message: c.deleteMessage,
           }))
         }
-        onDone={personDone('timeout')}
+        onDone={personDone(
+          open === 'changeTimeout' ? 'changeTimeout' : 'timeout',
+        )}
       />
       <RemoveDialog
         person={person}
@@ -419,12 +418,17 @@ export function ServerReportScreen({
   );
 }
 
-// The snapshot: ≤ 5 before, the reported one (`surface-1`, 1 px `primary`), ≤ 5 after; it
-// scrolls inside and opens on the reported message.
-function MessageEvidence({ messages }: { messages: EvidenceMessage[] }) {
+// Frame `evidence`: the block scrolls inside, so it opens on the reported message.
+function MessageEvidence({
+  messages,
+  now,
+}: {
+  messages: EvidenceMessage[];
+  now: number;
+}) {
   const { t } = useTranslation();
-  const tr = t as unknown as Translate;
   const { colors } = useTheme();
+  const height = useWindowDimensions().height * EVIDENCE_SHARE;
   const { timeZone } = useChatClock();
   const token = useStore(imageAuth, (s) => s.token);
   useEffect(() => {
@@ -432,7 +436,12 @@ function MessageEvidence({ messages }: { messages: EvidenceMessage[] }) {
   }, []);
   const scroll = useRef<ComponentRef<typeof ScrollView>>(null);
   return (
-    <View style={[styles.evidence, { backgroundColor: colors['surface-2'] }]}>
+    <View
+      style={[
+        styles.evidence,
+        { height, backgroundColor: colors['surface-2'] },
+      ]}
+    >
       <ScrollView ref={scroll} nestedScrollEnabled>
         {messages.map((m) => (
           <View
@@ -440,9 +449,9 @@ function MessageEvidence({ messages }: { messages: EvidenceMessage[] }) {
             onLayout={
               m.reported
                 ? (e) => {
-                    const { y, height } = e.nativeEvent.layout;
+                    const { y, height: row } = e.nativeEvent.layout;
                     scroll.current?.scrollTo({
-                      y: Math.max(0, y - (EVIDENCE_HEIGHT - height) / 2),
+                      y: Math.max(0, y - (height - row) / 2),
                       animated: false,
                     });
                   }
@@ -458,17 +467,17 @@ function MessageEvidence({ messages }: { messages: EvidenceMessage[] }) {
             ]}
           >
             <Avatar
-              name={personName(tr, m.author)}
+              name={personName(t, m.author)}
               uri={avatarUri(m.author.avatar, '128')}
               size={24}
             />
             <View style={styles.flex}>
               <View style={styles.miniHead}>
                 <Text variant="label" weight="600" numberOfLines={1}>
-                  {personName(tr, m.author)}
+                  {personName(t, m.author)}
                 </Text>
                 <Text variant="label" color="text-tertiary">
-                  {reportTime(m.created_at, Date.parse(m.created_at), timeZone)}
+                  {reportTime(m.created_at, now, timeZone)}
                 </Text>
               </View>
               {!!m.content && <Text variant="label">{m.content}</Text>}
@@ -505,7 +514,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1, minWidth: 0 },
   body: { padding: space[3], gap: space[2] },
   evidence: {
-    height: EVIDENCE_HEIGHT,
     borderRadius: radius.button,
     overflow: 'hidden',
     paddingHorizontal: space[1],
@@ -514,17 +522,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: space[2],
     paddingHorizontal: space[2],
-    paddingVertical: space[1] + 2,
+    paddingVertical: space[1],
     borderRadius: radius.button,
   },
-  miniHead: { flexDirection: 'row', gap: space[1] + 2 },
+  miniHead: { flexDirection: 'row', gap: size.iconGap },
   thumbs: { flexDirection: 'row', gap: space[1], paddingTop: space[1] },
-  thumb: { width: THUMB, height: THUMB, borderRadius: radius.button / 2 },
+  // As a C-29 tile.
+  thumb: {
+    width: size.attachTile,
+    height: size.attachTile,
+    borderRadius: radius.input,
+  },
   card: { borderRadius: radius.button, padding: space[3], gap: space[3] },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: space[3] },
   reports: { gap: space[2], paddingTop: space[2] },
   report: { gap: space[1] / 2 },
   foot: { paddingHorizontal: space[3], paddingTop: space[2], gap: space[2] },
   pair: { flexDirection: 'row', gap: space[2] },
-  half: { flex: 1 },
+  // Frames `evidence` / `message-gone`: halves side by side, one alone fills the row.
+  fill: { flex: 1 },
 });

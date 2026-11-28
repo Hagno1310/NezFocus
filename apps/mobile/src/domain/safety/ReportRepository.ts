@@ -1,12 +1,15 @@
 import type {
+  CreateReportRequest,
   ReportActionRequest,
   ReportListResponse,
   ReportTargetDetail,
 } from '@nezfocus/shared';
 
-// 08 S-SET-05 (REQ-SAFE-01, CR-28 #43): the server's report queue as one moderator sees it.
-export interface ServerReportsRepository {
-  // No MANAGE_MESSAGES → empty, open_count 0 (the badge simply disappears).
+// REQ-SAFE-01 (S-MOD-02, 08 S-SET-05, CR-28 #43). Errors: ApiError with SRS 11.1 codes.
+export interface ReportRepository {
+  // 204 also for a re-report still pending (AC10); one key per press (REQ-MSG-09).
+  submit(body: CreateReportRequest, idempotencyKey: string): Promise<void>;
+  // Server order (pending oldest first); no MANAGE_MESSAGES → empty, so the badge goes.
   list(
     serverId: string,
     query: {

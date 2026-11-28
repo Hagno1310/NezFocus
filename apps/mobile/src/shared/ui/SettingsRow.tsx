@@ -24,8 +24,7 @@ export function SettingsRow({
   wrapValue = false,
   badge,
 }: {
-  // C-13 `count · neutral` before the chevron (08 S-SET-01 "Báo cáo"); `label` is the row's
-  // screen-reader name with the count ("Báo cáo, 2 báo cáo đang chờ").
+  // C-13 `count · neutral` before the chevron; `label` is the screen-reader name with the count.
   badge?: { count: number; label: string };
   label: string;
   // Board SettingsRow has an optional leading 22 icon.

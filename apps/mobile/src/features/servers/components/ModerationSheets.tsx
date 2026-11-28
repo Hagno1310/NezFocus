@@ -211,9 +211,7 @@ export function ModerationGroup({
 
 export type ModerationPerson = { id: string; name: string };
 
-// What the sheet / dialog gives its caller to send: S-SET-03 calls the member routes, S-SET-05
-// (`*-from-report`) the report action. Resolving `false` closes without `onDone` (40901:
-// `handled-by-other`, no Toast).
+// S-SET-03 sends to the member routes, S-SET-05 to the report; `false` (40901) skips `onDone`.
 export type TimeoutChoice = {
   level: TimeoutLevel;
   until: string;
@@ -238,8 +236,7 @@ const errorText = (
       ? t('servers.moderation.failed')
       : null;
 
-// `timeout-sheet`, `timeout-sheet-in-room`, `timeout-change-sheet` (REQ-ROLE-05, CR-17 #12);
-// with `reportedMessage`, 08 S-SET-05 `act-timeout` (`*-from-report`, CR-18 #5).
+// `timeout-sheet`, `timeout-sheet-in-room`, `timeout-change-sheet` (REQ-ROLE-05, CR-17 #12).
 export function TimeoutSheet({
   serverId,
   person,
@@ -257,7 +254,7 @@ export function TimeoutSheet({
   onClose: () => void;
   onSubmit: Submit<TimeoutChoice>;
   onDone?: () => void;
-  reportedMessage?: boolean; // the pre-ticked "Xóa cả tin bị báo cáo"
+  reportedMessage?: boolean; // 08 S-SET-05 `*-from-report` (CR-18 #5)
 }) {
   const { t } = useTranslation();
   const { timeZone } = useChatClock();
@@ -370,8 +367,7 @@ export function TimeoutSheet({
   );
 }
 
-// `kick-confirm`, `ban-confirm`, `ban-keyboard`; `done` is the caller's (`onDone`). With
-// `reportedMessage`, 08 S-SET-05 `act-ban` / kick `*-from-report` (CR-18 #5).
+// `kick-confirm`, `ban-confirm`, `ban-keyboard`; `done` is the caller's (`onDone`).
 export function RemoveDialog({
   person,
   kind,

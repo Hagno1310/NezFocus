@@ -16,6 +16,7 @@ import {
   roleEditor,
   roleErrorOf,
   roleList,
+  topRoleName,
   withPermission,
 } from './roles';
 
@@ -252,5 +253,22 @@ describe('roleErrorOf (what a refused role write means for the screen)', () => {
       roleErrorOf(api(400, ErrorCode.ValidationError, '_', 'MAX_ROLES')),
     ).toBe('limit');
     expect(roleErrorOf(new TypeError('Network request failed'))).toBe('failed');
+  });
+});
+
+describe('topRoleName (S-SET-01 `moderator` note)', () => {
+  it('the highest of my roles: Trưởng nhóm and Điều phối → "Trưởng nhóm"', () => {
+    expect(topRoleName(server.id, ROLES, ['101', '102'], false)).toBe(
+      'Trưởng nhóm',
+    );
+  });
+
+  it('no role of my own: @everyone', () => {
+    expect(topRoleName(server.id, ROLES, [], false)).toBe('@everyone');
+  });
+
+  it('the Owner, or roles not loaded yet: no note', () => {
+    expect(topRoleName(server.id, ROLES, ['102'], true)).toBeNull();
+    expect(topRoleName(server.id, undefined, ['102'], false)).toBeNull();
   });
 });

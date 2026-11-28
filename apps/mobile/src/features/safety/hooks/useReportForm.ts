@@ -1,6 +1,6 @@
 import { randomUUID } from 'expo-crypto';
-import { useRef, useState } from 'react';
-import { reportSubmitRepository } from '../../../data/safety/reportSubmitRepository';
+import { useEffect, useRef, useState } from 'react';
+import { reportRepository } from '../../../data/safety';
 import {
   initialReportForm,
   reportErrorOf,
@@ -10,29 +10,32 @@ import {
   type ReportTarget,
 } from '../../../domain/safety/reportForm';
 
-// S-MOD-02: the form state and its one request. Offline it goes straight to `error`, never
-// the outbox (10 › Không áp dụng `offline`).
+// 10 › Không áp dụng `offline`: a report offline goes straight to `error`, never the outbox.
 export function useReportForm(target: ReportTarget) {
   const [state, setState] = useState(initialReportForm);
-  // One Idempotency-Key per body: "Thử lại" of the same report replays it, a changed
-  // report is a new request (the backend answers 40907 to a key reused for another body).
+  // One Idempotency-Key per body: the backend answers 40907 to a key reused for another body.
   const sent = useRef<{ body: string; key: string } | null>(null);
   const dispatch = (e: ReportFormEvent) => setState((s) => reportForm(s, e));
+  const submit = () => dispatch({ type: 'submit' });
 
-  const submit = () => {
-    const next = reportForm(state, { type: 'submit' });
-    setState(next);
-    if (state.status === 'sending' || next.status !== 'sending') return;
-    const body = reportRequest(target, next);
+  // The reducer freezes the state while `sending`, so a double press sends once.
+  useEffect(() => {
+    if (state.status !== 'sending') return;
+    const body = reportRequest(target, state);
     const json = JSON.stringify(body);
     if (sent.current?.body !== json)
       sent.current = { body: json, key: randomUUID() };
-    reportSubmitRepository.submit(body, sent.current.key).then(
-      () => dispatch({ type: 'sent' }),
+    reportRepository.submit(body, sent.current.key).then(
+      () => setState((s) => reportForm(s, { type: 'sent' })),
       (err: unknown) =>
-        dispatch({ type: 'failed', error: reportErrorOf(err, target.type) }),
+        setState((s) =>
+          reportForm(s, {
+            type: 'failed',
+            error: reportErrorOf(err, target.type),
+          }),
+        ),
     );
-  };
+  }, [state, target]);
 
   return { state, dispatch, submit };
 }

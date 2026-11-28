@@ -183,6 +183,13 @@
       "when": 1795862829212,
       "tag": "0025_sparkling_stryfe",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1795871889001,
+      "tag": "0026_simple_khan",
+      "breakpoints": true
     }
   ]
 }

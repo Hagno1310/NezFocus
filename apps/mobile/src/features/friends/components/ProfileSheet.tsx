@@ -10,6 +10,7 @@ import {
   Check,
   Copy,
   Ellipsis,
+  Flag,
   Lock,
   MessageCircle,
   Pencil,
@@ -45,6 +46,8 @@ import {
 } from '../../../domain/servers/homeStore';
 import { railInitials } from '../../../domain/servers/drawer';
 import { memberRightLabel, sinceText } from '../../../domain/servers/members';
+import { reportEntry } from '../../../domain/safety/reportForm';
+import { openReport } from '../../../domain/safety/reportFormSheet';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { ActivityLine } from '../../../shared/ui/ActivityLine';
@@ -215,6 +218,7 @@ function ProfileSheet({
           .join(' · ')
       : null;
 
+  const report = reportEntry({ type: 'user', self, deleted }, !offline);
   const menuItems = [
     {
       label: t('profile.menu.copy'),
@@ -261,7 +265,30 @@ function ProfileSheet({
             },
           ]
         : []),
-    // ponytail: "Báo cáo hồ sơ" comes with S-MOD-02, P3-A5 (#25); hidden until then.
+    ...(report
+      ? [
+          {
+            label: t('reportForm.profileEntry'),
+            icon: Flag,
+            disabled: report.disabled,
+            hint: report.disabled ? t('chat.needsNetwork') : undefined,
+            onPress: () => {
+              setMenu(false);
+              openReport({
+                type: 'user',
+                serverId,
+                user: {
+                  id: userId,
+                  name,
+                  avatar: user?.avatar ?? null,
+                  username: user?.username ?? null,
+                  bio: profile?.user.bio ?? null,
+                },
+              });
+            },
+          },
+        ]
+      : []),
     ...(relationship === 'blocked'
       ? []
       : [

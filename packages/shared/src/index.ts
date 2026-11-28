@@ -43,3 +43,4 @@ export * from './notifications/push.contract.js';
 export * from './dm/dm.contract.js';
 export * from './account/profile.contract.js';
 export * from './voice/voice.contract.js';
+export * from './safety/report.contract.js';

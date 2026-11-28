@@ -1,8 +1,12 @@
 import { Flag, LogOut, Plus, Settings, UserPlus } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
+import { useStore } from 'zustand';
+import { gatewayStore } from '../../../domain/gateway/gatewayStore';
+import { reportEntry } from '../../../domain/safety/reportForm';
 import type { MenuRow } from '../../../domain/servers/serverAccess';
 import { ServerIcon } from './ServerIcon';
 import { ActionSheet, type ActionItem } from '../../../shared/ui/Overlay';
+import { usePendingReportsBadge } from '../../safety/hooks/useServerReports';
 import { useServerAccess } from '../hooks/useServerAccess';
 
 export type ServerMenuActions = Record<MenuRow, () => void>;
@@ -15,8 +19,7 @@ const ICONS = {
   leave: LogOut,
 };
 
-// S-HOME-09 `owner` / `member`: only the rows the caller may use (Q17).
-// ponytail: the reports badge on "Cài đặt server" comes with P3-A5 (#25).
+// Q17: only the rows the caller may use; "Cài đặt server" has the S-SET-01 badge (CR-18 #10).
 export function ServerMenu({
   serverId,
   visible,
@@ -30,12 +33,23 @@ export function ServerMenu({
 }) {
   const { t } = useTranslation();
   const access = useServerAccess(serverId);
+  const reportsBadge = usePendingReportsBadge(serverId);
+  const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   if (!access) return null;
   const { server, menuRows } = access;
+  const report = reportEntry(
+    { type: 'server', owner: access.isOwner },
+    !offline,
+  );
   const items: ActionItem[] = menuRows.map((row) => ({
     label: t(`servers.menu.${row}`),
     icon: ICONS[row],
     destructive: row === 'leave',
+    disabled: row === 'report' && !!report?.disabled,
+    hint:
+      row === 'report' && report?.disabled ? t('chat.needsNetwork') : undefined,
+    badge:
+      row === 'settings' ? reportsBadge(t('servers.menu.settings')) : undefined,
     onPress: () => {
       onDismiss();
       actions[row]();

@@ -12,6 +12,11 @@ import {
   inviteSheetStore,
 } from '../../domain/invites/inviteSheetStore';
 import { drafts } from '../../domain/messages/drafts';
+import { reportServerOf } from '../../domain/safety/reportForm';
+import {
+  closeReport,
+  reportFormSheet,
+} from '../../domain/safety/reportFormSheet';
 import {
   applyGatewayEvent,
   homeStore,
@@ -74,6 +79,8 @@ export function serverGone(
   if (profileSheet.getState().target?.serverId === serverId)
     closeMemberProfile();
   if (inviteSheetStore.getState().serverId === serverId) closeInviteSheet();
+  const report = reportFormSheet.getState().target;
+  if (report && reportServerOf(report) === serverId) closeReport();
   const channelIds = (home.channels[serverId] ?? []).map((c) => c.id);
   for (const id of channelIds) drafts.drop(id);
   uploads.dropChannels(channelIds);

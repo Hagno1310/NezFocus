@@ -22,3 +22,12 @@ export type ChannelRead = {
   channelId: bigint;
   messageId: bigint;
 };
+
+// REQ-SAFE-01 (CR-18 #6): only a delete by someone other than the author closes its reports.
+export const MESSAGES_REMOVED = 'messages.removed';
+
+export type MessagesRemoved = {
+  actorId: bigint;
+  serverId: bigint;
+  messageIds: bigint[];
+};

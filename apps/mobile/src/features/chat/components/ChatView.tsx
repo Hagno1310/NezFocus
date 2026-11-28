@@ -847,6 +847,13 @@ export function ChatView({
         sheetOf={sheetOf}
         nameOf={nameOf}
         timeOf={(m) => timeText(t, lastActive(m.created_at, now, timeZone))}
+        textOf={(m) =>
+          spokenText(
+            parseMessage(m.content),
+            t('chat.spoiler'),
+            mentions.viewOf(m).label,
+          )
+        }
         onInsert={(emoji) => drafts.set(channelId, `${draft}${emoji}`)}
       />
       <ActionSheet

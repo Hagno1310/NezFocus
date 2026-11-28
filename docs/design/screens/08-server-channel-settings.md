@@ -498,6 +498,10 @@ Tổng quan kênh text như `overview` của kênh voice, thêm dòng xem trư�
 
 Tắt công tắc đồng bộ không hỏi lại: quyền của danh mục được chép sang làm điểm bắt đầu (CR-10 mục 9). Menu nhấn giữ tiêu đề danh mục và nút ＋ là 02 S-HOME-02 `category-menu` (Q13–Q14); menu có thẳng "Đổi tên danh mục" · "Quyền của danh mục" · "Xóa danh mục", không có màn "Cài đặt danh mục" riêng (đổi 22/10/2026 khi duyệt). Hàng "Quyền" ở `voice` (câu hỏi mở #2 của README) trỏ tới `overwrites-synced`. Chỉ sửa được đối tượng thấp hơn mình và chỉ đặt "Cho phép" cho quyền mình có (8.5.2). "Hoàn tác" trên Toast `taskboard-off` bật lại Task Board (một lần lưu mới); Task Board đang tắt thì mục hộp thư của các việc ẩn vẫn giữ, chạm → 05 S-TASK-02 `lost-access`.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `overwrites` (kênh không đồng bộ): dưới công tắc "Đồng bộ với danh mục …" không có dòng mô tả; dòng mô tả chỉ có khi đang đồng bộ (`overwrites-synced`).
+- (29/11/2026, đồng bộ frame) `overview` › `name-error`: ô tên trống không có placeholder.
+
 ---
 
 ## S-SET-09 · Tạo kênh 🆕

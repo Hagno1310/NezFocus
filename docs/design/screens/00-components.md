@@ -173,6 +173,7 @@ Nhãn                                  12/200     ← label · bộ đếm (tùy
 - Nút chính của form **luôn bấm được**; kiểm tra khi bấm và hiện lỗi dưới từng ô sai. Nút mờ không cho biết còn thiếu gì.
 - **Ngắt dòng** (22/10/2026): email dài chỉ ngắt **sau `@` hoặc `.`**, không ngắt giữa chữ ("an.nguyen.ptit2026@" / "gmail.com", không phải "…gmail.co" / "m"). Số + đơn vị và cụm tên đi liền nhau, không tách dòng: "14 ngày", "24 giờ", "GMT+9 · Tokyo", tên thiết bị "Xiaomi Redmi Note 12"; URL mời không ngắt trước mã. Code: khoảng trắng không ngắt (U+00A0) trong các cụm này; frame ghi sẵn chỗ ngắt đúng.
 - Bàn phím: email → bàn phím email; username → tắt tự viết hoa và tự sửa; mật khẩu → ô ẩn có nút hiện/ẩn (mặc định ẩn). Phím Return "Tiếp" chuyển ô, ô cuối "Xong" gửi form. Bàn phím mở thì form cuộn để ô đang nhập luôn nằm trên bàn phím (NFR-MOB-14); nếu còn chỗ thì nút chính cũng nằm trên bàn phím, form dài thì nút chính cuộn tới được. **Khi bàn phím mở** (chốt 19/10/2026): vùng nội dung chỉ thu lại phía trên bàn phím — không giấu ô nào, form cuộn được, ô đang nhập luôn nhìn thấy; nút chính của form nằm ngay trên bàn phím (khoảng trống, nếu có, ở giữa form và nút, không ở giữa nút và bàn phím).
+- (29/11/2026, đồng bộ frame) Dòng hướng dẫn dưới ô (không phải lỗi): icon `info` + chữ `label` màu `text-secondary`, như biến thể trung tính của `FormMessage` (bản cũ vẽ `text-tertiary`) — theo code.
 
 ### Checklist duyệt
 - [ ] Placeholder và chữ nhập dùng chữ thật: "an.nguyen@gmail.com", "Nộp báo cáo giữa kỳ".
@@ -358,6 +359,8 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 | `syncing` | như pha hiện tại | màu `text-tertiary` | "Đang đồng bộ lại…" | Mất kết nối Gateway; app vẫn tính từ `phase_ends_at` |
 | `ended` (Solo) | — | tổng phút | "Bạn đã tập trung 1 giờ 15 phút" | Màn hình tổng kết S-STUDY-02 |
 
+(29/11/2026, đồng bộ frame) `waiting`: icon `coffee` và nhãn "Hết giờ nghỉ" tô màu pha vừa nghỉ (`phase-short`, sau nghỉ dài `phase-long`), không `text-secondary`; chỉ `paused` dùng `text-secondary` (C-16) — theo code.
+
 ### Tương tác & accessibility
 - Không bấm được bản thân vòng. Chạm avatar → hồ sơ rút gọn (BottomSheet).
 - Cả cụm đọc thành một phần tử: "Tập trung, vòng 2, còn 18 phút 42 giây". Cập nhật lời đọc mỗi phút, không đọc mỗi giây.
@@ -397,6 +400,8 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 | Dưới-phải (mic) | `mic-on` | Người này đang bật mic | icon `mic` 12 trên `surface-3`; ở `list`: icon `mic`; ở `video` / `floating`: icon `mic` trong dải tên |
 | Dưới-trái (camera) | `camera-on` | Người này đang bật camera | icon `video` 12 trên `surface-3` (ở `video` không cần: hình camera đã nói) |
 | — | — | Còn lại (tự tắt mic, tắt camera) | không chỉ báo |
+
+(29/11/2026, đồng bộ frame) Hai chấm chỉ báo 16 của `ring` lấn ra ngoài avatar 4 (cách mép dưới và mép phải / trái −4; ở avatar 40: mic x 28, camera x −4, cả hai y 28) — theo code đã thử trên máy.
 
 ### Trạng thái
 
@@ -456,6 +461,7 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 - **Hiện ở đâu** (v1.9, CR-22 #5): mọi màn khi đang trong phòng / Solo / cuộc gọi, **chỉ ẩn** trên màn của chính phòng mình đang ở (với `call`: trên S-CALL-01). Trên màn xem trước một phòng khác (S-ROOM-01/02 `not-joined`) `MiniPlayer` của mình **vẫn hiện**.
 - Không mascot, không màu ngữ nghĩa; màu pha chỉ ở icon và dòng 2.
 - **Khung 360:** tên phòng / tên người cắt `…` trước các nút; tối đa 3 nút (Camera · Mic · Rời phòng / Kết thúc), không nút nào bị ẩn vì thiếu chỗ.
+- (29/11/2026, đồng bộ frame) MiniPlayer: đệm ngang 16 hai bên, icon pha 24, tên `body` 600, nút "Học tiếp" không icon; `solo-waiting` icon `coffee` màu pha (C-16) — theo code đã thử trên máy.
 
 ### Checklist duyệt
 - [ ] 7 biến thể/state + `call`, cả hai theme, ở khung 360 tên kênh dài cắt `…` trước các nút. `call` vẽ 22/10/2026 theo S-CALL-01 `minimized`.
@@ -480,6 +486,8 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 **Master (22/10/2026):** bảng C-09 có master `Dialog` (`Dialog title`, `Dialog body`, hàng nút `Dialog actions`: `Button · text` "Hủy" + `Button · danger`/`primary`) và `BottomSheet` (thanh kéo `Handle row`, `Sheet title`, vùng nội dung `Sheet content` — slot, thay bằng Replace — và `Sheet action` `Button · primary` L). Dựng từ S-ROOM-05 và sheet Start của S-ROOM-03. Các màn đã vẽ trước đó (S-ROOM-03/04/05/06, S-HOME-09 `leave-confirm`, S-MOD-02/03…) **giữ bản vẽ riêng**, không thay bằng instance; màn mới dùng master. Dialog nút xếp dọc (nhãn dài) dùng master rồi override hàng nút thành dọc. `ActionSheet` chưa có master (mỗi màn một danh sách `ActionRow`); đợt v1.9 dựng master `ActionSheet` (đầu sheet + nhóm chọn một) vì có thêm 4 chỗ dùng.
 
 Chung: scrim `bg` 60%; bóng sheet/dialog theo DESIGN.md › Elevation; nút Back Android và vuốt xuống đóng sheet (SRS 3.1).
+
+(29/11/2026, đồng bộ frame) `ActionSheet`: hàng đệm ngang 16, icon → nhãn 16; đầu sheet đệm [8, 16], kẻ `border` dưới — theo code (`Overlay.tsx`).
 
 **Nhấn giữ một hàng** (tin nhắn S-HOME-04; hàng việc C-12, v1.9 CR-20 #10): hàng được **nhấc lên** trên scrim (giữ nguyên hình, nằm trên scrim), `ActionSheet` mở bên dưới; rung nhẹ khi mở. Chỉ hiện mục người xem làm được; các mục cũng là `accessibilityActions` của hàng. Dialog phá hủy: nút hành động là động từ cụ thể ("Dừng phiên", không phải "Đồng ý").
 
@@ -506,6 +514,7 @@ Chung: scrim `bg` 60%; bóng sheet/dialog theo DESIGN.md › Elevation; nút Bac
 - Hình tròn (`rounded.full`). Chưa có ảnh: chữ cái đầu của tên hiển thị trên nền `surface-3`, chữ `text-primary` đậm 600; người dùng hiện tại nền `primary`, chữ `on-primary`.
 - Chồng avatar: lệch −6, viền 2 màu nền phía sau; tối đa 3 rồi "+N" (`label`, `text-secondary`).
 - `deleted`: biểu tượng người mặc định trên `surface-3`.
+- (29/11/2026, đồng bộ frame) Bảng C-13 thêm cỡ 28 (`ChannelHeader · dm`, Group DM) cạnh 48. Chữ cái của avatar 28 dùng `label` (spec thắng code; code đang `tab`, sửa ở #250).
 
 ### PresenceDot
 
@@ -588,6 +597,8 @@ Màu icon + nhãn + thời gian = màu pha (`phase-focus` / `phase-short` / `pha
 
 **`paused` theo kiểu** (v1.9, CR-22 #6): `live · paused` = "Tạm dừng 18:42" — số **đứng yên** ở thời gian còn lại lúc dừng, cả cụm (icon, nhãn, số) `text-secondary` (thay luật cũ "`live` tạm dừng không ghi số"). `list · paused` = "Tạm dừng", không số (giữ).
 
+(29/11/2026, đồng bộ frame) `waiting`: icon, nhãn và số tô màu pha vừa nghỉ (`phase-short`, sau nghỉ dài `phase-long`); chỉ `paused` dùng `text-secondary`. Bảng có thêm ô `list · waiting` "Hết giờ nghỉ · còn 8 phút để học tiếp" — theo code.
+
 ### Checklist duyệt
 - [ ] 5 state × 2 cỡ × 2 theme; tương phản màu pha trên `bg` và `surface-2` đạt AA (bảng ở DESIGN.md).
 - [ ] Cỡ S có hai hàng (vẽ 22/10/2026): `live` và `list` ("Tập trung · còn 18 phút", "còn dưới 1 phút", `paused` không ghi số). Pencil: `list` = instance `PhaseBadge/S`, nhãn "… · còn", số phút ở `PB time`, bật `PB unit` "phút".
@@ -622,6 +633,7 @@ Màu icon + nhãn + thời gian = màu pha (`phase-focus` / `phase-short` / `pha
 - Hàng nút tối đa 4 nút + 1 nút chính, nằm ở vùng ngón cái.
 - **Màn xem trước phòng** (v1.9, CR-22 #4; S-ROOM-01 / S-ROOM-02 `not-joined`, mọi phòng voice): hàng đáy Mic · Camera (mặc định `off`, nhãn "Mic" / "Camera") + `Button · primary · L` "Vào phòng" / "Chuyển sang phòng này". Chạm Mic / Camera lần đầu → S-MOD-05 `mic` / `camera` rồi hộp quyền hệ thống. Bật Camera ở đây → ô `ParticipantTile · video · self` 96 × 128 (C-07) nổi góc dưới phải, cách hàng nút 16, không đẩy bố cục; tắt thì ô biến mất. Bị tạm khóa, thiếu `CONNECT`, offline: không có Mic, Camera, ô của mình — chỉ nút `disabled` + lý do (03).
 - Nhãn nút giới hạn phóng ×1.3 (như nhãn `TabBar`), nhấn giữ hiện tooltip có nhãn đầy đủ. Khi chữ ≥ 200%, hàng nút **ghim ở đáy**, phần thân màn hình cuộn phía trên.
+- (29/11/2026, đồng bộ frame) Icon 24 ở cả nút 56 và bản chính 64; nhãn cách nút 4; nút rộng 80 (hàng xem trước phòng 56, hàng Host ở khung 360 là 64) — theo code.
 
 ### Checklist duyệt
 - [ ] Mỗi nút × mỗi state; hàng nút Host và hàng nút Participant ở khung 360.
@@ -727,6 +739,8 @@ Bảng `C-21` trong Pencil có thêm `OS/StatusBar` — thanh trạng thái củ
 **Xem ở màn (22/10/2026):** `pressed` không vẽ trên bảng; `disabled` + dòng lý do — S-SET-07 `off`, S-TASK-02 `viewer`.
 
 Chữ dài (sửa 19/10/2026 — bản cũ để cột nhãn giãn nên giá trị dài ép nhãn "Kênh" xuống từng chữ ở S-TASK-02): **hàng một dòng** — nhãn giữ đủ độ rộng, không bao giờ xuống dòng; giá trị chiếm phần còn lại, căn phải, 1 dòng, cắt `…` (frame ghi sẵn chuỗi đã cắt, vd "#viec-nhom · Nhóm đồ á…"). **Hàng có mô tả** — cột nhãn + mô tả giãn hết chiều ngang, giá trị rộng theo chữ. Ở 200% giá trị xuống dưới nhãn.
+
+(29/11/2026, đồng bộ frame) Nhãn hàng đậm 500 ở mọi biến thể, kể cả `nav` (bỏ ghi đè 600 ở hàng "Tạo Study Server") — theo code.
 
 ---
 
@@ -1002,6 +1016,7 @@ Panel cao bằng bàn phím (trong `Composer`) hoặc `BottomSheet` (reaction): 
 **Chốt 26/11/2026 (P3-A1 #21):**
 - Tìm **cả tiếng Việt lẫn tiếng Anh dù app đang ở ngôn ngữ nào** (tên + từ khóa CLDR của gói `emojibase-data`, bản `vi` và `en`), không phân biệt dấu ("cuoi" ra 😂, "do" ra "đỏ" và "đồ"). Thứ tự: khớp đầu tên trước, rồi khớp đầu từ khóa; ngang nhau thì kết quả khớp ngôn ngữ đang dùng đứng trước. Nhãn nhóm khi tìm: "KẾT QUẢ".
 - Nhãn nhóm viết hoa như frame, theo tên nhóm CLDR của gói: DÙNG GẦN ĐÂY · MẶT CƯỜI & CẢM XÚC · ĐỘNG VẬT & THIÊN NHIÊN · THỨC ĂN & ĐỒ UỐNG · HOẠT ĐỘNG · DU LỊCH & ĐỊA ĐIỂM · ĐỒ VẬT · KÝ HIỆU (tiếng Anh: tên nhóm `en` của gói). Thanh nhóm 8 icon theo frame: `history`, `smile`, `cat`, `apple`, `volleyball`, `car`, `lightbulb`, `heart`.
+- (29/11/2026, đồng bộ frame) Ô tìm có chữ (`search-results`, `search-empty`) thì ẩn thanh nhóm ở đáy; panel giữ nguyên chiều cao — theo code.
 
 **Pencil (22/10/2026):** master `EmojiPicker` trên bảng Chat (hàng EmojiPicker, dựng từ sheet của S-HOME-04 `emoji-picker`), kèm instance `search-results` ("tim") và `search-empty` (bật node ẩn `EP empty`). Frame S-HOME-04 `emoji-picker` giữ bản vẽ riêng.
 
@@ -1042,6 +1057,8 @@ Biến thể `in-room` (nhóm "TRONG PHÒNG" của S-HOME-08 drawer): icon mic n
 
 State: `default`, `pressed`, `offline`, `deleted` ("Tài khoản đã bị xóa", không username, không dòng hoạt động), `activity` (v1.9: có dòng 2), `self` (v1.9, biến thể `username` ở hàng Người tạo: tên + "(bạn)"), `left-server` (v1.9, biến thể `username`: tên + "(đã rời server)", không `PresenceDot`). Ở 200%: username xuống dòng riêng dưới tên, một dòng cắt `…`; role xuống dòng dưới username; dòng hoạt động vẫn một dòng theo luật cắt của C-40.
 
+(29/11/2026, đồng bộ frame) Role nằm cuối dòng 1 (sau username, sát mép phải), không căn giữa hàng theo chiều dọc, để dòng hoạt động chạy hết bề rộng. Biến thể `username` vẫn để role giữa hàng bên phải — theo code.
+
 **Pencil:** master `MemberRow` ở bảng Chat (hàng Lists, có `offline`); master `MemberRow/username` ở bảng **C-34** (hàng MemberRow/username: master, `offline`, `deleted`). Avatar 32 + PresenceDot 10 giữ kích thước số theo C-13 (cỡ avatar không có token riêng). **Xem ở màn:** `in-room` — drawer S-HOME-08 `members-drawer`; chọn nhiều có `Checkbox` — S-SET-02 `role-members-add`, S-TASK-03 `assignee-picker`. **v1.9:** dòng 1 có username + `activity` — S-HOME-03 `members`, S-HOME-08 `members-drawer`; `self` / `left-server` — S-TASK-02 hàng Người tạo.
 
 **Checklist (v1.9):** master `MemberRow` vẽ lại dòng 1 tên + username; thêm `activity` (cao 56, "Tập trung · còn 18 phút"); tên dài cắt username trước ("Nguyễn Thị Phương Th…" không còn username) và role cắt sau; 200% username xuống dòng; `MemberRow/username` thêm `self` "(bạn)" và `left-server` "(đã rời server)".
@@ -1064,6 +1081,8 @@ Hàng cuộn ngang trên ô nhập của `Composer`, **một hàng cao 64**, nú
 | `done` | Như ô thường |
 | `failed` | Icon `rotate-cw` (chạm thử lại), viền 2 `danger` |
 | `rejected` 🆕 (v1.9, CR-19 #7) | Bị từ chối ở bước kiểm tra (`40014`, `40019`): viền 2 `danger`, lớp phủ, icon `file-x` + "Bị chặn"; **chỉ gỡ được** (không thử lại) |
+
+(29/11/2026, đồng bộ frame) `rejected`: scrim nằm dưới, icon `file-x` + "Bị chặn" (`tab`) nằm trên scrim, màu `danger` — theo code. Pencil: scrim `AI progress` nằm trong `AI box`, dưới icon và chữ.
 
 Dòng dưới khay (tiến độ, lý do bị chặn): C-11 › Dòng dưới khay.
 
@@ -1277,6 +1296,8 @@ Không còn câu hỏi mở cho các component P0.
 
 **Chốt khi code P3-A2 (#22), 26/11/2026:** theo frame S-HOME-11: nút đóng là `x` (không phải ‹), tên người gửi `body` 600.
 
+(29/11/2026, đồng bộ frame) Chỉ số "2 / 3" `label` 400 `text-secondary`; giờ và dòng tệp `label` 400 — theo code.
+
 ### Checklist duyệt
 - [ ] 6 state ở theme tối; `image-multi` và `pdf` cả theme sáng; khung 360; tên tệp dài cắt giữa giữ đuôi.
 
@@ -1371,6 +1392,7 @@ Không còn câu hỏi mở cho các component P0.
 
 - Chữ của cả danh sách (trống, lỗi, tải thêm): 04 S-STUDY-03.
 - **Chữ dài & 200%:** dòng 1 một dòng cắt `…` (tên server cắt trước); dòng 2 xuống dòng tự do, hàng cao theo chữ; phút không bao giờ bị cắt.
+- (29/11/2026, đồng bộ frame) Đơn vị (" phút", " giờ ") cùng màu số, `text-primary` — theo code.
 - **Accessibility:** cả hàng một phần tử: "Phòng học im lặng, Ôn thi Giải tích 2, thứ bảy 17 tháng 10, 20 giờ đến 20 giờ 50, vào 2 lần, 50 phút".
 
 ### Checklist duyệt

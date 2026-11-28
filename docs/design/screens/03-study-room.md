@@ -250,6 +250,9 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 ### Checklist duyệt
 - [ ] 7 state; `custom · 360` có bàn phím mở, nút "Bắt đầu cho cả phòng" vẫn thấy (`custom-long-break` dài hơn: ở 360 sheet cuộn, nút ghim trên bàn phím).
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Ba lựa chọn "25/5" · "50/10" · "Tùy chỉnh" là `SegmentedControl` (C-20: rãnh `surface-2` cao 36, mục đang chọn nền `surface-1`), không phải ô có viền; số "25/5", "50/10" vẫn `$font-numeric` (Unbounded) 600 (code đang dùng font chữ thường: sửa code). Ghi chú dưới lựa chọn `text-secondary`. Cùng luật cho 04 S-STUDY-01 `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet`.
+
 ---
 
 ## S-ROOM-04 · Sheet Điều khiển phiên học
@@ -302,6 +305,9 @@ State: `default`, `loading`, `error` (theo C-09). Mở `focus-off` từ Channel 
 | Rời server khi đang ở phòng của server đó (CR-17) | Dialog rời server của 02 › S-HOME-09 (`leave-confirm-in-room`, `leave-confirm-host`) | Rời phòng luôn, phút giữ như Stop; không Toast "Đã rời …" |
 
 Tên phòng trong Toast tối đa 24 ký tự rồi "…". "Vào lại" → vào lại đúng phòng đó (mic tắt). Toast nằm trên `TabBar` của màn trở về (không còn `MiniPlayer`). Bị ngắt (`disconnected-by-mod`), đăng xuất, bị mời ra / cấm: theo luật riêng của từng chỗ, không dùng Toast này.
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `loading`: nút chính quay (giữ độ rộng), "Hủy" mờ, không đóng được. `error` (không gửi được Dừng / Tắt Phòng học / Rời phòng): `FormMessage` lỗi ngay trên hàng nút "Chưa thực hiện được. Kiểm tra kết nối rồi thử lại.", nút giữ nhãn cũ, bấm lại để thử. Frame `S-ROOM-05 · stop · loading`, `S-ROOM-05 · stop · error` và `S-ROOM-05 · stop · alone` (phòng 1 người: "Dừng phiên học?").
 
 ---
 
@@ -382,6 +388,9 @@ Mọi frame có nền tab Học ở bảng này cũng theo khối "Tuần này" 
 ### Checklist duyệt
 - [ ] `first-focus`, `first-server` ở cả hai theme; mascot là ảnh đã tách nền.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Runtime, tiêu đề, mô tả và hai nút nằm giữa màn theo cả chiều dọc lẫn chiều ngang, chữ căn giữa (như code `AskNotifications`); không dồn xuống đáy.
+
 ---
 
 ## Edge case (rà ngày 16/10/2026; cập nhật v1.9 ngày 30/10/2026)
@@ -440,6 +449,10 @@ REQ-VC-03, DEC-11; component `StageView` (C-19, P3). Vị trí nút Chia sẻ tr
 | Người chia sẻ | Không thấy lại màn hình của mình: chỗ sân khấu là thẻ "Bạn đang chia sẻ màn hình" + "Dừng chia sẻ"; notification foreground service cũng có "Dừng chia sẻ" |
 | Người xem (cả Vòng lẫn Lưới) | Một bố cục: màn hình chia sẻ 16:9 rộng hết khung ngay dưới header → `FocusTimer · compact` (nếu có phiên) → dải `ParticipantTile · video` 72 × 96 cuộn ngang (mình đầu tiên, rồi thứ tự ghế C-06). `SegmentedControl` Vòng / Lưới ẩn; dừng chia sẻ thì về cách xem trước đó. Chạm màn hình chia sẻ → toàn màn hình ngang, đồng hồ `compact` nổi ở góc |
 | Kết thúc chia sẻ | Người chia sẻ rời phòng / bị ngắt / app bị đóng → chia sẻ dừng; tự vào lại (`app-restart-rejoin`) không tự chia sẻ lại. Không kèm âm thanh hệ thống |
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Sheet tổng kết (`host-stopped`, `ended-self-host`, `ended-focus-off`, `host-stopped · too-short`): Runtime 120; dòng lý do `body` (16), `text-secondary`.
+- (29/11/2026, đồng bộ frame) `other-device`: dialog không có câu thân; hai nút xếp dọc, rộng hết dialog: "Vào lại ở đây" (`primary`) ở trên, "Đóng" ở dưới.
 
 ## Câu hỏi còn mở
 

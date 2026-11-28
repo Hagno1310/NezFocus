@@ -69,6 +69,9 @@ Tab **Cá nhân**: hồ sơ, trạng thái hiện diện, cài đặt tài kho�
 
 Không áp dụng: `loading` (hồ sơ có trong cache từ `READY`), `empty`, `error`, `forbidden`, `os-permission`.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Icon hàng "Tài khoản" là lucide `user-round` (như `MeScreen.tsx`), trên mọi frame S-ME-02 và S-ME-EDGE `long-name-card`, `large-text-root`.
+
 ---
 
 ## S-ME-01 · Sửa hồ sơ
@@ -148,6 +151,10 @@ Lưu thành công → S-ME-02 + `Toast` "Đã cập nhật hồ sơ".
 **Luật chung của hai chế độ:** mật khẩu mới không được **là** email, phần trước @ hay username (CR-16 #6) → lỗi dưới ô "Mật khẩu mới": "Không dùng email làm mật khẩu" / "Không dùng username làm mật khẩu" (`40001`, không thêm vào lưới). Sai mật khẩu hiện tại 5 lần trong 10 phút (`40029`): "Lưu" `disabled` + `FormMessage` trung tính "Bạn đã nhập sai nhiều lần. Thử lại sau 10 phút, hoặc dùng Quên mật khẩu?"; "Quên mật khẩu?" vẫn bấm được.
 
 Xóa thành công → mọi phiên bị thu hồi, mọi link mời của server chỉ có mình bị thu hồi (AUTH-10 AC7) → 01 S-AUTH-01 `pending-deletion-notice`: `Banner` "Tài khoản sẽ bị xóa vào 01/11/2026 · đăng nhập trước ngày đó để khôi phục". Sai mật khẩu ở sheet xóa: 10 › S-MOD-03 `password-wrong`; lần thứ 5 trong 10 phút: `password-rate-limited` (CR-16 #12).
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `password-discard-confirm` (back khi Đổi mật khẩu chưa lưu, cả hai chế độ) giống S-ME-01 `discard-confirm`: hai nút **xếp ngang**, có câu thân. Chữ: "Bỏ thay đổi?" · "Mật khẩu mới chưa được lưu." · "Ở lại" / "Bỏ thay đổi" (`danger`). Frame `S-ME-03 · password-discard-confirm` (code đang không có câu thân và xếp dọc: sửa code).
+- (29/11/2026, đồng bộ frame) `sessions`: mọi hàng phiên dùng icon `smartphone`, kể cả máy tính bảng (S-ME-EDGE `many-sessions` hàng "Samsung / Galaxy Tab S8"); app chưa biết loại máy.
 
 ---
 

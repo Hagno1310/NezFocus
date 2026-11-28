@@ -78,6 +78,7 @@ Màn không ô nhập: tiêu đề + thẻ căn giữa phía trên cụm nút; c
 | `already-member` | **Không hiện preview**: mở thẳng kênh đích (`?channel=` → S-ROOM-01/02 `not-joined`; không có → kênh mở gần nhất của server: server đang mở thì giữ kênh đang mở, không thì kênh text đầu tiên xem được — 19/11/2026) + `Toast` | "Bạn đã ở trong Ôn thi Giải tích 2" (SRV-04 AC3, STUDY-16 AC2). Frame: S-HOME-01 + toast |
 | `members-only` | Mở deep link kênh `https://nezfocus.app/channels/…` khi không phải thành viên (STUDY-16 AC4): như `expired` nhưng icon `lock` 56 thay mascot | "Link này chỉ dành cho thành viên của server" · "Xin người gửi một lời mời vào server." · "Đóng" |
 | `offline` | `Banner · offline` dưới hàng ✕; thẻ là skeleton tĩnh (chưa tải được); nút `disabled` + dòng lý do | "Cần kết nối mạng để xem lời mời" |
+| `load-failed` | (29/11/2026) Có mạng mà chưa tải được preview (lỗi khác `40041`): như `offline` nhưng không Banner; `FormMessage` (lỗi) trên nút; nút `primary · L` "Thử lại" tải lại preview | "Không kết nối được · kiểm tra mạng rồi thử lại" · "Thử lại" |
 
 Không áp dụng: `empty` (luôn có một lời mời), `forbidden` (lời mời không cần quyền trong server), `os-permission`.
 
@@ -89,6 +90,9 @@ Không áp dụng: `empty` (luôn có một lời mời), `forbidden` (lời m�
 - [ ] Thẻ lời mời: icon server 72, tên `headline` tối đa 2 dòng, dòng số liệu `label` (không còn so với S-ONB-02 — đã bỏ).
 - [ ] Dữ liệu: server trong `valid` không phải server An đang ở.
 - [ ] `expired` và `members-only` không hiện tên server.
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Thêm state `load-failed` (đã có trong code `InvitePreviewScreen`): thẻ skeleton + `FormMessage` lỗi "Không kết nối được · kiểm tra mạng rồi thử lại" + "Thử lại"; frame `S-MOD-01 · load-failed`.
 
 ---
 
@@ -181,7 +185,8 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 - `sending`: khóa chọn lý do và ô mô tả, không đổi hình.
 - Chữ 200% (`large-text-report`): nút cao theo chữ (C-09), frame giữ 48 là vẽ tắt.
 - Không đích nào là chính mình, server mình là Owner hay tin hệ thống: app không hiện mục "Báo cáo"; API trả `40001`.
-- (Chốt 28/11/2026, CR-28 #47, #48) Sheet cao tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Study Server · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
+- (Chốt 28/11/2026, CR-28 #47, #48) Sheet ôm nội dung, cao **tối đa** tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Study Server · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
+- (29/11/2026, đồng bộ frame) "Cao tới dưới status bar" nghĩa là chặn trên, không ép chiều cao: sheet ngắn hơn khung thì mép trên thấp hơn status bar (như các frame S-MOD-02 và code `BottomSheet tall`).
 
 ### Checklist duyệt
 - [ ] 3 đích có tiêu đề, khối trích và danh sách lý do đúng (tin / server: 6 lý do; hồ sơ: 4 lý do + dòng gợi ý); không đích nào là chính An.

@@ -448,6 +448,8 @@ Hàng nút ghim đáy màn; phần trên cuộn. Không hiện người báo cá
 - `handled-by-other`: app đọc lại chi tiết sau `40901`; sheet / dialog đang mở đóng lại, không Toast lỗi.
 - Theo frame: `act-sheet` có thẻ "Hủy" riêng; icon "Tạm khóa" là `clock-3`; SegmentedControl hai nửa bằng nhau, số nằm trong nhãn ("Đang chờ · 2"). Hàng ở `pending`: "2 báo cáo · từ 20:07" cùng dòng với tên khi vừa (tên cắt trước), không vừa thì xuống dòng riêng; đoạn trích cắt cuối dòng.
 - Không theo frame (lỗi vẽ): tiêu đề `act-timeout` giữ độ đậm của BottomSheet; badge dùng `Badge · count · neutral`.
+- (Chốt 28/11/2026, CR-28 #48) `act-sheet` là sheet tràn ngang như mọi menu (chốt 21/11/2026), không thẻ nổi. Tab "Đã xử lý" trống: "Chưa có báo cáo nào được xử lý"; lỗi tải: "Chưa tải được báo cáo" + "Thử lại". Kết quả mời ra / cấm: "{Người} đã mời Khánh ra khỏi server" / "{Người} đã cấm Khánh" (hàng ở danh sách bỏ tên người bị xử lý như mẫu "đã xóa tin và tạm khóa 1 giờ"). "Hồ sơ đã thay đổi sau khi báo cáo." có icon `info` 16 như `message-gone`. Khối bằng chứng cao 40% màn hình. Người quản lý khác đang xử lý dở → `40901`, hiện như `handled-by-other`.
+- (Chốt 28/11/2026) S-SET-01: dòng ghi chú "Bạn thấy các mục mà vai trò {vai trò cao nhất} được quản lý." hiện cho mọi người quản lý không phải Owner.
 
 ### Ai thấy gì (v1.9, CR-18 #3 — luật bằng chữ)
 - Báo cáo về **tin** chỉ hiện với người có `MANAGE_MESSAGES` **xem được kênh của tin** (tính lúc mở danh sách). Báo cáo về người có `MANAGE_MESSAGES` hoặc Owner không vào đây (AC4). Không còn ai đủ điều kiện → chỉ hàng đợi Platform Admin.

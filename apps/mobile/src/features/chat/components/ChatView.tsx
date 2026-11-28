@@ -842,6 +842,7 @@ export function ChatView({
       />
       {images.viewer}
       <MessageSheets
+        serverId={serverId}
         actions={actions}
         sheetOf={sheetOf}
         nameOf={nameOf}

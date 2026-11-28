@@ -16,6 +16,7 @@ export function RadioRow({
   onPress,
   disabled = false,
   dense = false,
+  wrap = false,
 }: {
   label: string;
   description?: string;
@@ -29,6 +30,8 @@ export function RadioRow({
   // A list of short choices inside a sheet or dialog (08 S-SET-03 `timeout-sheet`, `ban-confirm`):
   // the frame draws 44; DESIGN.md › touch keeps 48.
   dense?: boolean;
+  // The label wraps instead of cutting (10 S-MOD-EDGE `large-text-report`: rows grow with the text).
+  wrap?: boolean;
 }) {
   const { colors } = useTheme();
   return (
@@ -54,7 +57,7 @@ export function RadioRow({
       {leading && <View style={styles.leading}>{leading}</View>}
       <View style={styles.text}>
         <Text
-          numberOfLines={1}
+          numberOfLines={wrap ? undefined : 1}
           color={disabled ? 'text-tertiary' : 'text-primary'}
         >
           {label}

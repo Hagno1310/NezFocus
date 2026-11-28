@@ -11,10 +11,13 @@ export function ServerIcon({
   server,
   size,
   uri,
+  fill = 'surface-2',
 }: {
   server: Pick<ServerSummary, 'name'> & { icon_url?: string | null };
   size: 32 | 40 | 48 | 72 | 96; // 72: S-MOD-01 invite card; 32: S-ME-03 `delete-confirm`
   uri?: string | null;
+  // On a `surface-2` block the tile steps up (10 S-MOD-02 `target-server`: `surface-3`).
+  fill?: 'surface-2' | 'surface-3';
 }) {
   const { colors } = useTheme();
   const picture = uri ?? mediaUri(server.icon_url);
@@ -27,7 +30,7 @@ export function ServerIcon({
           width: size,
           height: size,
           borderRadius: size >= 72 ? radius.sheet : radius.server,
-          backgroundColor: colors['surface-2'],
+          backgroundColor: colors[fill],
         },
       ]}
     >

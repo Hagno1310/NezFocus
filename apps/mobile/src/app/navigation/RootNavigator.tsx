@@ -110,6 +110,8 @@ import { dmView, showDmList } from '../../domain/dm/dmStore';
 import { openDmWith } from '../../features/dm/openDm';
 import { openMemberProfile } from '../../domain/friends/profileSheet';
 import { ProfileSheetHost } from '../../features/friends/components/ProfileSheet';
+import { ReportSheetHost } from '../../features/safety/components/ReportSheet';
+import { openReport } from '../../domain/safety/reportFormSheet';
 import { HomeDrawers } from './HomeDrawers';
 import { InviteRoute } from './InviteRoute';
 import { MessageLinkRoute } from './MessageLinkRoute';
@@ -219,7 +221,6 @@ const HomeStack = createNativeStackNavigator<HomeParamList>();
 
 // CR-15: S-HOME-06 and other Home screens stack above the drawers; Back pops them first.
 function HomeTab() {
-  const { t } = useTranslation();
   // S-HOME-02 `no-server`: READY listed none; the drawer becomes the Home root.
   const noServer = useStore(homeStore, (s) => s.servers?.length === 0);
   // A DM on screen needs the drawers even with no server (S-DM-02 is a Home root like a channel).
@@ -229,8 +230,6 @@ function HomeTab() {
       <HomeStack.Navigator screenOptions={{ headerShown: false }}>
         <HomeStack.Screen name="HomeRoot">
           {({ navigation }) => {
-            const placeholder = (title: string, ticket?: string) => () =>
-              navigation.navigate('HomePlaceholder', { title, ticket });
             const dm = showDmList;
             const friends = () => navigation.navigate('Friends');
             return noServer && !dmOpen ? (
@@ -259,11 +258,14 @@ function HomeTab() {
                     },
                     settings: (serverId) =>
                       navigation.navigate('ServerSettings', { serverId }),
-                    // ponytail: report (P3-A5 #25).
-                    report: placeholder(
-                      t('servers.menu.report'),
-                      'P3-A5 (#25)',
-                    ),
+                    report: () => {
+                      const { selectedServerId, servers } =
+                        homeStore.getState();
+                      const server = servers?.find(
+                        (s) => s.id === selectedServerId,
+                      );
+                      if (server) openReport({ type: 'server', server });
+                    },
                     leave: () =>
                       askToLeave(homeStore.getState().selectedServerId),
                   },
@@ -985,6 +987,8 @@ function MainTabs() {
           })
         }
       />
+      {/* S-MOD-02: over the chat, the profile sheet and the server menu. */}
+      <ReportSheetHost />
       {/* CR-15: Back at the root of any other tab returns to Home, keeping that tab's state. */}
       <Tab.Navigator
         backBehavior="firstRoute"

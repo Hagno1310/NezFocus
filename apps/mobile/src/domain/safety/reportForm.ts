@@ -11,10 +11,11 @@ import {
 } from '@nezfocus/shared';
 import { asApiError } from '../auth/authFlow';
 
-type Person = { id: string; name: string; avatar: AvatarUrls | null };
+// The person a report is about, as the block dialog and the moderation sheets take them.
+export type NamedPerson = { id: string; name: string };
+type Person = NamedPerson & { avatar: AvatarUrls | null };
 
-// 10 S-MOD-02: what the sheet reports, with what its quote block shows (opens at once from
-// data already on screen, no `loading`).
+// 10 S-MOD-02: the quote comes from data already on screen, so the sheet has no `loading`.
 export type ReportTarget =
   | {
       type: 'message';
@@ -117,7 +118,7 @@ export function sentAction(
   target: ReportTarget,
   blocked: boolean,
 ):
-  | { kind: 'block'; user: { id: string; name: string } }
+  | { kind: 'block'; user: NamedPerson }
   | { kind: 'leave'; serverId: string }
   | null {
   if (target.type === 'server')
@@ -132,8 +133,7 @@ export type ReportSubject =
   | { type: 'user'; self: boolean; deleted: boolean }
   | { type: 'server'; owner: boolean };
 
-// The "Báo cáo hồ sơ" / "Báo cáo server" rows (the message row: messageSheet). Chốt
-// 28/11/2026: none for oneself or one's own server (API 40001); offline shown disabled.
+// Chốt 28/11/2026: none for oneself or one's own server (API 40001); offline shown disabled.
 export function reportEntry(
   subject: ReportSubject,
   online: boolean,

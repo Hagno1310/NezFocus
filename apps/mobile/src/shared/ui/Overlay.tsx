@@ -412,8 +412,7 @@ export function BottomSheet({
   above?: ReactNode;
   // Right of the title (S-STUDY-02 `friends-sheet` "6 bạn", chốt 20/11/2026).
   titleRight?: ReactNode;
-  // 10 S-MOD-EDGE `large-text-report`: a `border` hairline over the pinned button while
-  // more content lies below.
+  // 10 S-MOD-EDGE `large-text-report`: a hairline over the pinned button while more lies below.
   scrollHint?: boolean;
 }) {
   const { t } = useTranslation();

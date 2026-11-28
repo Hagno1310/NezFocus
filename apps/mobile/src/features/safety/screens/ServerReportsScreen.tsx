@@ -6,15 +6,8 @@ import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
-import {
-  countText,
-  pendingSegment,
-  personName,
-  resultText,
-  type ReportStatus,
-  type Translate,
-} from '../../../domain/safety/serverReports';
-import { space, useTheme } from '../../../shared/theme';
+import type { ReportStatus } from '../../../domain/safety/serverReports';
+import { size, space, typography, useTheme } from '../../../shared/theme';
 import {
   EmptyState,
   Skeleton,
@@ -33,24 +26,17 @@ import {
   useSeesReports,
   useServerReportList,
 } from '../hooks/useServerReports';
+import {
+  countText,
+  pendingSegment,
+  reasonText,
+  resultText,
+  targetTitle,
+} from '../reportText';
 
 const TICK_MS = 60_000;
 
-// "Hồ sơ của Nam" / "Tin nhắn của Khánh · #hoi-dap".
-export function targetTitle(
-  t: Translate,
-  x: ReportTargetSummary,
-  withChannel = true,
-) {
-  const name = personName(t, x.subject);
-  if (x.target_type === 'user') return t('serverReports.profileOf', { name });
-  return withChannel && x.channel?.name
-    ? t('serverReports.messageIn', { name, channel: x.channel.name })
-    : t('serverReports.messageOf', { name });
-}
-
-// 08 S-SET-05 `pending`, `empty`, `handled`, `handled-by-admin` (list), `offline`; Edge case
-// "Rất nhiều … báo cáo" (pages, Skeleton 2 rows).
+// 08 S-SET-05 list; Edge case "Rất nhiều … báo cáo": pages with 2 Skeleton rows.
 export function ServerReportsScreen({
   serverId,
   tab: initialTab = 'open',
@@ -65,13 +51,12 @@ export function ServerReportsScreen({
   onLostAccess: () => void;
 }) {
   const { t } = useTranslation();
-  const tr = t as unknown as Translate;
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const { timeZone } = useChatClock();
   const now = useNow(TICK_MS).getTime();
-  // Actions exist only on pending targets, so a decision pops back onto `pending` as it was.
+  // Actions exist only on pending targets, so a decision pops back onto `pending`.
   const [tab, setTab] = useState<ReportStatus>(initialTab);
   const open = useServerReportList(serverId, 'open');
   const handled = useServerReportList(serverId, 'handled');
@@ -96,7 +81,7 @@ export function ServerReportsScreen({
       <View style={styles.segments}>
         <SegmentedControl
           segments={[
-            { key: 'open', label: pendingSegment(tr, count) },
+            { key: 'open', label: pendingSegment(t, count) },
             { key: 'handled', label: t('serverReports.handled') },
           ]}
           value={tab}
@@ -136,14 +121,12 @@ export function ServerReportsScreen({
           renderItem={({ item }) => (
             <ReportRow
               target={item}
-              title={targetTitle(tr, item)}
-              count={countText(tr, item, now, timeZone)}
-              reasons={item.reasons
-                .map((r) => t(`serverReports.reasons.${r}`))
-                .join(' · ')}
+              title={targetTitle(t, item)}
+              count={countText(t, item, now, timeZone)}
+              reasons={item.reasons.map((r) => reasonText(t, r)).join(' · ')}
               last={
                 item.result
-                  ? resultText(tr, item.result, { now, timeZone })
+                  ? resultText(t, item.result, { now, timeZone })
                   : item.excerpt
                     ? item.target_type === 'message'
                       ? t('serverReports.quoted', { text: item.excerpt })
@@ -198,8 +181,7 @@ function ReportRow({
         />
       </View>
       <View style={styles.flex}>
-        {/* "2 báo cáo · từ 20:07" is never cut: beside the name when it fits, else on its own
-            line at the right (bảng hỏi #25). */}
+        {/* CR-28 #46: the count is never cut; beside the name when it fits, else its own line. */}
         <View style={styles.top}>
           <Text weight="600" numberOfLines={1} style={styles.name}>
             {title}
@@ -230,11 +212,11 @@ function SkeletonRows({ count }: { count: number }) {
     <View>
       {Array.from({ length: count }, (_, i) => (
         <View key={i} style={styles.row}>
-          <Skeleton width={20} height={20} />
+          <Skeleton width={size.icon.md} height={size.icon.md} />
           <View style={[styles.flex, styles.skeleton]}>
-            <Skeleton width="55%" height={14} />
-            <Skeleton width="35%" height={12} />
-            <Skeleton width="70%" height={12} />
+            <Skeleton width="55%" height={typography.body.fontSize} />
+            <Skeleton width="35%" height={typography.label.fontSize} />
+            <Skeleton width="70%" height={typography.label.fontSize} />
           </View>
         </View>
       ))}
@@ -252,7 +234,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
     paddingVertical: space[2] + space[1],
   },
-  icon: { paddingTop: 2 },
+  // The 20 icon centred on the title's first line.
+  icon: { paddingTop: (typography.body.lineHeight - size.icon.md) / 2 },
   top: {
     flexDirection: 'row',
     flexWrap: 'wrap',

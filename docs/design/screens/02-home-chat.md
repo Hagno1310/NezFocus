@@ -29,6 +29,9 @@ Tab Home: chat trong kênh text, hai drawer (server rail + danh sách kênh, và
 | Dữ liệu nhất quán | Badge mention của kênh = số tin chưa đọc **liên quan tới An** trong kênh đó (nhắc tới An hoặc trả lời một tin của An — CR-12, 23/10/2026; mỗi tin như vậy có nền mention; tin nhắc hạn task **không** tính — v1.9, CR-20 #3); badge trên icon server ở rail = tổng badge mention của các kênh trong server; badge 💬 trên rail = số cuộc DM có tin chưa đọc; badge tab Home = tổng mention mọi server + DM chưa đọc (C-03). (v1.9, CR-19 #13) **Gộp nhóm:** tin cùng người gửi, cách **tin đầu nhóm** ≤ 5 phút, không bị tin khác / vạch ngày / vạch "Tin nhắn mới" chen vào thì gộp (chỉ tin đầu có avatar, tên, giờ); ví dụ Bình gửi 21:07, 21:10, 21:13, 21:16 → nhóm "21:07" (21:07, 21:10) và nhóm "21:13" (21:13, 21:16). Số người "đang nhập" ≤ số thành viên online. Reaction: mỗi emoji đếm ≥ 1, chip của emoji An đã bấm có viền `primary`. Task: "quá hạn" chỉ khi deadline < bây giờ và chưa `done`; việc Xong không bao giờ "Quá hạn" (v1.9, CR-20 #6). Hoạt động học chỉ hiện với người được thấy theo luật REQ-AUTH-05 (bạn bè hoặc cùng server; không khi Ẩn, tắt "Hiện hoạt động học", có chặn, `cannot-message`, tài khoản đã xóa, hàng của chính An — v1.9, CR-24 #1) |
 | Dữ liệu mẫu | Bây giờ **20:12, Chủ Nhật 18/10/2026**. Server **"Ôn thi Giải tích 2"** (Study Server, 24 thành viên, 6 online: An, Bình, Chi, Dũng, Hà, Khánh), kênh `#hoi-dap`. An là **Owner** của server (tạo server, vào sớm nhất: "Thành viên từ 01/10/2026"), có thêm vai trò "Trưởng nhóm" (README › Dữ liệu mẫu; sửa 22/10/2026, trước đây ghi An chỉ là thành viên). (v1.9, CR-17 #2) Kênh của server: THÔNG TIN — `#chao-mung` (**đứng đầu**, kênh tin chào mừng, mọi người gửi được), `#thong-bao`, `#tai-lieu`, `#hoi-dap`, `#viec-nhom`; PHÒNG HỌC — Phòng học im lặng, Phòng thảo luận nhóm. Tin "X đã tham gia server" chỉ nằm ở `#chao-mung` (mẫu ở bảng dưới). Server khác trên rail: "Nhóm đồ án Mobile" (mention 2), "CLB Guitar PTIT" (chưa đọc, không mention; server thường, kênh `#general`, "Phòng thoại chung"). Tin mẫu ở S-HOME-01 `default`. Invite mẫu `k7Qm2xPa`. (v1.9, CR-18) Hàng đợi báo cáo An thấy: **2** đối tượng (hồ sơ của Nam; tin của Khánh 20:05 với 2 báo cáo). (v1.9, CR-18 #2) Giới thiệu: An "Sinh viên năm 3 PTIT · đang ôn Giải tích 2" (07), Bình "Lớp trưởng D22CN05 · hỏi bài cứ tag mình", Khánh "Bán tài liệu ôn thi giá rẻ · inbox mình", Dũng "Mới vào nhóm, nhờ mọi người chỉ giáo", Giang "Tối nào cũng học lúc 20:00", Hà "K22 Điện tử", Phong "Sinh viên K23 PTIT", Minh "Thích chạy bộ và Giải tích", Mai "Sinh viên K22 PTIT" (thẻ tra cứu ở 09 S-DM-05); Quân chưa viết giới thiệu. (v1.9, CR-24) Hoạt động học lúc 20:12: Dũng đang học một mình (Tập trung · còn 12 phút); Hà ở phòng có phiên của một server An không ở ("Đang học cùng nhóm"); không ai khác đang học |
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Frame MVP chỉ vẽ nội dung MVP: phần v1.x (tệp không phải ảnh, thẻ xem trước link, thẻ lời mời, Group DM; CR-28 #1, #8) bị ẩn hoặc thay bằng ảnh / chữ thường. Frame chỉ có để vẽ phần v1.x giữ nguyên hình và có " · v1.x" cuối tên (vd `S-HOME-01 · link-previews · v1.x`, `S-HOME-11 · pdf · v1.x`).
+
 ### Tin mẫu của `#hoi-dap` (S-HOME-01 `default`)
 
 | Giờ | Người gửi | Nội dung |
@@ -189,6 +192,9 @@ Không áp dụng: `os-permission` (kênh text không cần quyền hệ điều
 - [ ] Không còn tin tham gia server ở `#hoi-dap`; `#chao-mung` có tin tham gia.
 - [ ] Ở 200%: tên + giờ xuống dòng được, nội dung tin xuống dòng tự do, code block cuộn ngang, nhãn chip reaction không cắt; chip link cắt theo luật Edge case.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `message-link` chỉ có nội dung MVP: tin đích của Tuấn kèm **ảnh** thay thẻ PDF; tin Bình 18:30 chỉ còn chữ và link YouTube dạng chữ, không thẻ xem trước.
+
 ---
 
 ## S-HOME-02 · Drawer trái (server rail + danh sách kênh)
@@ -264,6 +270,9 @@ Không áp dụng: `error` (danh sách server/kênh luôn có cache từ `READY`
 - [ ] Badge rail = tổng mention các kênh của server (khớp dữ liệu mẫu); badge báo cáo trung tính, không đỏ.
 - [ ] Hàng `focus-running` đọc pha không cần màu.
 - [ ] Ở 200%: tên server và tên kênh 1 dòng cắt `…`; dòng phụ pha bỏ avatar trước khi cắt chữ (C-05).
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Nút "Mời bạn" ở đầu drawer cao 40 (`Button · secondary · S`, như code), ở mọi frame S-HOME-02, S-HOME-09 và S-HOME-EDGE `alone-in-server`.
 
 ---
 
@@ -408,6 +417,9 @@ Icon: "Sao chép link tin" `link`, "Gỡ xem trước link" `link-2-off`. "Sao c
 - [ ] Hàng phá hủy: icon + chữ `danger`; dialog dùng `Button · danger` "Xóa" / "Gỡ".
 - [ ] Ở 200%: hàng reaction cuộn ngang, các hàng thao tác cao theo chữ.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `moderator` không có hàng "Gỡ xem trước link" (v1.x, CR-28 #8); tin nhấc lên là tin chữ có link YouTube, không thẻ xem trước.
+
 ---
 
 ## S-HOME-05 · Đính kèm & tải lên (P2)
@@ -455,6 +467,9 @@ Không áp dụng: `empty`, `loading`, `forbidden` (không có `ATTACH_FILES` th
 - "Đang tải lên 1/3" = số ô đã tải xong / tổng số ô (frame `too-many`: 3/10).
 - Offline: ô hiện `upload-failed` với dòng "Sẽ tải lên khi có mạng", **tự tải** khi có mạng lại (không phải chạm). Bấm ➤ lúc đó thì tin vào `pending` như khi ảnh đang tải; tin chờ còn sau khi tắt app. "Gỡ hoặc thử lại tệp lỗi để gửi" chỉ áp cho ô tải lỗi thật và ô bị chặn.
 - Tin `pending` / `failed` kèm ảnh hiện ảnh xem trước trên máy (lưới như tin đã gửi, mờ như `pending`); ảnh bị chặn không hiện (frame `failed-file-blocked` chỉ vẽ phần chữ).
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Ví dụ trong frame MVP chỉ là ảnh: `too-large` Toast "\"anh-de-thi.jpg\" lớn hơn 25MB nên không gửi được" (`chat.tooLarge`); ô PDF ở `uploading`, `checking`, `rejected · fake-type` thành ô ảnh (đang chờ tải / đang kiểm tra / đã tải xong).
 
 ---
 

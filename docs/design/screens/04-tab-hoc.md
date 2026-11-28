@@ -130,6 +130,11 @@ Mọi Study Room đang có phiên học trong các server của user mà user c�
 - [ ] Vạch 15 phút nằm dưới cột và số; thanh tiến độ khớp cột hôm nay (45 → "đã đủ 15 phút", thanh đầy).
 - [ ] Khối Solo đang chạy không có số đếm giây (chỉ `MiniPlayer` đếm giây).
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) `no-server`: `EmptyState · inline` chỉ có tiêu đề "Bạn chưa ở server nào" và `Button · secondary` "Tạo Study Server", không có câu mô tả.
+- (29/11/2026, đồng bộ frame) `cycle-sheet`: nút chính "Bắt đầu" không có icon (nút "Bắt đầu" của khối Học một mình vẫn có «play»).
+- (29/11/2026, đồng bộ frame) Lựa chọn chu kỳ ở `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet` là `SegmentedControl`, số Unbounded 600, ghi chú `text-secondary` (03 › S-ROOM-03 › Chốt khi làm code).
+
 ---
 
 ## S-STUDY-02 · Học một mình (Solo Session)

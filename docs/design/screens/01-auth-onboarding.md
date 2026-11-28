@@ -122,6 +122,9 @@ Không áp dụng: `loading` (màn hình tĩnh), `empty`, `error`, `forbidden`, 
 - [ ] Không có nút Google/Apple (v1.x, DEC-08).
 - [ ] Vòng minh họa không có số đồng hồ.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) 6 avatar ngồi **trên nét vòng**: tâm avatar cách tâm vòng 140 (= nửa đường kính vòng 280), cách đều 60° bắt đầu từ 12 giờ; cung tiến độ tô từ 0 đến 0.7 theo chiều kim đồng hồ từ 12 giờ (như `WelcomeScreen.tsx`). Áp cho cả 5 frame S-AUTH-01 và S-AUTH-EDGE `long-server-name`.
+
 ---
 
 ## S-AUTH-02 · Tạo tài khoản (nhập email)

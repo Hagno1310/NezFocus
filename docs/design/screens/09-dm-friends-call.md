@@ -25,6 +25,9 @@ Tin nhắn trực tiếp (DM 1-1, Group DM), danh sách bạn bè và lời mờ
 | Giọng văn | Xưng "bạn"; lỗi 40303 luôn **một câu chung** "Không thể gửi tin nhắn cho người dùng này" / "Không thể gửi lời mời cho người dùng này" (FRIEND-03 AC1) — không bao giờ lộ là bị chặn hay do cài đặt quyền riêng tư. Tin hệ thống cuộc gọi dựng **theo người xem**: "Bình đã gọi · …" / "Bạn đã gọi · …" (v1.9, CR-25 #1) |
 | Dữ liệu nhất quán | Bạn bè của An: Bình, Chi, Dũng (trực tuyến), Tuấn (vắng mặt), Lan, Minh (ngoại tuyến) → Tất cả 6, Trực tuyến 4. Hoạt động lúc 20:12: bảng dưới. Lời mời đến: Giang (19:48, có lời nhắn, khớp 06). Đã gửi: Hà (hôm qua, gửi từ hồ sơ nên không có lời nhắn). Đã chặn: Phong. 💬 badge "1" = DM với Chi có 1 tin chưa đọc (khớp 02 `unread-mention` và badge Home "3" = 2 mention + 1 DM). Cuộc gọi nhỡ của Bình hôm qua 16:45 (khớp 06) có tin hệ thống trong DM Bình. Bây giờ **20:12, Chủ Nhật 18/10/2026** (02, 06 cùng giờ; 03, 04 dùng 21:47 nên hoạt động ở đây không phải của 04) |
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Frame MVP chỉ vẽ nội dung MVP: phần v1.x (Group DM, ✎ "Nhóm mới"; CR-28 #8) bị ẩn. Frame chỉ có để vẽ phần v1.x giữ nguyên hình và có " · v1.x" cuối tên (S-DM-02 `group · v1.x`, mọi frame S-DM-03, S-DM-06, S-DM-EDGE `removed-from-group · v1.x`).
+
 ### Dữ liệu mẫu
 
 **Hoạt động học lúc 20:12 (v1.9, CR-24 #1, CR-25 #16):** không phòng nào của "Ôn thi Giải tích 2" đang có phiên (khớp 02 S-HOME-02 `default`; buổi ôn 20:30 chưa bắt đầu).
@@ -125,6 +128,9 @@ Không áp dụng: `error` (luôn có cache từ `READY`), `forbidden`, `os-perm
 - [ ] 💬 badge "1" = một cuộc chưa đọc (Chi); badge Home "3".
 - [ ] `DMRow` không có username; DM có tin chưa đọc không hiện hoạt động.
 
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Frame S-DM-01 (kể cả `close-dm-blocked`, `default · 360` và S-DM-EDGE `long-names`) không có nút ✎ "Nhóm mới" và không có hàng Group DM (v1.x, CR-28 #8; đã ẩn trên frame, như code).
+
 ---
 
 ## S-DM-04 · Bạn bè 🆕
@@ -181,6 +187,9 @@ Không áp dụng: `loading` riêng (danh sách bạn có trong cache, FRIEND-04
 - [ ] 13 state; `all` khung 360.
 - [ ] Số trong tiêu đề nhóm / chip khớp số hàng; badge "Đang chờ" = số lời mời đến.
 - [ ] Mọi `FriendRow` có username cạnh tên; "còn N phút" không bị cắt; Phong (đã chặn) một dòng.
+
+### Chốt khi làm code
+- (29/11/2026, đồng bộ frame) Ở 200%, hàng lời mời (`pending`): tên 1 dòng + giờ căn phải, username dòng riêng, lời nhắn xuống dòng tự do; "Chấp nhận" / "Từ chối" **xếp dọc, rộng hết cột chữ** (giữ luật Edge case `large-text-friends`; code đang để nút tràn xuống dòng mà không rộng hết cột: sửa code). Frame `S-DM-EDGE · large-text-friends · pending`.
 
 ---
 

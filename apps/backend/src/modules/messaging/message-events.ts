@@ -23,9 +23,7 @@ export type ChannelRead = {
   messageId: bigint;
 };
 
-// REQ-SAFE-01 (CR-18 #6): someone other than the author deleted these messages (the message
-// menu, or a ban's "Xóa tin nhắn gần đây"); pending reports about them close. Emitted with
-// emitAsync after the delete.
+// REQ-SAFE-01 (CR-18 #6): only a delete by someone other than the author closes its reports.
 export const MESSAGES_REMOVED = 'messages.removed';
 
 export type MessagesRemoved = {

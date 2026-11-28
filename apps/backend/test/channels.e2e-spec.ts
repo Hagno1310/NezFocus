@@ -46,6 +46,12 @@ class SwitchablePermissions extends PermissionService {
   async can(userId: bigint, scope: PermissionScope, bit: bigint) {
     return !this.deny(userId, scope, bit);
   }
+  async byRole() {
+    return 0n;
+  }
+  async hierarchy() {
+    return null;
+  }
 }
 
 // REQ-SRV-02 through REST, Postgres and the Gateway. Needs `pnpm dev:infra`.

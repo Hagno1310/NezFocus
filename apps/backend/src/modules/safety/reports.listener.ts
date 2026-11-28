@@ -6,8 +6,7 @@ import {
 } from '../messaging/message-events.js';
 import { ReportsService } from './reports.service.js';
 
-// REQ-SAFE-01 (CR-18 #6): a reported message deleted by a moderator closes its reports. The
-// delete is done already; a failure here is logged, never a 500 for it.
+// CR-18 #6. The delete is done already: a failure here is logged, never a 500 for it.
 @Injectable()
 export class ReportsListener {
   private readonly logger = new Logger(ReportsListener.name);

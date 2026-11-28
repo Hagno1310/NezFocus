@@ -15,15 +15,17 @@ import {
   type ReportActionRequest,
   type ReportListResponse,
   type ReportTargetDetail,
+  type ReportTargetType,
   type RoleResponse,
   type ServerResponse,
 } from '@nezfocus/shared';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, count, eq, inArray } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
 import { attachments } from '../src/modules/attachments/attachments.schema.js';
 import { AttachmentsService } from '../src/modules/attachments/attachments.service.js';
 import { messages } from '../src/modules/messaging/messages.schema.js';
+import { NotificationService } from '../src/modules/notifications/notification-service.js';
 import { notifications } from '../src/modules/notifications/notifications.schema.js';
 import { PermissionCache } from '../src/modules/permissions/permission-cache.js';
 import { auditLogs } from '../src/modules/safety/audit-log.schema.js';
@@ -32,10 +34,14 @@ import {
   reports,
 } from '../src/modules/safety/reports.schema.js';
 import {
+  channelPermissionOverwrites,
+  OverwriteTargetCode,
   serverMemberRoles,
   serverMembers,
 } from '../src/modules/servers/servers.schema.js';
+import { ReportsService } from '../src/modules/safety/reports.service.js';
 import type { MemoryObjectStorage } from '../src/modules/storage/object-storage.js';
+import { KeyValueStore } from '../src/redis/key-value-store.js';
 import { users } from '../src/modules/users/users.schema.js';
 import { VoiceService } from '../src/modules/voice/voice.service.js';
 import {
@@ -231,7 +237,7 @@ describe('Reports (e2e)', { timeout: 30_000 }, () => {
         .replace(':id', channelId)
         .replace(':messageId', messageId),
     );
-  const targetOf = async (targetType: string, targetId: string) => {
+  const targetOf = async (targetType: ReportTargetType, targetId: string) => {
     const rows = await db
       .select()
       .from(reportTargets)
@@ -378,6 +384,49 @@ describe('Reports (e2e)', { timeout: 30_000 }, () => {
         .set({ createdAt: new Date(now.getTime() - DAY_MS - 60_000) })
         .where(eq(reports.reporterId, w.quan.userId));
       await reportMessage(w.quan, w.hoiDap.id, m, 'spam').expect(204);
+    });
+
+    it('AC2 (âm): reports sent at the same time never pass the 20 of the day', async () => {
+      const w = await sampleServer();
+      const now = new Date();
+      for (let i = 0; i < 18; i++) {
+        const targetId = ids.next();
+        await db.insert(reportTargets).values({
+          id: targetId,
+          targetType: 'user',
+          targetId: ids.next(),
+          subjectId: null,
+          firstReportedAt: now,
+        });
+        await db.insert(reports).values({
+          id: ids.next(),
+          reportTargetId: targetId,
+          reporterId: w.quan.userId,
+          targetType: 'user',
+          targetId: ids.next(),
+          reason: 'spam',
+          evidence: {
+            kind: 'server',
+            taken_at: now.toISOString(),
+            server: { id: '1', name: 'x', icon_url: null, member_count: 1 },
+          },
+          createdAt: now,
+        });
+      }
+      const sent: string[] = [];
+      for (let i = 0; i < 6; i++)
+        sent.push(await post(w.khanh, w.hoiDap.id, `spam ${i}`));
+      const answers = await Promise.all(
+        sent.map((m) => reportMessage(w.quan, w.hoiDap.id, m, 'spam')),
+      );
+      expect(answers.map((r) => r.status).sort()).toEqual([
+        204, 204, 429, 429, 429, 429,
+      ]);
+      const [{ n }] = await db
+        .select({ n: count() })
+        .from(reports)
+        .where(eq(reports.reporterId, w.quan.userId));
+      expect(n).toBe(20);
     });
 
     it('AC10: re-reporting a pending target makes no report, is not counted, answers like success, keeps the first reason', async () => {
@@ -595,7 +644,100 @@ describe('Reports (e2e)', { timeout: 30_000 }, () => {
     });
   });
 
+  describe('a profile in a server', () => {
+    it('40401 when the person is not a member of that server; nothing is written', async () => {
+      const w = await sampleServer();
+      const outsider = await signedIn('Người ngoài');
+      const refused = await w.quan.post(ReportRoutes.create).send({
+        target_type: 'user',
+        user_id: outsider.id,
+        server_id: w.server.id,
+        reason: 'spam',
+      });
+      expect(code(refused)).toBe(ErrorCode.NotFound);
+      expect(await targetOf('user', outsider.id)).toEqual([]);
+    });
+
+    it('CR-28 #44c: once reported, it stays in the tab after the person leaves', async () => {
+      const w = await sampleServer();
+      await w.quan
+        .post(ReportRoutes.create)
+        .send({
+          target_type: 'user',
+          user_id: w.khanh.id,
+          server_id: w.server.id,
+          reason: 'spam',
+        })
+        .expect(204);
+      await db
+        .delete(serverMembers)
+        .where(
+          and(
+            eq(serverMembers.serverId, w.serverId),
+            eq(serverMembers.userId, w.khanh.userId),
+          ),
+        );
+      expect((await list(w.binh, w)).open_count).toBe(1);
+    });
+  });
+
   describe('who sees what (GET /servers/{id}/reports)', () => {
+    it('8.5.2: a report on a voice channel’s chat (#160) is seen like one in a text channel', async () => {
+      const w = await sampleServer();
+      const voice = w.server.channels.find((c) => c.type === 'voice')!;
+      const targetId = ids.next();
+      const messageId = ids.next();
+      await db.insert(reportTargets).values({
+        id: targetId,
+        serverId: w.serverId,
+        targetType: 'message',
+        targetId: messageId,
+        channelId: BigInt(voice.id),
+        subjectId: w.khanh.userId,
+      });
+      await db.insert(reports).values({
+        id: ids.next(),
+        reportTargetId: targetId,
+        reporterId: w.quan.userId,
+        targetType: 'message',
+        targetId: messageId,
+        serverId: w.serverId,
+        reason: 'spam',
+        evidence: {
+          kind: 'message',
+          taken_at: new Date().toISOString(),
+          channel: { id: voice.id, name: voice.name },
+          message_id: messageId.toString(),
+          messages: [],
+        },
+      });
+      const seen = await list(w.binh, w);
+      expect(seen.open_count).toBe(1);
+      expect(seen.targets.map((t) => t.id)).toEqual([targetId.toString()]);
+    });
+
+    it('AC4: a moderator by role stays one where a channel overwrite takes MANAGE_MESSAGES away', async () => {
+      const w = await sampleServer();
+      const [truongNhom] = (
+        await w.an.get(RoleRoutes.list.replace(':id', w.server.id)).expect(200)
+      ).body.filter((r: RoleResponse) => r.name === 'Trưởng nhóm');
+      // On the channel and its category: a synced channel reads the category's.
+      const where = [w.hoiDap.id, w.hoiDap.parent_id].filter((x) => x !== null);
+      await db.insert(channelPermissionOverwrites).values(
+        where.map((id) => ({
+          channelId: BigInt(id),
+          targetId: BigInt(truongNhom.id),
+          targetType: OverwriteTargetCode.role,
+          allow: 0n,
+          deny: P.MANAGE_MESSAGES,
+        })),
+      );
+      await app.get(PermissionCache).invalidateServer(w.serverId);
+      const m = await post(w.binh, w.hoiDap.id, 'Bình nói');
+      await reportMessage(w.quan, w.hoiDap.id, m).expect(204);
+      expect((await targetOf('message', m))[0]!.adminOnly).toBe(true);
+    });
+
     it('AC4: a moderator’s or the Owner’s message, or any DM message → admin queue only, not in the tab', async () => {
       const w = await sampleServer();
       const ofBinh = await post(w.binh, w.hoiDap.id, 'Bình nói');
@@ -780,6 +922,54 @@ describe('Reports (e2e)', { timeout: 30_000 }, () => {
         ((await one(w.tuan, w, row!.id).expect(200)).body as ReportTargetDetail)
           .result,
       ).toMatchObject({ handled_by: { user: { display_name: 'Bình' } } });
+    });
+
+    it('one report_reviewed that fails to write does not cost the other reporters theirs', async () => {
+      const w = await sampleServer();
+      const m = await post(w.khanh, w.hoiDap.id, 'Bán đề');
+      await reportMessage(w.quan, w.hoiDap.id, m).expect(204);
+      await reportMessage(w.mai, w.hoiDap.id, m).expect(204);
+      const [t] = await targetOf('message', m);
+      const notifications = app.get(NotificationService);
+      const real = notifications.create.bind(notifications);
+      const spy = vi
+        .spyOn(notifications, 'create')
+        .mockImplementation((userId, ...rest) =>
+          userId === w.quan.userId
+            ? Promise.reject(new Error('down'))
+            : real(userId, ...rest),
+        );
+      try {
+        await act(w.binh, w, t!.id.toString(), { action: 'dismiss' }).expect(
+          200,
+        );
+      } finally {
+        spy.mockRestore();
+      }
+      expect(await itemsOf(w.mai, 'report_reviewed')).toHaveLength(1);
+    });
+
+    it('close (the admin’s decision, #176) closes nothing while the Báo cáo screen is acting on the target', async () => {
+      const w = await sampleServer();
+      const m = await post(w.khanh, w.hoiDap.id, 'Bán đề');
+      await reportMessage(w.quan, w.hoiDap.id, m).expect(204);
+      const [t] = await targetOf('message', m);
+      const store = app.get(KeyValueStore);
+      const key = `report-acting:${t!.id}`;
+      await store.setIfAbsent(key, w.binh.id, 60);
+      try {
+        expect(
+          await app.get(ReportsService).close(t!.id, {
+            status: 'dismissed',
+            handledBy: 1n,
+            via: 'admin',
+            actions: [{ type: 'dismiss' }],
+          }),
+        ).toBeUndefined();
+      } finally {
+        await store.delete(key);
+      }
+      expect((await targetOf('message', m))[0]!.status).toBe('open');
     });
 
     it('no report_reviewed for a reporter who left the server, nor for a purged account (CR-28 #45d)', async () => {

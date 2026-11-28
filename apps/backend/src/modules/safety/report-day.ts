@@ -2,8 +2,7 @@ import { localDate } from '../study/focused-time.js';
 
 const SPAN_MS = 26 * 3600_000; // longer than any local day
 
-// Binary search, so DST needs no special case: towards `to`, where the local date of `from`
-// changes. The later of the two instants either side of the change is a day's first instant.
+// Binary search for where the local date changes, so DST needs no special case.
 const edge = (from: number, to: number, timezone: string) => {
   const day = localDate(from, timezone);
   let same = from;

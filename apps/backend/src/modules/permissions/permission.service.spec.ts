@@ -12,6 +12,12 @@ class FixedPermissionService extends PermissionService {
   async can() {
     return this.answer;
   }
+  async byRole() {
+    return 0n;
+  }
+  async hierarchy() {
+    return null;
+  }
 }
 
 const channel: PermissionScope = { channelId: 42n };

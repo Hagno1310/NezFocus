@@ -19,11 +19,13 @@ import {
 import { PermissionCache } from './permission-cache.js';
 import {
   PermissionService,
+  type Hierarchy,
   type PermissionScope,
 } from './permission.service.js';
 import {
   PermissionsRepository,
   type ChannelFacts,
+  type MemberFacts,
   type ServerFacts,
 } from './permissions.repository.js';
 
@@ -68,7 +70,35 @@ export class DbPermissionService extends PermissionService {
     return bits;
   }
 
-  // REQ-SAFE-01 AC4 (CR-28 #44a): what the roles grant, a running timeout aside. Not cached.
+  // Not cached, and not saved: a batch must not fill the cache with one-off answers.
+  override async whoCan(
+    userIds: bigint[],
+    scope: PermissionScope,
+    permission: bigint,
+  ): Promise<Set<bigint>> {
+    // One user (a request's own scope): the cached path beats reading every member.
+    if (userIds.length <= 1) return super.whoCan(userIds, scope, permission);
+    const out = new Set<bigint>();
+    const at = await this.locate(scope);
+    if (!at) return out;
+    const all = await this.repo.members(at.serverId);
+    if (!all) return out;
+    const channel = at.channel ? await this.channelInput(at.channel) : null;
+    const server = this.toServer(at.serverId, all);
+    const now = this.clock.now();
+    for (const userId of userIds) {
+      const facts = all.members.get(userId);
+      if (!facts) continue;
+      const member = this.toMember(userId, facts);
+      const bits = channel
+        ? computeChannelPermissions(server, member, channel, now)
+        : computeBasePermissions(server, member, now);
+      if (hasPermission(bits, permission)) out.add(userId);
+    }
+    return out;
+  }
+
+  // Not cached: the cache keeps what the timeout leaves.
   async byRole(userId: bigint, scope: PermissionScope): Promise<bigint> {
     const at = await this.locate(scope);
     if (!at) return 0n;
@@ -78,16 +108,19 @@ export class DbPermissionService extends PermissionService {
     return this.compute(at, userId, { ...facts, member }, this.clock.now());
   }
 
-  // REQ-ROLE-05 hierarchy of actor over target; null when either is not a member.
-  async hierarchy(serverId: bigint, actorId: bigint, targetId: bigint) {
+  async hierarchy(
+    serverId: bigint,
+    actorId: bigint,
+    targetId: bigint,
+  ): Promise<Hierarchy | null> {
     const [actor, target] = await Promise.all([
       this.repo.server(serverId, actorId),
       this.repo.server(serverId, targetId),
     ]);
     if (!actor?.member || !target?.member) return null;
     const server = this.toServer(serverId, actor);
-    const a = this.toMember(actorId, actor);
-    const t = this.toMember(targetId, target);
+    const a = this.toMember(actorId, actor.member);
+    const t = this.toMember(targetId, target.member);
     return {
       canAct: canActOnMember(server, a, t),
       canTimeOut: canTimeOutMember(server, a, t),
@@ -115,7 +148,7 @@ export class DbPermissionService extends PermissionService {
       : Promise.resolve(
           computeBasePermissions(
             this.toServer(at.serverId, facts),
-            this.toMember(userId, facts),
+            this.toMember(userId, facts.member!),
             now,
           ),
         );
@@ -128,13 +161,24 @@ export class DbPermissionService extends PermissionService {
     channel: ChannelFacts,
     now: Date,
   ) {
+    return computeChannelPermissions(
+      this.toServer(serverId, facts),
+      this.toMember(userId, facts.member!),
+      await this.channelInput(channel),
+      now,
+    );
+  }
+
+  private async channelInput(
+    channel: ChannelFacts,
+  ): Promise<PermissionChannel> {
     const ids = channel.parentId
       ? [channel.id, channel.parentId]
       : [channel.id];
     const rows = await this.repo.overwrites(ids);
     const overwritesOf = (id: bigint) =>
       rows.filter((o) => o.channelId === id).map(toOverwrite);
-    const input: PermissionChannel = {
+    return {
       type: CHANNEL_TYPES[channel.type]!,
       overwrites: overwritesOf(channel.id),
       permissionsSynced: channel.permissionsSynced,
@@ -142,15 +186,12 @@ export class DbPermissionService extends PermissionService {
         ? { overwrites: overwritesOf(channel.parentId) }
         : null,
     };
-    return computeChannelPermissions(
-      this.toServer(serverId, facts),
-      this.toMember(userId, facts),
-      input,
-      now,
-    );
   }
 
-  private toServer(serverId: bigint, facts: ServerFacts): PermissionServer {
+  private toServer(
+    serverId: bigint,
+    facts: Pick<ServerFacts, 'ownerId' | 'roles'>,
+  ): PermissionServer {
     return {
       id: serverId.toString(),
       ownerId: facts.ownerId.toString(),
@@ -158,11 +199,11 @@ export class DbPermissionService extends PermissionService {
     };
   }
 
-  private toMember(userId: bigint, facts: ServerFacts): PermissionMember {
+  private toMember(userId: bigint, member: MemberFacts): PermissionMember {
     return {
       userId: userId.toString(),
-      roleIds: facts.member!.roleIds.map(String),
-      timeoutUntil: facts.member!.timeoutUntil,
+      roleIds: member.roleIds.map(String),
+      timeoutUntil: member.timeoutUntil,
     };
   }
 }

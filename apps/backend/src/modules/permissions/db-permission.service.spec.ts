@@ -84,9 +84,18 @@ function world() {
       deny: P.SEND_MESSAGES,
     },
   ];
-  const calls = { server: 0 };
+  const calls = { server: 0, members: 0 };
   const repo = {
     channel: async (id: bigint) => channels.get(id),
+    members: async (id: bigint) => {
+      calls.members++;
+      if (id !== SERVER) return undefined;
+      return {
+        ownerId: facts.ownerId,
+        roles: facts.roles,
+        members: facts.members,
+      };
+    },
     server: async (id: bigint, userId: bigint) => {
       calls.server++;
       if (id !== SERVER) return undefined;
@@ -228,5 +237,38 @@ describe('DbPermissionService (REQ-ROLE-08)', () => {
     });
     // Not in the server any more.
     expect(await service.hierarchy(SERVER, AN, 7n)).toBeNull();
+  });
+
+  it('whoCan: the answers of can for many users at once, the server read once per call', async () => {
+    const { service, facts, calls } = world();
+    facts.roles[1]!.permissions = P.MANAGE_MESSAGES;
+    facts.members.get(DUNG)!.timeoutUntil = new Date('2026-10-18T15:47:00Z');
+    expect(
+      await service.whoCan(
+        [AN, CHI, DUNG, 99n],
+        { serverId: SERVER },
+        P.SEND_MESSAGES,
+      ),
+    ).toEqual(new Set([AN, CHI]));
+    expect(
+      await service.whoCan(
+        [AN, CHI, DUNG],
+        { channelId: 22n },
+        P.MANAGE_MESSAGES,
+      ),
+    ).toEqual(new Set([AN, CHI]));
+    // #thong-bao: @everyone may not send there; the Owner may.
+    expect(
+      await service.whoCan([AN, CHI], { channelId: 22n }, P.SEND_MESSAGES),
+    ).toEqual(new Set([AN]));
+    expect(
+      await service.whoCan([AN], { channelId: 404n }, P.VIEW_CHANNEL),
+    ).toEqual(new Set());
+    expect(calls).toEqual({ server: 0, members: 3 });
+    // One user: the cached path of can, not every member of the server.
+    expect(
+      await service.whoCan([CHI], { serverId: SERVER }, P.MANAGE_MESSAGES),
+    ).toEqual(new Set([CHI]));
+    expect(calls).toEqual({ server: 1, members: 3 });
   });
 });

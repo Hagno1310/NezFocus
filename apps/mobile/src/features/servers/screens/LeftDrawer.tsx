@@ -19,10 +19,6 @@ import {
   type MoveResult,
   type ReorderEntry,
 } from '../../../domain/servers/channels';
-import {
-  pendingLabel,
-  type Translate,
-} from '../../../domain/safety/serverReports';
 import { channelSections } from '../../../domain/servers/drawer';
 import { channelMenuRows } from '../../../domain/servers/serverAccess';
 import {
@@ -53,7 +49,7 @@ import {
 import { Icon } from '../../../shared/ui/Icon';
 import { Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
-import { usePendingReportCount } from '../../safety/hooks/useServerReports';
+import { usePendingReportsBadge } from '../../safety/hooks/useServerReports';
 import { showToast } from '../../../shared/ui/Toast';
 import {
   CategoryDeleteDialog,
@@ -121,16 +117,12 @@ function ServerHead({
       ? t('servers.drawer.subtitleStudy', { count: server.member_count })
       : t('servers.drawer.subtitle', { count: server.member_count });
   // S-HOME-02 `reports-pending` (CR-18 #10): right after the name, before ⌄.
-  const pending = usePendingReportCount(server.id);
+  const reports = usePendingReportsBadge(server.id)(server.name);
   return (
     <View style={styles.head}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={pendingLabel(
-          t as unknown as Translate,
-          server.name,
-          pending,
-        )}
+        accessibilityLabel={reports.label}
         onPress={onServerMenu}
         style={styles.headRow}
       >
@@ -138,7 +130,7 @@ function ServerHead({
           <Text variant="headline" numberOfLines={1} style={styles.shrink}>
             {server.name}
           </Text>
-          <Badge count={pending} tone="neutral" />
+          <Badge count={reports.count} tone="neutral" />
         </View>
         <Icon as={ChevronDown} size="base" color="text-secondary" />
       </Pressable>

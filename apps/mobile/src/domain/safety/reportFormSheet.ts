@@ -1,9 +1,7 @@
 import { createStore } from 'zustand/vanilla';
 import type { ReportTarget } from './reportForm';
 
-// S-MOD-02: one sheet for the whole app (from S-HOME-04, S-HOME-10, S-HOME-09). `target`
-// stays after closing so the sheet keeps its content while it animates out; `opened` starts
-// a fresh form each time.
+// `target` outlives closing so the sheet animates out with it; `opened` remounts a fresh form.
 export const reportFormSheet = createStore<{
   target: ReportTarget | null;
   visible: boolean;

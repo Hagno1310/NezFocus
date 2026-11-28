@@ -5,8 +5,7 @@ import { ReportsListener } from './reports.listener.js';
 import { ReportsRepository } from './reports.repository.js';
 import { ReportsService } from './reports.service.js';
 
-// REQ-SAFE-01. Apart from the global SafetyModule (audit log), which ServersModule uses:
-// reports need ServersModule's ModerationService, so importing it there would be a cycle.
+// Not in SafetyModule: ServersModule uses that one, and reports need its ModerationService (cycle).
 @Module({
   imports: [ServersModule],
   controllers: [ReportsController],

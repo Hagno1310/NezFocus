@@ -236,6 +236,10 @@ export type ReportOutcome = z.infer<typeof ReportOutcome>;
 export const ReportHandledVia = z.enum(['reports', 'channel', 'admin']);
 export type ReportHandledVia = z.infer<typeof ReportHandledVia>;
 
+// SRS 8.2 report_targets.status; the API shows actioned and dismissed as one "handled".
+export const ReportTargetStatus = z.enum(['open', 'actioned', 'dismissed']);
+export type ReportTargetStatus = z.infer<typeof ReportTargetStatus>;
+
 // "Bình đã xóa tin và tạm khóa 1 giờ · 20:10"; admin → "Đội ngũ NezFocus" (v1.10), no name.
 export const ReportResult = z.object({
   handled_by: z.discriminatedUnion('kind', [

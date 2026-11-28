@@ -60,7 +60,7 @@ export class ReportsController {
     @Param('id', idParam) id: string,
     @Param('targetId', idParam) targetId: string,
   ): Promise<ReportTargetDetail> {
-    return this.reports.one(user.userId, BigInt(id), BigInt(targetId));
+    return this.reports.detail(user.userId, BigInt(id), BigInt(targetId));
   }
 
   // Like AttachmentsController.file: the redirect is never cached, its URL expires.

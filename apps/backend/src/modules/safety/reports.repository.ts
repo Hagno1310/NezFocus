@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import type { ReportListQuery } from '@nezfocus/shared';
+import type { ReportListQuery, ReportTargetType } from '@nezfocus/shared';
 import {
   and,
   asc,
@@ -42,7 +42,7 @@ export type ReportScope = {
   serverId: bigint;
   viewerId: bigint;
   profiles: boolean; // MANAGE_MESSAGES in the server
-  channelIds: bigint[]; // text channels with VIEW_CHANNEL and MANAGE_MESSAGES
+  channelIds: bigint[]; // channels with chat where they have VIEW_CHANNEL and MANAGE_MESSAGES
 };
 
 export type Decision = Pick<
@@ -51,6 +51,8 @@ export type Decision = Pick<
 >;
 
 const OPEN = 'open';
+// #160: a voice channel has its chat too; a category has none.
+const MESSAGE_CHANNEL_TYPES = [ChannelTypeCode.text, ChannelTypeCode.voice];
 
 @Injectable()
 export class ReportsRepository {
@@ -64,18 +66,8 @@ export class ReportsRepository {
     return row?.timezone;
   }
 
-  async countSince(reporterId: bigint, since: Date) {
-    const [row] = await this.db
-      .select({ n: count() })
-      .from(reports)
-      .where(
-        and(eq(reports.reporterId, reporterId), gte(reports.createdAt, since)),
-      );
-    return row?.n ?? 0;
-  }
-
   async openTarget(
-    targetType: string,
+    targetType: ReportTargetType,
     targetId: bigint,
   ): Promise<ReportTargetRow | undefined> {
     const [row] = await this.db
@@ -104,44 +96,53 @@ export class ReportsRepository {
     return !!row;
   }
 
-  // The open target is made or found, then the report joins it; a race on either unique index
-  // (one open target, one report per reporter) does nothing (CR-18 #9).
-  async add(target: NewReportTarget, report: NewReport & { id: bigint }) {
+  // AC2: count and insert under the reporter's lock; DO UPDATE returns and locks the open target.
+  async add(
+    target: NewReportTarget,
+    report: NewReport & { id: bigint; reporterId: bigint },
+    limit: { since: Date; max: number },
+  ): Promise<{ target: ReportTargetRow; created: boolean } | undefined> {
     return this.db.transaction(async (tx) => {
-      const made = await tx
+      await tx.execute(
+        sql`select pg_advisory_xact_lock(hashtextextended(${`report:${report.reporterId}`}, 0))`,
+      );
+      const [sent] = await tx
+        .select({ n: count() })
+        .from(reports)
+        .where(
+          and(
+            eq(reports.reporterId, report.reporterId),
+            gte(reports.createdAt, limit.since),
+          ),
+        );
+      if ((sent?.n ?? 0) >= limit.max) return undefined;
+      const [open] = await tx
         .insert(reportTargets)
         .values(target)
-        .onConflictDoNothing()
+        .onConflictDoUpdate({
+          target: [reportTargets.targetType, reportTargets.targetId],
+          targetWhere: sql`status = 'open'`,
+          set: { targetType: sql`excluded.target_type` },
+        })
         .returning();
-      const [open] = made.length
-        ? made
-        : await tx
-            .select()
-            .from(reportTargets)
-            .where(
-              and(
-                eq(reportTargets.targetType, target.targetType),
-                eq(reportTargets.targetId, target.targetId),
-                eq(reportTargets.status, OPEN),
-              ),
-            );
-      const added = await tx
+      await tx
         .insert(reports)
         .values({ ...report, reportTargetId: open!.id })
-        .onConflictDoNothing()
-        .returning({ id: reports.id });
-      return { target: open!, created: made.length > 0, added: !!added.length };
+        .onConflictDoNothing({
+          target: [reports.reportTargetId, reports.reporterId],
+        });
+      return { target: open!, created: open!.id === target.id };
     });
   }
 
-  async textChannelIds(serverId: bigint): Promise<bigint[]> {
+  async messageChannelIds(serverId: bigint): Promise<bigint[]> {
     const rows = await this.db
       .select({ id: channels.id })
       .from(channels)
       .where(
         and(
           eq(channels.serverId, serverId),
-          eq(channels.type, ChannelTypeCode.text),
+          inArray(channels.type, MESSAGE_CHANNEL_TYPES),
           isNull(channels.deletedAt),
         ),
       );
@@ -311,7 +312,7 @@ export class ReportsRepository {
     return !!row;
   }
 
-  async member(serverId: bigint, userId: bigint) {
+  async membership(serverId: bigint, userId: bigint) {
     const [row] = await this.db
       .select({ timeoutUntil: serverMembers.timeoutUntil })
       .from(serverMembers)

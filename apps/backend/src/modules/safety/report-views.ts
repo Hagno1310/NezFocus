@@ -58,8 +58,7 @@ export const excerptOf = (stored: StoredEvidence): string | null => {
   );
 };
 
-// An avatar or server icon key is `public/<folder>/<attachment id>`: the image the evidence
-// shows, kept from the attachment sweep (CR-28 #43e).
+// CR-28 #43e: the key is `public/<folder>/<attachment id>`, and the sweep must keep that file.
 export const attachmentOfKey = (key: string | null): bigint | null => {
   const id = key?.startsWith(PUBLIC_PREFIX) ? key.split('/')[2] : undefined;
   return id && /^\d{1,20}$/.test(id) ? BigInt(id) : null;

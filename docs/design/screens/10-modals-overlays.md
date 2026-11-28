@@ -174,6 +174,14 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 
 **Báo cáo lại** (v1.9, CR-18 #9): cùng người báo cáo lại một đối tượng **còn đang chờ** → backend không tạo báo cáo mới, không tính vào 20 / ngày; giao diện vẫn đi tới `sent` như thường (không báo "đã báo cáo rồi"). Đối tượng đã được xử lý → báo cáo lại được (tính giới hạn).
 
+**Chốt khi làm code** (28/11/2026, bảng hỏi #25, CR-28 #44, #46):
+- `40401` (tin không còn): `FormMessage` lỗi "Tin nhắn này không còn tồn tại", nút chính đổi thành "Đóng" (bảng edge case).
+- `sent` khi An đã chặn người đó: ẩn "Chặn {tên}", chỉ còn "Xong".
+- Điểm vào khi offline: "Báo cáo hồ sơ" (S-HOME-10) và "Báo cáo server" (S-HOME-09) `disabled` kèm "Cần kết nối mạng", như "Báo cáo" ở S-HOME-04.
+- `sending`: khóa chọn lý do và ô mô tả, không đổi hình.
+- Chữ 200% (`large-text-report`): nút cao theo chữ (C-09), frame giữ 48 là vẽ tắt.
+- Không đích nào là chính mình, server mình là Owner hay tin hệ thống: app không hiện mục "Báo cáo"; API trả `40001`.
+
 ### Checklist duyệt
 - [ ] 3 đích có tiêu đề, khối trích và danh sách lý do đúng (tin / server: 6 lý do; hồ sơ: 4 lý do + dòng gợi ý); không đích nào là chính An.
 - [ ] `sent` không nói ai xem báo cáo hay người kia bị xử lý gì; ghi chú riêng tư đúng câu theo đích.

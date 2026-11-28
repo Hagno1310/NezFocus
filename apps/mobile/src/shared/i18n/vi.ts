@@ -1341,6 +1341,49 @@ export const vi = {
       dnd: 'Không làm phiền',
     },
   },
+  // 10 S-MOD-02 Báo cáo vi phạm (REQ-SAFE-01)
+  reportForm: {
+    profileEntry: 'Báo cáo hồ sơ',
+    titleMessage: 'Báo cáo tin nhắn',
+    titleUser: 'Báo cáo hồ sơ của {{name}}',
+    titleServer: 'Báo cáo server',
+    serverLine: 'Server · {{count}} thành viên',
+    userHint:
+      'Báo cáo hồ sơ dành cho tên, ảnh và giới thiệu. Bị làm phiền qua tin nhắn? Báo cáo từng tin, hoặc chặn {{name}}.',
+    reasonsLabel: 'Lý do',
+    reasons: {
+      spam: 'Spam hoặc quảng cáo',
+      cheating: 'Gian lận học tập',
+      harassment: 'Quấy rối hoặc bắt nạt',
+      sensitive: 'Nội dung nhạy cảm',
+      scam: 'Lừa đảo',
+      other: 'Khác',
+      offensive_profile: 'Tên, ảnh hoặc giới thiệu phản cảm',
+      impersonation: 'Mạo danh người khác',
+    },
+    descriptionOptional: 'Mô tả thêm (không bắt buộc)',
+    descriptionRequired: 'Mô tả (bắt buộc)',
+    placeholder: 'Điều gì đang xảy ra?',
+    descriptionMissing: 'Mô tả điều đang xảy ra',
+    privacyPerson: 'NezFocus không cho {{name}} biết ai đã báo cáo.',
+    privacyServer:
+      'NezFocus không cho người quản lý của server biết ai đã báo cáo.',
+    send: 'Gửi báo cáo',
+    retry: 'Thử lại',
+    close: 'Đóng',
+    messages: {
+      missingReason: 'Chọn một lý do để gửi báo cáo',
+      rateLimited:
+        'Bạn đã gửi {{limit}} báo cáo hôm nay. Gửi tiếp được từ 00:00 ngày mai.',
+      failed: 'Chưa gửi được báo cáo. Kiểm tra kết nối rồi thử lại.',
+      gone: 'Tin nhắn này không còn tồn tại',
+    },
+    sentTitle: 'Đã gửi báo cáo',
+    sentBody: 'Cảm ơn bạn. Bạn sẽ nhận thông báo khi báo cáo được xem xét.',
+    block: 'Chặn {{name}}',
+    leave: 'Rời server',
+    done: 'Xong',
+  },
   // S-HOME-10 (spec 02 › Hồ sơ thành viên)
   profile: {
     message: 'Nhắn tin',

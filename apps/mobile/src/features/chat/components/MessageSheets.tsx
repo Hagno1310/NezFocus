@@ -16,6 +16,7 @@ import type {
   SheetRow,
 } from '../../../domain/messages/messageActions';
 import { QUICK_REACTIONS } from '../../../domain/messages/reactions';
+import { openReport } from '../../../domain/safety/reportFormSheet';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { EmojiPicker } from '../../../shared/ui/EmojiPicker';
 import type { IconComponent } from '../../../shared/ui/Icon';
@@ -46,12 +47,14 @@ const ICONS: Record<SheetRow, IconComponent> = {
 // S-HOME-04 and what it opens: the sheet, `emoji-picker`, `delete-confirm`, and the
 // "Ai đã thả cảm xúc" sheet (chốt 26/11/2026).
 export function MessageSheets({
+  serverId,
   actions,
   sheetOf,
   nameOf,
   timeOf,
   onInsert,
 }: {
+  serverId: string | null; // null in a DM
   actions: MessageActions;
   onInsert: (emoji: string) => void;
   sheetOf: (message: MessageResponse) => MessageSheet | null;
@@ -70,8 +73,22 @@ export function MessageSheets({
     unpin: actions.unpin,
     copyText: actions.copyText,
     copyLink: actions.copyLink,
-    // ponytail: "Báo cáo" opens S-MOD-02 with P3-A5.2 (#135); until then the row only shows.
-    report: () => actions.close(),
+    report: (m) => {
+      actions.close();
+      openReport({
+        type: 'message',
+        serverId,
+        channelId: m.channel_id,
+        messageId: m.id,
+        author: {
+          id: m.author.id,
+          name: nameOf(m.author),
+          avatar: m.author.avatar,
+        },
+        time: timeOf(m),
+        content: m.content,
+      });
+    },
     delete: (m) => actions.askDelete({ message: m, lifted: target?.lifted }),
   };
   const items: ActionItem[] =

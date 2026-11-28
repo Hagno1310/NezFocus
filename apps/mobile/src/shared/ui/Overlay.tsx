@@ -383,6 +383,7 @@ export function BottomSheet({
   titleRight,
   band,
   bandAction,
+  scrollHint = false,
 }: {
   visible: boolean;
   title?: string; // none: S-HOME-10 starts with the avatar
@@ -411,10 +412,15 @@ export function BottomSheet({
   above?: ReactNode;
   // Right of the title (S-STUDY-02 `friends-sheet` "6 bạn", chốt 20/11/2026).
   titleRight?: ReactNode;
+  // 10 S-MOD-EDGE `large-text-report`: a `border` hairline over the pinned button while
+  // more content lies below.
+  scrollHint?: boolean;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const busy = !!action?.loading;
+  const [scroll, setScroll] = useState({ y: 0, view: 0, content: 0 });
+  const more = scrollHint && scroll.content - scroll.view - scroll.y > 1;
   return (
     <Overlay
       visible={visible}
@@ -474,8 +480,36 @@ export function BottomSheet({
                 </View>
               )}
               <ScrollView
-                style={styles.shrink}
+                style={[
+                  styles.shrink,
+                  scrollHint && {
+                    borderBottomWidth: size.hairline,
+                    borderBottomColor: more ? colors.border : 'transparent',
+                  },
+                ]}
                 keyboardShouldPersistTaps="handled"
+                scrollEventThrottle={16}
+                onLayout={
+                  scrollHint
+                    ? (e) => {
+                        const view = e.nativeEvent.layout.height;
+                        setScroll((s) => ({ ...s, view }));
+                      }
+                    : undefined
+                }
+                onContentSizeChange={
+                  scrollHint
+                    ? (_, content) => setScroll((s) => ({ ...s, content }))
+                    : undefined
+                }
+                onScroll={
+                  scrollHint
+                    ? (e) => {
+                        const y = e.nativeEvent.contentOffset.y;
+                        setScroll((s) => ({ ...s, y }));
+                      }
+                    : undefined
+                }
               >
                 {children}
               </ScrollView>

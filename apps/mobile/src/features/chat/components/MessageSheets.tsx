@@ -53,6 +53,7 @@ export function MessageSheets({
   sheetOf,
   nameOf,
   timeOf,
+  textOf,
   onInsert,
 }: {
   serverId: string | null; // null in a DM
@@ -61,6 +62,8 @@ export function MessageSheets({
   sheetOf: (message: MessageResponse) => MessageSheet | null;
   nameOf: (author: MessageAuthor) => string;
   timeOf: (message: MessageResponse) => string;
+  // Quotes show "@An", not the stored "<@12>" token.
+  textOf: (message: MessageResponse) => string;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -87,7 +90,7 @@ export function MessageSheets({
           avatar: m.author.avatar,
         },
         time: timeOf(m),
-        content: imagesOnly(m) ? t('chat.imageOnly') : m.content,
+        content: imagesOnly(m) ? t('chat.imageOnly') : textOf(m),
       });
     },
     delete: (m) => actions.askDelete({ message: m, lifted: target?.lifted }),
@@ -173,7 +176,7 @@ export function MessageSheets({
               {/* A system message has no content of its own: its wording (CR-24). */}
               {deleting.type === 'member_join'
                 ? t('chat.memberJoin', { name: nameOf(deleting.author) })
-                : deleting.content}
+                : textOf(deleting)}
             </Text>
           </View>
         )}

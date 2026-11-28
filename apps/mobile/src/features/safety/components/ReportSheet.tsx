@@ -136,6 +136,7 @@ function ReportSheet({
       title={t(`reportForm.${copy.title.key}`, { name: copy.title.name })}
       onDismiss={closeReport}
       scrollHint
+      tall
       error={message?.tone === 'error' ? message.text : null}
       notice={message?.tone === 'info' ? message.text : null}
       action={{

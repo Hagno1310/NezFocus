@@ -3,6 +3,11 @@ import { useTranslation } from 'react-i18next';
 import type { MenuRow } from '../../../domain/servers/serverAccess';
 import { ServerIcon } from './ServerIcon';
 import { ActionSheet, type ActionItem } from '../../../shared/ui/Overlay';
+import {
+  pendingLabel,
+  type Translate,
+} from '../../../domain/safety/serverReports';
+import { usePendingReportCount } from '../../safety/hooks/useServerReports';
 import { useServerAccess } from '../hooks/useServerAccess';
 
 export type ServerMenuActions = Record<MenuRow, () => void>;
@@ -15,8 +20,8 @@ const ICONS = {
   leave: LogOut,
 };
 
-// S-HOME-09 `owner` / `member`: only the rows the caller may use (Q17).
-// ponytail: the reports badge on "Cài đặt server" comes with P3-A5 (#25).
+// S-HOME-09 `owner` / `member` / `moderator`: only the rows the caller may use (Q17); "Cài đặt
+// server" carries the pending reports badge (CR-18 #10), the same number as S-SET-01.
 export function ServerMenu({
   serverId,
   visible,
@@ -30,12 +35,24 @@ export function ServerMenu({
 }) {
   const { t } = useTranslation();
   const access = useServerAccess(serverId);
+  const pending = usePendingReportCount(serverId);
   if (!access) return null;
   const { server, menuRows } = access;
   const items: ActionItem[] = menuRows.map((row) => ({
     label: t(`servers.menu.${row}`),
     icon: ICONS[row],
     destructive: row === 'leave',
+    badge:
+      row === 'settings' && pending > 0
+        ? {
+            count: pending,
+            label: pendingLabel(
+              t as unknown as Translate,
+              t('servers.menu.settings'),
+              pending,
+            ),
+          }
+        : undefined,
     onPress: () => {
       onDismiss();
       actions[row]();

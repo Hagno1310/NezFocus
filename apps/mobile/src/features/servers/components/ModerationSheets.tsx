@@ -27,10 +27,12 @@ import {
   timeoutEnd,
   type ModerationError,
 } from '../../../domain/servers/moderation';
+import { deleteBox } from '../../../domain/safety/serverReports';
 import { memberBlock } from '../../../domain/servers/members';
 import { roleActor } from '../../../domain/servers/roles';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { space } from '../../../shared/theme';
+import { Checkbox } from '../../../shared/ui/Checkbox';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { Icon } from '../../../shared/ui/Icon';
 import { ActionRow, BottomSheet, Dialog } from '../../../shared/ui/Overlay';
@@ -84,6 +86,7 @@ export function ModerationGroup({
   if (memberBlock(access.server, actor, member)) return null;
   const rows = moderationRows(actor, member, now.getTime());
   const name = memberName(member);
+  const person = { id: member.user.id, name };
   const any = rows.timeout || rows.kick || rows.ban || onRoles || above;
   if (!any) return null;
 
@@ -155,22 +158,74 @@ export function ModerationGroup({
       </View>
       <TimeoutSheet
         serverId={serverId}
-        member={member}
+        person={person}
         mode={open === 'change' ? 'change' : 'set'}
         visible={open === 'timeout' || open === 'change'}
         onClose={() => setOpen(null)}
+        onSubmit={({ until, reason }) =>
+          moderate.timeout(
+            member.user.id,
+            until,
+            open === 'change' ? undefined : reason,
+          )
+        }
+        onDone={
+          open === 'change'
+            ? () =>
+                showToast({
+                  message: t('servers.moderation.changed', { name }),
+                  icon: Timer,
+                })
+            : undefined
+        }
       />
       <RemoveDialog
-        serverId={serverId}
-        member={member}
+        person={person}
         kind={open === 'ban' ? 'ban' : 'kick'}
         visible={open === 'kick' || open === 'ban'}
         onClose={() => setOpen(null)}
-        onDone={onRemoved}
+        onSubmit={({ reason, days }) =>
+          open === 'ban'
+            ? moderate.ban(member.user.id, {
+                reason,
+                delete_message_days: days,
+              })
+            : moderate.kick(member.user.id, reason)
+        }
+        onDone={() => {
+          showToast({
+            message: t(
+              open === 'ban'
+                ? 'servers.moderation.banned'
+                : 'servers.moderation.kicked',
+              { name },
+            ),
+            icon: open === 'ban' ? Ban : LogOut,
+          });
+          onRemoved();
+        }}
       />
     </View>
   );
 }
+
+export type ModerationPerson = { id: string; name: string };
+
+// What the sheet / dialog gives its caller to send: S-SET-03 calls the member routes, S-SET-05
+// (`*-from-report`) the report action. Resolving `false` closes without `onDone` (40901:
+// `handled-by-other`, no Toast).
+export type TimeoutChoice = {
+  level: TimeoutLevel;
+  until: string;
+  reason: string;
+  deleteMessage: boolean;
+};
+export type RemoveChoice = {
+  reason: string | null;
+  days: 0 | 1 | 7;
+  deleteMessage: boolean;
+};
+type Submit<C> = (choice: C) => Promise<boolean | void>;
 
 const errorText = (
   t: TFunction,
@@ -183,35 +238,43 @@ const errorText = (
       ? t('servers.moderation.failed')
       : null;
 
-// `timeout-sheet`, `timeout-sheet-in-room`, `timeout-change-sheet` (REQ-ROLE-05, CR-17 #12).
-function TimeoutSheet({
+// `timeout-sheet`, `timeout-sheet-in-room`, `timeout-change-sheet` (REQ-ROLE-05, CR-17 #12);
+// with `reportedMessage`, 08 S-SET-05 `act-timeout` (`*-from-report`, CR-18 #5).
+export function TimeoutSheet({
   serverId,
-  member,
+  person,
   mode,
   visible,
   onClose,
+  onSubmit,
+  onDone,
+  reportedMessage = false,
 }: {
   serverId: string;
-  member: ServerMember;
+  person: ModerationPerson;
   mode: 'set' | 'change';
   visible: boolean;
   onClose: () => void;
+  onSubmit: Submit<TimeoutChoice>;
+  onDone?: () => void;
+  reportedMessage?: boolean; // the pre-ticked "Xóa cả tin bị báo cáo"
 }) {
   const { t } = useTranslation();
   const { timeZone } = useChatClock();
-  const moderate = useModerate(serverId);
   const [level, setLevel] = useState<TimeoutLevel>(DEFAULT_TIMEOUT_LEVEL);
   const [reason, setReason] = useState('');
+  const [kept, setKept] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ModerationError | null>(null);
-  const room = useRoomOf(serverId, member.user.id);
+  const room = useRoomOf(serverId, person.id);
   const now = useNow(TICK_MS);
-  const name = memberName(member);
+  const name = person.name;
   const ms = TIMEOUT_LEVELS.find((l) => l.key === level)!.ms;
   const end = timeoutEnd(now.getTime(), ms, timeZone);
   const close = () => {
     setLevel(DEFAULT_TIMEOUT_LEVEL);
     setReason('');
+    setKept(true);
     setError(null);
     onClose();
   };
@@ -219,18 +282,14 @@ function TimeoutSheet({
     setBusy(true);
     setError(null);
     try {
-      const until = endsIn(ms);
-      await moderate.timeout(
-        member.user.id,
-        until,
-        mode === 'set' ? reason : undefined,
-      );
-      if (mode === 'change')
-        showToast({
-          message: t('servers.moderation.changed', { name }),
-          icon: Timer,
-        });
+      const done = await onSubmit({
+        level,
+        until: endsIn(ms),
+        reason,
+        deleteMessage: reportedMessage && kept,
+      });
       close();
+      if (done !== false) onDone?.();
     } catch (err) {
       setError(moderationErrorOf(err));
     } finally {
@@ -299,37 +358,49 @@ function TimeoutSheet({
             maxLength={MODERATION_REASON_MAX}
           />
         )}
+        {reportedMessage && (
+          <Checkbox
+            checked={kept}
+            onChange={setKept}
+            label={t('serverReports.deleteBox')}
+          />
+        )}
       </View>
     </BottomSheet>
   );
 }
 
-// `kick-confirm`, `ban-confirm`, `ban-keyboard`; `done` is the caller's (`onDone`).
-function RemoveDialog({
-  serverId,
-  member,
+// `kick-confirm`, `ban-confirm`, `ban-keyboard`; `done` is the caller's (`onDone`). With
+// `reportedMessage`, 08 S-SET-05 `act-ban` / kick `*-from-report` (CR-18 #5).
+export function RemoveDialog({
+  person,
   kind,
   visible,
   onClose,
+  onSubmit,
   onDone,
+  reportedMessage = false,
 }: {
-  serverId: string;
-  member: ServerMember;
+  person: ModerationPerson;
   kind: 'kick' | 'ban';
   visible: boolean;
   onClose: () => void;
+  onSubmit: Submit<RemoveChoice>;
   onDone: () => void;
+  reportedMessage?: boolean;
 }) {
   const { t } = useTranslation();
-  const moderate = useModerate(serverId);
   const [reason, setReason] = useState('');
   const [days, setDays] = useState<0 | 1 | 7>(0);
+  const [kept, setKept] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<ModerationError | null>(null);
-  const name = memberName(member);
+  const name = person.name;
+  const box = deleteBox(kind === 'ban' ? days : 0, kept);
   const close = () => {
     setReason('');
     setDays(0);
+    setKept(true);
     setError(null);
     onClose();
   };
@@ -337,23 +408,13 @@ function RemoveDialog({
     setBusy(true);
     setError(null);
     try {
-      if (kind === 'kick') await moderate.kick(member.user.id, reason || null);
-      else
-        await moderate.ban(member.user.id, {
-          reason: reason || null,
-          delete_message_days: days,
-        });
-      close();
-      showToast({
-        message: t(
-          kind === 'kick'
-            ? 'servers.moderation.kicked'
-            : 'servers.moderation.banned',
-          { name },
-        ),
-        icon: kind === 'kick' ? LogOut : Ban,
+      const done = await onSubmit({
+        reason: reason || null,
+        days: kind === 'ban' ? days : 0,
+        deleteMessage: reportedMessage && box.checked,
       });
-      onDone();
+      close();
+      if (done !== false) onDone();
     } catch (err) {
       setError(moderationErrorOf(err));
     } finally {
@@ -414,6 +475,14 @@ function RemoveDialog({
             />
           ))}
         </View>
+      )}
+      {reportedMessage && (
+        <Checkbox
+          checked={box.checked}
+          locked={box.locked}
+          onChange={setKept}
+          label={t('serverReports.deleteBox')}
+        />
       )}
     </Dialog>
   );

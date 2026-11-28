@@ -29,6 +29,7 @@ import {
 import { QuickReactions, ReactionChip } from '../../../shared/ui/Reactions';
 import { Text } from '../../../shared/ui/Text';
 import { avatarUri } from '../../me/avatarUri';
+import { useMessageReportCount } from '../../safety/hooks/useServerReports';
 import type { MessageActions } from '../hooks/useMessageActions';
 
 const ICONS: Record<SheetRow, IconComponent> = {
@@ -86,6 +87,7 @@ export function MessageSheets({
       : [];
 
   const deleting = actions.deleting?.message;
+  const reportCount = useMessageReportCount(deleting);
   return (
     <>
       <ActionSheet
@@ -136,6 +138,12 @@ export function MessageSheets({
         }}
         onDismiss={actions.cancelDelete}
       >
+        {/* CR-18 #6: only for a viewer who sees those reports (CR-18 #3). */}
+        {reportCount > 0 && (
+          <Text color="text-secondary">
+            {t('serverReports.deleteFromChannel', { count: reportCount })}
+          </Text>
+        )}
         {deleting && (
           <View
             style={[styles.preview, { backgroundColor: colors['surface-2'] }]}

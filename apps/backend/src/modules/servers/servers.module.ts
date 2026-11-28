@@ -52,7 +52,7 @@ import { ServersService } from './servers.service.js';
     { provide: InviteCodes, useClass: RandomInviteCodes },
   ],
   // The Gateway lists the user's servers in READY; ServersRepository gives its fanout the
-  // members (REQ-MSG-07).
-  exports: [ServersService, ServersRepository],
+  // members (REQ-MSG-07). Reports act through ModerationService (REQ-SAFE-01).
+  exports: [ServersService, ServersRepository, ModerationService],
 })
 export class ServersModule {}

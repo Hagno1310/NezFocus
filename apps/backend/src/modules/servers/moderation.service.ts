@@ -233,6 +233,7 @@ export class ModerationService {
       const banned: MemberBanned = {
         serverId,
         userId: targetId,
+        actorId: userId,
         since: new Date(
           this.clock.now().getTime() - body.delete_message_days * DAY_MS,
         ),

@@ -1,5 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { OnEvent } from '@nestjs/event-emitter';
+import { EventEmitter2, OnEvent } from '@nestjs/event-emitter';
 import { NotificationService } from '../notifications/notification-service.js';
 import {
   MEMBER_BANNED,
@@ -8,7 +8,12 @@ import {
   type MemberJoined,
 } from '../servers/member-events.js';
 import { ServersRepository } from '../servers/servers.repository.js';
-import { MESSAGE_CREATED, type MessageCreated } from './message-events.js';
+import {
+  MESSAGE_CREATED,
+  MESSAGES_REMOVED,
+  type MessageCreated,
+  type MessagesRemoved,
+} from './message-events.js';
 import { MessagesService } from './messages.service.js';
 import { ReadStatesService } from './read-states.service.js';
 
@@ -23,6 +28,7 @@ export class MessagingListener {
     private readonly servers: ServersRepository,
     private readonly messages: MessagesService,
     private readonly readStates: ReadStatesService,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   // REQ-MSG-03 AC2, AC3 / NOTIF-05: one `mention` or `reply` item and +1 mention_count per
@@ -78,11 +84,14 @@ export class MessagingListener {
 
   // REQ-ROLE-05 AC1. Awaited by the ban (emitAsync); their mention / reply items go too.
   @OnEvent(MEMBER_BANNED, { promisify: true })
-  async banned({ serverId, userId, since }: MemberBanned) {
+  async banned({ serverId, userId, since, actorId }: MemberBanned) {
     try {
       const ids = await this.messages.deleteRecentOf(serverId, userId, since);
       for (const id of ids)
         await this.notifications.deleteBySource({ message_id: id });
+      // CR-28 #45a / CN v1.9: deleting a reported message this way closes its reports too.
+      const removed: MessagesRemoved = { actorId, serverId, messageIds: ids };
+      if (ids.length) await this.emitter.emitAsync(MESSAGES_REMOVED, removed);
     } catch (err) {
       this.logger.error(`ban messages ${serverId}/${userId}`, err);
     }

@@ -84,9 +84,18 @@ function world() {
       deny: P.SEND_MESSAGES,
     },
   ];
-  const calls = { server: 0 };
+  const calls = { server: 0, members: 0 };
   const repo = {
     channel: async (id: bigint) => channels.get(id),
+    members: async (id: bigint) => {
+      calls.members++;
+      if (id !== SERVER) return undefined;
+      return {
+        ownerId: facts.ownerId,
+        roles: facts.roles,
+        members: facts.members,
+      };
+    },
     server: async (id: bigint, userId: bigint) => {
       calls.server++;
       if (id !== SERVER) return undefined;
@@ -188,5 +197,78 @@ describe('DbPermissionService (REQ-ROLE-08)', () => {
     expect(await service.permissionsIn(DUNG, { serverId: SERVER })).toBe(
       DEFAULTS,
     );
+  });
+
+  it('byRole: what the roles grant, a running timeout aside (SAFE-01 AC4, CR-28 #44a)', async () => {
+    const { service, facts } = world();
+    facts.roles[1]!.permissions = P.MANAGE_MESSAGES;
+    facts.members.get(CHI)!.timeoutUntil = new Date('2026-10-18T15:47:00Z');
+    expect(await service.can(CHI, { channelId: 22n }, P.MANAGE_MESSAGES)).toBe(
+      false,
+    );
+    expect(
+      (await service.byRole(CHI, { channelId: 22n })) & P.MANAGE_MESSAGES,
+    ).toBe(P.MANAGE_MESSAGES);
+    expect(await service.byRole(99n, { serverId: SERVER })).toBe(0n);
+  });
+
+  it('hierarchy: who the actor can act on and time out (REQ-ROLE-05)', async () => {
+    const { service, facts } = world();
+    expect(await service.hierarchy(SERVER, AN, CHI)).toEqual({
+      canAct: true,
+      canTimeOut: true,
+    });
+    expect(await service.hierarchy(SERVER, CHI, DUNG)).toEqual({
+      canAct: true,
+      canTimeOut: true,
+    });
+    expect(await service.hierarchy(SERVER, DUNG, CHI)).toEqual({
+      canAct: false,
+      canTimeOut: false,
+    });
+    expect(await service.hierarchy(SERVER, CHI, AN)).toEqual({
+      canAct: false,
+      canTimeOut: false,
+    });
+    facts.roles[1]!.permissions = P.ADMINISTRATOR;
+    expect(await service.hierarchy(SERVER, AN, CHI)).toEqual({
+      canAct: true,
+      canTimeOut: false,
+    });
+    // Not in the server any more.
+    expect(await service.hierarchy(SERVER, AN, 7n)).toBeNull();
+  });
+
+  it('whoCan: the answers of can for many users at once, the server read once per call', async () => {
+    const { service, facts, calls } = world();
+    facts.roles[1]!.permissions = P.MANAGE_MESSAGES;
+    facts.members.get(DUNG)!.timeoutUntil = new Date('2026-10-18T15:47:00Z');
+    expect(
+      await service.whoCan(
+        [AN, CHI, DUNG, 99n],
+        { serverId: SERVER },
+        P.SEND_MESSAGES,
+      ),
+    ).toEqual(new Set([AN, CHI]));
+    expect(
+      await service.whoCan(
+        [AN, CHI, DUNG],
+        { channelId: 22n },
+        P.MANAGE_MESSAGES,
+      ),
+    ).toEqual(new Set([AN, CHI]));
+    // #thong-bao: @everyone may not send there; the Owner may.
+    expect(
+      await service.whoCan([AN, CHI], { channelId: 22n }, P.SEND_MESSAGES),
+    ).toEqual(new Set([AN]));
+    expect(
+      await service.whoCan([AN], { channelId: 404n }, P.VIEW_CHANNEL),
+    ).toEqual(new Set());
+    expect(calls).toEqual({ server: 0, members: 3 });
+    // One user: the cached path of can, not every member of the server.
+    expect(
+      await service.whoCan([CHI], { serverId: SERVER }, P.MANAGE_MESSAGES),
+    ).toEqual(new Set([CHI]));
+    expect(calls).toEqual({ server: 1, members: 3 });
   });
 });

@@ -210,6 +210,7 @@ export const size = {
   // hero: the 32 icon above a S-MOD-03 sheet title (spec 10 › S-MOD-03 Bố cục).
   // xxl: the `hash` in the 56 circle of the channel start block (S-HOME-01 `empty`).
   // xxs: the mic / camera mark in the 16 badge of a C-07 ring seat.
+  // status: the `circle-check` 48 heading a confirmation (spec 10 S-MOD-02 `sent`).
   icon: {
     xxs: 12,
     xs: 14,
@@ -220,6 +221,7 @@ export const size = {
     xl: 24,
     xxl: 28,
     hero: 32,
+    status: 48,
   },
   focusRing: 2,
   hairline: 1,

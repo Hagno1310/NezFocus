@@ -8,4 +8,9 @@ export type MemberJoined = { serverId: bigint; userId: bigint };
 // in the server sent from `since` and sends MESSAGE_DELETE_BULK; emitted with emitAsync.
 export const MEMBER_BANNED = 'server.member.banned';
 
-export type MemberBanned = { serverId: bigint; userId: bigint; since: Date };
+export type MemberBanned = {
+  serverId: bigint;
+  userId: bigint;
+  since: Date;
+  actorId: bigint; // who banned: closes reports on the deleted messages (REQ-SAFE-01)
+};

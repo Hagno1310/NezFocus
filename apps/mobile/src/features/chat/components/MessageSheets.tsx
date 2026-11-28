@@ -15,7 +15,9 @@ import type {
   MessageSheet,
   SheetRow,
 } from '../../../domain/messages/messageActions';
+import { imagesOnly } from '../../../domain/messages/content';
 import { QUICK_REACTIONS } from '../../../domain/messages/reactions';
+import { openReport } from '../../../domain/safety/reportFormSheet';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { EmojiPicker } from '../../../shared/ui/EmojiPicker';
 import type { IconComponent } from '../../../shared/ui/Icon';
@@ -29,6 +31,7 @@ import {
 import { QuickReactions, ReactionChip } from '../../../shared/ui/Reactions';
 import { Text } from '../../../shared/ui/Text';
 import { avatarUri } from '../../me/avatarUri';
+import { useMessageReportCount } from '../../safety/hooks/useServerReports';
 import type { MessageActions } from '../hooks/useMessageActions';
 
 const ICONS: Record<SheetRow, IconComponent> = {
@@ -45,17 +48,22 @@ const ICONS: Record<SheetRow, IconComponent> = {
 // S-HOME-04 and what it opens: the sheet, `emoji-picker`, `delete-confirm`, and the
 // "Ai đã thả cảm xúc" sheet (chốt 26/11/2026).
 export function MessageSheets({
+  serverId,
   actions,
   sheetOf,
   nameOf,
   timeOf,
+  textOf,
   onInsert,
 }: {
+  serverId: string | null; // null in a DM
   actions: MessageActions;
   onInsert: (emoji: string) => void;
   sheetOf: (message: MessageResponse) => MessageSheet | null;
   nameOf: (author: MessageAuthor) => string;
   timeOf: (message: MessageResponse) => string;
+  // Quotes show "@An", not the stored "<@12>" token.
+  textOf: (message: MessageResponse) => string;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -69,8 +77,22 @@ export function MessageSheets({
     unpin: actions.unpin,
     copyText: actions.copyText,
     copyLink: actions.copyLink,
-    // ponytail: "Báo cáo" opens S-MOD-02 with P3-A5.2 (#135); until then the row only shows.
-    report: () => actions.close(),
+    report: (m) => {
+      actions.close();
+      openReport({
+        type: 'message',
+        serverId,
+        channelId: m.channel_id,
+        messageId: m.id,
+        author: {
+          id: m.author.id,
+          name: nameOf(m.author),
+          avatar: m.author.avatar,
+        },
+        time: timeOf(m),
+        content: imagesOnly(m) ? t('chat.imageOnly') : textOf(m),
+      });
+    },
     delete: (m) => actions.askDelete({ message: m, lifted: target?.lifted }),
   };
   const items: ActionItem[] =
@@ -86,6 +108,7 @@ export function MessageSheets({
       : [];
 
   const deleting = actions.deleting?.message;
+  const reportCount = useMessageReportCount(serverId, deleting?.id ?? null);
   return (
     <>
       <ActionSheet
@@ -136,6 +159,12 @@ export function MessageSheets({
         }}
         onDismiss={actions.cancelDelete}
       >
+        {/* CR-18 #6: only for a viewer who sees those reports (CR-18 #3). */}
+        {reportCount > 0 && (
+          <Text color="text-secondary">
+            {t('serverReports.deleteFromChannel', { count: reportCount })}
+          </Text>
+        )}
         {deleting && (
           <View
             style={[styles.preview, { backgroundColor: colors['surface-2'] }]}
@@ -147,7 +176,7 @@ export function MessageSheets({
               {/* A system message has no content of its own: its wording (CR-24). */}
               {deleting.type === 'member_join'
                 ? t('chat.memberJoin', { name: nameOf(deleting.author) })
-                : deleting.content}
+                : textOf(deleting)}
             </Text>
           </View>
         )}

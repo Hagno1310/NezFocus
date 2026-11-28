@@ -1,4 +1,5 @@
 import { Injectable, Logger } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   CANNOT_MESSAGE_TEXT,
   ErrorCode,
@@ -19,6 +20,7 @@ import { EventPublisher } from '../gateway/event-publisher.js';
 import { NotificationService } from '../notifications/notification-service.js';
 import { PermissionService } from '../permissions/permission.service.js';
 import type { ChannelRow } from '../servers/servers.schema.js';
+import { MESSAGES_REMOVED, type MessagesRemoved } from './message-events.js';
 import { toMessageAuthor } from './messages.dto.js';
 import { MessagesRepository } from './messages.repository.js';
 import { MessagesService } from './messages.service.js';
@@ -51,6 +53,7 @@ export class MessageActionsService {
     private readonly dmPolicy: DmAccessPolicy,
     private readonly store: KeyValueStore,
     private readonly clock: Clock,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   // A channel I cannot view and a message that is gone are both 40401 (ROLE-03 AC3).
@@ -148,6 +151,15 @@ export class MessageActionsService {
     await this.notifications
       .deleteBySource({ message_id: messageId })
       .catch((err: unknown) => this.logger.error(`items of ${messageId}`, err));
+    // REQ-SAFE-01 AC8: a moderator's delete closes the reports; the author's own does not.
+    if (!own && channel.serverId) {
+      const removed: MessagesRemoved = {
+        actorId: userId,
+        serverId: channel.serverId,
+        messageIds: [messageId],
+      };
+      await this.emitter.emitAsync(MESSAGES_REMOVED, removed);
+    }
   }
 
   // AC4, AC5; a new emoji needs ADD_REACTIONS, one already there does not. ROLE-05: not

@@ -13,6 +13,7 @@ import {
   Modal,
   Pressable,
   ScrollView,
+  StatusBar,
   StyleSheet,
   View,
   type LayoutChangeEvent,
@@ -45,6 +46,7 @@ import { Button, IconButton, type ButtonProps } from './Button';
 import { FormMessage } from './FormMessage';
 import { Icon, type IconComponent } from './Icon';
 import { dialogLayout } from './logic';
+import { Badge } from './People';
 import { Text } from './Text';
 import {
   exitMs,
@@ -382,6 +384,8 @@ export function BottomSheet({
   titleRight,
   band,
   bandAction,
+  scrollHint = false,
+  tall = false,
 }: {
   visible: boolean;
   title?: string; // none: S-HOME-10 starts with the avatar
@@ -410,10 +414,116 @@ export function BottomSheet({
   above?: ReactNode;
   // Right of the title (S-STUDY-02 `friends-sheet` "6 bạn", chốt 20/11/2026).
   titleRight?: ReactNode;
+  // 10 S-MOD-EDGE `large-text-report`: a hairline over the pinned button while more lies below.
+  scrollHint?: boolean;
+  // 10 S-MOD-02 (`keyboard-open`, `choose-reason · 360`): up to just under the status bar.
+  tall?: boolean;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const { top } = useSafeAreaInsets();
   const busy = !!action?.loading;
+  const [scroll, setScroll] = useState({ y: 0, view: 0, content: 0 });
+  const more = scrollHint && scroll.content - scroll.view - scroll.y > 1;
+  const sheet = (
+    <SheetFrame
+      onDismiss={onDismiss}
+      dismissible={!busy}
+      handleGap={space[3]}
+      style={[
+        styles.sheet,
+        tall && styles.tallSheet,
+        { backgroundColor: colors['surface-1'] },
+        sheetShadow(colors),
+      ]}
+    >
+      {(handle) => (
+        <>
+          {band && <Banner tone={band.tone} lamp={band.lamp} />}
+          {handle}
+          {band && bandAction && (
+            <View style={styles.bandAction}>{bandAction}</View>
+          )}
+          <View style={styles.sheetBody}>
+            {icon &&
+              (icon.circle ? (
+                <View
+                  style={[
+                    styles.iconCircle,
+                    { backgroundColor: colors['surface-2'] },
+                  ]}
+                >
+                  <Icon as={icon.as} size="hero" color={icon.color} />
+                </View>
+              ) : (
+                <Icon as={icon.as} size="hero" color={icon.color} />
+              ))}
+            {title !== undefined && (
+              <View style={styles.sheetTitle}>
+                {onBack && (
+                  <IconButton
+                    icon={ChevronLeft}
+                    label={t('ui.back')}
+                    onPress={onBack}
+                  />
+                )}
+                <Text
+                  variant="title-2"
+                  accessibilityRole="header"
+                  style={[styles.flex, icon?.circle && styles.centerText]}
+                >
+                  {title}
+                </Text>
+                {titleRight}
+              </View>
+            )}
+            <ScrollView
+              style={[
+                styles.shrink,
+                scrollHint && {
+                  borderBottomWidth: size.hairline,
+                  borderBottomColor: more ? colors.border : 'transparent',
+                },
+              ]}
+              keyboardShouldPersistTaps="handled"
+              scrollEventThrottle={16}
+              onLayout={
+                scrollHint
+                  ? (e) => {
+                      const view = e.nativeEvent.layout.height;
+                      setScroll((s) => ({ ...s, view }));
+                    }
+                  : undefined
+              }
+              onContentSizeChange={
+                scrollHint
+                  ? (_, content) => setScroll((s) => ({ ...s, content }))
+                  : undefined
+              }
+              onScroll={
+                scrollHint
+                  ? (e) => {
+                      const y = e.nativeEvent.contentOffset.y;
+                      setScroll((s) => ({ ...s, y }));
+                    }
+                  : undefined
+              }
+            >
+              {children}
+            </ScrollView>
+            {notice && (
+              <FormMessage tone="info" icon={noticeIcon} text={notice} />
+            )}
+            {error && <FormMessage tone="error" text={error} />}
+            {action && <Button size="L" fullWidth {...action} />}
+            {secondary && (
+              <Button variant="text" size="L" fullWidth {...secondary} />
+            )}
+          </View>
+        </>
+      )}
+    </SheetFrame>
+  );
   return (
     <Overlay
       visible={visible}
@@ -422,74 +532,19 @@ export function BottomSheet({
       placement="bottom"
     >
       {above && <View style={styles.above}>{above}</View>}
-      <SheetFrame
-        onDismiss={onDismiss}
-        dismissible={!busy}
-        handleGap={space[3]}
-        style={[
-          styles.sheet,
-          { backgroundColor: colors['surface-1'] },
-          sheetShadow(colors),
-        ]}
-      >
-        {(handle) => (
-          <>
-            {band && <Banner tone={band.tone} lamp={band.lamp} />}
-            {handle}
-            {band && bandAction && (
-              <View style={styles.bandAction}>{bandAction}</View>
-            )}
-            <View style={styles.sheetBody}>
-              {icon &&
-                (icon.circle ? (
-                  <View
-                    style={[
-                      styles.iconCircle,
-                      { backgroundColor: colors['surface-2'] },
-                    ]}
-                  >
-                    <Icon as={icon.as} size="hero" color={icon.color} />
-                  </View>
-                ) : (
-                  <Icon as={icon.as} size="hero" color={icon.color} />
-                ))}
-              {title !== undefined && (
-                <View style={styles.sheetTitle}>
-                  {onBack && (
-                    <IconButton
-                      icon={ChevronLeft}
-                      label={t('ui.back')}
-                      onPress={onBack}
-                    />
-                  )}
-                  <Text
-                    variant="title-2"
-                    accessibilityRole="header"
-                    style={[styles.flex, icon?.circle && styles.centerText]}
-                  >
-                    {title}
-                  </Text>
-                  {titleRight}
-                </View>
-              )}
-              <ScrollView
-                style={styles.shrink}
-                keyboardShouldPersistTaps="handled"
-              >
-                {children}
-              </ScrollView>
-              {notice && (
-                <FormMessage tone="info" icon={noticeIcon} text={notice} />
-              )}
-              {error && <FormMessage tone="error" text={error} />}
-              {action && <Button size="L" fullWidth {...action} />}
-              {secondary && (
-                <Button variant="text" size="L" fullWidth {...secondary} />
-              )}
-            </View>
-          </>
-        )}
-      </SheetFrame>
+      {tall ? (
+        // Inside the translucent Modal the top inset reads 0 on Android: the bar's own height.
+        <View
+          style={{
+            maxHeight: '100%',
+            paddingTop: Math.max(top, StatusBar.currentHeight ?? 0),
+          }}
+        >
+          {sheet}
+        </View>
+      ) : (
+        sheet
+      )}
     </Overlay>
   );
 }
@@ -547,6 +602,8 @@ export type ActionItem = {
   disabled?: boolean; // e.g. offline (chốt 25/11/2026): shown, not pressable
   hint?: string; // the reason under a disabled row (S-HOME-04 offline: "Cần kết nối mạng")
   chevron?: boolean; // opens a sheet or a screen (S-SET-03 "Tạm khóa ›")
+  // C-13 `count · neutral` at the end (02 S-HOME-09 "Cài đặt server"); `label` = screen-reader name.
+  badge?: { count: number; label: string };
 };
 
 export type ActionGroup = { title?: string; items: ActionItem[] };
@@ -719,7 +776,9 @@ export function ActionRow({
     <Pressable
       accessibilityRole={pickOne ? 'radio' : 'button'}
       accessibilityLabel={
-        item.disabled && item.hint ? `${item.label}, ${item.hint}` : item.label
+        item.disabled && item.hint
+          ? `${item.label}, ${item.hint}`
+          : (item.badge?.label ?? item.label)
       }
       accessibilityState={
         pickOne
@@ -757,6 +816,7 @@ export function ActionRow({
       {pickOne && item.selected && (
         <Icon as={Check} size="md" color="primary" />
       )}
+      {item.badge && <Badge count={item.badge.count} tone="neutral" />}
       {item.chevron && (
         <Icon as={ChevronRight} size="md" color="text-tertiary" />
       )}
@@ -773,6 +833,8 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   lifted: { position: 'absolute', left: 0, right: 0 },
   shrink: { flexGrow: 0, flexShrink: 1 },
+  // The box above caps the height; the sheet only shrinks into it.
+  tallSheet: { maxHeight: '100%', flexShrink: 1 },
   center: { justifyContent: 'center', alignItems: 'center', padding: space[3] },
   bottom: { justifyContent: 'flex-end' },
   dialog: {
@@ -821,6 +883,8 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: space[3] - space[1],
     right: space[3] - space[1],
+    // Drawn before the body, which would otherwise take its touches (S-HOME-10 ⋯).
+    zIndex: 1,
   },
   sheetTitle: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   iconCircle: {

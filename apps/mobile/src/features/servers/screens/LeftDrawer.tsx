@@ -47,7 +47,9 @@ import {
   SystemBanner,
 } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
+import { Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
+import { usePendingReportsBadge } from '../../safety/hooks/useServerReports';
 import { showToast } from '../../../shared/ui/Toast';
 import {
   CategoryDeleteDialog,
@@ -114,17 +116,22 @@ function ServerHead({
     server.template === 'study_server'
       ? t('servers.drawer.subtitleStudy', { count: server.member_count })
       : t('servers.drawer.subtitle', { count: server.member_count });
+  // S-HOME-02 `reports-pending` (CR-18 #10): right after the name, before ⌄.
+  const reports = usePendingReportsBadge(server.id)(server.name);
   return (
     <View style={styles.head}>
       <Pressable
         accessibilityRole="button"
-        accessibilityLabel={server.name}
+        accessibilityLabel={reports.label}
         onPress={onServerMenu}
         style={styles.headRow}
       >
-        <Text variant="headline" numberOfLines={1} style={styles.flex}>
-          {server.name}
-        </Text>
+        <View style={[styles.flex, styles.headName]}>
+          <Text variant="headline" numberOfLines={1} style={styles.shrink}>
+            {server.name}
+          </Text>
+          <Badge count={reports.count} tone="neutral" />
+        </View>
         <Icon as={ChevronDown} size="base" color="text-secondary" />
       </Pressable>
       <Text variant="label" color="text-tertiary" numberOfLines={1}>
@@ -572,6 +579,8 @@ const styles = StyleSheet.create({
     gap: space[1] / 2,
   },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  headName: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  shrink: { flexShrink: 1 },
   invite: { paddingTop: space[2], alignItems: 'flex-start' },
   category: {
     flexDirection: 'row',

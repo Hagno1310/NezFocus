@@ -1,4 +1,8 @@
 import { z } from 'zod';
+import {
+  ReportReviewedData,
+  ReportsPendingData,
+} from '../safety/report.contract.js';
 import { SnowflakeId } from '../snowflake.js';
 
 // REQ-NOTIF-05 (v1.10): the one list for notifications.type at MVP. Order matters to no one.
@@ -69,8 +73,8 @@ export const NotificationData = {
   missed_call: Pending,
   owner_transferred: OwnerTransferredData,
   moderation: ModerationData,
-  report_reviewed: Pending,
-  reports_pending: Pending,
+  report_reviewed: ReportReviewedData, // REQ-SAFE-01 (P3-A5.1 #134)
+  reports_pending: ReportsPendingData,
   profile_reset: Pending,
   server_removed: Pending,
 } as const satisfies Record<NotificationType, z.ZodType>;

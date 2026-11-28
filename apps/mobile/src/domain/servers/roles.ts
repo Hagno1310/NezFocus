@@ -66,6 +66,21 @@ export const ranked = (serverId: string, roles: readonly RoleResponse[]) => [
   ...roles.filter((r) => r.id === serverId),
 ];
 
+// S-SET-01 `moderator`: "Bạn thấy các mục mà vai trò {role} được quản lý." The Owner has none.
+export function topRoleName(
+  serverId: string,
+  roles: readonly RoleResponse[] | undefined,
+  roleIds: readonly string[],
+  isOwner: boolean,
+): string | null {
+  if (isOwner || !roles) return null;
+  return (
+    ranked(serverId, roles).find(
+      (r) => roleIds.includes(r.id) || r.id === serverId,
+    )?.name ?? null
+  );
+}
+
 export type RoleListRow = {
   role: RoleResponse;
   everyone: boolean;

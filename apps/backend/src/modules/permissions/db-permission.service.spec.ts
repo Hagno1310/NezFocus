@@ -189,4 +189,44 @@ describe('DbPermissionService (REQ-ROLE-08)', () => {
       DEFAULTS,
     );
   });
+
+  it('byRole: what the roles grant, a running timeout aside (SAFE-01 AC4, CR-28 #44a)', async () => {
+    const { service, facts } = world();
+    facts.roles[1]!.permissions = P.MANAGE_MESSAGES;
+    facts.members.get(CHI)!.timeoutUntil = new Date('2026-10-18T15:47:00Z');
+    expect(await service.can(CHI, { channelId: 22n }, P.MANAGE_MESSAGES)).toBe(
+      false,
+    );
+    expect(
+      (await service.byRole(CHI, { channelId: 22n })) & P.MANAGE_MESSAGES,
+    ).toBe(P.MANAGE_MESSAGES);
+    expect(await service.byRole(99n, { serverId: SERVER })).toBe(0n);
+  });
+
+  it('hierarchy: who the actor can act on and time out (REQ-ROLE-05)', async () => {
+    const { service, facts } = world();
+    expect(await service.hierarchy(SERVER, AN, CHI)).toEqual({
+      canAct: true,
+      canTimeOut: true,
+    });
+    expect(await service.hierarchy(SERVER, CHI, DUNG)).toEqual({
+      canAct: true,
+      canTimeOut: true,
+    });
+    expect(await service.hierarchy(SERVER, DUNG, CHI)).toEqual({
+      canAct: false,
+      canTimeOut: false,
+    });
+    expect(await service.hierarchy(SERVER, CHI, AN)).toEqual({
+      canAct: false,
+      canTimeOut: false,
+    });
+    facts.roles[1]!.permissions = P.ADMINISTRATOR;
+    expect(await service.hierarchy(SERVER, AN, CHI)).toEqual({
+      canAct: true,
+      canTimeOut: false,
+    });
+    // Not in the server any more.
+    expect(await service.hierarchy(SERVER, AN, 7n)).toBeNull();
+  });
 });

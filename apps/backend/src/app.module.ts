@@ -20,6 +20,7 @@ import { DmModule } from './modules/channels/dm.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { VoiceModule } from './modules/voice/voice.module.js';
 import { SafetyModule } from './modules/safety/safety.module.js';
+import { ReportsModule } from './modules/safety/reports.module.js';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { SafetyModule } from './modules/safety/safety.module.js';
     NotificationsModule,
     VoiceModule,
     SafetyModule,
+    ReportsModule,
   ],
 })
 export class AppModule {}

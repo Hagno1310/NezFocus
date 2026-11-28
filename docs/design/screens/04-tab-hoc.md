@@ -69,6 +69,7 @@ Không phải component dùng chung; luật thể hiện ở đây cho cả S-ST
 - Cột theo ngày T2 → CN; thang cột = **max(cột cao nhất của tuần, 15 phút)** để vạch 15 phút luôn nằm trong khung (tuần toàn ngày < 15 phút: vạch ở đỉnh khung). Ngày > 0 cao tối thiểu 4. Màu cột: đủ 15 phút `surface-3`, chưa đủ hoặc 0 phút `border`, hôm nay `primary` (như `week-spike`).
 - **Vạch 15 phút (v1.9, CR-23):** ngang, gạch đứt, `border-input`, ở mức 15 phút theo cùng thang; nhãn "15 phút" (`label`, `text-tertiary`) ở đầu phải, ngoài vùng cột (biểu đồ chừa lề phải cho nhãn). Vạch vẽ **dưới** cột và số trên cột: số "14" của cột 14 phút không bị gạch đè. Ngày đạt hay chưa đọc được khi chụp đen trắng (cột cắt qua vạch).
 - Ngày tương lai: không cột, không số, nhãn ngày `text-tertiary` (`empty-week`).
+- (29/11/2026, đồng bộ frame) Số phút trên cột **chỉ có ở S-STUDY-03** (Thống kê); biểu đồ ở tab Học (S-STUDY-01) không có số, như frame và code (`WeekChart` `showNumbers`).
 
 ### Tiến độ hôm nay (`TodayProgress`, v1.9 CR-23)
 Cấu tạo, hai dạng chữ và luật cập nhật: 00-components › `TodayProgress`. Ở tab Học: trong khối "Tuần này", giữa dòng chuỗi và biểu đồ, rộng hết khối (S-STUDY-03 có chỗ riêng, xem Bố cục ở đó). Có ở mọi state có khối "Tuần này", kể cả `streak-zero` ("Hôm nay 0 / 15 phút", thanh rỗng, câu "Học 15 phút hôm nay để bắt đầu chuỗi mới" giữ ở dòng chuỗi); `never-studied` không có thanh (EmptyState thay cả khối).

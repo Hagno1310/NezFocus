@@ -45,6 +45,7 @@ import { Button, IconButton, type ButtonProps } from './Button';
 import { FormMessage } from './FormMessage';
 import { Icon, type IconComponent } from './Icon';
 import { dialogLayout } from './logic';
+import { Badge } from './People';
 import { Text } from './Text';
 import {
   exitMs,
@@ -547,6 +548,8 @@ export type ActionItem = {
   disabled?: boolean; // e.g. offline (chốt 25/11/2026): shown, not pressable
   hint?: string; // the reason under a disabled row (S-HOME-04 offline: "Cần kết nối mạng")
   chevron?: boolean; // opens a sheet or a screen (S-SET-03 "Tạm khóa ›")
+  // C-13 `count · neutral` at the end (02 S-HOME-09 "Cài đặt server"); `label` = screen-reader name.
+  badge?: { count: number; label: string };
 };
 
 export type ActionGroup = { title?: string; items: ActionItem[] };
@@ -719,7 +722,9 @@ export function ActionRow({
     <Pressable
       accessibilityRole={pickOne ? 'radio' : 'button'}
       accessibilityLabel={
-        item.disabled && item.hint ? `${item.label}, ${item.hint}` : item.label
+        item.disabled && item.hint
+          ? `${item.label}, ${item.hint}`
+          : (item.badge?.label ?? item.label)
       }
       accessibilityState={
         pickOne
@@ -757,6 +762,7 @@ export function ActionRow({
       {pickOne && item.selected && (
         <Icon as={Check} size="md" color="primary" />
       )}
+      {item.badge && <Badge count={item.badge.count} tone="neutral" />}
       {item.chevron && (
         <Icon as={ChevronRight} size="md" color="text-tertiary" />
       )}

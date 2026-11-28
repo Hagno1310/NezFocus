@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { fontScale as textScale, size, space, useTheme } from '../theme';
 import { Icon, type IconComponent } from './Icon';
-import { AvatarStack } from './People';
+import { AvatarStack, Badge } from './People';
 import { Switch } from './Switch';
 import { Text } from './Text';
 
@@ -22,7 +22,11 @@ export function SettingsRow({
   danger = false,
   chevron = true,
   wrapValue = false,
+  badge,
 }: {
+  // C-13 `count · neutral` before the chevron (08 S-SET-01 "Báo cáo"); `label` is the row's
+  // screen-reader name with the count ("Báo cáo, 2 báo cáo đang chờ").
+  badge?: { count: number; label: string };
   label: string;
   // Board SettingsRow has an optional leading 22 icon.
   icon?: IconComponent;
@@ -75,7 +79,7 @@ export function SettingsRow({
   return (
     <Pressable
       accessibilityRole={toggle ? 'switch' : 'button'}
-      accessibilityLabel={[label, valueText, description]
+      accessibilityLabel={[badge?.label ?? label, valueText, description]
         .filter(Boolean)
         .join(', ')}
       accessibilityState={
@@ -116,6 +120,11 @@ export function SettingsRow({
         {stacked && valueNode}
       </View>
       {!stacked && valueNode}
+      {badge && badge.count > 0 && (
+        <View style={!(value || people) && styles.badge}>
+          <Badge count={badge.count} tone="neutral" />
+        </View>
+      )}
       {toggle ? (
         <View
           pointerEvents="none"
@@ -146,4 +155,5 @@ const styles = StyleSheet.create({
   value: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   valueFill: { flex: 1, justifyContent: 'flex-end' },
   shrink: { flexShrink: 1 },
+  badge: { marginLeft: 'auto' },
 });

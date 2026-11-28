@@ -15,36 +15,26 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import {
+  pendingLabel,
+  type Translate,
+} from '../../../domain/safety/serverReports';
+import { ranked } from '../../../domain/servers/roles';
+import {
   managementLost,
   type SettingsRow as Row,
 } from '../../../domain/servers/serverAccess';
 import { disabledOpacity, size, space, useTheme } from '../../../shared/theme';
 import { SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
+import { NoteLine } from '../../../shared/ui/NoteLine';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { showToast } from '../../../shared/ui/Toast';
+import { usePendingReportCount } from '../../safety/hooks/useServerReports';
 import { DeleteServerSheet } from '../components/DeleteServerSheet';
 import { ServerIcon } from '../components/ServerIcon';
 import { useServerAccess, useServerListLoaded } from '../hooks/useServerAccess';
-
-// Where each placeholder row gets its real screen.
-const TICKETS: Record<
-  Exclude<
-    Row,
-    | 'overview'
-    | 'roles'
-    | 'members'
-    | 'invites'
-    | 'bans'
-    | 'transfer'
-    | 'delete'
-  >,
-  string
-> = {
-  reports: 'P3-A5 (#25)',
-};
 
 const ICONS = {
   overview: Info,
@@ -56,8 +46,8 @@ const ICONS = {
   transfer: Crown,
 };
 
-// S-SET-01 `owner` / `offline`. Rows follow permission (Q17); Báo cáo (P3-A5 #25) opens a
-// placeholder until its ticket. Xóa server: 08 S-SET-08 `delete-confirm` over this screen.
+// S-SET-01 `owner` / `moderator` / `offline`. Rows follow permission (Q17). Xóa server: 08
+// S-SET-08 `delete-confirm` over this screen.
 export function ServerSettingsScreen({
   serverId,
   onBack,
@@ -66,8 +56,8 @@ export function ServerSettingsScreen({
   onMembers,
   onInvites,
   onBans,
+  onReports,
   onTransfer,
-  onRow,
   onLostAccess,
 }: {
   serverId: string;
@@ -77,8 +67,8 @@ export function ServerSettingsScreen({
   onMembers: () => void;
   onInvites: () => void; // S-SET-04 `invites`
   onBans: () => void; // S-SET-04 `bans`
+  onReports: () => void; // S-SET-05 `pending`
   onTransfer: () => void; // S-SET-08 `transfer-picker`
-  onRow: (title: string, ticket: string) => void;
   onLostAccess: () => void; // back to the drawer
 }) {
   const { t } = useTranslation();
@@ -87,6 +77,7 @@ export function ServerSettingsScreen({
   const access = useServerAccess(serverId);
   const listLoaded = useServerListLoaded();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
+  const pending = usePendingReportCount(serverId);
   const rows = access?.settingsRows ?? [];
   const [deleting, setDeleting] = useState(false);
 
@@ -115,6 +106,13 @@ export function ServerSettingsScreen({
         : undefined;
   const label = (row: Row) => t(`servers.settings.${row}`);
   const managed = rows.filter((r) => r !== 'transfer' && r !== 'delete');
+  // `moderator`: "Bạn thấy các mục mà vai trò Trưởng nhóm được quản lý." (highest role).
+  const myRole =
+    !access.isOwner && roles
+      ? (ranked(server.id, roles).find(
+          (r) => access.roleIds.includes(r.id) || r.id === server.id,
+        )?.name ?? null)
+      : null;
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.bg }]}>
@@ -144,6 +142,18 @@ export function ServerSettingsScreen({
             icon={ICONS[row]}
             label={label(row)}
             value={value(row)}
+            badge={
+              row === 'reports'
+                ? {
+                    count: pending,
+                    label: pendingLabel(
+                      t as unknown as Translate,
+                      label(row),
+                      pending,
+                    ),
+                  }
+                : undefined
+            }
             onPress={() =>
               row === 'overview'
                 ? onOverview()
@@ -156,11 +166,17 @@ export function ServerSettingsScreen({
                       : row === 'bans'
                         ? onBans()
                         : row === 'reports'
-                          ? onRow(label(row), TICKETS.reports)
+                          ? onReports()
                           : undefined
             }
           />
         ))}
+        {myRole && (
+          <NoteLine
+            icon={Info}
+            text={t('serverReports.moderatorNote', { role: myRole })}
+          />
+        )}
         {access.isOwner && (
           <>
             <Text

@@ -102,6 +102,8 @@ import { RoleMembersScreen } from '../../features/servers/screens/RoleMembersScr
 import { RolesScreen } from '../../features/servers/screens/RolesScreen';
 import { ServerOverviewScreen } from '../../features/servers/screens/ServerOverviewScreen';
 import { ServerSettingsScreen } from '../../features/servers/screens/ServerSettingsScreen';
+import { ServerReportScreen } from '../../features/safety/screens/ServerReportScreen';
+import { ServerReportsScreen } from '../../features/safety/screens/ServerReportsScreen';
 import {
   FriendsScreen,
   type FriendsTab,
@@ -171,6 +173,13 @@ type HomeParamList = {
   MemberDetail: { serverId: string; userId: string }; // S-SET-03 member-detail
   ServerInvites: { serverId: string }; // S-SET-04 invites
   ServerBans: { serverId: string }; // S-SET-04 bans
+  ServerReports: { serverId: string; tab?: 'open' | 'handled' }; // S-SET-05 pending / handled
+  // S-SET-05 evidence / user-report; `from` the tab it was opened from (`handled-by-other`)
+  ServerReport: {
+    serverId: string;
+    targetId: string;
+    from: 'open' | 'handled';
+  };
   ChannelSettings: { serverId: string; channelId: string }; // S-SET-06
   // S-SET-06 `overwrites` (a category: `category-overwrites`)
   ChannelPermissions: { serverId: string; channelId: string };
@@ -329,15 +338,50 @@ function HomeTab() {
                   serverId: route.params.serverId,
                 })
               }
+              onReports={() =>
+                navigation.navigate('ServerReports', {
+                  serverId: route.params.serverId,
+                })
+              }
               onTransfer={() =>
                 navigation.navigate('TransferOwner', {
                   serverId: route.params.serverId,
                 })
               }
-              onRow={(title, ticket) =>
-                navigation.navigate('HomePlaceholder', { title, ticket })
+              onLostAccess={() => navigation.popTo('HomeRoot')}
+            />
+          )}
+        </HomeStack.Screen>
+        <HomeStack.Screen name="ServerReports">
+          {({ navigation, route }) => (
+            <ServerReportsScreen
+              serverId={route.params.serverId}
+              tab={route.params.tab}
+              onBack={navigation.goBack}
+              onOpen={(target, from) =>
+                navigation.navigate('ServerReport', {
+                  serverId: route.params.serverId,
+                  targetId: target.id,
+                  from,
+                })
               }
               onLostAccess={() => navigation.popTo('HomeRoot')}
+            />
+          )}
+        </HomeStack.Screen>
+        <HomeStack.Screen name="ServerReport">
+          {({ navigation, route }) => (
+            <ServerReportScreen
+              serverId={route.params.serverId}
+              targetId={route.params.targetId}
+              from={route.params.from}
+              onBack={navigation.goBack}
+              onHandled={() =>
+                navigation.popTo('ServerReports', {
+                  serverId: route.params.serverId,
+                  tab: 'open',
+                })
+              }
             />
           )}
         </HomeStack.Screen>

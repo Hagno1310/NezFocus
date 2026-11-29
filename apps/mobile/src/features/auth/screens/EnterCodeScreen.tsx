@@ -153,6 +153,10 @@ export function EnterCodeScreen({ navigation, route }: Props) {
           onPress={() => void verify.run(code)}
         />
       )}
+      <Text variant="label" color="text-tertiary">
+        {t('auth.enterCode.hint')}
+      </Text>
+      {/* S-AUTH-03 too-many-attempts / code-expired: the button takes the "Gửi lại mã" slot, below the hint. */}
       {needsNewCode && (
         <Button
           size="L"
@@ -164,9 +168,6 @@ export function EnterCodeScreen({ navigation, route }: Props) {
           onPress={() => void resend.run()}
         />
       )}
-      <Text variant="label" color="text-tertiary">
-        {t('auth.enterCode.hint')}
-      </Text>
       {(!needsNewCode || wait > 0) && (
         <InlineLink
           center={false}

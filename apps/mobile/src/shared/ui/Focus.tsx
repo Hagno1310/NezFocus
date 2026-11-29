@@ -64,21 +64,7 @@ export function PhaseBadge({
   return (
     <View style={styles.badge}>
       <Icon as={icon} size={s === 'S' ? 'xs' : 'base'} color={color} />
-      <Text
-        variant={s === 'S' ? 'label' : 'body'}
-        weight="600"
-        color={color}
-        numberOfLines={1}
-        style={styles.shrink}
-      >
-        {label}
-      </Text>
-      {time && (
-        <Text variant="numeric-inline" color={color}>
-          {time}
-        </Text>
-      )}
-      {unit && (
+      <View style={styles.badgeText}>
         <Text
           variant={s === 'S' ? 'label' : 'body'}
           weight="600"
@@ -86,9 +72,25 @@ export function PhaseBadge({
           numberOfLines={1}
           style={styles.shrink}
         >
-          {unit}
+          {label}
         </Text>
-      )}
+        {time && (
+          <Text variant="numeric-inline" color={color}>
+            {time}
+          </Text>
+        )}
+        {unit && (
+          <Text
+            variant={s === 'S' ? 'label' : 'body'}
+            weight="600"
+            color={color}
+            numberOfLines={1}
+            style={styles.shrink}
+          >
+            {unit}
+          </Text>
+        )}
+      </View>
     </View>
   );
 }
@@ -410,6 +412,13 @@ const styles = StyleSheet.create({
   // Cut inside the parent, never past its edge (04 › large-text).
   shrink: { flexShrink: 1 },
   badge: { flexDirection: 'row', alignItems: 'center', gap: size.iconGap },
+  // Board PB label · PB time · PB unit sit 4 apart; the icon keeps iconGap.
+  badgeText: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[1],
+    flexShrink: 1,
+  },
   ring: {
     width: RING,
     height: RING,

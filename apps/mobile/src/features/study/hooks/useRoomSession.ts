@@ -15,7 +15,7 @@ import {
   acceptRoomSession,
   roomSessionsStore,
 } from '../../../domain/study/roomSessions';
-import { roomListLabel } from '../format';
+import { roomListLabel, type PhaseText } from '../format';
 import { useNow } from './useSolo';
 
 // CR-28 #38: the running Room Session of a channel (null: none) and my summary of the last one.
@@ -81,7 +81,7 @@ export function useStartRoomSession(
 export type RoomLine = {
   phase: FocusPhase;
   state: 'running' | 'paused';
-  label: string;
+  text: PhaseText;
 };
 
 // C-05 `focus-running`: the phase line of every room with a session, by channel id.
@@ -97,7 +97,7 @@ export function useRoomLines(): (channelId: string) => RoomLine | null {
     return {
       phase: timer.phase,
       state: timer.status === 'paused' ? 'paused' : 'running',
-      label: roomListLabel(t, timer),
+      text: roomListLabel(t, timer),
     };
   };
 }

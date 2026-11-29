@@ -37,7 +37,12 @@ import { roomSessionsStore } from '../../../domain/study/roomSessions';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { Today } from '../components/Today';
 import { WeekChart } from '../components/WeekChart';
-import { cycleText, minutesText } from '../format';
+import {
+  cycleText,
+  listPhaseText,
+  minutesText,
+  type PhaseText,
+} from '../format';
 import { FIRST_FOCUS, useBeginSolo } from '../hooks/useBeginSolo';
 import { useNow, useSolo } from '../hooks/useSolo';
 import { useRefreshStudy, useStudyStats } from '../hooks/useStudyStats';
@@ -185,15 +190,13 @@ function Rooms({
 }
 
 // C-16 `list`: minutes only (the MiniPlayer on the same screen counts seconds).
-function soloLine(t: TFunction, timer: SoloTimer) {
-  const minutes = Math.floor(timer.remainingMs / 60_000);
-  if (timer.status === 'paused') return t('study.phase.pausedShort');
-  if (timer.status === 'waiting')
-    return t('study.home.waitingLeft', { minutes });
-  const phase = t(`study.phase.${timer.phase}`);
-  return minutes
-    ? t('study.home.left', { phase, minutes })
-    : t('study.home.leftUnder', { phase });
+function soloLine(t: TFunction, timer: SoloTimer): PhaseText {
+  if (timer.status === 'paused') return { label: t('study.phase.pausedShort') };
+  return listPhaseText(
+    t,
+    timer.status === 'waiting' ? 'waiting' : timer.phase,
+    timer.remainingMs,
+  );
 }
 
 function SoloBlock({
@@ -263,7 +266,7 @@ function SoloBlock({
             phase={timer.phase}
             state={timer.status}
             size="S"
-            label={soloLine(t, timer)}
+            {...soloLine(t, timer)}
           />
         </View>
       ) : (
@@ -340,7 +343,7 @@ function WeekBlock({
   if (!stats.first_date)
     return (
       <EmptyState
-        mascot
+        mascot="compact"
         title={t('study.home.neverTitle')}
         body={t('study.home.neverBody')}
         action={{

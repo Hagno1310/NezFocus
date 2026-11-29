@@ -6,6 +6,7 @@ import { useStore } from 'zustand';
 import {
   friendsStore,
   nameOf,
+  roomPlace,
   studyingFriends,
 } from '../../../domain/friends/friends';
 import { presenceStore } from '../../../domain/presence/presence';
@@ -18,6 +19,7 @@ import { Pressable } from 'react-native';
 import { ChevronRight } from 'lucide-react-native';
 import { Icon } from '../../../shared/ui/Icon';
 import { Button } from '../../../shared/ui/Button';
+import { listPhaseText } from '../../study/format';
 
 const presenceOf = (id: string) =>
   presenceStore.getState().others[id] ?? {
@@ -156,8 +158,8 @@ function Where({ activity, now }: { activity: StudyActivity; now: number }) {
         {t('friends.studying.group')}
       </Text>
     );
-  const minutes = room.phase_ends_at
-    ? Math.max(0, Math.floor((Date.parse(room.phase_ends_at) - now) / 60_000))
+  const remainingMs = room.phase_ends_at
+    ? Math.max(0, Date.parse(room.phase_ends_at) - now)
     : null;
   return (
     <>
@@ -172,18 +174,13 @@ function Where({ activity, now }: { activity: StudyActivity; now: number }) {
         <PhaseBadge
           phase={room.phase}
           size="S"
-          label={t('friends.studying.phase', {
-            phase: t(`study.phase.${room.phase}`),
-          })}
-          time={
-            minutes === null
-              ? undefined
-              : `${minutes} ${t('friends.studying.minutes')}`
-          }
+          {...(remainingMs === null
+            ? { label: t(`study.phase.${room.phase}`) }
+            : listPhaseText(t, room.phase, remainingMs))}
         />
       )}
       <Text variant="label" color="text-secondary" numberOfLines={1}>
-        {room.channel_name}
+        {roomPlace(room)}
       </Text>
     </>
   );

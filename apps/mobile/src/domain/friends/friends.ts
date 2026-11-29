@@ -186,3 +186,16 @@ export function studyingFriends(
       byName(x.r, y.r),
   );
 }
+
+// S-STUDY-02 line: every studying friend goes to AvatarStack, which shows 3 and "+N" (04, edge `many-friends`).
+export const studyingPeople = (rows: ReturnType<typeof studyingFriends>) =>
+  rows.map(({ r }) => ({ name: nameOf(r.user), uri: r.user.avatar?.['128'] }));
+
+// 04 › Bạn bè đang học: "{Phòng} · {Server}"; an older backend sends no server name.
+export const roomPlace = (room: {
+  channel_name: string;
+  server_name?: string;
+}) =>
+  room.server_name
+    ? `${room.channel_name} · ${room.server_name}`
+    : room.channel_name;

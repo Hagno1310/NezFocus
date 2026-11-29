@@ -251,7 +251,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 - [ ] 7 state; `custom · 360` có bàn phím mở, nút "Bắt đầu cho cả phòng" vẫn thấy (`custom-long-break` dài hơn: ở 360 sheet cuộn, nút ghim trên bàn phím).
 
 ### Chốt khi làm code
-- (29/11/2026, đồng bộ frame) Ba lựa chọn "25/5" · "50/10" · "Tùy chỉnh" là `SegmentedControl` (C-20: rãnh `surface-2` cao 36, mục đang chọn nền `surface-1`), không phải ô có viền; số "25/5", "50/10" vẫn `$font-numeric` (Unbounded) 600 (code đang dùng font chữ thường: sửa code). Ghi chú dưới lựa chọn `text-secondary`. Cùng luật cho 04 S-STUDY-01 `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet`.
+- (29/11/2026, đồng bộ frame) Ba lựa chọn "25/5" · "50/10" · "Tùy chỉnh" là `SegmentedControl` (C-20: rãnh `surface-2` cao 36, mục đang chọn nền `surface-1`), không phải ô có viền; số "25/5", "50/10" vẫn `$font-numeric` (Unbounded) 600. Ghi chú dưới lựa chọn `text-secondary`. Cùng luật cho 04 S-STUDY-01 `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet`.
 
 ---
 

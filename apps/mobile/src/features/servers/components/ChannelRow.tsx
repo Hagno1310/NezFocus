@@ -7,6 +7,7 @@ import { PhaseBadge } from '../../../shared/ui/Focus';
 import { Icon } from '../../../shared/ui/Icon';
 import { AvatarStack, Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
+import type { PhaseText } from '../../study/format';
 
 type Row = Pick<ChannelResponse, 'type' | 'name' | 'focus_control'>;
 
@@ -48,7 +49,7 @@ export function ChannelRow({
   focus?: {
     phase: FocusPhase;
     state: 'running' | 'paused';
-    label: string;
+    text: PhaseText;
   } | null;
   onPress: () => void;
   onLongPress?: () => void;
@@ -107,7 +108,7 @@ export function ChannelRow({
             phase={focus.phase}
             state={focus.state}
             size="S"
-            label={focus.label}
+            {...focus.text}
           />
         </View>
       ) : (

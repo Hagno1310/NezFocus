@@ -145,8 +145,8 @@ export function CycleSheet({
         </Text>
         <SegmentedControl
           segments={[
-            { key: '25/5', label: '25/5' },
-            { key: '50/10', label: '50/10' },
+            { key: '25/5', label: '25/5', numeric: true },
+            { key: '50/10', label: '50/10', numeric: true },
             { key: 'custom', label: t('study.sheet.custom') },
           ]}
           value={choice}

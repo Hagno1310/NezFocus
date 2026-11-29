@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { messageTypeCode } from '@nezfocus/shared';
-import { and, eq, isNull, sql } from 'drizzle-orm';
+import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
 import { DB, type Db } from '../../db/db.module.js';
 import { channelRecipients } from '../channels/dm.schema.js';
 import {
@@ -17,7 +17,20 @@ export type ChannelReadState = {
   lastMessageId: bigint | null;
   lastReadMessageId: bigint; // 0 = nothing read
   mentionCount: number;
+  unreadCount: number; // DMs only, 0 in a server channel
 };
+
+// C-32 DMRow badge: the DM's messages after my last read, not mine, not deleted.
+const dmUnreadCount = (
+  userId: bigint,
+  channelId: SQL | bigint,
+  lastRead: SQL | bigint,
+) =>
+  sql<number>`(SELECT count(*)::int FROM ${messages}
+    WHERE ${messages.channelId} = ${channelId}
+      AND ${messages.id} > ${lastRead}
+      AND ${messages.authorId} <> ${userId}
+      AND ${messages.deletedAt} IS NULL)`;
 
 // REQ-NOTIF-01 read state (SRS 8.2 read_states).
 @Injectable()
@@ -73,7 +86,14 @@ export class ReadStatesRepository {
             eq(readStates.channelId, channelId),
           ),
         );
-      return { lastRead, mentionCount: n };
+      const [{ unread }] = (await tx
+        .select({
+          unread: sql<number>`CASE WHEN ${channels.serverId} IS NULL
+            THEN ${dmUnreadCount(userId, channelId, lastRead)} ELSE 0 END`,
+        })
+        .from(channels)
+        .where(eq(channels.id, channelId))) as [{ unread: number }];
+      return { lastRead, mentionCount: n, unreadCount: unread };
     });
   }
 
@@ -118,6 +138,7 @@ export class ReadStatesRepository {
         lastMessageId: channels.lastMessageId,
         lastReadMessageId: readStates.lastReadMessageId,
         mentionCount: readStates.mentionCount,
+        unreadCount: sql<number>`0`,
       })
       .from(channels)
       .innerJoin(
@@ -147,6 +168,11 @@ export class ReadStatesRepository {
         lastMessageId: channels.lastMessageId,
         lastReadMessageId: readStates.lastReadMessageId,
         mentionCount: readStates.mentionCount,
+        unreadCount: dmUnreadCount(
+          userId,
+          sql`${channels.id}`,
+          sql`COALESCE(${readStates.lastReadMessageId}, 0)`,
+        ),
       })
       .from(channelRecipients)
       .innerJoin(channels, eq(channels.id, channelRecipients.channelId))

@@ -162,6 +162,7 @@ describe('Read states (e2e)', () => {
       channel_id: server.text.id,
       message_id: first.id,
       mention_count: 1,
+      unread_count: 0, // server channels badge by mention_count
     });
 
     await binh.post(ackPath(server.text.id, second.id)).expect(204);
@@ -225,6 +226,7 @@ describe('Read states (e2e)', () => {
       last_read_message_id: null,
       last_message_id: m.id,
       mention_count: 1,
+      unread_count: 0,
     });
     gw.close();
   });

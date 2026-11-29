@@ -12,11 +12,12 @@ import {
   SettingsRoutes,
   TypingRoutes,
   type DmChannel,
+  type MessageAck,
   type ReadState,
   type ServerResponse,
   type UserProfile,
 } from '@nezfocus/shared';
-import { eq } from 'drizzle-orm';
+import { and, eq } from 'drizzle-orm';
 import { DB, type Db } from '../src/db/db.module.js';
 import { DmAccessPolicy } from '../src/modules/channels/dm-access-policy.js';
 import {
@@ -345,6 +346,7 @@ describe('DM (e2e)', () => {
         last_read_message_id: null,
         last_message_id: sent.id,
         mention_count: 0,
+        unread_count: 1,
       });
       gw.close();
       await binh
@@ -352,6 +354,46 @@ describe('DM (e2e)', () => {
           MessageRoutes.ack.replace(':id', dm).replace(':messageId', sent.id),
         )
         .expect(204);
+    });
+
+    it('C-32: a DM counts its unread messages, not mine and not deleted (READY, MESSAGE_ACK)', async () => {
+      const an = await signedIn();
+      const binh = await signedIn('Bình');
+      const dm = await dmOf(an, binh);
+      const idOf = async (res: Promise<{ body: unknown }>) =>
+        ((await res).body as { id: string }).id;
+      await send(binh, dm, 'Mình đây').expect(201);
+      const first = await idOf(send(an, dm, '1').expect(201));
+      const gone = await idOf(send(an, dm, '2').expect(201));
+      await send(an, dm, '3').expect(201);
+      await an
+        .delete(
+          MessageRoutes.message.replace(':id', dm).replace(':messageId', gone),
+        )
+        .expect(204);
+      await settle();
+      // Nothing read, so Bình's own message is after the last read too: still not counted.
+      await db
+        .update(readStates)
+        .set({ lastReadMessageId: 0n })
+        .where(
+          and(
+            eq(readStates.userId, binh.userId),
+            eq(readStates.channelId, BigInt(dm)),
+          ),
+        );
+      const gw = await connectGateway(app, binh.token);
+      const state = (
+        gw.ready() as { read_states: ReadState[] }
+      ).read_states.find((s) => s.channel_id === dm);
+      expect(state?.unread_count).toBe(2);
+
+      await binh
+        .post(MessageRoutes.ack.replace(':id', dm).replace(':messageId', first))
+        .expect(204);
+      const ack = await gw.next('MESSAGE_ACK');
+      expect((ack.d as MessageAck).unread_count).toBe(1);
+      gw.close();
     });
 
     it('DM-02: same server, not friends, recipient left it on → opens and sends', async () => {

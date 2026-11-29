@@ -276,6 +276,8 @@ export const ReadState = z.object({
   last_read_message_id: SnowflakeId.nullable(),
   last_message_id: SnowflakeId.nullable(),
   mention_count: z.number().int().min(0),
+  // C-32 DMRow badge: a DM's unread messages (not mine, not deleted); 0 in a server channel.
+  unread_count: z.number().int().min(0),
 });
 export type ReadState = z.infer<typeof ReadState>;
 
@@ -284,6 +286,7 @@ export const MessageAck = z.object({
   channel_id: SnowflakeId,
   message_id: SnowflakeId,
   mention_count: z.number().int().min(0),
+  unread_count: z.number().int().min(0), // as in ReadState
 });
 export type MessageAck = z.infer<typeof MessageAck>;
 

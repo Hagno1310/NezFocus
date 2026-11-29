@@ -31,7 +31,7 @@ export class ReadStatesService {
 
   // Also my own new message: everything up to it is read (NOTIF-01 AC2).
   async read(userId: bigint, channelId: bigint, messageId: bigint) {
-    const { lastRead, mentionCount } = await this.repo.ack(
+    const { lastRead, mentionCount, unreadCount } = await this.repo.ack(
       userId,
       channelId,
       messageId,
@@ -40,6 +40,7 @@ export class ReadStatesService {
       channel_id: String(channelId),
       message_id: String(lastRead),
       mention_count: mentionCount,
+      unread_count: unreadCount,
     });
     const read: ChannelRead = { userId, channelId, messageId: lastRead };
     this.emitter.emit(CHANNEL_READ, read);
@@ -69,6 +70,7 @@ export class ReadStatesService {
           last_read_message_id: idOrNull(r.lastReadMessageId),
           last_message_id: idOrNull(r.lastMessageId),
           mention_count: r.mentionCount,
+          unread_count: r.unreadCount,
         });
     return out;
   }

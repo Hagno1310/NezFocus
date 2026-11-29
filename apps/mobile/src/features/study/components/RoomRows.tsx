@@ -10,7 +10,7 @@ import { PhaseBadge } from '../../../shared/ui/Focus';
 import { AvatarStack } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
 import { showToast } from '../../../shared/ui/Toast';
-import { hhmm } from '../format';
+import { hhmm, phaseTextString } from '../format';
 import type { RoomRowData } from '../hooks/useActiveRooms';
 import { useSolo } from '../hooks/useSolo';
 
@@ -57,7 +57,7 @@ export function RoomRows({
         >
           <Pressable
             accessibilityRole="button"
-            accessibilityLabel={`${row.name}, ${row.label}, ${row.line}`}
+            accessibilityLabel={`${row.name}, ${phaseTextString(row.text)}, ${row.line}`}
             onPress={() => {
               openVoice({ serverId: row.serverId, channelId: row.channelId });
               onShowRoom();
@@ -76,7 +76,7 @@ export function RoomRows({
                 phase={row.phase}
                 state={row.state}
                 size="S"
-                label={row.label}
+                {...row.text}
               />
               <Text weight="600" numberOfLines={1}>
                 {row.name}

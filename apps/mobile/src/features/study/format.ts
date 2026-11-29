@@ -1,4 +1,4 @@
-import type { CycleConfig, RoomTimer } from '@nezfocus/shared';
+import type { CycleConfig, FocusPhase, RoomTimer } from '@nezfocus/shared';
 import type { TFunction } from 'i18next';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -34,12 +34,37 @@ export const weekdays = (t: TFunction) => t('study.weekdays').split(' ');
 export const weekdaysLong = (t: TFunction) =>
   t('study.weekdaysLong').split('|');
 
-// C-16 `list` for a room (C-05 `focus-running`, S-STUDY-01): minutes only, no seconds.
-export function roomListLabel(t: TFunction, timer: RoomTimer) {
-  if (timer.status === 'paused') return t('study.phase.pausedShort');
-  const minutes = Math.floor(timer.remainingMs / 60_000);
-  const phase = t(`study.phase.${timer.phase}`);
-  return minutes
-    ? t('study.home.left', { phase, minutes })
-    : t('study.home.leftUnder', { phase });
+// C-16 `list`, split like board PB label · PB time · PB unit: only `time` is set in Unbounded.
+export type PhaseText = { label: string; time?: string; unit?: string };
+
+export const phaseTextString = ({ label, time, unit }: PhaseText) =>
+  [label, time, unit].filter(Boolean).join(' ');
+
+// C-16 `list`: minutes only; under a minute reads "còn dưới 1 phút".
+export function listPhaseText(
+  t: TFunction,
+  phase: FocusPhase | 'waiting',
+  remainingMs: number,
+): PhaseText {
+  const minutes = Math.floor(remainingMs / 60_000);
+  if (phase === 'waiting')
+    return {
+      label: t('study.home.waitingLabel'),
+      time: String(minutes),
+      unit: t('study.home.waitingUnit'),
+    };
+  const name = t(`study.phase.${phase}`);
+  return {
+    label: minutes
+      ? t('study.home.leftLabel', { phase: name })
+      : t('study.home.leftUnderLabel', { phase: name }),
+    time: String(minutes || 1),
+    unit: t('study.home.leftUnit'),
+  };
+}
+
+// C-16 `list` for a room (C-05 `focus-running`, S-STUDY-01).
+export function roomListLabel(t: TFunction, timer: RoomTimer): PhaseText {
+  if (timer.status === 'paused') return { label: t('study.phase.pausedShort') };
+  return listPhaseText(t, timer.phase, timer.remainingMs);
 }

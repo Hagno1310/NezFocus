@@ -7,9 +7,9 @@ import {
 import {
   Flame,
   Timer,
-  User,
   UserPlus,
-  UserX,
+  UserRound,
+  UserRoundX,
   Video,
 } from 'lucide-react-native';
 import type { TFunction } from 'i18next';
@@ -201,7 +201,11 @@ export function RoomSessionBody({
         <View style={styles.chip}>
           <ChipStatus
             icon={
-              chip.kind === 'me' ? Timer : chip.kind === 'none' ? UserX : User
+              chip.kind === 'me'
+                ? Timer
+                : chip.kind === 'none'
+                  ? UserRoundX
+                  : UserRound
             }
             label={
               chip.kind === 'other'
@@ -470,7 +474,9 @@ function useNoticeToast(
   useEffect(() => {
     if (!notice) return;
     const name = (id: string | null) => (id ? nameOf(id) : '');
+    // Frames S-ROOM-02 `host-transferred`, edge `host-left-paused`: icon `timer`.
     showToast({
+      icon: Timer,
       message:
         notice.key === 'hostToOther'
           ? t('room.notice.hostToOther', { name: name(notice.to) })

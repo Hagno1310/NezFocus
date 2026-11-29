@@ -46,7 +46,7 @@ import {
   FriendsStudyingSheet,
   useStudyingFriends,
 } from '../../friends/components/FriendsStudyingSheet';
-import { nameOf } from '../../../domain/friends/friends';
+import { studyingPeople } from '../../../domain/friends/friends';
 import {
   openExactAlarmSettings,
   useNotificationAccess,
@@ -208,10 +208,7 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
         )}
         <FriendsStudyingLine
           count={studying.length}
-          people={studying.slice(0, 3).map(({ r }) => ({
-            name: nameOf(r.user),
-            uri: r.user.avatar?.['128'],
-          }))}
+          people={studyingPeople(studying)}
           onPress={() => setFriendsOpen(true)}
         />
         <Button

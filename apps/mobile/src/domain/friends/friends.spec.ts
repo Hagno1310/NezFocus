@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { PresenceEvent, Relationship } from '@nezfocus/shared';
+import { stackAvatars } from '../../shared/ui/logic';
 import {
   blockedRows,
   emptyFriends,
@@ -8,7 +9,9 @@ import {
   pendingRows,
   reduceRelationships,
   requestTime,
+  roomPlace,
   studyingFriends,
+  studyingPeople,
   withBusy,
   type FriendsState,
 } from './friends';
@@ -203,6 +206,49 @@ describe('friends (REQ-FRIEND-04)', () => {
       'Lan',
       'Minh',
     ]);
+  });
+});
+
+describe('studying friends line (S-STUDY-02, edge many-friends)', () => {
+  it('passes every studying friend so the stack shows 3 and "+21"', () => {
+    const friends = Array.from({ length: 24 }, (_, i) =>
+      rel(String(100 + i), `Bạn ${i}`, `ban${i}`, 'friend'),
+    );
+    const s = ready(friends);
+    const of = (id: string): PresenceEvent => ({
+      user_id: id,
+      status: 'online',
+      activity: {
+        kind: 'solo',
+        phase: 'focus',
+        state: 'running',
+        phase_ends_at: null,
+      },
+    });
+    const people = studyingPeople(studyingFriends(s, of));
+    expect(people).toHaveLength(24);
+    expect(stackAvatars(people).more).toBe(21);
+  });
+
+  it('no "+N" with 3 friends or fewer', () => {
+    expect(stackAvatars([{ name: 'Bình' }, { name: 'Chi' }]).more).toBe(0);
+  });
+});
+
+describe('roomPlace (04 › Bạn bè đang học: "{Phòng} · {Server}")', () => {
+  it('joins room and server', () => {
+    expect(
+      roomPlace({
+        channel_name: 'Phòng học im lặng',
+        server_name: 'Ôn thi GT2',
+      }),
+    ).toBe('Phòng học im lặng · Ôn thi GT2');
+  });
+
+  it('falls back to the room alone when an older backend sends no server name', () => {
+    expect(roomPlace({ channel_name: 'Phòng học im lặng' })).toBe(
+      'Phòng học im lặng',
+    );
   });
 });
 

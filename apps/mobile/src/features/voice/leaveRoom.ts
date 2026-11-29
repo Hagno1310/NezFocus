@@ -1,4 +1,5 @@
 import { myFocusedSeconds } from '@nezfocus/shared';
+import { LogOut } from 'lucide-react-native';
 import { voiceSession } from '../../data/voice';
 import {
   dropSummary,
@@ -33,7 +34,9 @@ export function leaveRoom(target: VoiceTarget, name: string) {
   void voiceSession.leave();
   closeVoice();
   dropSummary(target.channelId);
+  // Frames S-ROOM-EDGE `left-room-toast`, `left-voice-toast`: icon `log-out`.
   showToast({
+    icon: LogOut,
     message:
       left.key === 'leftMinutes'
         ? i18n.t('room.leftMinutes', { name: short, minutes: left.minutes })

@@ -15,7 +15,7 @@ import {
 import { roomSessionsStore } from '../../../domain/study/roomSessions';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { avatarUri } from '../../me/avatarUri';
-import { roomListLabel } from '../format';
+import { roomListLabel, type PhaseText } from '../format';
 import { useNow } from './useSolo';
 
 export type RoomRowData = {
@@ -24,7 +24,7 @@ export type RoomRowData = {
   name: string;
   phase: 'focus' | 'short_break' | 'long_break';
   state: 'running' | 'paused';
-  label: string; // C-16 `list`
+  text: PhaseText; // C-16 `list`
   mine: boolean;
   friends: { name: string; uri: string | null }[];
   line: string; // "Bình, Chi và 6 người · Ôn thi GT2"
@@ -126,7 +126,7 @@ export function useActiveRooms() {
         name: channel?.name ?? '',
         phase: timer.phase,
         state: timer.status === 'paused' ? 'paused' : 'running',
-        label: roomListLabel(t, timer),
+        text: roomListLabel(t, timer),
         mine: r.mine,
         friends: named,
         line: !named.length

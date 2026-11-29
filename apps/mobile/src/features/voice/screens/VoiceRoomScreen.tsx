@@ -13,6 +13,7 @@ import {
   Pause,
   Play,
   SlidersHorizontal,
+  Timer,
   Video,
   VideoOff,
 } from 'lucide-react-native';
@@ -184,6 +185,7 @@ export function VoiceRoomScreen({
     // S-ROOM-03 `conflict`: the sheet closes onto the new session.
     if (f?.host_id)
       showToast({
+        icon: Timer, // frame S-ROOM-03 `conflict`
         message: t('room.conflict', { name: room.nameOf(f.host_id) }),
       });
   });
@@ -227,6 +229,7 @@ export function VoiceRoomScreen({
   useEffect(() => {
     if (!startedFirst) return;
     showToast({
+      icon: Timer, // frame S-ROOM-03 `conflict`
       message: t('room.conflict', { name: room.nameOf(startedFirst) }),
     });
     setStartedFirst(null);
@@ -515,7 +518,7 @@ export function VoiceRoomScreen({
             </ScrollView>
             {layout.start !== 'none' && layout.access === 'ok' && (
               <View style={[styles.startBar, { borderColor: colors.border }]}>
-                <Text style={styles.flex}>
+                <Text variant="body-sm" weight="600" style={styles.flex}>
                   {layout.start === 'hint'
                     ? t('voice.noSessionJoin')
                     : layout.start === 'managers-only'

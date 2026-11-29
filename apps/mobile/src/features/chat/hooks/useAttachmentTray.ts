@@ -1,4 +1,5 @@
 import type { ImagePickerAsset } from 'expo-image-picker';
+import { FileX, Images } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
@@ -39,8 +40,11 @@ export function useAttachmentTray(channelId: string) {
     );
     // S-MOD-04 queues them, one at a time; the size one names the first file (MSG-04 AC1).
     if (tooLarge[0])
-      showToast({ message: t('chat.tooLarge', { name: tooLarge[0].name }) });
-    if (tooMany) showToast({ message: t('chat.tooMany') });
+      showToast({
+        icon: FileX,
+        message: t('chat.tooLarge', { name: tooLarge[0].name }),
+      });
+    if (tooMany) showToast({ icon: Images, message: t('chat.tooMany') });
     for (const p of photos) if (!accepted.includes(p)) releaseImage(p);
     if (!accepted.length) return;
     const added = accepted.map((p) => uploads.add(channelId, p));

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { messageLinkOf, parseNezfocusLink } from './links';
+import { linkChipKind, messageLinkOf, parseNezfocusLink } from './links';
 
 describe('message links (REQ-MSG-05 CR-19)', () => {
   it('builds the server and the DM form', () => {
@@ -42,5 +42,37 @@ describe('message links (REQ-MSG-05 CR-19)', () => {
       'không phải link',
     ])
       expect(parseNezfocusLink(url)).toBeNull();
+  });
+});
+
+describe('linkChipKind (S-HOME-01 `nezfocus-links`)', () => {
+  const to = { kind: 'channel', serverId: '100', channelId: '7' } as const;
+
+  it('gives a Study Room `lamp-desk`, a plain voice channel `volume-2`', () => {
+    expect(linkChipKind(to, { type: 'voice', focus_control: 'everyone' })).toBe(
+      'study-room',
+    );
+    expect(linkChipKind(to, { type: 'voice', focus_control: 'managers' })).toBe(
+      'study-room',
+    );
+    expect(linkChipKind(to, { type: 'voice', focus_control: 'off' })).toBe(
+      'voice',
+    );
+  });
+
+  it('gives a text channel, or one not loaded yet, `hash`', () => {
+    expect(linkChipKind(to, { type: 'text', focus_control: 'off' })).toBe(
+      'text',
+    );
+    expect(linkChipKind(to)).toBe('text');
+  });
+
+  it('gives a message link `message-square`, whatever the channel', () => {
+    expect(
+      linkChipKind(
+        { ...to, messageId: '42' },
+        { type: 'voice', focus_control: 'everyone' },
+      ),
+    ).toBe('message');
   });
 });

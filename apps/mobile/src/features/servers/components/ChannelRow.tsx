@@ -1,6 +1,7 @@
 import type { ChannelResponse, FocusPhase } from '@nezfocus/shared';
 import { Hash, LampDesk, Lock, Volume2 } from 'lucide-react-native';
 import { Pressable, StyleSheet, View } from 'react-native';
+import { channelKind } from '../../../domain/servers/channels';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { PhaseBadge } from '../../../shared/ui/Focus';
 import { Icon } from '../../../shared/ui/Icon';
@@ -10,8 +11,12 @@ import { Text } from '../../../shared/ui/Text';
 type Row = Pick<ChannelResponse, 'type' | 'name' | 'focus_control'>;
 
 // C-05 variants: text `hash`, voice `volume-2`, Study Room (focus_control ≠ off) `lamp-desk`.
-export const channelIcon = (c: Row) =>
-  c.type === 'text' ? Hash : c.focus_control === 'off' ? Volume2 : LampDesk;
+export const CHANNEL_ICON = {
+  text: Hash,
+  voice: Volume2,
+  'study-room': LampDesk,
+} as const;
+export const channelIcon = (c: Row) => CHANNEL_ICON[channelKind(c)];
 
 const ROW = 40; // C-05: 40 high, 4 apart; slop grows the target to 48
 const UNREAD_DOT = { width: 4, height: 8 };

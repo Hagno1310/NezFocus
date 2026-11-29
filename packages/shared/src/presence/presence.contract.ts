@@ -32,6 +32,8 @@ export const StudyActivity = z.discriminatedUnion('kind', [
         channel_id: SnowflakeId,
         server_id: SnowflakeId, // S-STUDY-02 `friends-sheet` "Vào" opens the room (P3-B1.3 #139)
         channel_name: z.string(),
+        // 04 › Bạn bè đang học: "{Phòng} · {Server}"; optional so an older backend still parses.
+        server_name: z.string().optional(),
         phase: FocusPhase,
         state: z.enum(['running', 'paused']),
         phase_ends_at: z.iso.datetime().nullable(), // running only

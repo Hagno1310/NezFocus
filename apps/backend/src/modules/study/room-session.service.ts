@@ -522,10 +522,12 @@ export class RoomSessionService {
   // AUTH-05 (CR-24): Participants show "Đang học cùng nhóm" with the room's phase.
   private async groupOf(record: RoomRecord): Promise<StudyGroupRoom> {
     const channel = await this.servers.findChannel(record.channelId);
+    const server = await this.servers.findAny(record.serverId);
     return {
       channelId: record.channelId,
       serverId: record.serverId,
       name: channel?.name ?? '',
+      serverName: server?.name ?? '',
       phase: record.state.phase,
       state: record.state.status === 'paused' ? 'paused' : 'running',
       phaseEndsAt: record.state.phaseEndsAt,

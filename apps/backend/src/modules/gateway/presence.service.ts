@@ -47,6 +47,7 @@ export type StudyGroupRoom = {
   channelId: bigint;
   serverId: bigint;
   name: string;
+  serverName: string;
   phase: FocusPhase;
   state: 'running' | 'paused';
   phaseEndsAt: Date | null;
@@ -173,6 +174,7 @@ export class PresenceService
             channel_id: room.channelId.toString(),
             server_id: room.serverId.toString(),
             channel_name: room.name,
+            server_name: room.serverName,
             phase: room.phase,
             state: room.state,
             phase_ends_at: room.phaseEndsAt?.toISOString() ?? null,

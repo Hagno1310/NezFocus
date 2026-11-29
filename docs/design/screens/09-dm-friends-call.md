@@ -189,7 +189,7 @@ Không áp dụng: `loading` riêng (danh sách bạn có trong cache, FRIEND-04
 - [ ] Mọi `FriendRow` có username cạnh tên; "còn N phút" không bị cắt; Phong (đã chặn) một dòng.
 
 ### Chốt khi làm code
-- (29/11/2026, đồng bộ frame) Ở 200%, hàng lời mời (`pending`): tên 1 dòng + giờ căn phải, username dòng riêng, lời nhắn xuống dòng tự do; "Chấp nhận" / "Từ chối" **xếp dọc, rộng hết cột chữ** (giữ luật Edge case `large-text-friends`; code đang để nút tràn xuống dòng mà không rộng hết cột: sửa code). Frame `S-DM-EDGE · large-text-friends · pending`.
+- (29/11/2026, đồng bộ frame) Ở 200%, hàng lời mời (`pending`): tên 1 dòng + giờ căn phải, username dòng riêng, lời nhắn xuống dòng tự do; "Chấp nhận" / "Từ chối" **xếp dọc, rộng hết cột chữ** (giữ luật Edge case `large-text-friends`). Frame `S-DM-EDGE · large-text-friends · pending`.
 
 ---
 

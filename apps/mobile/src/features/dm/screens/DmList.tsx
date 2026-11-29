@@ -22,7 +22,11 @@ import {
   requestTime,
 } from '../../../domain/friends/friends';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
-import { isUnread, unreadStore } from '../../../domain/messages/unread';
+import {
+  dmUnreadCount,
+  isUnread,
+  unreadStore,
+} from '../../../domain/messages/unread';
 import { presenceStore } from '../../../domain/presence/presence';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import { radius, space, useTheme } from '../../../shared/theme';
@@ -79,7 +83,7 @@ export function DmList({ onFriends }: { onFriends: () => void }) {
 
   const row = (d: DmChannel) => {
     const u = unread[d.id];
-    const count = isUnread(u) ? 1 : 0;
+    const count = dmUnreadCount(u);
     const them = presence[d.recipient.id];
     // CR-24 #1: no activity when I blocked them (their side is filtered by the backend).
     const iBlocked = relationships[d.recipient.id]?.type === 'blocked';

@@ -95,7 +95,12 @@ export function FriendRow({
           </View>
         )}
         {line2}
-        {below && <View style={styles.below}>{below}</View>}
+        {below && (
+          // S-DM-EDGE `large-text-friends · pending`: at 200% the buttons stack, full text column.
+          <View style={[styles.below, stacked && styles.belowStacked]}>
+            {below}
+          </View>
+        )}
       </View>
       {right && <View style={styles.right}>{right}</View>}
     </Pressable>
@@ -133,5 +138,6 @@ const styles = StyleSheet.create({
     gap: space[2],
     paddingTop: space[2],
   },
+  belowStacked: { flexDirection: 'column', flexWrap: 'nowrap' },
   right: { flexDirection: 'row', alignItems: 'center' },
 });

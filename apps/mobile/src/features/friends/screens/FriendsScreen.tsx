@@ -384,7 +384,7 @@ export function FriendsScreen({
       {nothingAtAll && (tab === 'online' || tab === 'all') ? (
         <View style={styles.empty}>
           <EmptyState
-            mascot
+            mascot="compact"
             title={t('friends.empty.title')}
             body={t('friends.empty.body')}
             action={{

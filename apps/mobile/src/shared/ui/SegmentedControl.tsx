@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import {
   disabledOpacity,
+  fontFamily,
   fontScale,
   radius,
   size,
@@ -28,6 +29,8 @@ export type Segment<K extends string> = {
   countTone?: 'danger';
   icon?: IconComponent;
   disabled?: boolean;
+  // A number label ("25/5"): Unbounded 600 whether picked or not (03 S-ROOM-03 › Chốt khi làm code).
+  numeric?: boolean;
 };
 
 // C-20: switches between views of the same content. Never primary or phase colours.
@@ -93,11 +96,11 @@ export function SegmentedControl<K extends string>({
             {/* Board Segment/item: label, icon 14, then "· 3" in the label's style. */}
             <Text
               variant="body-sm"
-              weight={selected ? '600' : '500'}
+              weight={selected || s.numeric ? '600' : '500'}
               color={fg}
               numberOfLines={1}
               maxFontSizeMultiplier={fontScale.narrowLabel}
-              style={styles.shrink}
+              style={[styles.shrink, s.numeric && styles.numeric]}
             >
               {s.label}
             </Text>
@@ -207,6 +210,7 @@ const styles = StyleSheet.create({
   even: { flex: 1, minWidth: 0 },
   fit: { flexShrink: 0 },
   shrink: { flexShrink: 1 },
+  numeric: { fontFamily: fontFamily.numeric },
   tri: { alignSelf: 'flex-start' },
   triItem: {
     width: size.tri.width,

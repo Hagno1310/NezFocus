@@ -236,6 +236,8 @@ export const size = {
   avatarStackOverlap: -6,
   // DESIGN.md › Mascot: empty state 96–120; board EmptyState draws 112.
   mascotEmpty: 112,
+  // C-14 `compact` (chốt 20/11/2026): S-DM-01 / S-DM-04 `empty`, S-HOME-02 `no-server`, S-STUDY-01 `never-studied`.
+  mascotEmptyCompact: 96,
   // DESIGN.md › Mascot: sleepy / happy 68 inside the break ring (board C-06); 120 on the session summary.
   mascotRing: 68,
   mascotSummary: 120,

@@ -109,7 +109,7 @@ export function SystemBanner({
   }
 }
 
-// C-14 EmptyState: one centered block. `mascot` = Runtime neutral (DESIGN.md › Mascot); off = `inline`.
+// C-14 EmptyState: one centered block. `mascot` = Runtime neutral (DESIGN.md › Mascot), 112 or `compact` 96; off = `inline`.
 export function EmptyState({
   title,
   body,
@@ -119,11 +119,18 @@ export function EmptyState({
   title: string;
   body?: string;
   action?: ButtonProps;
-  mascot?: boolean;
+  mascot?: boolean | 'compact';
 }) {
   return (
     <View style={styles.empty}>
-      {mascot && <Mascot mood="neutral" size={size.mascotEmpty} />}
+      {mascot && (
+        <Mascot
+          mood="neutral"
+          size={
+            mascot === 'compact' ? size.mascotEmptyCompact : size.mascotEmpty
+          }
+        />
+      )}
       <Text variant="title-2" style={styles.centerText}>
         {title}
       </Text>

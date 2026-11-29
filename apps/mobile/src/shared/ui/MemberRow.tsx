@@ -41,9 +41,7 @@ export function MemberRow({
   const offline = presence === 'offline';
   const nameText = (
     <Text
-      color={
-        offline && variant === 'inline' ? 'text-secondary' : 'text-primary'
-      }
+      color={offline ? 'text-secondary' : 'text-primary'}
       numberOfLines={1}
       style={styles.name}
     >

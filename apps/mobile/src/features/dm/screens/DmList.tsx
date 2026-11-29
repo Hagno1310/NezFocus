@@ -168,7 +168,7 @@ export function DmList({ onFriends }: { onFriends: () => void }) {
       ) : (
         <View style={styles.empty}>
           <EmptyState
-            mascot
+            mascot="compact"
             title={t('dm.empty.title')}
             body={t('dm.empty.body')}
             action={{

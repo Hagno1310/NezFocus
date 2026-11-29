@@ -541,7 +541,7 @@ export function NoServerHome({
       ) : (
         <View style={[styles.empty, { backgroundColor: colors['surface-1'] }]}>
           <EmptyState
-            mascot
+            mascot="compact"
             title={t('servers.drawer.noServerTitle')}
             body={t('servers.drawer.noServerBody')}
           />

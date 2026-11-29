@@ -223,8 +223,8 @@ function Quote({ target }: { target: ReportTarget }) {
       );
     case 'user':
       return (
-        <View style={box}>
-          <View style={styles.head}>
+        <View style={[box, styles.card]}>
+          <View style={styles.cardHead}>
             <Avatar
               name={target.user.name}
               uri={avatarUri(target.user.avatar, '128')}
@@ -250,7 +250,7 @@ function Quote({ target }: { target: ReportTarget }) {
       );
     case 'server':
       return (
-        <View style={[box, styles.head]}>
+        <View style={[box, styles.cardHead]}>
           <ServerIcon server={target.server} size={40} fill="surface-3" />
           <View style={styles.flex}>
             <Text variant="headline" numberOfLines={1}>
@@ -280,6 +280,13 @@ const styles = StyleSheet.create({
     borderRadius: radius.button,
   },
   head: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  // Frames `target-user`, `target-server`: 8 between the head and the intro, 12 after the avatar.
+  card: { gap: space[2] },
+  cardHead: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[3] - space[1],
+  },
   privacy: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   sent: { alignItems: 'center', gap: space[2], paddingTop: space[2] },
   center: { textAlign: 'center' },

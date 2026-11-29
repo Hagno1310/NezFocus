@@ -62,7 +62,7 @@ Tab Học: ai đang học, học một mình, streak và thống kê. Nửa sau 
 ```
 
 ### Component
-`PhaseBadge · S`, `Avatar` (chồng 22), `Button`, `BottomSheet` (chọn chu kỳ, dùng lại phần lựa chọn của S-ROOM-03), `TodayProgress`, `EmptyState · inline`, `Skeleton`, `Banner`, `MiniPlayer`, `TabBar`.
+`PhaseBadge · S`, `Avatar` (chồng 20), `Button`, `BottomSheet` (chọn chu kỳ, dùng lại phần lựa chọn của S-ROOM-03), `TodayProgress`, `EmptyState · inline`, `Skeleton`, `Banner`, `MiniPlayer`, `TabBar`.
 
 ### Biểu đồ tuần (tab Học và Thống kê)
 Không phải component dùng chung; luật thể hiện ở đây cho cả S-STUDY-01 và S-STUDY-03.
@@ -133,6 +133,7 @@ Mọi Study Room đang có phiên học trong các server của user mà user c�
 ### Chốt khi làm code
 - (29/11/2026, đồng bộ frame) `no-server`: `EmptyState · inline` chỉ có tiêu đề "Bạn chưa ở server nào" và `Button · secondary` "Tạo Study Server", không có câu mô tả.
 - (29/11/2026, đồng bộ frame) `cycle-sheet`: nút chính "Bắt đầu" không có icon (nút "Bắt đầu" của khối Học một mình vẫn có «play»).
+- (29/11/2026, đồng bộ frame) Avatar bạn bè chồng trong hàng phòng cỡ **20** (C-13 › Cỡ "20 (chồng trong hàng)", như code `RoomRows`); thang avatar không có cỡ 22. Dòng "{N} bạn đang học lúc này" của S-STUDY-02 vẫn 24 (chốt 20/11/2026).
 - (29/11/2026, đồng bộ frame) Lựa chọn chu kỳ ở `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet` là `SegmentedControl`, số Unbounded 600, ghi chú `text-secondary` (03 › S-ROOM-03 › Chốt khi làm code).
 
 ---

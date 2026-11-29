@@ -153,7 +153,7 @@ Lưu thành công → S-ME-02 + `Toast` "Đã cập nhật hồ sơ".
 Xóa thành công → mọi phiên bị thu hồi, mọi link mời của server chỉ có mình bị thu hồi (AUTH-10 AC7) → 01 S-AUTH-01 `pending-deletion-notice`: `Banner` "Tài khoản sẽ bị xóa vào 01/11/2026 · đăng nhập trước ngày đó để khôi phục". Sai mật khẩu ở sheet xóa: 10 › S-MOD-03 `password-wrong`; lần thứ 5 trong 10 phút: `password-rate-limited` (CR-16 #12).
 
 ### Chốt khi làm code
-- (29/11/2026, đồng bộ frame) `password-discard-confirm` (back khi Đổi mật khẩu chưa lưu, cả hai chế độ) giống S-ME-01 `discard-confirm`: hai nút **xếp ngang**, có câu thân. Chữ: "Bỏ thay đổi?" · "Mật khẩu mới chưa được lưu." · "Ở lại" / "Bỏ thay đổi" (`danger`). Frame `S-ME-03 · password-discard-confirm` (code đang không có câu thân và xếp dọc: sửa code).
+- (29/11/2026, đồng bộ frame) `password-discard-confirm` (back khi Đổi mật khẩu chưa lưu, cả hai chế độ) giống S-ME-01 `discard-confirm`: hai nút **xếp ngang**, có câu thân. Chữ: "Bỏ thay đổi?" · "Mật khẩu mới chưa được lưu." · "Ở lại" / "Bỏ thay đổi" (`danger`). Frame `S-ME-03 · password-discard-confirm`.
 - (29/11/2026, đồng bộ frame) `sessions`: mọi hàng phiên dùng icon `smartphone`, kể cả máy tính bảng (S-ME-EDGE `many-sessions` hàng "Samsung / Galaxy Tab S8"); app chưa biết loại máy.
 
 ---

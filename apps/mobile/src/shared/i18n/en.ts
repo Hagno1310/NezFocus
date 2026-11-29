@@ -957,6 +957,8 @@ export const en: Strings = {
       'Nobody sees that you are studying or which room you are in. People in a room still see you in its list.',
     blockSection: 'BLOCKED',
     blocked: 'Blocked people',
+    blockedCount_one: '{{count}} person',
+    blockedCount_other: '{{count}} people',
     themeSection: 'THEME',
     theme: { system: 'System', dark: 'Dark', light: 'Light' },
     languageSection: 'LANGUAGE',
@@ -1049,6 +1051,7 @@ export const en: Strings = {
     passwordSaved_other:
       'Password changed · {{count}} other devices logged out',
     discardTitle: 'Discard changes?',
+    discardPassword: 'Your new password hasn’t been saved.',
     stay: 'Stay',
     discard: 'Discard',
     thisDevice: 'THIS DEVICE',

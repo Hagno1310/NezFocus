@@ -3,7 +3,7 @@ import {
   type UpdateSettingsRequest,
 } from '@nezfocus/shared';
 import type { TFunction } from 'i18next';
-import { VolumeX } from 'lucide-react-native';
+import { OctagonX, VolumeX } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
@@ -29,9 +29,10 @@ export function useSettings() {
   };
 }
 
-// Spec 08 `save-error` toast; "Thử lại" sends the same change again.
+// Spec 08 `save-error` toast; "Thử lại" sends the same change again. Icon from frame S-ME-04 `save-error`.
 const showSaveFailed = (t: TFunction, retry: () => void) =>
   showToast({
+    icon: OctagonX,
     message: t('servers.settings.saveFailed'),
     action: { label: t('servers.settings.retry'), onPress: retry },
   });

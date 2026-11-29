@@ -514,7 +514,7 @@ Chung: scrim `bg` 60%; bóng sheet/dialog theo DESIGN.md › Elevation; nút Bac
 - Hình tròn (`rounded.full`). Chưa có ảnh: chữ cái đầu của tên hiển thị trên nền `surface-3`, chữ `text-primary` đậm 600; người dùng hiện tại nền `primary`, chữ `on-primary`.
 - Chồng avatar: lệch −6, viền 2 màu nền phía sau; tối đa 3 rồi "+N" (`label`, `text-secondary`).
 - `deleted`: biểu tượng người mặc định trên `surface-3`.
-- (29/11/2026, đồng bộ frame) Bảng C-13 thêm cỡ 28 (`ChannelHeader · dm`, Group DM) cạnh 48. Chữ cái của avatar 28 dùng `label` (spec thắng code; code đang `tab`, sửa ở #250).
+- (29/11/2026, đồng bộ frame) Bảng C-13 thêm cỡ 28 (`ChannelHeader · dm`, Group DM) cạnh 48. Chữ cái của avatar 28 dùng `label`.
 
 ### PresenceDot
 

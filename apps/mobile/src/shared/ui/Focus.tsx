@@ -36,19 +36,22 @@ export const phaseIcon: Record<FocusPhase, IconComponent> = {
   long_break: Moon,
 };
 
-// C-16, kiểu `live` and size M. `list` lands with S-STUDY-01 (P1-B3.4, #87).
+// C-16. `time` is the number in Unbounded; `unit` ("phút") goes back to the label's font
+// (board PB label · PB time · PB unit; DESIGN.md › Typography).
 export function PhaseBadge({
   phase,
   state = 'running',
   size: s,
   label,
   time,
+  unit,
 }: {
   phase: FocusPhase;
   state?: PhaseState;
   size: 'S' | 'M';
   label: string;
   time?: string;
+  unit?: string;
 }) {
   const color: ColorToken =
     state === 'paused' ? 'text-secondary' : phaseColor[phase];
@@ -73,6 +76,17 @@ export function PhaseBadge({
       {time && (
         <Text variant="numeric-inline" color={color}>
           {time}
+        </Text>
+      )}
+      {unit && (
+        <Text
+          variant={s === 'S' ? 'label' : 'body'}
+          weight="600"
+          color={color}
+          numberOfLines={1}
+          style={styles.shrink}
+        >
+          {unit}
         </Text>
       )}
     </View>

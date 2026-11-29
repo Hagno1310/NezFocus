@@ -65,11 +65,14 @@ export function CodeInput({
                   ? size.codeCell.largeHeight
                   : size.codeCell.height,
                 borderWidth,
+                // Board C-24 `disabled`: stroke `border`, not `border-input` (like TextField).
                 borderColor: error
                   ? colors.danger
                   : isActive
                     ? colors.primary
-                    : colors['border-input'],
+                    : disabled
+                      ? colors.border
+                      : colors['border-input'],
                 backgroundColor: readOnly
                   ? colors['surface-2']
                   : colors['surface-1'],

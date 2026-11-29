@@ -273,6 +273,7 @@ Không áp dụng: `error` (danh sách server/kênh luôn có cache từ `READY`
 
 ### Chốt khi làm code
 - (29/11/2026, đồng bộ frame) Nút "Mời bạn" ở đầu drawer cao 40 (`Button · secondary · S`, như code), ở mọi frame S-HOME-02, S-HOME-09 và S-HOME-EDGE `alone-in-server`.
+- (29/11/2026, đồng bộ frame) S-HOME-EDGE `alone-in-server`: câu "Mời bạn bè để cùng học." cỡ `body` như C-14 EmptyState (câu mô tả `body`, `text-secondary`) và code; frame trước đó vẽ `body-sm`.
 
 ---
 

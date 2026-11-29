@@ -1,3 +1,6 @@
+import type { ChannelResponse } from '@nezfocus/shared';
+import { channelKind, type ChannelKind } from '../servers/channels';
+
 // REQ-MSG-05 "Link tin nhắn" (CR-19), SRS 7.3.5: the NezFocus links the app opens itself.
 const ORIGIN = 'https://nezfocus.app';
 const ID = /^\d{1,20}$/;
@@ -34,3 +37,11 @@ export function parseNezfocusLink(url: string): NezfocusLink | null {
     return { kind: 'dm', channelId: a, messageId: b };
   return null;
 }
+
+// S-HOME-01 `nezfocus-links`: a message link shows `message-square`, a channel link its C-05
+// icon (a Study Room `lamp-desk`); channels of that server not loaded yet: `hash`.
+export const linkChipKind = (
+  link: NezfocusLink,
+  channel?: Pick<ChannelResponse, 'type' | 'focus_control'>,
+): 'message' | ChannelKind =>
+  link.messageId ? 'message' : channel ? channelKind(channel) : 'text';

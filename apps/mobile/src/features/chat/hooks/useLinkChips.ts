@@ -1,10 +1,14 @@
-import { Hash, Lock, MessageSquare, Volume2 } from 'lucide-react-native';
+import { Lock, MessageSquare } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import { dmStore } from '../../../domain/dm/dmStore';
-import type { NezfocusLink } from '../../../domain/messages/links';
+import {
+  linkChipKind,
+  type NezfocusLink,
+} from '../../../domain/messages/links';
 import { homeStore } from '../../../domain/servers/homeStore';
 import type { LinkChip, LinkView } from '../../../shared/ui/MessageText';
+import { CHANNEL_ICON } from '../../servers/components/ChannelRow';
 import { openMessageLink } from '../openMessageLink';
 
 // 02 Edge case "Chip link tên dài": the server name gives way first, "› Tin nhắn" never.
@@ -46,13 +50,10 @@ export function useLinkChips(serverId: string | null): LinkView {
         : `#${channel.name}`
       : '';
     const prefix = link.serverId === serverId ? '' : short(server.name);
+    const kind = linkChipKind(link, channel);
     return {
       label: [prefix, where].filter(Boolean).join(' › ') + message,
-      icon: link.messageId
-        ? MessageSquare
-        : channel?.type === 'voice'
-          ? Volume2
-          : Hash,
+      icon: kind === 'message' ? MessageSquare : CHANNEL_ICON[kind],
       locked: false,
     };
   };

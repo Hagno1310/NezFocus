@@ -173,10 +173,12 @@ export function MessageSheets({
               {`${nameOf(deleting.author)} · ${timeOf(deleting)}`}
             </Text>
             <Text variant="body-sm" numberOfLines={2}>
-              {/* A system message has no content of its own: its wording (CR-24). */}
+              {/* No content of its own: a system message's wording (CR-24), "Đã gửi một ảnh" for images. */}
               {deleting.type === 'member_join'
                 ? t('chat.memberJoin', { name: nameOf(deleting.author) })
-                : textOf(deleting)}
+                : imagesOnly(deleting)
+                  ? t('chat.imageOnly')
+                  : textOf(deleting)}
             </Text>
           </View>
         )}

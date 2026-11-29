@@ -20,6 +20,17 @@ import type { ServerRepository } from './ServerRepository';
 // Names are checked on press with the shared rules, so a duplicate never reaches the
 // backend; a 40001 the app could not foresee (a stale list) shows the backend's sentence.
 
+// C-05 icon of a channel: a voice channel with focus_control ≠ off is a Study Room (Phòng học).
+export type ChannelKind = 'text' | 'voice' | 'study-room';
+export const channelKind = (
+  c: Pick<ChannelResponse, 'type' | 'focus_control'>,
+): ChannelKind =>
+  c.type === 'text'
+    ? 'text'
+    : c.focus_control === 'off'
+      ? 'voice'
+      : 'study-room';
+
 // SRV-02 AC2: the "Sẽ lưu là # …" line, only when the saved name differs from the field.
 export function namePreview(type: ChannelType, raw: string): string | null {
   if (type !== 'text') return null;

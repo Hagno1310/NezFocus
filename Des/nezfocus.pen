@@ -133573,6 +133573,10 @@
                       "name": "EmptyState",
                       "width": "fill_container",
                       "descendants": {
+                        "Izl8M": {
+                          "width": 96,
+                          "height": 96
+                        },
                         "KrynN": {
                           "content": "Chưa có server nào"
                         },

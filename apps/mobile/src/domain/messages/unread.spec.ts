@@ -1,6 +1,7 @@
 import type { MessageCreateEvent, ReadState } from '@nezfocus/shared';
 import { describe, expect, it } from 'vitest';
 import {
+  dmUnreadCount,
   firstUnread,
   isUnread,
   reduceUnread,
@@ -14,6 +15,7 @@ const read = (o: Partial<ReadState> & { channel_id: string }): ReadState => ({
   last_read_message_id: null,
   last_message_id: null,
   mention_count: 0,
+  unread_count: 0,
   ...o,
 });
 const created = (
@@ -111,6 +113,7 @@ describe('REQ-NOTIF-01 unread state', () => {
       lastRead: null,
       lastMessage: '7',
       mentions: 0,
+      count: 0,
     });
   });
 
@@ -127,7 +130,12 @@ describe('REQ-NOTIF-01 unread state', () => {
       s,
       {
         t: 'MESSAGE_ACK',
-        d: { channel_id: 'a', message_id: '9', mention_count: 0 },
+        d: {
+          channel_id: 'a',
+          message_id: '9',
+          mention_count: 0,
+          unread_count: 0,
+        },
       },
       ctx,
     );
@@ -136,7 +144,12 @@ describe('REQ-NOTIF-01 unread state', () => {
       s,
       {
         t: 'MESSAGE_ACK',
-        d: { channel_id: 'a', message_id: '6', mention_count: 0 },
+        d: {
+          channel_id: 'a',
+          message_id: '6',
+          mention_count: 0,
+          unread_count: 0,
+        },
       },
       ctx,
     );
@@ -186,6 +199,75 @@ describe('REQ-NOTIF-01 unread state', () => {
     });
     expect(t.dms).toBe(1);
     expect(t.home).toBe(4);
+  });
+});
+
+describe('C-32 DM unread count (DMRow badge)', () => {
+  const dm = (o: Partial<ReadState> = {}) =>
+    ready([
+      read({
+        channel_id: 'dm',
+        server_id: null,
+        last_read_message_id: '5',
+        last_message_id: '9',
+        unread_count: 3,
+        ...o,
+      }),
+    ]);
+  const create = (s: UnreadState, id: string, author: string) =>
+    reduceUnread(
+      s,
+      {
+        t: 'MESSAGE_CREATE',
+        d: created('dm', id, author, { server_id: null }),
+      },
+      ctx,
+    );
+
+  it('READY gives the real count, not 1', () => {
+    expect(dmUnreadCount(dm().dm)).toBe(3);
+  });
+
+  it('a message from them adds 1; my own message reads the DM', () => {
+    let s = create(dm(), '10', '2');
+    expect(dmUnreadCount(s.dm)).toBe(4);
+    s = create(s, '11', AN);
+    expect(dmUnreadCount(s.dm)).toBe(0);
+  });
+
+  it('MESSAGE_ACK sets what the backend counted after the new last read', () => {
+    const s = reduceUnread(
+      dm(),
+      {
+        t: 'MESSAGE_ACK',
+        d: {
+          channel_id: 'dm',
+          message_id: '7',
+          mention_count: 0,
+          unread_count: 1,
+        },
+      },
+      ctx,
+    );
+    expect(dmUnreadCount(s.dm)).toBe(1);
+  });
+
+  it('read → no badge, whatever count is left', () => {
+    expect(dmUnreadCount(dm({ last_read_message_id: '9' }).dm)).toBe(0);
+    expect(dmUnreadCount(undefined)).toBe(0);
+  });
+
+  it('unread but no count (an older backend) still shows 1', () => {
+    expect(dmUnreadCount(dm({ unread_count: 0 }).dm)).toBe(1);
+  });
+
+  it('a server channel keeps count 0 on new messages', () => {
+    const s = reduceUnread(
+      ready([read({ channel_id: 'a', last_message_id: '5' })]),
+      { t: 'MESSAGE_CREATE', d: created('a', '10', '2') },
+      ctx,
+    );
+    expect(s.a!.count).toBe(0);
   });
 });
 

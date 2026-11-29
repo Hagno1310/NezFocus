@@ -11,6 +11,7 @@ export type Unread = {
   lastRead: string | null; // null = nothing read
   lastMessage: string | null;
   mentions: number; // CR-12: unread messages that concern me
+  count: number; // C-32: a DM's unread messages (the backend counts; 0 in a server channel)
 };
 export type UnreadState = Record<string, Unread>;
 
@@ -28,6 +29,10 @@ const max = (a: string | null, b: string | null) => (newer(a, b) ? a : b);
 
 export const isUnread = (u: Unread | undefined) =>
   !!u && newer(u.lastMessage, u.lastRead);
+
+// C-32 DMRow badge: the real count; at least 1 while unread (a backend without the count).
+export const dmUnreadCount = (u: Unread | undefined) =>
+  isUnread(u) ? Math.max(1, u!.count) : 0;
 
 export function reduceUnread(
   state: UnreadState,
@@ -47,6 +52,7 @@ export function reduceUnread(
             lastRead: r.last_read_message_id,
             lastMessage: r.last_message_id,
             mentions: r.mention_count,
+            count: r.unread_count ?? 0,
           },
         ]),
       );
@@ -57,8 +63,10 @@ export function reduceUnread(
         lastRead: null,
         lastMessage: null,
         mentions: 0,
+        count: 0,
       };
       const mine = m.author.id === myId;
+      const dm = m.server_id === null;
       return {
         ...state,
         [m.channel_id]: {
@@ -67,6 +75,8 @@ export function reduceUnread(
           // The backend marks my own message read and sends MESSAGE_ACK; this is not to wait.
           lastRead: mine ? max(m.id, u.lastRead) : u.lastRead,
           mentions: !mine && concerns(m) ? u.mentions + 1 : u.mentions,
+          // My own message reads the whole DM (NOTIF-01 AC2).
+          count: !dm ? u.count : mine ? 0 : u.count + 1,
         },
       };
     }
@@ -79,6 +89,7 @@ export function reduceUnread(
           ...u,
           lastRead: max(event.d.message_id, u.lastRead),
           mentions: event.d.mention_count,
+          count: event.d.unread_count ?? 0,
         },
       };
     }

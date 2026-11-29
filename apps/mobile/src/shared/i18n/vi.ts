@@ -954,6 +954,8 @@ export const vi = {
       'Không ai thấy bạn đang học hay đang ở phòng nào. Người trong phòng vẫn thấy bạn trong danh sách của phòng.',
     blockSection: 'CHẶN',
     blocked: 'Danh sách chặn',
+    blockedCount_one: '{{count}} người',
+    blockedCount_other: '{{count}} người',
     themeSection: 'GIAO DIỆN',
     theme: { system: 'Theo hệ thống', dark: 'Tối', light: 'Sáng' },
     languageSection: 'NGÔN NGỮ',
@@ -1045,6 +1047,7 @@ export const vi = {
     passwordSaved_other:
       'Đã đổi mật khẩu · đã đăng xuất {{count}} thiết bị khác',
     discardTitle: 'Bỏ thay đổi?',
+    discardPassword: 'Mật khẩu mới chưa được lưu.',
     stay: 'Ở lại',
     discard: 'Bỏ thay đổi',
     thisDevice: 'THIẾT BỊ NÀY',

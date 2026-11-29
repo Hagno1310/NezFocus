@@ -13,6 +13,7 @@ import { Text } from '../../../shared/ui/Text';
 import { ConnectionBanner } from '../../gateway/components/ConnectionBanner';
 import { useOnline } from '../../gateway/hooks/useOnline';
 import { useSaveSetting, useSettings } from '../hooks/useSettings';
+import { blockedValue } from '../privacyText';
 
 // S-ME-04: who may DM me (REQ-DM-02, per server), "Hiện hoạt động học" (AUTH-05, CR-24), the
 // block list. Every switch saves on touch; offline (or before READY) every control is disabled.
@@ -96,7 +97,7 @@ export function PrivacyScreen({
         <SettingsRow
           label={t('me.blocked')}
           icon={Ban}
-          value={blockedCount ? String(blockedCount) : undefined}
+          value={blockedValue(t, blockedCount)}
           onPress={onOpenBlocked}
           disabled={!online}
         />

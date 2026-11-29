@@ -374,6 +374,8 @@ export function ChangePasswordScreen({
       <Dialog
         visible={!!leaving}
         title={t('me.discardTitle')}
+        row
+        body={t('me.discardPassword')}
         cancel={{ label: t('me.stay'), onPress: () => setLeaving(null) }}
         confirm={{
           label: t('me.discard'),

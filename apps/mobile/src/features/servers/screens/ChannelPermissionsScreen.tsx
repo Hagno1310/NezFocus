@@ -177,17 +177,9 @@ export function ChannelPermissionsScreen({
           );
         })}
         {synced && rows.length === 0 && (
-          <>
-            <SettingsRow
-              icon={Users}
-              label="@everyone"
-              value={t('servers.overwrites.none')}
-              disabled
-            />
-            <NoteLine
-              text={t('servers.overwrites.categoryEmpty', { name: parentName })}
-            />
-          </>
+          <NoteLine
+            text={t('servers.overwrites.categoryEmpty', { name: parentName })}
+          />
         )}
         {synced && parent && (
           <SettingsRow

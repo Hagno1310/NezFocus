@@ -800,6 +800,7 @@ export const en: Strings = {
       studyRoomHint:
         'Anyone can start a study session · 25/5 cycle. Change it in Channel settings.',
       create: 'Create channel',
+      createCategory: 'Create category',
       willSave: 'Will be saved as # {{name}}',
       nameLength: 'Channel names need 1–100 characters',
       categoryNameLength: 'Category names need 1–100 characters',

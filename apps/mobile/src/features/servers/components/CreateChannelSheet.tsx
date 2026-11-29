@@ -34,6 +34,7 @@ import { showToast } from '../../../shared/ui/Toast';
 import { useChannelActions } from '../hooks/useChannelActions';
 import { useChannelText } from '../hooks/useChannelText';
 import { useServerAccess } from '../hooks/useServerAccess';
+import { createButtonLabel } from '../createChannelText';
 
 const TYPES = [
   { type: 'text', icon: Hash, label: 'typeText', hint: 'typeTextHint' },
@@ -296,7 +297,7 @@ export function CreateChannelSheet({
       }
       error={blockError}
       action={{
-        label: t('servers.channels.create'),
+        label: createButtonLabel(t, type),
         disabled: limit,
         loading: submitting,
         onPress: () => void submit(),

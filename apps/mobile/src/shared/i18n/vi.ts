@@ -799,6 +799,7 @@ export const vi = {
       studyRoomHint:
         'Mọi người bắt đầu được phiên học · chu kỳ 25/5. Đổi trong Cài đặt kênh.',
       create: 'Tạo kênh',
+      createCategory: 'Tạo danh mục',
       willSave: 'Sẽ lưu là # {{name}}',
       nameLength: 'Tên kênh cần 1–100 ký tự',
       categoryNameLength: 'Tên danh mục cần 1–100 ký tự',

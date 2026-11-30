@@ -1,4 +1,5 @@
 import { Injectable } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   CreateRelationshipRequest,
   ErrorCode,
@@ -16,6 +17,7 @@ import { avatarUrls } from '../attachments/media.js';
 import { EventPublisher } from '../gateway/event-publisher.js';
 import { PresenceSink } from '../gateway/presence.service.js';
 import { NotificationService } from '../notifications/notification-service.js';
+import { USER_BLOCKED, type UserBlocked } from './friend-events.js';
 import { FriendsRepository, type FriendUser } from './friends.repository.js';
 import { FriendshipStatus, type FriendshipRow } from './friends.schema.js';
 
@@ -66,6 +68,7 @@ export class FriendsService {
     private readonly presence: PresenceSink,
     private readonly kv: KeyValueStore,
     private readonly clock: Clock,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   // REQ-FRIEND-04 and READY.relationships.
@@ -252,6 +255,10 @@ export class FriendsService {
     // Replaces whatever the list had for this user (the app keys relationships by user id).
     await this.events.toUser(me, 'RELATIONSHIP_ADD', blocked);
     await this.presence.relationshipChanged(me, otherId);
+    await this.emitter.emitAsync(USER_BLOCKED, {
+      blockerId: me,
+      blockedId: otherId,
+    } satisfies UserBlocked);
     return blocked;
   }
 

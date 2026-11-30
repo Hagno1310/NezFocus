@@ -27,7 +27,9 @@ export type PushSubject =
       username: string;
       note: string | null;
     }
-  | { type: 'owner_transferred'; actor: string; server: string };
+  | { type: 'owner_transferred'; actor: string; server: string }
+  | { type: 'call'; actor: string; video: boolean; room?: string }
+  | { type: 'call_cancel' };
 
 // SRS 5.6 (CR-28 #36): the inbox wording of spec 06; names are data, never translated.
 const TEXT = {
@@ -41,6 +43,10 @@ const TEXT = {
       `${a} đã chuyển quyền Owner của ${s} cho bạn`,
     image: 'Đã gửi ảnh',
     unknown: 'Không rõ',
+    // S-CALL-02 `notification`: "Chi · Cuộc gọi thoại đến" · "Nghe máy sẽ rời {phòng}".
+    call: (a: string, video: boolean) =>
+      `${a} · Cuộc gọi ${video ? 'video' : 'thoại'} đến`,
+    leaveRoom: (r: string) => `Nghe máy sẽ rời ${r}`,
   },
   en: {
     mentionYou: (a: string, c: string) => `${a} mentioned you in #${c}`,
@@ -52,6 +58,9 @@ const TEXT = {
       `${a} made you the Owner of ${s}`,
     image: 'Sent an image',
     unknown: 'Unknown',
+    call: (a: string, video: boolean) =>
+      `${a} · Incoming ${video ? 'video' : 'voice'} call`,
+    leaveRoom: (r: string) => `Answering will leave ${r}`,
   },
 } as const;
 
@@ -88,6 +97,13 @@ export function pushText(subject: PushSubject, locale: Locale) {
         title: t.ownerTransferred(subject.actor, subject.server),
         body: subject.server,
       };
+    case 'call':
+      return {
+        title: t.call(subject.actor, subject.video),
+        body: subject.room ? t.leaveRoom(subject.room) : '',
+      };
+    case 'call_cancel': // data only: stops the ringing, never shown
+      return { title: '', body: '' };
   }
 }
 

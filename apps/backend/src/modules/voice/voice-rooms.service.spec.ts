@@ -11,6 +11,7 @@ import type { LiveKitKeys, LiveKitRooms } from './livekit.js';
 import { MemoryVoiceSeats } from './voice-seats.js';
 import type { VoiceRepository } from './voice.repository.js';
 import { VoiceRoomsService } from './voice-rooms.service.js';
+import type { CallMembership } from './call-membership.js';
 
 const ROOM = 10n;
 const SERVER = 1n;
@@ -49,6 +50,7 @@ describe('VoiceRoomsService away seats', () => {
       clock as Clock,
       { voiceChanged: async () => {} } as unknown as PresenceSink,
       { emitAsync: async () => [] } as unknown as EventEmitter2,
+      { canJoin: async () => false } as unknown as CallMembership,
     );
     await voice.update(BINH, {
       channel_id: ROOM.toString(),
@@ -155,5 +157,71 @@ describe('VoiceRoomsService away seats', () => {
       voice.disconnect(BINH.userId, 'any', 'kicked'),
     ]);
     expect(sent.filter((x) => x.d.channel_id === null)).toHaveLength(2); // room + device
+  });
+});
+
+// P3-B6.2: a DM call has its own room `call:<id>`, no seat.
+describe('VoiceRoomsService call rooms (SRS 5.5, DMVC-01)', () => {
+  const setup = () => {
+    const emitted: [string, unknown][] = [];
+    const tokens: [bigint, string, unknown][] = [];
+    const voice = new VoiceRoomsService(
+      new MemoryVoiceSeats(),
+      {} as LiveKitRooms,
+      {
+        url: 'wss://lk',
+        token: async (u: bigint, room: string, p: unknown) => {
+          tokens.push([u, room, p]);
+          return 'jwt';
+        },
+      } as unknown as LiveKitKeys,
+      {} as ServersRepository,
+      {} as PermissionService,
+      {} as EventPublisher,
+      {} as VoiceRepository,
+      fixedClock() as Clock,
+      {} as PresenceSink,
+      {
+        emitAsync: async (e: string, d: unknown) => void emitted.push([e, d]),
+      } as unknown as EventEmitter2,
+      {
+        canJoin: async (u: bigint, c: bigint) => u === 2n && c === 9n,
+      } as CallMembership,
+    );
+    return { voice, emitted, tokens };
+  };
+
+  it('gives a side of an answered call a token for call:<id>, mic and camera', async () => {
+    const { voice, tokens } = setup();
+    await expect(voice.token(2n, { call_id: '9' })).resolves.toEqual({
+      token: 'jwt',
+      url: 'wss://lk',
+    });
+    expect(tokens).toEqual([[2n, 'call:9', { mic: true, camera: true }]]);
+  });
+
+  it('40401 for anyone else, or a call not answered', async () => {
+    const { voice } = setup();
+    await expect(voice.token(3n, { call_id: '9' })).rejects.toMatchObject({
+      code: 40401,
+    });
+  });
+
+  it('passes LiveKit joins / leaves of a call room to the calls module', async () => {
+    const { voice, emitted } = setup();
+    const hook = (event: string, disconnectReason?: number) =>
+      voice.webhook({
+        event,
+        room: { name: 'call:9' },
+        participant: { identity: '2', disconnectReason },
+      } as unknown as WebhookEvent);
+    await hook('participant_joined');
+    await hook('participant_left');
+    await hook('participant_left', 2); // DUPLICATE_IDENTITY: the same person on a new device
+    await hook('track_published');
+    expect(emitted).toEqual([
+      ['voice.call.media', { callId: 9n, userId: 2n, joined: true }],
+      ['voice.call.media', { callId: 9n, userId: 2n, joined: false }],
+    ]);
   });
 });

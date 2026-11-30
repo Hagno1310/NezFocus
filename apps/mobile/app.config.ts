@@ -90,6 +90,17 @@ const config: ExpoConfig = {
     // no permission.
     'expo-image-picker',
     'expo-image', // chat images and the viewer (REQ-MSG-04, S-HOME-11)
+    // DESIGN.md › Logo › Splash. imageWidth 77 → N 64dp tall in Android 12's 240/288 icon slot;
+    // keep in sync with SPLASH_LOGO_HEIGHT in src/shared/ui/Splash.tsx.
+    [
+      'expo-splash-screen',
+      {
+        image: './assets/splash-icon.png',
+        imageWidth: 77,
+        backgroundColor: '#F6F8FE',
+        dark: { backgroundColor: '#11162A' },
+      },
+    ],
     [
       'expo-notifications',
       { icon: './assets/android-icon-monochrome.png', color: '#547FE4' },

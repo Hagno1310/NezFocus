@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NezFocus logo</title>
+<!-- Intro: hai nửa chữ N (ChestLogo) trượt vào gặp nhau ở tâm. Ngược lại với lúc splash app tách ra.
+     ?t=<giây> đóng băng một khung để chụp; ?theme=dark xem nền tối. Khung cuối = logo-mark.svg. -->
+<style>
+  :root { --bg: #F6F8FE; --brand: #547FE4; }
+  :root[data-theme="dark"] { --bg: #11162A; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #11162A; } }
+  html, body { margin: 0; height: 100%; background: var(--bg); }
+  body { display: grid; place-items: center; }
+  #logo { width: 120px; height: auto; overflow: visible; }
+  #logo path { fill: var(--brand); opacity: 0; animation: meet 640ms cubic-bezier(0, 0, .2, 1) forwards; }
+  #logo .a { --dx: -11.9px; --dy: 3.6px; }
+  #logo .b { --dx: 11.9px; --dy: -3.6px; animation-delay: 80ms; }
+  @keyframes meet {
+    from { opacity: 0; transform: translate(var(--dx), var(--dy)); }
+    60% { opacity: 1; }
+    to { opacity: 1; transform: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #logo path { animation: none; opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<svg id="logo" viewBox="-17 -18 34 36" role="img" aria-label="NezFocus">
+  <path class="a" d="M-17,-4 L-10,-12 L0,0 L-14,18 L-17,16 Z"/>
+  <path class="b" d="M17,4 L10,12 L0,0 L14,-18 L17,-16 Z"/>
+</svg>
+<script>
+  const q = new URLSearchParams(location.search);
+  if (q.get("theme")) document.documentElement.dataset.theme = q.get("theme");
+  const t = q.get("t");
+  if (t !== null) {
+    document.querySelectorAll("#logo path").forEach(el => {
+      const own = parseFloat(getComputedStyle(el).animationDelay) || 0;
+      el.style.animationDelay = (own - parseFloat(t)) + "s";
+      el.style.animationPlayState = "paused";
+    });
+  }
+  window.__ready = true;
+</script>
+</body>
+</html>

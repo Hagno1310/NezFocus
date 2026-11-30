@@ -19,6 +19,7 @@ import { FriendsModule } from './modules/friends/friends.module.js';
 import { DmModule } from './modules/channels/dm.module.js';
 import { RedisModule } from './redis/redis.module.js';
 import { VoiceModule } from './modules/voice/voice.module.js';
+import { CallsModule } from './modules/calls/calls.module.js';
 import { SafetyModule } from './modules/safety/safety.module.js';
 import { ReportsModule } from './modules/safety/reports.module.js';
 
@@ -43,6 +44,7 @@ import { ReportsModule } from './modules/safety/reports.module.js';
     DmModule,
     NotificationsModule,
     VoiceModule,
+    CallsModule,
     SafetyModule,
     ReportsModule,
   ],

@@ -35,7 +35,7 @@ const ITEM_PUSH: Partial<Record<NotificationType, PushType>> = {
 
 // What a push is about, before its text is written in the recipient's language.
 type Draft = Omit<PushPayload, 'title' | 'body'> & {
-  actorId: bigint;
+  actorId: bigint | null; // null: the calls module checked blocks before it rang (40303)
   subject: PushSubject;
 };
 
@@ -55,7 +55,26 @@ export class PushDispatcher extends PushService {
   }
 
   async send(userId: bigint, request: PushRequest) {
-    if (request.type !== 'dm') return; // ponytail: calls are P3-B6.2 (#156)
+    if (request.type === 'call_cancel')
+      return this.deliver(userId, 'call_cancel', async () => ({
+        type: 'call_cancel',
+        id: request.call_id,
+        actorId: null,
+        subject: { type: 'call_cancel' },
+      }));
+    if (request.type === 'call')
+      return this.deliver(userId, 'call', async () => ({
+        type: 'call',
+        id: request.call_id,
+        has_video: request.has_video ? '1' : '0',
+        actorId: null,
+        subject: {
+          type: 'call',
+          actor: request.caller_name,
+          video: request.has_video,
+          room: request.leave_room_name,
+        },
+      }));
     await this.deliver(userId, 'dm', async (locale) => {
       const message = await this.content.message(BigInt(request.message_id));
       if (!message) return null;
@@ -171,7 +190,11 @@ export class PushDispatcher extends PushService {
       if (!drafted) return;
       const { actorId, subject, ...ids } = drafted;
       // REQ-NOTIF-02 AC4, REQ-FRIEND-03 (CR-28 #36: either way).
-      if (await this.blocks.isBlockedEitherWay(userId, actorId)) return;
+      if (
+        actorId !== null &&
+        (await this.blocks.isBlockedEitherWay(userId, actorId))
+      )
+        return;
       const shown = { ...ids, ...pushText(subject, settings.locale) };
       const payload = PushPayload.parse(
         settings.hide_push_content

@@ -16,3 +16,11 @@ export type VoiceLeft = VoiceRoomMove & {
   reason: VoiceLeaveReason;
   away: boolean;
 };
+
+// SRS 5.5 webhook of a `call:<id>` room: the calls module counts media from it (DMVC-01 AC6).
+export const VOICE_CALL_MEDIA = 'voice.call.media';
+export type VoiceCallMedia = {
+  callId: bigint;
+  userId: bigint;
+  joined: boolean;
+};

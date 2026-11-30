@@ -190,6 +190,13 @@
       "when": 1795871889001,
       "tag": "0026_simple_khan",
       "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796057695698,
+      "tag": "0027_acoustic_stark_industries",
+      "breakpoints": true
     }
   ]
 }

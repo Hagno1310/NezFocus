@@ -1440,9 +1440,9 @@ Nền `surface-2`, `rounded.button`, đệm 12: dòng 1 icon 14 theo bảng icon
 | Adaptive · nền | `#547FE4` (`app.config.ts` › `adaptiveIcon.backgroundColor`) | `android-icon-background.png` |
 | Adaptive · lớp trước | Chữ N trắng 42% cạnh, trong vùng an toàn 66% — mặt nạ tròn, squircle, bo góc đều không cắt chữ | `android-icon-foreground.png` |
 | Adaptive · đơn sắc | Chữ N trắng; Android 13 themed icon tự tô màu | `android-icon-monochrome.png` |
-| Splash | Nền `bg` theo theme hệ thống (sáng `#F6F8FE` / tối `#11162A`), chữ N `brand-primary` ~100dp ở giữa; không mascot, không chữ | `splash-icon.png` (chữ N 42% vì Android 12+ cắt tròn 2/3) |
+| Splash | Nền `bg` theo theme hệ thống (sáng `#F6F8FE` / tối `#11162A`), chữ N `brand-primary` cao 64dp ở giữa; không mascot, không chữ. Thoát: hai nửa N tách ra + nền mờ dần (DESIGN.md › Logo) | `splash-icon.png` (chữ N sát mép; `imageWidth` 77 → 64dp trong ô icon 240/288 của Android 12+) |
 
-Trong giao diện app chưa có chỗ nào hiện logo (màn đăng nhập dùng chữ "Chào mừng tới NezFocus"). Splash cần cài `expo-splash-screen` khi code (cấu hình ở CR-26 #4).
+Trong giao diện app chưa có chỗ nào hiện logo (màn đăng nhập dùng chữ "Chào mừng tới NezFocus"). Splash: `expo-splash-screen` (cấu hình trong `app.config.ts`) + lớp phủ `src/shared/ui/Splash.tsx` vẽ đúng khung đó rồi chạy hiệu ứng thoát.
 
 ### Checklist duyệt
 - [ ] Icon qua mặt nạ tròn, squircle và themed icon; splash sáng và tối; chữ N không bị cắt ở mặt nạ nào.

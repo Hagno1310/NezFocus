@@ -28,6 +28,7 @@ import {
 } from '../domain/session/sessionStore';
 import { loadLastMethod } from '../features/auth/authFlowStore';
 import { fontFamily, useTheme, type Theme } from '../shared/theme';
+import { Splash } from '../shared/ui/Splash';
 import { ToastHost } from '../shared/ui/Toast';
 import { startMessagesLifecycle } from './messagesLifecycle';
 import { startGatewayLifecycle } from './gatewayLifecycle';
@@ -136,6 +137,8 @@ const sessionRestored = Promise.all([
 export default function App() {
   const theme = useTheme();
   const [ready, setReady] = useState(false);
+  // The splash leaves once the first screen has mounted, not when the session is restored.
+  const [navReady, setNavReady] = useState(false);
   useEffect(() => {
     void sessionRestored.then(() => setReady(true));
   }, []);
@@ -201,10 +204,12 @@ export default function App() {
             linking={linking}
             theme={navigationTheme(theme)}
             onStateChange={setNavigationState}
+            onReady={() => setNavReady(true)}
           >
             {ready && <RootNavigator />}
           </NavigationContainer>
           <ToastHost />
+          <Splash ready={navReady} />
           <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>
       </SafeAreaProvider>

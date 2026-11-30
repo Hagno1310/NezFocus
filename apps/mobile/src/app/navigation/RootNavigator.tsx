@@ -87,6 +87,7 @@ import { StudyRoomSettingsScreen } from '../../features/servers/screens/StudyRoo
 import { OverwriteEditScreen } from '../../features/servers/screens/OverwriteEditScreen';
 import { MemberDetailScreen } from '../../features/servers/screens/MemberDetailScreen';
 import { RemovalHost } from '../../features/servers/components/RemovalDialog';
+import { CallHost } from '../../features/calls/components/CallHost';
 import {
   askToLeave,
   LeaveServerDialogs,
@@ -1067,6 +1068,8 @@ function MainTabs() {
           )}
         </Tab.Screen>
       </Tab.Navigator>
+      {/* S-CALL-01: over every tab and the TabBar (09 › Vị trí). */}
+      <CallHost onOpenDm={toHome} />
     </>
   );
 }

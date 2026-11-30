@@ -3,15 +3,19 @@ import {
   Ban,
   EllipsisVertical,
   MessageCircle,
+  Phone,
   UserCheck,
   UserMinus,
   UserPlus,
+  Video,
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import { ApiError } from '../../../data/api/client';
+import { dmActions } from '../../../data/dm';
+import { useStartCall } from '../../calls/hooks/useStartCall';
 import { friendActions } from '../../../data/friends';
 import {
   blockedRows,
@@ -87,6 +91,21 @@ export function FriendsScreen({
   const [query, setQuery] = useState('');
   const [busy, setBusy] = useState<ReadonlySet<string>>(() => new Set());
   const [menu, setMenu] = useState<Person | null>(null);
+  const starter = useStartCall();
+  const [callee, setCallee] = useState('');
+  const callFriend = async (who: Person, video: boolean) => {
+    setCallee(who.name);
+    try {
+      const dm = await dmActions.openWith(who.id);
+      await starter.call(
+        dm.id,
+        { id: who.id, name: who.name, avatar: null },
+        video,
+      );
+    } catch {
+      showToast({ message: t('call.failed') });
+    }
+  };
   const [unfriend, setUnfriend] = useState<Person | null>(null);
   const [block, setBlock] = useState<Person | null>(null);
   const [adding, setAdding] = useState(false);
@@ -430,6 +449,7 @@ export function FriendsScreen({
         </>
       )}
 
+      {starter.sheet(callee)}
       <ActionSheet
         visible={!!menu}
         title={menu?.name}
@@ -437,8 +457,17 @@ export function FriendsScreen({
         onDismiss={() => setMenu(null)}
         groups={[
           {
-            // ponytail: "Gọi thoại" / "Gọi video" come with DMVC, P3-B6.3 (#157).
             items: [
+              // S-DM-04 `row-menu` → S-CALL-01 `calling` (09 › Mở từ).
+              ...([false, true] as const).map((video) => ({
+                label: t(video ? 'call.videoCall' : 'call.voiceCall'),
+                icon: video ? Video : Phone,
+                onPress: () => {
+                  const who = menu;
+                  setMenu(null);
+                  if (who) void callFriend(who, video);
+                },
+              })),
               {
                 label: t('friends.menu.unfriend'),
                 icon: UserMinus,

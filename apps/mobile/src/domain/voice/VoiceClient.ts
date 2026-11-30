@@ -16,6 +16,8 @@ export interface VoiceClient {
   disconnect(): Promise<void>;
   setMic(on: boolean): Promise<void>; // rejects when Android refuses the mic
   setCamera(on: boolean): Promise<void>;
+  setSpeaker(on: boolean): Promise<void>; // S-CALL-01 "Loa ngoài"; off = earpiece
+  flipCamera(): Promise<void>; // S-CALL-01 "Đổi camera"
   onEvent(listener: (event: VoiceClientEvent) => void): () => void;
 }
 

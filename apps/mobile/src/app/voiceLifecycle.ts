@@ -1,3 +1,4 @@
+import { callStore } from '../domain/calls/callSession';
 import { MicOff, RotateCw, Timer } from 'lucide-react-native';
 import { AppState } from 'react-native';
 import { gatewayClient } from '../data/gateway';
@@ -174,8 +175,11 @@ export function startVoiceLifecycle() {
       }, ALIVE_EVERY_MS);
     }
     if (!s.call && prev.call) {
-      backgroundService.stop();
-      gatewayClient.setKeepAlive(false);
+      // Left for a call (reason `call`): the call keeps the service and the Gateway.
+      if (callStore.getState().call?.status !== 'active') {
+        backgroundService.stop();
+        gatewayClient.setKeepAlive(false);
+      }
       clearInterval(alive);
       void savedRoom.clear();
     }

@@ -1,3 +1,5 @@
+import { callLine } from '@nezfocus/shared';
+import { currentLanguage } from '../../../shared/i18n';
 import type { DmChannel } from '@nezfocus/shared';
 import {
   Ban,
@@ -107,7 +109,9 @@ export function DmList({ onFriends }: { onFriends: () => void }) {
             ? line.own
               ? t('dm.mine', { text: messageText(line) })
               : messageText(line)
-            : undefined
+            : line.kind === 'call'
+              ? callLine(line.data, meId ?? '', '', currentLanguage()).row
+              : undefined
         }
         onPress={() => showDm(d.id)}
         onLongPress={() => setMenu(d)}

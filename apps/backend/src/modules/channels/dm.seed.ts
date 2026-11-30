@@ -1,3 +1,4 @@
+import { messageTypeCode, type CallSystemData } from '@nezfocus/shared';
 import { and, eq, inArray } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../../common/snowflake.js';
 import type { SeedContext } from '../../db/seed.js';
@@ -7,21 +8,47 @@ import { ChannelTypeCode, channels } from '../servers/servers.schema.js';
 import { users } from '../users/users.schema.js';
 import { channelRecipients, dmPairs } from './dm.schema.js';
 
-// 09 › Dữ liệu mẫu (+07); text only until call messages (P3-B6.3 #157), no Group DM (v1.x).
+// A call message (C-10): the caller is `from`; the rest of CallSystemData.
+type CallSeed = Pick<
+  CallSystemData,
+  'has_video' | 'status' | 'end_reason' | 'duration_seconds'
+>;
+
+// 09 › Dữ liệu mẫu (+07), call messages included; no Group DM (v1.x).
 const SAMPLE_DMS: [
   other: string,
-  lines: [at: string, from: 'an' | 'them', content: string][],
+  lines: [at: string, from: 'an' | 'them', content: string | CallSeed][],
   readByAn: boolean,
 ][] = [
   [
     'binh.tran',
     [
       [
+        '2026-10-17T16:45',
+        'them',
+        {
+          has_video: false,
+          status: 'missed',
+          end_reason: 'no_answer',
+          duration_seconds: null,
+        },
+      ],
+      [
         '2026-10-17T16:46',
         'them',
         'Gọi không được, chắc bạn đang học. Mai nộp bài chưa?',
       ],
       ['2026-10-17T16:52', 'an', 'Mình vừa ra khỏi phòng, để mình gọi lại'],
+      [
+        '2026-10-17T17:05',
+        'an',
+        {
+          has_video: false,
+          status: 'ended',
+          end_reason: 'hangup',
+          duration_seconds: 720,
+        },
+      ],
       [
         '2026-10-18T19:40',
         'them',
@@ -32,7 +59,22 @@ const SAMPLE_DMS: [
     true,
   ],
   ['chi.le', [['2026-10-18T20:08', 'them', 'Mai đi thư viện không?']], false],
-  ['tuan.hoang', [['2026-10-17T21:30', 'them', 'Cảm ơn bạn đã gọi nhé']], true],
+  [
+    'tuan.hoang',
+    [
+      [
+        '2026-10-17T21:05',
+        'an',
+        {
+          has_video: true,
+          status: 'ended',
+          end_reason: 'hangup',
+          duration_seconds: 1500,
+        },
+      ],
+    ],
+    true,
+  ],
   ['minh.do', [['2026-10-15T09:12', 'an', 'Cảm ơn nha']], true],
 ];
 
@@ -55,13 +97,26 @@ export async function seedDms({ db, ids }: SeedContext) {
     if (!other) continue;
     const { low, high } = pairKey(an, other);
     const channelId = ids.next();
-    const rows = lines.map(([at, from, content]) => ({
-      id: idAt(at),
-      channelId,
-      authorId: from === 'an' ? an : other,
-      content,
-      createdAt: new Date(`${at}:00+07:00`),
-    }));
+    const rows = lines.map(([at, from, content]) => {
+      const id = idAt(at);
+      const authorId = from === 'an' ? an : other;
+      const call: CallSystemData | null =
+        typeof content === 'string'
+          ? null
+          : {
+              ...content,
+              call_id: id.toString(),
+              caller_id: authorId.toString(),
+            };
+      return {
+        id,
+        channelId,
+        authorId,
+        content: typeof content === 'string' ? content : '',
+        ...(call && { type: messageTypeCode.call, systemData: call }),
+        createdAt: new Date(`${at}:00+07:00`),
+      };
+    });
     const last = rows.at(-1)!;
     const [taken] = await db
       .select()

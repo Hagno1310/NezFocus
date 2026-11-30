@@ -1,3 +1,4 @@
+import { startCallLifecycle } from './callLifecycle';
 import '../shared/i18n';
 import { studyNotifications } from '../data/notifications';
 import { i18n } from '../shared/i18n';
@@ -154,6 +155,7 @@ export default function App() {
   // Before the Gateway: READY.voice_states must find its listener.
   useEffect(startVoiceLifecycle, []);
   useEffect(startRoomSessionLifecycle, []);
+  useEffect(startCallLifecycle, []);
   useEffect(startGatewayLifecycle, []);
   useEffect(startTypingLifecycle, []);
   useEffect(startUnreadLifecycle, []);

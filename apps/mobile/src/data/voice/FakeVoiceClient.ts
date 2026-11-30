@@ -40,6 +40,12 @@ export function createFakeVoiceClient(
       state.log.push(`camera ${on}`);
       state.camera = on;
     },
+    async setSpeaker(on) {
+      state.log.push(`speaker ${on}`);
+    },
+    async flipCamera() {
+      state.log.push('flip');
+    },
     onEvent(listener) {
       listeners.add(listener);
       return () => {

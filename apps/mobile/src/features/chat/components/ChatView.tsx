@@ -1,3 +1,11 @@
+import { callLine, type CallLine } from '@nezfocus/shared';
+import {
+  Phone,
+  PhoneMissed,
+  PhoneOff,
+  Video as VideoIcon,
+} from 'lucide-react-native';
+import { currentLanguage } from '../../../shared/i18n';
 import {
   ArrowRight,
   CloudOff,
@@ -123,6 +131,13 @@ type Measurable = {
 type Author = { name: string; uri: string | null; deleted: boolean };
 
 // S-HOME-01 body; header and the strips around it are slots so S-DM-02 (P2-B3.3, #116) reuses it.
+const CALL_ICONS: Record<CallLine['icon'], typeof Phone> = {
+  'phone-missed': PhoneMissed,
+  'phone-off': PhoneOff,
+  phone: Phone,
+  video: VideoIcon,
+};
+
 export function ChatView({
   channelId,
   serverId,
@@ -137,6 +152,7 @@ export function ChatView({
   hideBlocked = false,
   people,
   onCannotMessage,
+  onCallBack,
 }: {
   channelId: string;
   serverId: string | null;
@@ -154,6 +170,7 @@ export function ChatView({
   hideBlocked?: boolean;
   people?: readonly ServerMember[];
   onCannotMessage?: () => void; // a send answered 40303: S-DM-EDGE `blocked-mid-chat`
+  onCallBack?: (video: boolean) => void; // C-10 "Gọi lại": the same type as that call
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
@@ -659,6 +676,7 @@ export function ChatView({
     lifted = false,
   ) => {
     const m = row.message;
+    if (m.type === 'call') return callSystemLine(row, m, lifted);
     if (m.type !== 'member_join' && m.type !== 'channel_pinned') return null;
     const name =
       m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
@@ -693,6 +711,38 @@ export function ChatView({
                 })
             : undefined
         }
+      />
+    );
+  };
+
+  // C-10 › Tin hệ thống cuộc gọi: worded for the viewer (REQ-MSG-11, CR-25 #1).
+  const callSystemLine = (
+    row: Extract<ChatRow, { kind: 'system' }>,
+    m: Extract<ChatRow, { kind: 'system' }>['message'] & { type: 'call' },
+    lifted: boolean,
+  ) => {
+    const line = callLine(
+      m.system_data,
+      me?.id ?? '',
+      m.author.display_name ?? m.author.username ?? t('ui.deletedUser'),
+      currentLanguage(),
+    );
+    const callBack =
+      line.callBack && onCallBack && !lifted
+        ? {
+            label: line.callBack,
+            onPress: () => onCallBack(m.system_data.has_video),
+          }
+        : undefined;
+    return (
+      <SystemLine
+        icon={CALL_ICONS[line.icon]}
+        iconColor={line.icon === 'phone-missed' ? 'danger' : 'text-tertiary'}
+        parts={['', line.caller, ` ${line.rest}`]}
+        time={timeText(t, row.time)}
+        action={callBack}
+        accessibilityLabel={`${line.caller} ${line.rest}, ${timeText(t, row.time, true)}`}
+        surface={lifted ? 'surface-2' : undefined}
       />
     );
   };

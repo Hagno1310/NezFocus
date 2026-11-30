@@ -401,7 +401,7 @@ Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (ch�
 | `tile-menu` 🆕 | (v1.9) Nhấn giữ ô nổi ở `minimized-video` → `ActionSheet` tiêu đề "Bình": "Đổi góc" (sang góc kế tiếp theo chiều kim đồng hồ) · "Ẩn ô" (ẩn tới hết cuộc gọi, `MiniPlayer` vẫn còn). Hai mục này cũng là `accessibilityActions` của ô (thay cho kéo) | |
 | `in-call-video` | Camera Bình phủ màn hình (`ParticipantTile · video`), camera mình ô nhỏ 96 × 128 góc phải **dưới dải đầu màn hình** (kéo được), thêm nút "Đổi camera"; dải mờ đầu màn hình: ⌄ · "Bình" + "03:12" · 💬 với `Badge` "1" (Bình vừa gửi một tin); chạm màn hình ẩn / hiện nút | |
 | `muted` | Mic tắt: nút Mic `off`; phía Bình thấy icon `mic-off` cạnh tên | |
-| `peer-camera-off` | Bình tắt camera trong cuộc gọi video: ô Bình thành avatar 96 trên `surface-2` | |
+| `peer-camera-off` | Bình tắt camera trong cuộc gọi video: ô Bình thành avatar 96 trên `surface-2`; dưới đồng hồ có dòng `video-off` "Bình đã tắt camera"; ô camera của mình ghi "Bạn" (chốt 30/11/2026) | "Bình đã tắt camera" |
 | `reconnecting` | Mất mạng: "Đang kết nối lại…" thay giờ, nút vẫn bấm được; quá 30 giây thì kết thúc | |
 | `connect-failed` 🆕 | (v1.9, CR-25 #2) Đã nghe máy mà 15 giây chưa có media: cả hai phía thấy "Không kết nối được"; "Gọi lại" (`success`) / "Đóng". DM (An xem): `phone-off` "Bạn đã gọi · Không kết nối được · **Gọi lại**" (không thời lượng) | "Không kết nối được" |
 | `declined` | "Cuộc gọi bị từ chối" (DMVC-03 AC2); "Gọi lại" / "Đóng". DM: `phone-off` "Bạn đã gọi · Cuộc gọi bị từ chối · **Gọi lại**"; Bình không có mục `missed_call` | |
@@ -561,6 +561,20 @@ Frame đối chiếu bằng pen.dev trước khi code; frame thắng trừ khi l
 | `empty` | Không badge 💬 (frame vẽ "1" là lỗi dữ liệu mẫu) |
 | `offline` | `Banner` trong panel, giữa tiêu đề và hàng "Bạn bè"; mọi thao tác gọi API trong `close-dm` `disabled` |
 | Header DM `deleted-account` | Chạm vẫn mở S-HOME-10 dạng `deleted` |
+
+## Chốt 30/11/2026 (bảng hỏi P3-B6 #30, theo khuyến nghị)
+
+Frame đối chiếu bằng pen.dev trước khi code; frame thắng trừ khi là lỗi vẽ.
+
+| Chỗ | Chốt |
+| --- | --- |
+| Chữ tin hệ thống cuộc gọi | Một hàm trong `packages/shared` dựng câu theo người xem và ngôn ngữ (vi / en), dùng cho chat và push |
+| S-CALL-01 `calling`, `calling-video` | Nút đỏ ghi "Hủy" |
+| S-CALL-01 `connecting` | Có nút Camera (tắt) như frame |
+| S-CALL-01 `peer-camera-off` | Dòng "Bình đã tắt camera" dưới đồng hồ; ô của mình ghi "Bạn" |
+| `reconnecting` quá 30 giây | App gọi `POST /calls/{id}/end`; backend cũng kết thúc qua webhook LiveKit (SRS CR-28 #49) |
+| S-CALL-02 `notification` | Chuông lặp bằng module native `call-ring` (Kotlin, như `phase-alert`); nút "Từ chối" / "Nghe" là nút chữ của hệ thống, không tô màu (tô màu cần `CallStyle` + full-screen intent: v1.x, DMVC-04); đã sửa frame |
+| S-ROOM-EDGE `incoming-call` | Tên trong frame ("Minh", "Bình") là dữ liệu mẫu; code dùng tên thật |
 
 ## Câu hỏi còn mở
 

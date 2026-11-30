@@ -68122,7 +68122,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 6 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -68373,7 +68374,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 6 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -70180,7 +70182,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 6 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -90462,7 +90465,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 6 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -91142,7 +91146,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 6 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -97553,7 +97558,8 @@
                       "fill": "$text-secondary",
                       "content": "Chuỗi 7 ngày liên tiếp",
                       "fontFamily": "$font-numeric",
-                      "fontSize": "$type-body-sm"
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "normal"
                     },
                     {
                       "type": "text",
@@ -227270,7 +227276,7 @@
                       "name": "Act decline",
                       "width": "fill_container",
                       "height": 40,
-                      "fill": "$danger",
+                      "fill": "$surface-3",
                       "cornerRadius": "$radius-full",
                       "justifyContent": "center",
                       "alignItems": "center",
@@ -227279,7 +227285,7 @@
                           "type": "text",
                           "id": "IlXzy",
                           "name": "l",
-                          "fill": "$bg",
+                          "fill": "$text-primary",
                           "content": "Từ chối",
                           "lineHeight": 1.45,
                           "fontFamily": "$font-text",
@@ -227294,7 +227300,7 @@
                       "name": "Act answer",
                       "width": "fill_container",
                       "height": 40,
-                      "fill": "$success",
+                      "fill": "$surface-3",
                       "cornerRadius": "$radius-full",
                       "justifyContent": "center",
                       "alignItems": "center",
@@ -227303,7 +227309,7 @@
                           "type": "text",
                           "id": "oK0wS",
                           "name": "l",
-                          "fill": "$bg",
+                          "fill": "$text-primary",
                           "content": "Nghe",
                           "lineHeight": 1.45,
                           "fontFamily": "$font-text",

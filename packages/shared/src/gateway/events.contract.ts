@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { Call } from '../calls/call.contract.js';
 import { UserSettings } from '../account/settings.contract.js';
 import {
   Notification,
@@ -115,6 +116,11 @@ export const DispatchEvents = {
   NOTIFICATION_CREATE: Notification, // REQ-NOTIF-05: to every session of the recipient
   NOTIFICATION_DELETE: NotificationDeleted, // REQ-NOTIF-05: its source is gone (message, task, friend request)
   VOICE_STATE_UPDATE: VoiceState, // REQ-VC-01: to who can view the channel; the leaver's own copy has `reason`
+  // REQ-DMVC-01, SRS 7.5.3: to every session of both sides. CREATE when it starts ringing (not
+  // to a busy callee), UPDATE when answered, DELETE once over (final status + end_reason).
+  CALL_CREATE: Call,
+  CALL_UPDATE: Call,
+  CALL_DELETE: Call,
 } satisfies Record<string, z.ZodType>;
 
 export type DispatchEventName = keyof typeof DispatchEvents;

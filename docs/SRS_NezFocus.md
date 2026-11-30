@@ -1973,6 +1973,7 @@ CREATE TABLE call_sessions (
     started_at          TIMESTAMPTZ NOT NULL DEFAULT now(),
     answered_at         TIMESTAMPTZ,
     ended_at            TIMESTAMPTZ,
+    end_reason          VARCHAR(16),                          -- (chốt 30/11/2026, CR-28 #49) no_answer|caller_cancelled|busy|declined|failed|hangup|blocked
     livekit_room        VARCHAR(64) NOT NULL                  -- call:<id>
 );
 CREATE UNIQUE INDEX uq_call_active_per_channel ON call_sessions(channel_id)

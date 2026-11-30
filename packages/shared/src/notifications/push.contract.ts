@@ -77,6 +77,7 @@ export const PushPayload = z
     server_id: SnowflakeId.optional(),
     channel_id: SnowflakeId.optional(),
     message_id: SnowflakeId.optional(),
+    has_video: z.enum(['0', '1']).optional(), // `call`: FCM data values are strings
     title: z.string(),
     body: z.string(),
   })
@@ -112,5 +113,13 @@ export function concealPush(payload: PushPayload, locale: Locale): PushPayload {
 // language. Inbox items push from NotificationService.create.
 export type PushRequest =
   | { type: 'dm'; message_id: string; channel_id: string }
-  // ponytail: P3-B6.1 (#155) adds caller_name, has_video, leave_room_name?; no call push yet.
-  | { type: 'call' | 'call_cancel'; call_id: string };
+  // REQ-NOTIF-02: the app rings a `call` itself (data message); leave_room_name when the
+  // callee sits in a voice room ("Nghe máy sẽ rời {phòng}", CR-25 #5).
+  | {
+      type: 'call';
+      call_id: string;
+      caller_name: string;
+      has_video: boolean;
+      leave_room_name?: string;
+    }
+  | { type: 'call_cancel'; call_id: string }; // stop ringing: cancelled, timed out, answered elsewhere

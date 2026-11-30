@@ -58,6 +58,15 @@ export const OwnerTransferredData = z.object({
 });
 export type OwnerTransferredData = z.infer<typeof OwnerTransferredData>;
 
+// REQ-DMVC-03 (CR-28 #49): actor = the caller; "Gọi lại" calls the same type.
+export const MissedCallData = z.object({
+  actor_id: SnowflakeId,
+  channel_id: SnowflakeId,
+  call_id: SnowflakeId,
+  has_video: z.boolean(),
+});
+export type MissedCallData = z.infer<typeof MissedCallData>;
+
 // ponytail: the owner of each remaining type fills in its fields (P4-B1.1 #187); until then
 // any object passes so callers can already create them.
 const Pending = z.looseObject({});
@@ -70,7 +79,7 @@ export const NotificationData = {
   task_assigned: Pending,
   task_reminder: Pending,
   task_unassigned: Pending,
-  missed_call: Pending,
+  missed_call: MissedCallData,
   owner_transferred: OwnerTransferredData,
   moderation: ModerationData,
   report_reviewed: ReportReviewedData, // REQ-SAFE-01 (P3-A5.1 #134)

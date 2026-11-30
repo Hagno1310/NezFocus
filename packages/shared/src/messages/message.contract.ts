@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { CallSystemData } from '../calls/call.contract.js';
 import {
   MAX_ATTACHMENTS_PER_MESSAGE,
   MessageAttachment,
@@ -148,6 +149,11 @@ export const MessageResponse = z.discriminatedUnion('type', [
     ...messageFields,
     type: z.literal('channel_pinned'), // REQ-MSG-10: author = who pinned
     system_data: z.object({ message_id: SnowflakeId }),
+  }),
+  z.object({
+    ...messageFields,
+    type: z.literal('call'), // REQ-DMVC-03: author = the caller, worded by callLine
+    system_data: CallSystemData,
   }),
 ]);
 export type MessageResponse = z.infer<typeof MessageResponse>;

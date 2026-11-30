@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common';
+import { ServersModule } from '../servers/servers.module.js';
 import { BullCallScheduler, CallTimerWorker } from './call.queue.js';
 import { CallsController } from './calls.controller.js';
 import { CallsListener } from './calls.listener.js';
@@ -9,6 +10,7 @@ import { CallMembership } from '../voice/call-membership.js';
 // Global: voice asks CallsService.canJoin for a `call:<id>` token.
 @Global()
 @Module({
+  imports: [ServersModule],
   controllers: [CallsController],
   providers: [
     CallsRepository,

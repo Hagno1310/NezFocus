@@ -79,10 +79,13 @@ function SelfTile({
   bottom,
   corner,
   onCorner,
+  overVideo,
   children,
 }: {
   top: number;
   bottom: number;
+  // Over their video it is square: a video on top of a video cannot be clipped (chốt 01/12/2026).
+  overVideo: boolean;
   corner: Corner;
   onCorner: (c: Corner) => void;
   children: ReactNode;
@@ -101,7 +104,12 @@ function SelfTile({
       <Animated.View
         style={[
           styles.self,
-          { borderColor: colors.border, backgroundColor: colors['surface-2'] },
+          overVideo
+            ? styles.selfOverVideo
+            : {
+                borderColor: colors.border,
+                backgroundColor: colors['surface-2'],
+              },
           placed,
         ]}
       >
@@ -473,6 +481,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           bottom={height - (controlsHeight || insets.bottom) - space[3]}
           corner={tileCorner}
           onCorner={setTileCorner}
+          overVideo={fullVideo}
         >
           <Pressable
             accessibilityRole={fullVideo ? 'button' : undefined}
@@ -484,8 +493,10 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             style={StyleSheet.absoluteFill}
           >
             <ParticipantVideo
+              key={fullVideo ? 'over' : 'alone'} // zOrder only applies when the surface is attached
               userId={mineBig ? peer!.id : me}
               mirror={!mineBig}
+              zOrder={fullVideo ? 1 : 0}
               call={room}
             />
           </Pressable>
@@ -588,6 +599,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
   },
+  selfOverVideo: { borderRadius: 0, borderWidth: 0 },
   dim: { opacity: 0.3 },
   scrimTop: { position: 'absolute', top: 0, left: 0, right: 0 },
   controls: {

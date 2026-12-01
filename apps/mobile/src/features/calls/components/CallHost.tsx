@@ -21,8 +21,7 @@ import {
   useWindowDimensions,
   View,
 } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import { scheduleOnRN } from 'react-native-worklets';
+import { GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -44,7 +43,7 @@ import { showDm } from '../../../domain/dm/dmStore';
 import { dmUnreadCount, unreadStore } from '../../../domain/messages/unread';
 import { callStore, showCall } from '../../../domain/calls/callSession';
 import { callView, type CallControl } from '../../../domain/calls/callView';
-import { nearestCorner, type Corner } from '../../../domain/calls/floatingTile';
+import { nextCorner, type Corner } from '../../../domain/calls/floatingTile';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import {
   fontFamily,
@@ -61,6 +60,7 @@ import { Icon } from '../../../shared/ui/Icon';
 import { Avatar, Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
 import { useNow } from '../../study/hooks/useSolo';
+import { useCornerDrag } from '../hooks/useCornerDrag';
 import { useStartCall } from '../hooks/useStartCall';
 
 // S-CALL-01 frame: avatar 96 in a 104 speaking-ring (2 wide, 2 gap), my tile 96 × 128 16 under
@@ -68,54 +68,34 @@ import { useStartCall } from '../hooks/useStartCall';
 const RING = 104;
 const SELF = { width: 96, height: 128 };
 const ENDED_MS = 2000;
+// Between the 48 touch area of Đổi camera and its disc.
+const FLIP_INSET = (size.touch - size.tileButton) / 2;
 const HALO = 12; // S-CALL-02 › foreground: a soft `border` halo 12 wide at 60%
 
-// Above the buttons: 16 + a 56 disc + 4 + its label + 24, as drawn in the frame.
-const CONTROLS = 120;
-
-// camera-on / in-call-video: the small tile can be dragged; let go, it goes to the nearest corner
-// between the top row and the buttons (spec 09 › in-call-video "kéo được").
-function SelfTile({ top, children }: { top: number; children: ReactNode }) {
+// camera-on / in-call-video: the small tile can be dragged between the top row and the buttons
+// (spec 09 › in-call-video "kéo được"); "Đổi góc" is the accessibility action for it (as `tile-menu`).
+function SelfTile({
+  top,
+  bottom,
+  corner,
+  onCorner,
+  children,
+}: {
+  top: number;
+  bottom: number;
+  corner: Corner;
+  onCorner: (c: Corner) => void;
+  children: ReactNode;
+}) {
   const { colors } = useTheme();
-  const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
-  const [corner, setCorner] = useState<Corner>('top-right');
-  const bottom = height - insets.bottom - CONTROLS - space[3] - SELF.height;
-  const spot = (c: Corner) => ({
-    x: c.endsWith('left') ? space[3] : width - space[3] - SELF.width,
-    y: c.startsWith('top') ? top : bottom,
+  const { pan, placed } = useCornerDrag({
+    tile: SELF,
+    bounds: { width, edge: space[3], top, bottom },
+    area: { width, height },
+    corner,
+    onCorner,
   });
-  const x = useSharedValue(spot(corner).x);
-  const y = useSharedValue(spot(corner).y);
-  const from = useSharedValue({ x: 0, y: 0 });
-  useEffect(() => {
-    const p = spot(corner);
-    x.set(withTiming(p.x, { duration: motion.short }));
-    y.set(withTiming(p.y, { duration: motion.short }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [corner, width, height, top, bottom]);
-  const drop = (cx: number, cy: number) =>
-    setCorner(nearestCorner({ x: cx, y: cy }, { width, height }));
-  const pan = usePanGesture({
-    activeOffsetX: [-space[2], space[2]],
-    activeOffsetY: [-space[2], space[2]],
-    onActivate: () => {
-      'worklet';
-      from.set({ x: x.get(), y: y.get() });
-    },
-    onUpdate: (e) => {
-      'worklet';
-      x.set(from.get().x + e.translationX);
-      y.set(from.get().y + e.translationY);
-    },
-    onDeactivate: () => {
-      'worklet';
-      scheduleOnRN(drop, x.get() + SELF.width / 2, y.get() + SELF.height / 2);
-    },
-  });
-  const placed = useAnimatedStyle(() => ({
-    transform: [{ translateX: x.get() }, { translateY: y.get() }],
-  }));
   return (
     <GestureDetector gesture={pan}>
       <Animated.View
@@ -142,6 +122,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
+  const { height } = useWindowDimensions();
   const { call, peer, local, mic, speaker, speaking } = useStore(callStore);
   const me = useStore(sessionStore, (x) => x.user?.id ?? '');
   // Same number as the DMRow (09 › Badge).
@@ -158,7 +139,20 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   // in-call-video-swapped (spec 09, chốt 01/12/2026): tapping the small tile swaps the two cameras.
   const [swapped, setSwapped] = useState(false);
   // in-call-video: tapping the video hides / shows the top strip and the buttons (spec 09).
-  const [chrome, setChrome] = useState(true);
+  const [controlsShown, setControlsShown] = useState(true);
+  const [tileCorner, setTileCorner] = useState<Corner>('top-right');
+  // Where my tile may go: above the buttons, as tall as they were last laid out.
+  const [controlsHeight, setControlsHeight] = useState(0);
+  // Their camera off: back to the usual layout (spec 09 › in-call-video-swapped). Not on a blip:
+  // restarting my camera (Đổi camera) briefly reads as their track gone.
+  useEffect(() => {
+    if (peerVideo) return;
+    const id = setTimeout(() => {
+      setSwapped(false);
+      setControlsShown(true);
+    }, motion.long);
+    return () => clearTimeout(id);
+  }, [peerVideo]);
   const v = callView(call!, local, now);
   const ringing = v.state === 'incoming' || v.state === 'incoming-video';
   const cameraAllowed = useCameraAllowed(v.state === 'incoming-video');
@@ -228,7 +222,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const fullVideo =
     peerVideo && (v.state === 'in-call' || v.state === 'reconnecting');
   const mineBig = swapped && fullVideo && local.camera;
-  const hidden = fullVideo && !chrome;
+  // `reconnecting` keeps its status line and buttons (spec 09: "nút vẫn bấm được").
+  const hidden = fullVideo && !controlsShown && v.state !== 'reconnecting';
   const statusText = v.status.text
     ? t(`call.${v.status.text}` as 'call.calling', {
         name: peer!.name,
@@ -372,7 +367,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
     </View>
   );
 
-  // Spec 09 S-CALL-01 (chốt 01/12/2026): icon only, top-left of my tile; a 48 touch around a 32 disc.
+  // Spec 09 S-CALL-01 (chốt 01/12/2026): icon only, top-left of my tile.
   const flip = (
     <Pressable
       accessibilityRole="button"
@@ -384,8 +379,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
         <View
           style={[
             styles.flipDisc,
-            { backgroundColor: colors.scrim },
-            pressed && { opacity: 0.7 },
+            { backgroundColor: colors[pressed ? 'surface-3' : 'scrim'] },
           ]}
         >
           <Icon as={RefreshCw} size="md" color="text-primary" />
@@ -411,7 +405,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={t('call.toggleControls')}
-          onPress={() => setChrome(!chrome)}
+          onPress={() => setControlsShown(!controlsShown)}
           style={StyleSheet.absoluteFill}
         >
           <ParticipantVideo
@@ -474,10 +468,17 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
       </View>
       {/* camera-on / in-call-video: my tile under the top row, never over 💬. */}
       {local.camera && v.state !== 'calling-video' && v.top.minimize && (
-        <SelfTile top={insets.top + size.header + space[3]}>
+        <SelfTile
+          top={insets.top + size.header + space[3]}
+          bottom={height - (controlsHeight || insets.bottom) - space[3]}
+          corner={tileCorner}
+          onCorner={setTileCorner}
+        >
           <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t('call.swap')}
+            accessibilityRole={fullVideo ? 'button' : undefined}
+            accessibilityLabel={fullVideo ? t('call.swap') : undefined}
+            accessibilityActions={[{ name: 'move', label: t('call.tileMove') }]}
+            onAccessibilityAction={() => setTileCorner(nextCorner(tileCorner))}
             disabled={!fullVideo}
             onPress={() => setSwapped(!mineBig)}
             style={StyleSheet.absoluteFill}
@@ -491,12 +492,16 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           {!mineBig && !hidden && <View style={styles.flipOnTile}>{flip}</View>}
         </SelfTile>
       )}
-      {/* calling-video / swapped: my camera is the background; same height as the tile. */}
+      {/* calling-video / swapped: my camera is the background. The disc lines up with the top of
+          the tile; on the right when the tile was dragged to the top-left. */}
       {local.camera && !hidden && (v.state === 'calling-video' || mineBig) && (
         <View
           style={[
             styles.flipAlone,
-            { top: insets.top + size.header + space[3] - space[2] },
+            mineBig && tileCorner === 'top-left'
+              ? { right: space[2] }
+              : { left: space[2] },
+            { top: insets.top + size.header + space[3] - FLIP_INSET },
           ]}
         >
           {flip}
@@ -504,6 +509,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
       )}
       {v.controls.length > 0 && !hidden && (
         <View
+          onLayout={(e) => setControlsHeight(e.nativeEvent.layout.height)}
           style={[
             styles.controls,
             { paddingBottom: space[4] + insets.bottom },
@@ -559,15 +565,20 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   flipDisc: {
-    width: 32,
-    height: 32,
+    width: size.tileButton,
+    height: size.tileButton,
     borderRadius: radius.full,
     alignItems: 'center',
     justifyContent: 'center',
   },
   // Disc 4 from the tile's corner; the tile clips the 4 of the touch area that hangs outside.
-  flipOnTile: { position: 'absolute', left: -4, top: -4 },
-  flipAlone: { position: 'absolute', left: space[2] },
+  // The disc space[1] in from the tile's corner: the 48 touch hangs out by FLIP_INSET - space[1].
+  flipOnTile: {
+    position: 'absolute',
+    left: space[1] - FLIP_INSET,
+    top: space[1] - FLIP_INSET,
+  },
+  flipAlone: { position: 'absolute' },
   self: {
     position: 'absolute',
     left: 0,

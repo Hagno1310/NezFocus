@@ -2,15 +2,10 @@ import { EyeOff, Move } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
-import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
-import Animated, {
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from 'react-native-reanimated';
+import { GestureDetector } from 'react-native-gesture-handler';
+import Animated from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
-import { scheduleOnRN } from 'react-native-worklets';
 import { callLiveKit } from '../../../data/calls';
 import { tileCorner } from '../../../data/calls/tileCorner';
 import {
@@ -22,21 +17,17 @@ import {
   showCall,
   showTile,
 } from '../../../domain/calls/callSession';
-import {
-  nearestCorner,
-  nextCorner,
-  type Corner,
-} from '../../../domain/calls/floatingTile';
+import { nextCorner, type Corner } from '../../../domain/calls/floatingTile';
 import { dmView } from '../../../domain/dm/dmStore';
-import { motion, radius, size, space, useTheme } from '../../../shared/theme';
+import { radius, size, space, useTheme } from '../../../shared/theme';
 import { ActionSheet } from '../../../shared/ui/Overlay';
 import { Avatar } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
+import { useCornerDrag } from '../hooks/useCornerDrag';
 import { useLiveCall } from '../hooks/useLiveCall';
 
 // C-07 `floating`: 108 × 144, 16 from the edges.
-const W = 108;
-const H = 144;
+const TILE = { width: 108, height: 144 };
 const EDGE = space[3];
 // ponytail: khi một góc dưới che Composer / bàn phím trên máy thật: đo chúng thay vì một mức
 // đáy chung (TabBar + MiniPlayer + Composer).
@@ -72,50 +63,18 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
   const top = insets.top + size.header + EDGE;
   // The call's own DM has its `call-active` strip, not MiniPlayer · call.
   const mini = openDm === live.call.channel_id ? 0 : size.miniPlayer;
-  const bottom =
-    height - insets.bottom - size.tabBar - mini - COMPOSER - EDGE - H;
-  const spot = (c: Corner) => ({
-    x: c.endsWith('left') ? EDGE : width - EDGE - W,
-    y: c.startsWith('top') ? top : bottom,
-  });
-  const x = useSharedValue(0);
-  const y = useSharedValue(0);
-  const from = useSharedValue({ x: 0, y: 0 });
-  useEffect(() => {
-    if (!corner) return;
-    const p = spot(corner);
-    x.set(withTiming(p.x, { duration: motion.short }));
-    y.set(withTiming(p.y, { duration: motion.short }));
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [corner, width, height, top, bottom]);
-
+  const bottom = height - insets.bottom - size.tabBar - mini - COMPOSER - EDGE;
   const move = (c: Corner) => {
     setCorner(c);
     tileCorner.save(c);
   };
-  const drop = (cx: number, cy: number) =>
-    move(nearestCorner({ x: cx, y: cy }, { width, height }));
-
-  const pan = usePanGesture({
-    activeOffsetX: [-space[2], space[2]],
-    activeOffsetY: [-space[2], space[2]],
-    onActivate: () => {
-      'worklet';
-      from.set({ x: x.get(), y: y.get() });
-    },
-    onUpdate: (e) => {
-      'worklet';
-      x.set(from.get().x + e.translationX);
-      y.set(from.get().y + e.translationY);
-    },
-    onDeactivate: () => {
-      'worklet';
-      scheduleOnRN(drop, x.get() + W / 2, y.get() + H / 2);
-    },
+  const { pan, placed } = useCornerDrag({
+    tile: TILE,
+    bounds: { width, edge: EDGE, top, bottom },
+    area: { width, height },
+    corner,
+    onCorner: move,
   });
-  const placed = useAnimatedStyle(() => ({
-    transform: [{ translateX: x.get() }, { translateY: y.get() }],
-  }));
 
   if (live.tile !== 'shown' || !corner) return null;
   const next = () => move(nextCorner(corner));
@@ -197,7 +156,7 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
 }
 
 const styles = StyleSheet.create({
-  tile: { position: 'absolute', left: 0, top: 0, width: W, height: H },
+  tile: { position: 'absolute', left: 0, top: 0, ...TILE },
   fill: {
     flex: 1,
     borderRadius: radius.button,

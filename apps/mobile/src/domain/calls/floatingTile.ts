@@ -25,3 +25,17 @@ export function nearestCorner(
       ? 'bottom-left'
       : 'bottom-right';
 }
+
+// Where a tile sits in a corner: `edge` from the sides, its top at `top` or its bottom at `bottom`.
+export function cornerSpot(
+  c: Corner,
+  tile: { width: number; height: number },
+  bounds: { width: number; edge: number; top: number; bottom: number },
+): { x: number; y: number } {
+  return {
+    x: c.endsWith('left')
+      ? bounds.edge
+      : bounds.width - bounds.edge - tile.width,
+    y: c.startsWith('top') ? bounds.top : bounds.bottom - tile.height,
+  };
+}

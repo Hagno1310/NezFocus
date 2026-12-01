@@ -257,7 +257,7 @@ Cao 56, kể cả khi có dòng phụ (tên `headline` 24 + dòng phụ `label` 
 
 ### Cấu tạo
 ```
-  [icon]  ten-kenh                               [@3]     ← cao 40 (vùng chạm 48), đệm trái space-3
+  [icon]  ten-kenh                               [@3]     ← cao 36, cách 2 (vùng chạm 48), đệm trái space-3; tên 15/20
   [lamp]  Phòng học im lặng                               ← Study Room
           [lamp] Tập trung · còn 12 phút   (B)(C)(D) +5   ← dòng phụ khi có Room Session
 ```
@@ -269,6 +269,8 @@ Cao 56, kể cả khi có dòng phụ (tên `headline` 24 + dòng phụ `label` 
 | `text` | `hash` | |
 | `voice` | `volume-2` | Kênh voice thường (`focus_control = off`) |
 | `study-room` | `lamp-desk` | Study Room (REQ-STUDY-11) — biểu tượng riêng theo README › Thuật ngữ |
+
+**Thu gọn (chốt 01/12/2026, chủ dự án thấy drawer đầy):** hàng cao 36 (trước 40), cách 2 (trước 4), tên kênh 15/20 (trước `body` 16/24); nút `+` cạnh nhãn danh mục 18 (trước 24), vùng chạm vẫn 48.
 
 **Bỏ `+silent` (v1.9, CR-13 #1):** không còn Silent Room, không còn nhãn "Im lặng" trên hàng kênh. "Phòng học im lặng" chỉ là **tên kênh** trong mẫu Study Server, hiện như mọi tên khác.
 

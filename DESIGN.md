@@ -368,7 +368,7 @@ Mô phỏng mù màu (Machado 2009, mức nặng nhất, ΔE Lab): Tập trung �
 
 ## Elevation & Depth
 
-Chiều sâu tạo bằng **bậc sáng của bề mặt** và kẻ mảnh, không bằng bóng đổ: `bg` < `surface-1` < `surface-2` < `surface-3` (tối: sáng dần; sáng: `surface-1` trắng nổi trên `bg`). Ngoại lệ duy nhất là bottom sheet và dialog: bóng lệch `0 -4` mờ `24` màu `shadow` (`brand-navy` 14% sáng / 40% tối), cộng scrim `bg` 60%. Toast tách khỏi nền bằng đảo màu, không bằng bóng. Không glow, không quầng sáng không độ lệch, không panel kính mờ.
+Chiều sâu tạo bằng **bậc sáng của bề mặt** và kẻ mảnh, không bằng bóng đổ: `bg` < `surface-1` < `surface-2` < `surface-3` (tối: sáng dần; sáng: `surface-1` trắng nổi trên `bg`). Ngoại lệ duy nhất là bottom sheet và dialog: theme sáng có bóng lệch `0 -4` mờ `24` màu `shadow` (`brand-navy` 14%); theme tối **không đổ bóng** mà có viền 1 `border` (bóng navy trên nền tối thành quầng sáng — chốt 01/12/2026); cả hai cộng scrim `bg` 60%. Toast tách khỏi nền bằng đảo màu, không bằng bóng. Không glow, không quầng sáng không độ lệch, không panel kính mờ.
 
 ## Shapes
 

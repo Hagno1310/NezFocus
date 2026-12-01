@@ -580,6 +580,7 @@ Frame đối chiếu bằng pen.dev trước khi code; frame thắng trừ khi l
 | S-CALL-01 chạm ô camera nhỏ (thử máy 01/12/2026) | Đổi chỗ hai camera (state mới `in-call-video-swapped`), chạm lần nữa đổi lại. Đã thêm frame |
 | Loa ngoài tắt (thử máy 01/12/2026) | Icon `volume-off` (gạch chéo như Mic tắt), không chỉ khác màu nền. Đã sửa board và frame |
 | Video người kia đen trên máy chip MediaTek (thử máy 01/12/2026, Poco mt6789) | Bộ giải mã VP8 phần cứng `c2.mtk.vpx.decoder` báo đã giải mã nhưng ra khung đen: trên máy MediaTek, VP8 giải mã bằng phần mềm (module `voice-service`, áp cho cả cuộc gọi lẫn Phòng học). Máy khác giữ phần cứng |
+| Ô camera nhỏ nằm trên video (thử máy 01/12/2026) | Trên Android video vẽ bằng SurfaceView: ô nằm trên video to phải ở lớp riêng, không cắt bo góc được. Khi nằm trên video (`in-call-video`, `in-call-video-swapped`) ô **góc vuông, không viền**; khi phía sau không có video (`camera-on`, `peer-camera-off`) giữ bo `radius-button` và viền. Đã sửa frame |
 
 ## Câu hỏi còn mở
 

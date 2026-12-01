@@ -62,10 +62,13 @@ export function useCameraTrack(
 export function ParticipantVideo({
   userId,
   mirror = false,
+  zOrder,
   call,
 }: {
   userId: string;
   mirror?: boolean;
+  // Android: a video over another video needs 1 to draw on top (it then ignores rounded corners).
+  zOrder?: number;
   call?: { source: RoomSource; link: string };
 }) {
   const track = useCameraTrack(userId, call);
@@ -76,6 +79,7 @@ export function ParticipantVideo({
       style={StyleSheet.absoluteFill}
       objectFit="cover"
       mirror={mirror}
+      zOrder={zOrder}
     />
   );
 }

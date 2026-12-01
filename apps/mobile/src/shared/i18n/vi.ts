@@ -1673,6 +1673,7 @@ export const vi = {
     speaker: 'Loa ngoài',
     camera: 'Camera',
     flip: 'Đổi camera',
+    swap: 'Đổi chỗ hai camera',
     cancel: 'Hủy',
     end: 'Kết thúc',
     close: 'Đóng',

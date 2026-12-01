@@ -84,6 +84,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   // peer-camera-off: only after their camera was on in this call.
   const [peerHadVideo, setPeerHadVideo] = useState(false);
   if (peerVideo && !peerHadVideo) setPeerHadVideo(true);
+  // in-call-video-swapped (spec 09, chốt 01/12/2026): tapping the small tile swaps the two cameras.
+  const [swapped, setSwapped] = useState(false);
   const v = callView(call!, local, now);
   const ringing = v.state === 'incoming' || v.state === 'incoming-video';
   const cameraAllowed = useCameraAllowed(v.state === 'incoming-video');
@@ -152,6 +154,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
     );
   const fullVideo =
     peerVideo && (v.state === 'in-call' || v.state === 'reconnecting');
+  const mineBig = swapped && fullVideo && local.camera;
+  if (swapped && !mineBig) setSwapped(false); // a camera went off: back to the usual layout
   const statusText = v.status.text
     ? t(`call.${v.status.text}` as 'call.calling', {
         name: peer!.name,
@@ -327,7 +331,13 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             <CameraPreview style={StyleSheet.absoluteFill} />
           </View>
         )}
-      {fullVideo && <ParticipantVideo userId={peer!.id} call={room} />}
+      {fullVideo && (
+        <ParticipantVideo
+          userId={mineBig ? me : peer!.id}
+          mirror={mineBig}
+          call={room}
+        />
+      )}
       {fullVideo && (
         <View
           style={[
@@ -391,12 +401,24 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             },
           ]}
         >
-          <ParticipantVideo userId={me} mirror call={room} />
-          <View style={styles.flipOnTile}>{flip}</View>
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={t('call.swap')}
+            disabled={!fullVideo}
+            onPress={() => setSwapped(!mineBig)}
+            style={StyleSheet.absoluteFill}
+          >
+            <ParticipantVideo
+              userId={mineBig ? peer!.id : me}
+              mirror={!mineBig}
+              call={room}
+            />
+          </Pressable>
+          {!mineBig && <View style={styles.flipOnTile}>{flip}</View>}
         </View>
       )}
-      {/* calling-video: no tile, my camera is the background; same height as the tile. */}
-      {local.camera && v.state === 'calling-video' && (
+      {/* calling-video / swapped: my camera is the background; same height as the tile. */}
+      {local.camera && (v.state === 'calling-video' || mineBig) && (
         <View
           style={[
             styles.flipAlone,

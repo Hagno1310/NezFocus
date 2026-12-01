@@ -11,10 +11,13 @@ import type { Env } from '../../config/env.js';
 
 const TOKEN_TTL = '10m'; // SRS 5.5: only needs to be valid when connecting
 
-// SRS 5.5: room of a voice channel; `call:<id>` comes with P3-B6.2 (#156).
+// SRS 5.5: `voice:<channel>` for a voice channel, `call:<id>` for a DM call.
 export const roomOf = (channelId: bigint) => `voice:${channelId}`;
 export const channelOfRoom = (room: string) =>
   room.startsWith('voice:') ? BigInt(room.slice('voice:'.length)) : null;
+export const callRoomOf = (callId: bigint) => `call:${callId}`;
+export const callOfRoom = (room: string) =>
+  room.startsWith('call:') ? BigInt(room.slice('call:'.length)) : null;
 
 export type Publishable = { mic: boolean; camera: boolean };
 

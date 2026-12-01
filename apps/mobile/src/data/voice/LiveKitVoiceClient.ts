@@ -5,6 +5,8 @@ import {
   DisconnectReason,
   Room,
   RoomEvent,
+  Track,
+  type LocalVideoTrack,
 } from 'livekit-client';
 import type {
   VoiceClient,
@@ -27,6 +29,7 @@ export function createLiveKitVoiceClient() {
   const listeners = new Set<(event: VoiceClientEvent) => void>();
   const emit = (event: VoiceClientEvent) => listeners.forEach((l) => l(event));
   let room: Room | null = null;
+  let facing: 'user' | 'environment' = 'user';
 
   const client: VoiceClient & { room(): Room | null } = {
     room: () => room,
@@ -85,7 +88,19 @@ export function createLiveKitVoiceClient() {
       await room?.localParticipant.setMicrophoneEnabled(on);
     },
     async setCamera(on) {
-      await room?.localParticipant.setCameraEnabled(on);
+      await room?.localParticipant.setCameraEnabled(on, { facingMode: facing });
+    },
+    async setSpeaker(on) {
+      // Android output ids of @livekit/react-native's AudioSession.
+      await AudioSession.selectAudioOutput(on ? 'speaker' : 'earpiece');
+    },
+    async flipCamera() {
+      const track = room?.localParticipant.getTrackPublication(
+        Track.Source.Camera,
+      )?.track as LocalVideoTrack | undefined;
+      if (!track) return;
+      facing = facing === 'user' ? 'environment' : 'user';
+      await track.restartTrack({ facingMode: facing });
     },
     onEvent(listener) {
       listeners.add(listener);

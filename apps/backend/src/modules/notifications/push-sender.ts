@@ -12,7 +12,8 @@ export abstract class PushSender {
 }
 
 // SRS 5.6: Android shows a notification message itself, even swiped away; a call is data the
-// app rings. High priority, or Doze holds a mention past 5 s (REQ-NOTIF-02 AC1).
+// app rings. High priority, or Doze holds a mention past 5 s (REQ-NOTIF-02 AC1). A data push says
+// `heading`, not `title`: expo-notifications shows any data push with a `title` itself.
 export function toFcmMessage(token: string, payload: PushPayload): Message {
   const { title, body, ...ids } = payload;
   const data = Object.fromEntries(
@@ -21,7 +22,7 @@ export function toFcmMessage(token: string, payload: PushPayload): Message {
   if (isDataPush(payload.type))
     return {
       token,
-      data: { ...data, title, body },
+      data: { ...data, heading: title, body },
       android: { priority: 'high' },
     };
   return {

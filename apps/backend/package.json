@@ -18,7 +18,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "node --env-file-if-exists=.env dist/db/migrate.js",
     "db:seed": "tsc -p tsconfig.build.json && node --env-file-if-exists=.env dist/db/seed.js",
-    "db:studio": "drizzle-kit studio"
+    "db:studio": "drizzle-kit studio",
+    "fake-peer": "node scripts/fake-peer.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1166.0",

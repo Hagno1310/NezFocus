@@ -9,6 +9,10 @@ export type NezfocusLink =
   | { kind: 'channel'; serverId: string; channelId: string; messageId?: string }
   | { kind: 'dm'; channelId: string; messageId?: string };
 
+// STUDY-16 AC4: a channel for members only.
+export const channelLinkOf = (serverId: string, channelId: string) =>
+  `${ORIGIN}/channels/${serverId}/${channelId}`;
+
 // "Sao chép link tin": a server channel or a DM (serverId null).
 export const messageLinkOf = (
   serverId: string | null,

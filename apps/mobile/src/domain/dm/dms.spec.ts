@@ -183,6 +183,26 @@ describe('DMRow line 2 (S-DM-01 › Nội dung chữ, CR-25 #16)', () => {
     });
   });
 
+  it('C-32: a call as the last message gives the call line', () => {
+    const data = {
+      call_id: '9',
+      caller_id: AN,
+      has_video: true,
+      status: 'ended' as const,
+      end_reason: 'hangup' as const,
+      duration_seconds: 1500,
+    };
+    const tuan = {
+      ...chi,
+      last_message: { ...chi.last_message!, type: 'call', system_data: data },
+    } as DmChannel;
+    expect(dmLine2(tuan, { meId: AN, unread: false, activity: null })).toEqual({
+      kind: 'call',
+      data,
+      bold: false,
+    });
+  });
+
   it('nothing unread and they are studying → the short activity', () => {
     expect(
       dmLine2(binh, { meId: AN, unread: false, activity: studying }),

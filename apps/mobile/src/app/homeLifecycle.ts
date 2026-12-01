@@ -1,6 +1,7 @@
 import { Hash } from 'lucide-react-native';
 import { serverRepository } from '../data/servers';
 import { homePrefs } from '../data/servers/homePrefs';
+import { dmView } from '../domain/dm/dmStore';
 import { onGatewayEvent } from '../domain/gateway/gatewayStore';
 import { drafts } from '../domain/messages/drafts';
 import { firstTextChannel } from '../domain/servers/createServer';
@@ -63,8 +64,13 @@ export function startHomeLifecycle() {
       void homePrefs.setCollapsed(id, s.collapsed[id]!);
     }
     // Signed in with servers but nothing open yet: the first text channel of the shown server.
+    // Not over a DM a link or push opened at launch (it would close it, dmLifecycle).
     const channels = s.channels[id];
-    const first = !s.open && channels && firstTextChannel(channels);
+    const first =
+      !s.open &&
+      !dmView.getState().open &&
+      channels &&
+      firstTextChannel(channels);
     if (first) openChannel({ serverId: id, channelId: first.id });
   };
   const stopStore = homeStore.subscribe(sync);

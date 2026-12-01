@@ -4,6 +4,7 @@ import {
   Track,
   createLocalVideoTrack,
   type LocalVideoTrack,
+  type Room,
   type VideoTrack,
 } from 'livekit-client';
 import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
@@ -23,8 +24,10 @@ const TRACK_EVENTS = [
   RoomEvent.ParticipantDisconnected,
 ] as const;
 
-function cameraOf(userId: string): VideoTrack | undefined {
-  const room = liveKitClient.room();
+type RoomSource = { room(): Room | null };
+
+function cameraOf(source: RoomSource, userId: string): VideoTrack | undefined {
+  const room = source.room();
   if (!room) return undefined;
   const who =
     room.localParticipant.identity === userId
@@ -35,25 +38,40 @@ function cameraOf(userId: string): VideoTrack | undefined {
 }
 
 // C-07 `video`: someone's camera in the room (mine mirrored), or nothing → the avatar shows.
-export function ParticipantVideo({
-  userId,
-  mirror = false,
-}: {
-  userId: string;
-  mirror?: boolean;
-}) {
+// A DM call has its own LiveKit client (S-CALL-01): `source` + its `link`.
+export function useCameraTrack(
+  userId: string,
+  call?: { source: RoomSource; link: string },
+) {
   // A new LiveKit room after a reconnect: listen to that one.
-  const link = useStore(voiceStore, (s) => s.call?.link);
+  const roomLink = useStore(voiceStore, (s) => s.call?.link);
+  const link = call ? call.link : roomLink;
+  const source = call?.source ?? liveKitClient;
   const subscribe = useCallback(
     (onChange: () => void) => {
-      const room = liveKitClient.room();
+      const room = source.room();
       TRACK_EVENTS.forEach((e) => room?.on(e, onChange));
       return () => TRACK_EVENTS.forEach((e) => room?.off(e, onChange));
     },
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- `link` picks the current room
-    [link],
+    [link, source],
   );
-  const track = useSyncExternalStore(subscribe, () => cameraOf(userId));
+  return useSyncExternalStore(subscribe, () => cameraOf(source, userId));
+}
+
+export function ParticipantVideo({
+  userId,
+  mirror = false,
+  zOrder,
+  call,
+}: {
+  userId: string;
+  mirror?: boolean;
+  // Android: a video over another video needs 1 to draw on top (it then ignores rounded corners).
+  zOrder?: number;
+  call?: { source: RoomSource; link: string };
+}) {
+  const track = useCameraTrack(userId, call);
   if (!track) return null;
   return (
     <VideoView
@@ -61,6 +79,7 @@ export function ParticipantVideo({
       style={StyleSheet.absoluteFill}
       objectFit="cover"
       mirror={mirror}
+      zOrder={zOrder}
     />
   );
 }

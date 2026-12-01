@@ -4,7 +4,7 @@ import { SnowflakeId } from '../snowflake.js';
 // Paths are relative to /api/v1 (SRS 5.3 Voice, CR-28 #30).
 export const VoiceRoutes = {
   // REQ-VC-01, DEC-33 · POST CreateVoiceTokenRequest → VoiceTokenResponse · 40001, 40302 (no
-  // CONNECT, timed out), 40401 (channel not viewable / not voice; call_id until P3-B6.2 #156), 50301
+  // CONNECT, timed out), 40401 (channel not viewable / not voice; call_id: not a side of an answered call), 50301
   token: '/voice/token',
   // SRS 5.5 · LiveKit webhook, signed (Authorization), no user auth · 40100 (bad signature)
   webhook: '/voice/webhook',

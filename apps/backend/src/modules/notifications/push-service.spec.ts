@@ -182,6 +182,45 @@ describe('PushDispatcher (REQ-NOTIF-02)', () => {
     });
   });
 
+  it('DMVC-01 AC2: a call rings as a data push even with a foreground device', async () => {
+    const { push, jobs } = setup({ foreground: true });
+    await push.send(AN, {
+      type: 'call',
+      call_id: '9',
+      caller_name: 'Chi',
+      has_video: false,
+      leave_room_name: 'Phòng học im lặng',
+    });
+    expect(jobs[0]?.payload).toEqual({
+      type: 'call',
+      id: '9',
+      has_video: '0',
+      title: 'Chi · Cuộc gọi thoại đến',
+      body: 'Nghe máy sẽ rời Phòng học im lặng',
+    });
+  });
+
+  it('a video call outside a room; call_cancel carries only the call', async () => {
+    const { push, jobs } = setup({ hide: true });
+    await push.send(AN, {
+      type: 'call',
+      call_id: '9',
+      caller_name: 'Chi',
+      has_video: true,
+    });
+    await push.send(AN, { type: 'call_cancel', call_id: '9' });
+    expect(jobs.map((j) => j.payload)).toEqual([
+      {
+        type: 'call',
+        id: '9',
+        has_video: '1',
+        title: 'Chi · Cuộc gọi video đến',
+        body: '',
+      },
+      { type: 'call_cancel', id: '9', title: '', body: '' },
+    ]);
+  });
+
   it('has no push for an inbox type without one', async () => {
     const { push, jobs } = setup();
     await push.forItem(AN, 92n, 'friend_accepted', { actor_id: '2' });

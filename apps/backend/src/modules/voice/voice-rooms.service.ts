@@ -25,7 +25,10 @@ import { PresenceSink } from '../gateway/presence.service.js';
 import { PermissionService } from '../permissions/permission.service.js';
 import { ServersRepository } from '../servers/servers.repository.js';
 import { ChannelTypeCode } from '../servers/servers.schema.js';
+import { CallMembership } from './call-membership.js';
 import {
+  callOfRoom,
+  callRoomOf,
   channelOfRoom,
   LiveKitKeys,
   LiveKitRooms,
@@ -33,8 +36,10 @@ import {
   type Publishable,
 } from './livekit.js';
 import {
+  VOICE_CALL_MEDIA,
   VOICE_JOINED,
   VOICE_LEFT,
+  type VoiceCallMedia,
   type VoiceLeft,
   type VoiceRoomMove,
 } from './voice-events.js';
@@ -76,6 +81,7 @@ export class VoiceRoomsService
     private readonly clock: Clock,
     private readonly presence: PresenceSink,
     private readonly emitter: EventEmitter2,
+    private readonly calls: CallMembership,
   ) {
     super();
   }
@@ -112,7 +118,7 @@ export class VoiceRoomsService
     userId: bigint,
     body: CreateVoiceTokenRequest,
   ): Promise<VoiceTokenResponse> {
-    // ponytail: `call:<id>` rooms come with P3-B6.2 (#156).
+    if (body.call_id) return this.callToken(userId, BigInt(body.call_id));
     if (!body.channel_id) throw notFound();
     const channel = await this.voiceChannel(userId, BigInt(body.channel_id));
     await this.permissions.require(
@@ -195,6 +201,8 @@ export class VoiceRoomsService
 
   // SRS 5.5: reconcile op 4. A left is never a leave (op 4 says that): away for 3 minutes.
   async webhook(event: WebhookEvent) {
+    if (event.room && callOfRoom(event.room.name) !== null)
+      return this.callWebhook(callOfRoom(event.room.name)!, event);
     const channelId = event.room ? channelOfRoom(event.room.name) : null;
     if (channelId === null) return;
     if (event.event === 'room_finished') {
@@ -215,6 +223,32 @@ export class VoiceRoomsService
       event.participant?.disconnectReason !== DUPLICATE_IDENTITY
     )
       return this.serial(userId, () => this.away(userId, channelId, event));
+  }
+
+  // REQ-DMVC-01: both sides publish mic and camera (cameras toggle any time, v1.6).
+  private async callToken(userId: bigint, callId: bigint) {
+    if (!(await this.calls.canJoin(userId, callId))) throw notFound();
+    return {
+      token: await this.keys.token(userId, callRoomOf(callId), {
+        mic: true,
+        camera: true,
+      }),
+      url: this.keys.url,
+    };
+  }
+
+  // A call has no seat: the calls module counts media (15 s) and drops (30 s) from these.
+  private async callWebhook(callId: bigint, event: WebhookEvent) {
+    const identity = event.participant?.identity;
+    if (!identity || !/^\d+$/.test(identity)) return;
+    const joined = event.event === 'participant_joined';
+    if (!joined && event.event !== 'participant_left') return;
+    if (event.participant?.disconnectReason === DUPLICATE_IDENTITY) return;
+    await this.tell<VoiceCallMedia>(VOICE_CALL_MEDIA, {
+      callId,
+      userId: BigInt(identity),
+      joined,
+    });
   }
 
   private async back(userId: bigint, channelId: bigint) {

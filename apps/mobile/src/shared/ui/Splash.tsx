@@ -12,6 +12,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import Svg, { Path } from 'react-native-svg';
+import { useStore } from 'zustand';
+import { createStore } from 'zustand/vanilla';
 import { darkColors, lightColors, motion } from '../theme';
 
 // Called at import so the native splash waits for <Splash> to take over.
@@ -36,6 +38,14 @@ const SPLIT = 0.35; // of the logo height, how far each half travels on the way 
 
 const exit = Easing.in(Easing.ease);
 
+// Signed in, the splash waits for the first chat's messages so the app opens filled, at most
+// HOLD_MS after the first screen mounts (offline, no cache, no chat open).
+const HOLD_MS = 4000;
+const splashHold = createStore(() => ({ content: false }));
+export const contentShown = () => {
+  if (!splashHold.getState().content) splashHold.setState({ content: true });
+};
+
 function Piece({
   d,
   dir,
@@ -57,7 +67,21 @@ function Piece({
 }
 
 // Same frame as the native splash, then the N parts and the backdrop fades to the app.
-export function Splash({ ready }: { ready: boolean }) {
+export function Splash({
+  mounted,
+  signedIn,
+}: {
+  mounted: boolean;
+  signedIn: boolean;
+}) {
+  const content = useStore(splashHold, (x) => x.content);
+  const [late, setLate] = useState(false);
+  useEffect(() => {
+    if (!mounted) return;
+    const id = setTimeout(() => setLate(true), HOLD_MS);
+    return () => clearTimeout(id);
+  }, [mounted]);
+  const ready = mounted && (!signedIn || content || late);
   // The native splash follows the system theme, not the in-app preference.
   const bg = useColorScheme() === 'dark' ? darkColors.bg : lightColors.bg;
   const reduced = useReducedMotion();

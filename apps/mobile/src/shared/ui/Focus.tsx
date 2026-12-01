@@ -296,11 +296,14 @@ export function RoomControl({
   state = 'off',
   narrow = false,
   slim = false,
+  tone,
   onPress,
 }: {
   icon: IconComponent;
   label: string;
   main?: boolean;
+  // S-CALL-01/02: Kết thúc / Từ chối `danger`, Nghe / Gọi lại `success` — the only coloured ones.
+  tone?: 'danger' | 'success';
   state?: RoomControlState;
   // Room preview row (CR-22 #4, board C-17): Mic · Camera as wide as their discs, 8 apart.
   narrow?: boolean;
@@ -338,10 +341,16 @@ export function RoomControl({
               {
                 width: diameter,
                 height: diameter,
-                backgroundColor: main
-                  ? colors['text-primary']
-                  : colors[filled ? 'surface-3' : 'surface-2'],
-                borderColor: main ? colors['text-primary'] : colors.border,
+                backgroundColor: tone
+                  ? colors[tone]
+                  : main
+                    ? colors['text-primary']
+                    : colors[filled ? 'surface-3' : 'surface-2'],
+                borderColor: tone
+                  ? colors[tone]
+                  : main
+                    ? colors['text-primary']
+                    : colors.border,
               },
               pressed && styles.pressed,
             ]}
@@ -349,7 +358,9 @@ export function RoomControl({
             <Icon
               as={icon}
               size="xl"
-              color={main ? 'bg' : dim ? 'text-tertiary' : 'text-primary'}
+              color={
+                main || tone ? 'bg' : dim ? 'text-tertiary' : 'text-primary'
+              }
             />
           </View>
           <Text

@@ -1633,6 +1633,12 @@ export const vi = {
   },
   // 09 S-CALL-01 (P3-B6.3); spec 09 › Chốt 30/11/2026.
   call: {
+    ongoing: 'Đang trong cuộc gọi · {{clock}}',
+    back: 'Quay lại',
+    cameraOff: 'Tắt camera',
+    tileMove: 'Đổi góc',
+    tileHide: 'Ẩn ô',
+    tileOpen: 'Mở cuộc gọi với {{name}}',
     incomingVoice: 'Cuộc gọi thoại đến',
     incomingVideo: 'Cuộc gọi video đến',
     decline: 'Từ chối',

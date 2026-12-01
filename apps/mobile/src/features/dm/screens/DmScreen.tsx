@@ -1,3 +1,4 @@
+import { CallActiveStrip } from '../../calls/components/CallActiveStrip';
 import { useStartCall } from '../../calls/hooks/useStartCall';
 import { CANNOT_MESSAGE_TEXT, type ServerMember } from '@nezfocus/shared';
 import { randomUUID } from 'expo-crypto';
@@ -207,6 +208,7 @@ export function DmScreen({
         belowHeader={
           <>
             <ConnectionBanner />
+            <CallActiveStrip channelId={channelId} />
             {strip}
           </>
         }

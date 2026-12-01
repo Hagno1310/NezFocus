@@ -1659,6 +1659,7 @@ export const en: Strings = {
     speaker: 'Speaker',
     camera: 'Camera',
     flip: 'Flip camera',
+    swap: 'Swap cameras',
     cancel: 'Cancel',
     end: 'End',
     close: 'Close',

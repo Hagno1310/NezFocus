@@ -1506,6 +1506,9 @@ export const vi = {
   // Spec 03 S-ROOM-01, S-ROOM-EDGE; 10 S-MOD-05 (P3-B1 #26).
   // Spec 03 S-ROOM-02 / S-ROOM-03 and Edge case (Room Session).
   room: {
+    shareMessage:
+      'Mình đang học ở {{room}} ({{server}}), vào học cùng nhé: {{url}}',
+    shareFailed: 'Chưa tạo được link mời. Thử lại sau.',
     chip: {
       me: 'Bạn đang điều khiển',
       other: '{{name}} đang điều khiển',

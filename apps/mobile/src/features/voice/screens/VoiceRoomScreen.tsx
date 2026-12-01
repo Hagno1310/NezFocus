@@ -16,6 +16,7 @@ import {
   Timer,
   Video,
   VideoOff,
+  UserPlus,
 } from 'lucide-react-native';
 import { useEffect, useRef, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
@@ -55,6 +56,8 @@ import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import { motion, radius, size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
+import { channelKind } from '../../../domain/servers/channels';
+import { useShareRoom } from '../hooks/useShareRoom';
 import { ChannelHeader } from '../../../shared/ui/Chat';
 import { SystemBanner } from '../../../shared/ui/Feedback';
 import {
@@ -133,6 +136,12 @@ export function VoiceRoomScreen({
   const myCallChannel = useStore(voiceStore, (s) => s.call?.channelId ?? null);
   const syncing = useStore(gatewayStore, (s) => s.banner !== null);
   const now = useNow().getTime();
+  const shareRoom = useShareRoom(
+    serverId,
+    channelId,
+    room.channel?.name ?? '',
+    room.perms,
+  );
   const [starting, setStarting] = useState(false);
   const [controlling, setControlling] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -488,6 +497,7 @@ export function VoiceRoomScreen({
             onToastTop={(y) => setToastTop(space[2] + y)}
             // ponytail: the right drawer's member tab opens from here with P3-B7.2 (#161).
             onMore={() => {}}
+            onInvite={() => void shareRoom()}
           />
         ) : (
           <>
@@ -515,6 +525,17 @@ export function VoiceRoomScreen({
                   />
                 ))}
               </VideoGrid>
+              {/* S-ROOM-01: "Mời vào phòng" right under the tiles, once in a Study Room (STUDY-16). */}
+              {joined && channelKind(channel) === 'study-room' && (
+                <Button
+                  variant="text"
+                  size="S"
+                  icon={UserPlus}
+                  label={t('room.invite')}
+                  style={styles.invite}
+                  onPress={() => void shareRoom()}
+                />
+              )}
             </ScrollView>
             {layout.start !== 'none' && layout.access === 'ok' && (
               <View style={[styles.startBar, { borderColor: colors.border }]}>
@@ -852,6 +873,7 @@ const styles = StyleSheet.create({
     gap: space[3],
   },
   grid: { paddingBottom: space[2] },
+  invite: { alignSelf: 'center', marginTop: space[1] },
   startBar: {
     flexDirection: 'row',
     alignItems: 'center',

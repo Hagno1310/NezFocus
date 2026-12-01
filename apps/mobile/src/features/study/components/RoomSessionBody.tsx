@@ -93,6 +93,7 @@ export function RoomSessionBody({
   nameOf,
   onToastTop,
   onMore,
+  onInvite,
   otherSession = false,
   seatSince,
 }: {
@@ -107,6 +108,7 @@ export function RoomSessionBody({
   nameOf: (userId: string) => string;
   onToastTop: (y: number) => void; // Toasts sit under the chip (spec 03 › Toast)
   onMore: () => void;
+  onInvite: () => void; // S-HOME-07 `room`: the share sheet (STUDY-16)
   otherSession?: boolean;
   seatSince: string | null; // when my seat was taken (voice_states.joined_at)
 }) {
@@ -344,8 +346,7 @@ export function RoomSessionBody({
               // Edge `alone`: the bordered button sits 8 under the line, not 4 like the text one.
               style={alone && styles.aloneInvite}
               label={t('room.invite')}
-              // ponytail: the Android share sheet (S-HOME-07 `room`) is P3-B6.5 (#159).
-              onPress={() => {}}
+              onPress={onInvite}
             />
           )}
           {sub && (

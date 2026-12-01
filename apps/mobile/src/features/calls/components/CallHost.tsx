@@ -44,7 +44,8 @@ import {
   space,
   useTheme,
 } from '../../../shared/theme';
-import { IconButton } from '../../../shared/ui/Button';
+import { Button, IconButton } from '../../../shared/ui/Button';
+import { BottomSheet } from '../../../shared/ui/Overlay';
 import { RoomControl } from '../../../shared/ui/Focus';
 import { Icon } from '../../../shared/ui/Icon';
 import { Avatar, Badge } from '../../../shared/ui/People';
@@ -115,6 +116,40 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   }, [v.top.minimize, ringing]);
 
   if (v.state === 'closed') return null;
+  // In a room: S-ROOM-EDGE `incoming-call` sheet over the room, not the full screen (09 `in-room`).
+  if (ringing && starter.room)
+    return (
+      <>
+        <BottomSheet visible onDismiss={() => undefined}>
+          <View style={styles.inRoom}>
+            <Avatar name={peer!.name} uri={peer!.avatar} size={56} />
+            <Text variant="title-2" style={styles.text} numberOfLines={2}>
+              {t('call.leave.calling', { name: peer!.name })}
+            </Text>
+            <Text variant="body" color="text-secondary" style={styles.text}>
+              {[
+                t('call.leave.answerLine', { room: starter.room.room }),
+                ...starter.room.parts,
+              ].join(' · ')}
+            </Text>
+            <View style={styles.inRoomButtons}>
+              <Button
+                variant="danger"
+                label={t('call.decline')}
+                style={styles.flex}
+                onPress={() => void callSession.decline()}
+              />
+              <Button
+                label={t('call.leave.answer')}
+                style={styles.flex}
+                onPress={() => void starter.answer(call!.has_video)}
+              />
+            </View>
+          </View>
+        </BottomSheet>
+        {starter.sheet(peer!.name)}
+      </>
+    );
   const fullVideo =
     peerVideo && (v.state === 'in-call' || v.state === 'reconnecting');
   const statusText = v.status.text
@@ -413,6 +448,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[2],
   },
   two: { justifyContent: 'space-evenly' },
+  inRoom: { alignItems: 'center', gap: space[2] },
+  inRoomButtons: {
+    flexDirection: 'row',
+    gap: space[2],
+    alignSelf: 'stretch',
+    marginTop: space[2],
+  },
+  flex: { flex: 1 },
   // S-CALL-02: Từ chối left, Nghe right, in the thumb zone.
   answer: { justifyContent: 'space-between', paddingHorizontal: 48 },
   halo: {

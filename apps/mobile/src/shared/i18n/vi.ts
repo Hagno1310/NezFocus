@@ -1633,6 +1633,16 @@ export const vi = {
   },
   // 09 S-CALL-01 (P3-B6.3); spec 09 › Chốt 30/11/2026.
   call: {
+    leave: {
+      calling: '{{name}} đang gọi',
+      answerLine: 'Nghe máy sẽ rời {{room}}',
+      kept: '{{minutes}} phút đã học được giữ',
+      successor: '{{name}} sẽ điều khiển phiên học',
+      noSuccessor: 'Phiên học vẫn chạy nhưng chưa có người điều khiển.',
+      answer: 'Nghe và rời phòng',
+      callTitle: 'Gọi sẽ rời {{room}}',
+      call: 'Gọi và rời phòng',
+    },
     ongoing: 'Đang trong cuộc gọi · {{clock}}',
     back: 'Quay lại',
     cameraOff: 'Tắt camera',

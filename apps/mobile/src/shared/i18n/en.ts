@@ -1619,6 +1619,16 @@ export const en: Strings = {
     },
   },
   call: {
+    leave: {
+      calling: '{{name}} is calling',
+      answerLine: 'Answering will leave {{room}}',
+      kept: '{{minutes}} min studied are kept',
+      successor: '{{name}} will run the session',
+      noSuccessor: 'The session keeps running with no one to run it.',
+      answer: 'Answer and leave',
+      callTitle: 'Calling will leave {{room}}',
+      call: 'Call and leave',
+    },
     ongoing: 'In a call · {{clock}}',
     back: 'Back',
     cameraOff: 'Turn camera off',

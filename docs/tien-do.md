@@ -184,7 +184,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - [x] mốc **P3-B3.1** [#145](https://github.com/Hagno1310/NezFocus/issues/145) Hợp đồng Room Session trong shared · hợp đồng · người kia chờ: P3-A3 (Hiếu), P3-A4 (Hiếu)
 - [ ] **P3-B4** [#151](https://github.com/Hagno1310/NezFocus/issues/151) Báo chuyển pha khi khóa máy + xin quyền thông báo theo ngữ cảnh (S-ROOM-07, S-ROOM-09)
   - Cần trước: P1-B2, P3-B1, P3-B3
-- [ ] **P3-B6** [#30](https://github.com/Hagno1310/NezFocus/issues/30) Gọi thoại / video 1-1 và mời vào phòng bằng link (DMVC-01, DMVC-03, STUDY-16)
+- [x] **P3-B6** [#30](https://github.com/Hagno1310/NezFocus/issues/30) Gọi thoại / video 1-1 và mời vào phòng bằng link (DMVC-01, DMVC-03, STUDY-16)
   - Cần trước: P2-A4 (Hiếu), P2-B3, P3-B1, P3-B3, P3-B5
   - Trong lúc làm: P3-B6.5 chờ P2-A1 (Hiếu)
   - [x] mốc **P3-B6.1** [#155](https://github.com/Hagno1310/NezFocus/issues/155) Hợp đồng cuộc gọi 1-1 trong shared (kèm tin hệ thống cuộc gọi) · hợp đồng

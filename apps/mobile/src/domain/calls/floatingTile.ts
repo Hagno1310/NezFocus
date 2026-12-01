@@ -15,6 +15,7 @@ export function nearestCorner(
   centre: { x: number; y: number },
   area: { width: number; height: number },
 ): Corner {
+  'worklet';
   const top = centre.y < area.height / 2;
   const left = centre.x < area.width / 2;
   return top
@@ -32,6 +33,7 @@ export function cornerSpot(
   tile: { width: number; height: number },
   bounds: { width: number; edge: number; top: number; bottom: number },
 ): { x: number; y: number } {
+  'worklet';
   return {
     x: c.endsWith('left')
       ? bounds.edge

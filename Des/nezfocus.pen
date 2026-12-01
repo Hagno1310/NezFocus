@@ -9624,7 +9624,7 @@
                           "name": "RC Loa ngoài off",
                           "descendants": {
                             "iLiSU": {
-                              "icon": "volume-2"
+                              "icon": "volume-off"
                             },
                             "E2Dei": {
                               "content": "Loa ngoài"
@@ -11831,7 +11831,7 @@
                   "padding": [
                     0,
                     0,
-                    4,
+                    2,
                     0
                   ],
                   "children": [
@@ -11840,7 +11840,7 @@
                       "id": "l5PLDR",
                       "name": "CR main",
                       "width": "fill_container",
-                      "height": 40,
+                      "height": 36,
                       "gap": 8,
                       "padding": [
                         0,
@@ -11883,9 +11883,9 @@
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
                           "content": "hoi-dap",
-                          "lineHeight": 1.3,
+                          "lineHeight": 1.33,
                           "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
+                          "fontSize": 15,
                           "fontWeight": "500"
                         },
                         {
@@ -222270,7 +222270,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -222560,6 +222560,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -222584,20 +222587,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "LMqLA",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -222639,6 +222628,32 @@
               "height": 4,
               "fill": "$text-tertiary",
               "cornerRadius": "$radius-full"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ZND9U",
+          "layoutPosition": "absolute",
+          "x": 16,
+          "y": 112,
+          "name": "Flip camera",
+          "width": 32,
+          "height": 32,
+          "fill": "$scrim",
+          "cornerRadius": "$radius-full",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "Ovnh7",
+              "name": "Flip icon",
+              "width": 20,
+              "height": 20,
+              "icon": "refresh-ccw",
+              "library": "lucide",
+              "fill": "$text-primary"
             }
           ]
         }
@@ -222829,7 +222844,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -223093,7 +223108,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -223425,6 +223440,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "cg5ci",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "xvnLu",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -223465,6 +223506,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -223489,20 +223533,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "PQfxX",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -223761,6 +223791,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "C0qrff",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "u1ieH5",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -223801,7 +223857,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -223824,20 +223880,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "U1POci",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -224071,7 +224113,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -224351,6 +224393,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "N52bj3",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "yjDtu",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -224390,6 +224458,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -224414,20 +224485,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "L1NfAn",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -224659,7 +224716,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -226334,7 +226391,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -226598,7 +226655,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -342343,7 +342400,7 @@
                           "name": "RC Loa ngoài off",
                           "descendants": {
                             "iLiSU": {
-                              "icon": "volume-2"
+                              "icon": "volume-off"
                             },
                             "E2Dei": {
                               "content": "Loa ngoài"
@@ -629737,6 +629794,441 @@
               "fontSize": 14
             }
           }
+        }
+      ]
+    },
+    {
+      "type": "frame",
+      "id": "IqTNr",
+      "x": 45400,
+      "y": 12464,
+      "name": "S-CALL-01 · in-call-video-swapped",
+      "theme": {
+        "mode": "dark"
+      },
+      "clip": true,
+      "width": 390,
+      "height": 844,
+      "fill": "$bg",
+      "layout": "vertical",
+      "children": [
+        {
+          "type": "frame",
+          "id": "MGrMt",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Remote video",
+          "width": 390,
+          "height": 844,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "$surface-3",
+                "position": 0
+              },
+              {
+                "color": "$surface-2",
+                "position": 1
+              }
+            ]
+          },
+          "layout": "vertical",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "D97vGr",
+              "name": "Video placeholder",
+              "width": 48,
+              "height": 48,
+              "icon": "user-round",
+              "library": "lucide",
+              "fill": "$text-tertiary"
+            },
+            {
+              "type": "text",
+              "id": "zmDnY",
+              "name": "Video note",
+              "fill": "$text-tertiary",
+              "content": "(camera của bạn)",
+              "lineHeight": 1.45,
+              "fontFamily": "$font-text",
+              "fontSize": "$type-label",
+              "fontWeight": "normal"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "hULW6",
+          "layoutPosition": "absolute",
+          "x": 0,
+          "y": 0,
+          "name": "Top scrim",
+          "width": 390,
+          "height": 96,
+          "fill": "$scrim"
+        },
+        {
+          "id": "pkxhE",
+          "type": "ref",
+          "ref": "TflF2",
+          "name": "Status bar",
+          "width": "fill_container",
+          "descendants": {
+            "vrS3t": {
+              "content": "20:12"
+            }
+          }
+        },
+        {
+          "type": "frame",
+          "id": "D2RMt",
+          "name": "Top bar",
+          "width": "fill_container",
+          "height": 56,
+          "gap": 4,
+          "padding": [
+            0,
+            4
+          ],
+          "alignItems": "center",
+          "children": [
+            {
+              "id": "nwRfv",
+              "type": "ref",
+              "ref": "WNKGn",
+              "name": "Minimize",
+              "descendants": {
+                "x4lYUc": {
+                  "fill": "$text-primary",
+                  "icon": "chevron-down"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "KKyaJ",
+              "name": "Top info",
+              "width": "fill_container",
+              "layout": "vertical",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "hWLmy",
+                  "name": "Top name",
+                  "fill": "$text-primary",
+                  "content": "Bình",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$font-text",
+                  "fontSize": "$type-headline",
+                  "fontWeight": "600"
+                },
+                {
+                  "type": "text",
+                  "id": "ehRxp",
+                  "name": "Top time",
+                  "fill": "$text-secondary",
+                  "content": "03:12",
+                  "lineHeight": 1.45,
+                  "fontFamily": "$font-numeric",
+                  "fontSize": "$type-label",
+                  "fontWeight": "500"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "D5tA2",
+              "name": "Chat btn",
+              "width": 48,
+              "height": 48,
+              "layout": "none",
+              "children": [
+                {
+                  "id": "xuhIj",
+                  "type": "ref",
+                  "ref": "WNKGn",
+                  "name": "Chat",
+                  "x": 0,
+                  "y": 0,
+                  "descendants": {
+                    "x4lYUc": {
+                      "fill": "$text-primary",
+                      "icon": "message-square"
+                    }
+                  }
+                },
+                {
+                  "id": "qgt9R",
+                  "type": "ref",
+                  "ref": "ACIPC",
+                  "name": "Chat badge",
+                  "enabled": true,
+                  "x": 26,
+                  "y": 6,
+                  "descendants": {
+                    "K4BCaY": {
+                      "content": "1"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "IV6w1",
+          "name": "Center",
+          "width": "fill_container",
+          "height": "fill_container",
+          "layout": "vertical",
+          "gap": 12,
+          "padding": [
+            72,
+            24,
+            0,
+            24
+          ],
+          "alignItems": "center"
+        },
+        {
+          "type": "frame",
+          "id": "mfxcR",
+          "layoutPosition": "absolute",
+          "x": 278,
+          "y": 112,
+          "name": "Self preview",
+          "width": 96,
+          "height": 128,
+          "fill": {
+            "type": "gradient",
+            "gradientType": "linear",
+            "enabled": true,
+            "rotation": 180,
+            "size": {
+              "height": 1
+            },
+            "colors": [
+              {
+                "color": "$surface-3",
+                "position": 0
+              },
+              {
+                "color": "$surface-2",
+                "position": 1
+              }
+            ]
+          },
+          "cornerRadius": "$radius-button",
+          "stroke": "$border",
+          "strokeWidth": 1,
+          "layout": "vertical",
+          "gap": 4,
+          "padding": [
+            0,
+            6
+          ],
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "F5DDJd",
+              "name": "sp icon",
+              "width": 24,
+              "height": 24,
+              "icon": "user-round",
+              "library": "lucide",
+              "fill": "$text-tertiary"
+            },
+            {
+              "type": "text",
+              "id": "LwTDf",
+              "name": "sp text",
+              "fill": "$text-tertiary",
+              "textGrowth": "fixed-width",
+              "width": "fill_container",
+              "content": "(camera của Bình)",
+              "lineHeight": 1.45,
+              "textAlign": "center",
+              "fontFamily": "$font-text",
+              "fontSize": "$type-label",
+              "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "aOYjU",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "enabled": false,
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "ZDBxQ",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "vq33R",
+          "name": "Controls",
+          "width": "fill_container",
+          "fill": "$scrim",
+          "padding": [
+            16,
+            8,
+            24,
+            8
+          ],
+          "justifyContent": "space_around",
+          "children": [
+            {
+              "id": "BSvs2",
+              "type": "ref",
+              "ref": "J5hIh",
+              "name": "RC Mic",
+              "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
+                "iLiSU": {
+                  "icon": "mic"
+                },
+                "E2Dei": {
+                  "content": "Mic"
+                }
+              }
+            },
+            {
+              "id": "NNvte",
+              "type": "ref",
+              "ref": "J5hIh",
+              "name": "RC Loa ngoài",
+              "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
+                "iLiSU": {
+                  "icon": "volume-2"
+                },
+                "E2Dei": {
+                  "content": "Loa ngoài"
+                }
+              }
+            },
+            {
+              "id": "L2nm3",
+              "type": "ref",
+              "ref": "J5hIh",
+              "name": "RC Camera",
+              "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3",
+                  "stroke": "$border"
+                },
+                "iLiSU": {
+                  "fill": "$text-primary",
+                  "icon": "video"
+                },
+                "E2Dei": {
+                  "content": "Camera"
+                }
+              }
+            },
+            {
+              "id": "zEO8a",
+              "type": "ref",
+              "ref": "J5hIh",
+              "name": "RC Kết thúc",
+              "descendants": {
+                "d7xjf": {
+                  "fill": "$danger",
+                  "stroke": "$danger"
+                },
+                "iLiSU": {
+                  "fill": "$bg",
+                  "icon": "phone-off"
+                },
+                "E2Dei": {
+                  "content": "Kết thúc"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "efqRA",
+          "name": "Home indicator area",
+          "width": "fill_container",
+          "height": 24,
+          "fill": "$scrim",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "frame",
+              "id": "Dma8m",
+              "name": "Nav handle",
+              "width": 108,
+              "height": 4,
+              "fill": "$text-tertiary",
+              "cornerRadius": "$radius-full"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "xnfOm",
+          "layoutPosition": "absolute",
+          "x": 16,
+          "y": 112,
+          "name": "Flip camera",
+          "width": 32,
+          "height": 32,
+          "fill": "$scrim",
+          "cornerRadius": "$radius-full",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "mXDbG",
+              "name": "Flip icon",
+              "width": 20,
+              "height": 20,
+              "icon": "refresh-ccw",
+              "library": "lucide",
+              "fill": "$text-primary"
+            }
+          ]
         }
       ]
     }

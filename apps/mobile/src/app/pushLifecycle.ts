@@ -1,4 +1,7 @@
+import * as Notifications from 'expo-notifications';
 import { AppState } from 'react-native';
+import callRing from '../../modules/call-ring';
+import { callSession } from '../data/calls';
 import {
   onNotificationTap,
   pushChannels,
@@ -12,6 +15,12 @@ import { homeStore } from '../domain/servers/homeStore';
 import { sessionStore } from '../domain/session/sessionStore';
 import { openMessageLink } from '../features/chat/openMessageLink';
 import { i18n } from '../shared/i18n';
+import {
+  CALL_ACCEPT,
+  callIdOf,
+  callNotificationId,
+  setupCallCategory,
+} from './callPushTask';
 
 export type PushNavigation = {
   ready(): boolean;
@@ -56,7 +65,7 @@ async function open(target: PushTarget, nav: PushNavigation) {
 
 // REQ-NOTIF-02 on the phone: channels, the device token, and where a tap leads.
 export function startPushLifecycle(nav: PushNavigation) {
-  const setupChannels = () =>
+  const setupChannels = () => {
     void pushChannels
       .setup({
         messages: i18n.t('push.channels.messages'),
@@ -64,6 +73,11 @@ export function startPushLifecycle(nav: PushNavigation) {
         roomRunning: i18n.t('voice.service.channel'),
       })
       .catch(() => {});
+    void setupCallCategory({
+      decline: i18n.t('call.decline'),
+      accept: i18n.t('call.accept'),
+    }).catch(() => {});
+  };
   setupChannels();
   i18n.on('languageChanged', setupChannels);
 
@@ -86,7 +100,23 @@ export function startPushLifecycle(nav: PushNavigation) {
     void open(target, nav);
   });
 
+  // S-CALL-02 `notification` › "Nghe": the app opened on it, straight into `connecting`.
+  const answer = (r: Notifications.NotificationResponse | null) => {
+    if (r?.actionIdentifier !== CALL_ACCEPT) return;
+    const callId = callIdOf(r.notification);
+    callRing?.stop();
+    void Notifications.clearLastNotificationResponseAsync().catch(() => {});
+    if (!callId) return;
+    void Notifications.dismissNotificationAsync(callNotificationId(callId));
+    void callSession.answerPushed(callId);
+  };
+  void Notifications.getLastNotificationResponseAsync()
+    .then(answer)
+    .catch(() => {});
+  const answers = Notifications.addNotificationResponseReceivedListener(answer);
+
   return () => {
+    answers.remove();
     i18n.off('languageChanged', setupChannels);
     stopRegistration();
     stopTaps();

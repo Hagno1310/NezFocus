@@ -159,6 +159,9 @@ export const motion = {
   long: 1200,
 };
 
+// DESIGN.md › Motion › snap: a dragged tile let go goes on with the hand's speed, no bounce.
+export const snapSpring = { damping: 30, stiffness: 220, mass: 1 };
+
 // Fixed component sizes from DESIGN.md › Components / Layout and docs/design/screens/00-components.md.
 export const size = {
   touch: 48,
@@ -248,6 +251,8 @@ export const size = {
   // C-07 `video`: the name strip (board PT/video); the self tile of the room preview (CR-22 #4);
   // the tile of S-ROOM-01 `camera-self-preview`.
   videoTileBar: 32,
+  // S-CALL-01 Đổi camera: the disc on my camera tile (chốt 01/12/2026).
+  tileButton: 32,
   videoTileSelf: 96,
   videoTilePreview: 240,
   // C-17 RoomControl discs; C-08 MiniPlayer height.
@@ -275,7 +280,9 @@ export const fontScale = {
   large: 2,
 };
 
-// DESIGN.md › Elevation: only sheets and dialogs cast a shadow.
-export const sheetShadow = (colors: Colors) => ({
-  boxShadow: `0px -4px 24px ${colors.shadow}`,
-});
+// DESIGN.md › Elevation: only sheets and dialogs cast a shadow, in the light theme. Dark has a
+// 1 `border` edge instead: a shadow there reads as a glow (chốt 01/12/2026).
+export const sheetShadow = (colors: Colors) =>
+  colors === darkColors
+    ? { borderWidth: 1, borderColor: colors.border }
+    : { boxShadow: `0px -4px 24px ${colors.shadow}` };

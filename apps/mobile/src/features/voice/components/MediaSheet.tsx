@@ -16,8 +16,11 @@ export function MediaSheet({
   onContinue,
   onSettings,
   onLater,
+  callee,
 }: {
   sheet: Sheet;
+  callee?: string; // S-MOD-05 `mic` / `mic-blocked` (cuộc gọi): "Để Bình nghe thấy bạn…"
+
   onContinue: () => void;
   onSettings: () => void;
   onLater: () => void;
@@ -26,7 +29,9 @@ export function MediaSheet({
   const kind = sheet?.kind ?? 'mic';
   const blocked = !!sheet?.blocked;
   const text = (key: 'title' | 'body' | 'blockedTitle' | 'blockedBody') =>
-    t(`voice.${kind}Sheet.${key}`);
+    callee !== undefined && kind === 'mic' && key !== 'title'
+      ? t(`call.micSheet.${key}`, { name: callee })
+      : t(`voice.${kind}Sheet.${key}`);
   return (
     <BottomSheet
       visible={sheet !== null}

@@ -1,5 +1,6 @@
 import { ErrorCode } from '@nezfocus/shared';
 import { AppError } from '../../common/app-error.js';
+import type { EventEmitter2 } from '@nestjs/event-emitter';
 import { fixedClock } from '../../common/clock.js';
 import { MemoryKeyValueStore } from '../../redis/key-value-store.js';
 import type { EventPublisher } from '../gateway/event-publisher.js';
@@ -120,6 +121,7 @@ function setup() {
   const items: { to: bigint; type: string; actor: string }[] = [];
   const deleted: unknown[] = [];
   const changed: [bigint, bigint][] = [];
+  const emitted: [string, unknown][] = [];
   const service = new FriendsService(
     repo,
     {
@@ -139,8 +141,11 @@ function setup() {
     } as unknown as PresenceSink,
     new MemoryKeyValueStore(fixedClock(NOW)),
     fixedClock(NOW),
+    {
+      emitAsync: async (e: string, d: unknown) => void emitted.push([e, d]),
+    } as unknown as EventEmitter2,
   );
-  return { service, pairs, blocks, events, items, deleted, changed };
+  return { service, pairs, blocks, events, items, deleted, changed, emitted };
 }
 
 const code = async (p: Promise<unknown>) => {
@@ -375,6 +380,10 @@ describe('FriendsService (REQ-FRIEND-01..03)', () => {
       [AN, 'RELATIONSHIP_ADD', 'blocked'],
     ]);
     expect(t.changed).toEqual([[AN, MAI]]);
+    // CR-25 #3: a call between the two ends (calls module listens).
+    expect(t.emitted).toEqual([
+      ['friends.blocked', { blockerId: AN, blockedId: MAI }],
+    ]);
     expect(await t.service.list(AN)).toEqual([
       expect.objectContaining({ type: 'blocked' }),
     ]);

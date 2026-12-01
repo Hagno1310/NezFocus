@@ -1,5 +1,10 @@
 import { imagesOnly } from '../messages/content';
-import type { DispatchEvent, DmChannel, StudyActivity } from '@nezfocus/shared';
+import type {
+  CallSystemData,
+  DispatchEvent,
+  DmChannel,
+  StudyActivity,
+} from '@nezfocus/shared';
 import { newerId } from '../messages/unread';
 
 export type DmState = { byId: Record<string, DmChannel>; loaded: boolean };
@@ -90,6 +95,8 @@ export type DmLine2 =
       bold: boolean;
     }
   | { kind: 'activity'; activity: StudyActivity }
+  // C-32: the last message is a call → "Cuộc gọi nhỡ" / "Cuộc gọi video · 25 phút" (callLine.row).
+  | { kind: 'call'; data: CallSystemData; bold: boolean }
   | { kind: 'none' };
 
 // S-DM-01 › Nội dung chữ (CR-25 #16): unread message > their study activity > last message.
@@ -101,7 +108,8 @@ export function dmLine2(
   if (o.activity && !o.unread && !dm.recipient.deleted)
     return { kind: 'activity', activity: o.activity };
   if (!last) return { kind: 'none' };
-  // ponytail: call lines come with P3-B6.3 (#157).
+  if (last.type === 'call')
+    return { kind: 'call', data: last.system_data, bold: o.unread };
   return {
     kind: 'message',
     text: last.content,

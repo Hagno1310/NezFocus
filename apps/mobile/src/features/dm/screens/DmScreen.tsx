@@ -1,6 +1,8 @@
+import { CallActiveStrip } from '../../calls/components/CallActiveStrip';
+import { useStartCall } from '../../calls/hooks/useStartCall';
 import { CANNOT_MESSAGE_TEXT, type ServerMember } from '@nezfocus/shared';
 import { randomUUID } from 'expo-crypto';
-import { Ban, Lock, UserRound } from 'lucide-react-native';
+import { Ban, Lock, Phone, UserRound, Video } from 'lucide-react-native';
 import { useCallback, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
@@ -11,7 +13,7 @@ import { dmScreen } from '../../../domain/dm/dmScreen';
 import { friendsStore } from '../../../domain/friends/friends';
 import { space } from '../../../shared/theme';
 import { ActivityLine } from '../../../shared/ui/ActivityLine';
-import { Button } from '../../../shared/ui/Button';
+import { Button, IconButton } from '../../../shared/ui/Button';
 import { ChannelHeader } from '../../../shared/ui/Chat';
 import { Avatar } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
@@ -74,6 +76,7 @@ export function DmScreen({
         : undefined,
     [me, other],
   );
+  const starter = useStartCall();
   if (!dm || !other) return null;
 
   const name = dmName(dm, t('dm.deleted'));
@@ -84,6 +87,13 @@ export function DmScreen({
     status: presence.status,
     activity: presence.activity,
   });
+
+  const call = (video: boolean) =>
+    starter.call(
+      channelId,
+      { id: other.id, name, avatar: avatarUri(other.avatar, '256') ?? null },
+      video,
+    );
 
   const run = (action: () => Promise<unknown>) => {
     setBusy(true);
@@ -152,6 +162,7 @@ export function DmScreen({
         people={people}
         hideBlocked
         onCannotMessage={onCannotMessage}
+        onCallBack={state.bottom === 'composer' ? call : undefined}
         header={
           <ChannelHeader
             leading={
@@ -172,7 +183,23 @@ export function DmScreen({
                 : undefined
             }
             onMenu={onOpenLeft}
-            // ponytail: 📞 🎥 on the right come with P3-B6.3 (#157); hidden until then.
+            // S-DM-02: 📞 🎥 whatever the presence (CR-25 #4), gone with 40303 / blocked / deleted.
+            right={
+              state.bottom === 'composer' ? (
+                <>
+                  <IconButton
+                    icon={Phone}
+                    label={t('call.voiceCall')}
+                    onPress={() => void call(false)}
+                  />
+                  <IconButton
+                    icon={Video}
+                    label={t('call.videoCall')}
+                    onPress={() => void call(true)}
+                  />
+                </>
+              ) : undefined
+            }
             onPressTitle={() =>
               openMemberProfile(other.id, { fromTheirDm: true })
             }
@@ -181,6 +208,7 @@ export function DmScreen({
         belowHeader={
           <>
             <ConnectionBanner />
+            <CallActiveStrip channelId={channelId} />
             {strip}
           </>
         }
@@ -227,6 +255,7 @@ export function DmScreen({
         user={blocking ? { id: other.id, name } : null}
         onDismiss={() => setBlocking(false)}
       />
+      {starter.sheet(name)}
     </>
   );
 }

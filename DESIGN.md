@@ -368,7 +368,7 @@ Mô phỏng mù màu (Machado 2009, mức nặng nhất, ΔE Lab): Tập trung �
 
 ## Elevation & Depth
 
-Chiều sâu tạo bằng **bậc sáng của bề mặt** và kẻ mảnh, không bằng bóng đổ: `bg` < `surface-1` < `surface-2` < `surface-3` (tối: sáng dần; sáng: `surface-1` trắng nổi trên `bg`). Ngoại lệ duy nhất là bottom sheet và dialog: bóng lệch `0 -4` mờ `24` màu `shadow` (`brand-navy` 14% sáng / 40% tối), cộng scrim `bg` 60%. Toast tách khỏi nền bằng đảo màu, không bằng bóng. Không glow, không quầng sáng không độ lệch, không panel kính mờ.
+Chiều sâu tạo bằng **bậc sáng của bề mặt** và kẻ mảnh, không bằng bóng đổ: `bg` < `surface-1` < `surface-2` < `surface-3` (tối: sáng dần; sáng: `surface-1` trắng nổi trên `bg`). Ngoại lệ duy nhất là bottom sheet và dialog: theme sáng có bóng lệch `0 -4` mờ `24` màu `shadow` (`brand-navy` 14%); theme tối **không đổ bóng** mà có viền 1 `border` (bóng navy trên nền tối thành quầng sáng — chốt 01/12/2026); cả hai cộng scrim `bg` 60%. Toast tách khỏi nền bằng đảo màu, không bằng bóng. Không glow, không quầng sáng không độ lệch, không panel kính mờ.
 
 ## Shapes
 
@@ -424,7 +424,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 **Logo** (thêm 01/11/2026, CR-26): chữ **N** trên ngực áo, tai nghe và balo của Runtime — `MASCOT_BRIEF.md` đã gọi đó là logo NezFocus, nên app và bản web dùng chung một dấu hiệu. Hình học lấy đúng từ `nez-mascot` (`runtime.rml` › `ChestLogo`: hai mảnh đối xứng xoay 180° chạm nhau ở tâm); không vẽ lại, không kéo méo, không xoay, không đặt trên nền màu pha, không thêm bóng hay gradient.
 - **Icon app** (`icon.png` 1024): ô vuông tràn viền nền `brand-primary`, chữ N trắng chiếm 62% (launcher tự bo).
 - **Adaptive icon Android:** lớp nền `brand-primary` (`backgroundColor` `#547FE4`); lớp trước là chữ N trắng chiếm 42% cạnh, nằm trong vùng an toàn 66% nên mặt nạ tròn, squircle hay bo góc đều không cắt vào chữ; lớp đơn sắc (`monochrome`) là chữ N trắng cho themed icon của Android 13 (hệ thống tự tô màu).
-- **Splash:** nền `bg` theo theme hệ thống (sáng `#F6F8FE`, tối `#11162A`), chữ N `brand-primary` cao 64dp ở giữa (thu nhỏ 30/11/2026, trước ~100dp); không mascot, không chữ. Khi app sẵn sàng: hai nửa chữ N tách ra theo đường chéo của chúng (`medium` 320ms, ease-in, chỉ dịch chuyển), nền mờ dần vào app (`short` 200ms, trễ `micro`); giảm chuyển động: chỉ crossfade 200ms. Bản web: hai nửa trượt vào gặp nhau (`Des/brand/logo-animation.html`).
+- **Splash:** nền `bg` theo theme hệ thống (sáng `#F6F8FE`, tối `#11162A`), chữ N `brand-primary` cao 64dp ở giữa (thu nhỏ 30/11/2026, trước ~100dp); không mascot, không chữ. Khi app sẵn sàng (đã đăng nhập: kênh / DM mở đầu tiên đã có tin nhắn, tối đa 4 giây sau khi màn đầu hiện; chưa đăng nhập: màn đầu đã hiện — chốt 01/12/2026): hai nửa chữ N tách ra theo đường chéo của chúng (`medium` 320ms, ease-in, chỉ dịch chuyển), nền mờ dần vào app (`short` 200ms, trễ `micro`); giảm chuyển động: chỉ crossfade 200ms. Bản web: hai nửa trượt vào gặp nhau (`Des/brand/logo-animation.html`).
 - Trong giao diện app hiện chưa có chỗ nào hiện logo (màn đăng nhập dùng chữ "Chào mừng tới NezFocus"); khi cần thì dùng chữ N màu `primary`.
 - Tệp: `Des/brand/` (SVG nguồn từ bản web + PNG của app); board `C-41 · Logo, icon app & splash` trong `Des/nezfocus.pen`; tệp cài vào code ở `apps/mobile/assets/` của repo code.
 
@@ -446,6 +446,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 - **Cách tiếp cận:** có chủ đích — chậm, đồng bộ, biên độ nhỏ.
 - **Easing:** enter(ease-out) exit(ease-in) move(ease-in-out).
 - **Thời lượng:** micro 120ms · short 200ms · medium 320ms · long 1200ms (chỉ cho chuyển pha).
+- **Lò xo `snap`:** chỉ cho vật được kéo rồi thả (ô camera, ô nổi cuộc gọi): lò xo damping 30, stiffness 220, nối tiếp vận tốc lúc thả tay, không nảy (chốt 01/12/2026, thử máy). Giảm chuyển động: nhảy thẳng vào góc, không crossfade.
 - **Giảm chuyển động:** mọi chuyển động thành crossfade 200ms; vẫn rung và vẫn thông báo bằng lời.
 - **Khoảnh khắc được dàn dựng — "Cả phòng thở ra":** lúc 00:00, theo cùng timestamp của backend cho mọi máy: vòng khép lại → nền phòng crossfade sang màu pha mới trong 1200ms → nhãn pha trượt lên 8 và nhường chỗ nhãn mới → avatar quanh vòng "thở" lần lượt cách nhau 40ms theo thứ tự vào phòng → một nhịp rung. Chữ số đồng hồ không có hiệu ứng.
 
@@ -559,3 +560,4 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 | 12/11/2026 | Chấm presence 10 ở mọi cỡ avatar (bỏ chấm 14 cho avatar 56–96) | Frame S-ME-02 và master `PresenceDot` chỉ có một cỡ (chấm 10, viền cắt 2); user chọn theo frame khi thử P1-A4 trên máy. Token `presence-dot.size` vốn đã là 10 |
 | 25/11/2026 | Thêm `profile-bg-1…6`: nền mặc định ở đầu sheet hồ sơ S-HOME-10 (board C-41 `Background/default`), màu theo id người dùng (id mod 6); tài khoản đã xóa dùng `surface-3`. Banner cao 128 để ⋯ nằm ở góc trên phải; khi người đó đang học (pha đang chạy) banner có quầng sáng radial màu pha từ góc trên phải (đèn bàn) và avatar có vòng 2 màu pha, dùng `phase-*` sẵn có, không thêm token | Người dùng yêu cầu khi thử P2-B3 (#20) trên máy. Ngoại lệ có chủ đích của "mọi nơi khác giữ trung tính": sáu tông trầm cùng họ navy / xanh thương hiệu, không mang chữ nên không cần tỉ lệ tương phản; ảnh bìa do người dùng đặt vẫn là v1.x (REQ-AUTH-06 v1.7) |
 | 28/11/2026 | Thêm cỡ icon `status` 48: `circle-check` `success` mở đầu màn xác nhận (S-MOD-02 `sent`, `sent-server`) | Frame S-MOD-02 vẽ icon 48, lớn hơn cỡ `hero` 32 sẵn có; dùng một token thay cho số gõ tay (bảng hỏi #25) |
+| 01/12/2026 | Ngoại lệ của Giảm chuyển động: ô vừa kéo thả (ô camera, ô nổi cuộc gọi) nhảy thẳng vào góc, không crossfade 200ms | Ô đã đi theo tay người dùng; crossfade từ chỗ thả sang góc chỉ thêm một lần nháy. Code review P3-B6 (#30), user chọn theo khuyến nghị |

@@ -257,7 +257,7 @@ Cao 56, kể cả khi có dòng phụ (tên `headline` 24 + dòng phụ `label` 
 
 ### Cấu tạo
 ```
-  [icon]  ten-kenh                               [@3]     ← cao 40 (vùng chạm 48), đệm trái space-3
+  [icon]  ten-kenh                               [@3]     ← cao 36, cách 2 (vùng chạm 48), đệm trái space-3; tên 15/20
   [lamp]  Phòng học im lặng                               ← Study Room
           [lamp] Tập trung · còn 12 phút   (B)(C)(D) +5   ← dòng phụ khi có Room Session
 ```
@@ -269,6 +269,8 @@ Cao 56, kể cả khi có dòng phụ (tên `headline` 24 + dòng phụ `label` 
 | `text` | `hash` | |
 | `voice` | `volume-2` | Kênh voice thường (`focus_control = off`) |
 | `study-room` | `lamp-desk` | Study Room (REQ-STUDY-11) — biểu tượng riêng theo README › Thuật ngữ |
+
+**Thu gọn (chốt 01/12/2026, chủ dự án thấy drawer đầy):** hàng cao 36 (trước 40), cách 2 (trước 4), tên kênh 15/20 (trước `body` 16/24); nút `+` cạnh nhãn danh mục 18 (trước 24), vùng chạm vẫn 48.
 
 **Bỏ `+silent` (v1.9, CR-13 #1):** không còn Silent Room, không còn nhãn "Im lặng" trên hàng kênh. "Phòng học im lặng" chỉ là **tên kênh** trong mẫu Study Server, hiện như mọi tên khác.
 
@@ -624,8 +626,8 @@ Màu icon + nhãn + thời gian = màu pha (`phase-focus` / `phase-short` / `pha
 | Bỏ qua pha | Host, `MANAGE_STUDY_ROOMS`, Solo | `skip-forward` |
 | Điều khiển khác | Host, `MANAGE_STUDY_ROOMS` | `sliders-horizontal` → sheet S-ROOM-04 (sửa chu kỳ, Dừng phiên) |
 | Rời phòng | Mọi người | `log-out` |
-| Loa ngoài (S-CALL-01, 20/10/2026) | Trong cuộc gọi | `volume-2`; `on` nền `surface-3` |
-| Đổi camera (S-CALL-01) | Khi camera của mình đang bật | `refresh-ccw` |
+| Loa ngoài (S-CALL-01, 20/10/2026) | Trong cuộc gọi | `on`: `volume-2`, nền `surface-3`; `off`: `volume-off` (gạch chéo, như Mic), nền `surface-2` (chốt 01/12/2026) |
+| Đổi camera (S-CALL-01) | Khi camera của mình đang bật | `refresh-ccw`; từ 01/12/2026 không còn là `RoomControl`: nút chỉ icon ở góc trên trái ô camera của mình (09 › S-CALL-01) |
 | Kết thúc / Từ chối · Nghe / Gọi lại (S-CALL-01/02) | Cuộc gọi | Nút tròn 56 nền `danger` (`phone-off`) / `success` (`phone`, `video`), icon `bg` — ngoại lệ duy nhất có màu, chỉ ở màn cuộc gọi |
 
 - Không dùng màu pha hay `primary` cho nút trong phòng (DESIGN.md › Components).

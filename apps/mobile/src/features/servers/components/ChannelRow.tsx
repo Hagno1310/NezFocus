@@ -19,7 +19,8 @@ export const CHANNEL_ICON = {
 } as const;
 export const channelIcon = (c: Row) => CHANNEL_ICON[channelKind(c)];
 
-const ROW = 40; // C-05: 40 high, 4 apart; slop grows the target to 48
+// C-05: 36 high, 2 apart, name 15/20; slop grows the target to 48 (thu gọn 01/12/2026).
+const ROW = 36;
 const UNREAD_DOT = { width: 4, height: 8 };
 
 // C-05 ChannelRow: default / selected / pressed / unread / mention / voice-occupied /
@@ -66,7 +67,7 @@ export function ChannelRow({
       // 02 `channel-menu`: without the permission a long press does nothing; with no
       // handler at all, Pressable would open the channel when the finger lifts.
       onLongPress={onLongPress ?? noop}
-      hitSlop={{ top: space[1] / 2, bottom: space[1] / 2 }}
+      hitSlop={{ top: (48 - ROW) / 2, bottom: (48 - ROW) / 2 }}
       style={({ pressed }) => [
         styles.row,
         (selected || pressed) && { backgroundColor: colors['surface-2'] },
@@ -126,7 +127,7 @@ export function ChannelRow({
 const styles = StyleSheet.create({
   row: {
     minHeight: ROW,
-    marginBottom: space[1],
+    marginBottom: 2,
     paddingHorizontal: space[2],
     paddingVertical: space[2],
     borderRadius: radius.input,
@@ -143,5 +144,5 @@ const styles = StyleSheet.create({
     borderTopRightRadius: radius.badge,
     borderBottomRightRadius: radius.badge,
   },
-  name: { flex: 1 },
+  name: { flex: 1, fontSize: 15, lineHeight: 20 },
 });

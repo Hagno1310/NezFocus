@@ -414,6 +414,7 @@ export function UnreadStrip({
 // bold `text-primary`, then the time. `parts`: bold runs at odd positions.
 export function SystemLine({
   icon,
+  iconColor = 'text-tertiary',
   parts,
   time,
   accessibilityLabel,
@@ -423,6 +424,7 @@ export function SystemLine({
   action,
 }: {
   icon: IconComponent;
+  iconColor?: ColorToken; // C-10: a missed call's `phone-missed` is `danger`
   parts: string[];
   time: string;
   accessibilityLabel: string;
@@ -464,7 +466,7 @@ export function SystemLine({
       ]}
     >
       <View style={[styles.avatarCell, styles.systemIcon]}>
-        <Icon as={icon} size="sm" color="text-tertiary" />
+        <Icon as={icon} size="sm" color={iconColor} />
       </View>
       <Text
         variant="label"

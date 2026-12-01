@@ -1,3 +1,4 @@
+import { startCallLifecycle } from './callLifecycle';
 import '../shared/i18n';
 import { studyNotifications } from '../data/notifications';
 import { i18n } from '../shared/i18n';
@@ -28,6 +29,7 @@ import {
 } from '../domain/session/sessionStore';
 import { loadLastMethod } from '../features/auth/authFlowStore';
 import { fontFamily, useTheme, type Theme } from '../shared/theme';
+import { useStore } from 'zustand';
 import { Splash } from '../shared/ui/Splash';
 import { ToastHost } from '../shared/ui/Toast';
 import { startMessagesLifecycle } from './messagesLifecycle';
@@ -137,8 +139,9 @@ const sessionRestored = Promise.all([
 export default function App() {
   const theme = useTheme();
   const [ready, setReady] = useState(false);
-  // The splash leaves once the first screen has mounted, not when the session is restored.
+  // The splash leaves once the first screen has mounted and, signed in, its chat has loaded.
   const [navReady, setNavReady] = useState(false);
+  const signedIn = useStore(sessionStore, (s) => !!s.user);
   useEffect(() => {
     void sessionRestored.then(() => setReady(true));
   }, []);
@@ -154,6 +157,7 @@ export default function App() {
   // Before the Gateway: READY.voice_states must find its listener.
   useEffect(startVoiceLifecycle, []);
   useEffect(startRoomSessionLifecycle, []);
+  useEffect(startCallLifecycle, []);
   useEffect(startGatewayLifecycle, []);
   useEffect(startTypingLifecycle, []);
   useEffect(startUnreadLifecycle, []);
@@ -209,7 +213,7 @@ export default function App() {
             {ready && <RootNavigator />}
           </NavigationContainer>
           <ToastHost />
-          <Splash ready={navReady} />
+          <Splash mounted={navReady} signedIn={signedIn} />
           <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>
       </SafeAreaProvider>

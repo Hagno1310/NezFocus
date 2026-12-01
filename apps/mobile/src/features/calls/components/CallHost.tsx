@@ -12,9 +12,17 @@ import {
   VolumeOff,
   X,
 } from 'lucide-react-native';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
+import {
+  BackHandler,
+  Pressable,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from 'react-native';
+import { GestureDetector, usePanGesture } from 'react-native-gesture-handler';
+import { scheduleOnRN } from 'react-native-worklets';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -36,6 +44,7 @@ import { showDm } from '../../../domain/dm/dmStore';
 import { dmUnreadCount, unreadStore } from '../../../domain/messages/unread';
 import { callStore, showCall } from '../../../domain/calls/callSession';
 import { callView, type CallControl } from '../../../domain/calls/callView';
+import { nearestCorner, type Corner } from '../../../domain/calls/floatingTile';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import {
   fontFamily,
@@ -60,6 +69,67 @@ const RING = 104;
 const SELF = { width: 96, height: 128 };
 const ENDED_MS = 2000;
 const HALO = 12; // S-CALL-02 › foreground: a soft `border` halo 12 wide at 60%
+
+// Above the buttons: 16 + a 56 disc + 4 + its label + 24, as drawn in the frame.
+const CONTROLS = 120;
+
+// camera-on / in-call-video: the small tile can be dragged; let go, it goes to the nearest corner
+// between the top row and the buttons (spec 09 › in-call-video "kéo được").
+function SelfTile({ top, children }: { top: number; children: ReactNode }) {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  const { width, height } = useWindowDimensions();
+  const [corner, setCorner] = useState<Corner>('top-right');
+  const bottom = height - insets.bottom - CONTROLS - space[3] - SELF.height;
+  const spot = (c: Corner) => ({
+    x: c.endsWith('left') ? space[3] : width - space[3] - SELF.width,
+    y: c.startsWith('top') ? top : bottom,
+  });
+  const x = useSharedValue(spot(corner).x);
+  const y = useSharedValue(spot(corner).y);
+  const from = useSharedValue({ x: 0, y: 0 });
+  useEffect(() => {
+    const p = spot(corner);
+    x.set(withTiming(p.x, { duration: motion.short }));
+    y.set(withTiming(p.y, { duration: motion.short }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [corner, width, height, top, bottom]);
+  const drop = (cx: number, cy: number) =>
+    setCorner(nearestCorner({ x: cx, y: cy }, { width, height }));
+  const pan = usePanGesture({
+    activeOffsetX: [-space[2], space[2]],
+    activeOffsetY: [-space[2], space[2]],
+    onActivate: () => {
+      'worklet';
+      from.set({ x: x.get(), y: y.get() });
+    },
+    onUpdate: (e) => {
+      'worklet';
+      x.set(from.get().x + e.translationX);
+      y.set(from.get().y + e.translationY);
+    },
+    onDeactivate: () => {
+      'worklet';
+      scheduleOnRN(drop, x.get() + SELF.width / 2, y.get() + SELF.height / 2);
+    },
+  });
+  const placed = useAnimatedStyle(() => ({
+    transform: [{ translateX: x.get() }, { translateY: y.get() }],
+  }));
+  return (
+    <GestureDetector gesture={pan}>
+      <Animated.View
+        style={[
+          styles.self,
+          { borderColor: colors.border, backgroundColor: colors['surface-2'] },
+          placed,
+        ]}
+      >
+        {children}
+      </Animated.View>
+    </GestureDetector>
+  );
+}
 
 // S-CALL-01 over everything but the system bars, no TabBar (09 › Vị trí).
 export function CallHost({ onOpenDm }: { onOpenDm: () => void }) {
@@ -404,16 +474,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
       </View>
       {/* camera-on / in-call-video: my tile under the top row, never over 💬. */}
       {local.camera && v.state !== 'calling-video' && v.top.minimize && (
-        <View
-          style={[
-            styles.self,
-            {
-              top: insets.top + size.header + space[3],
-              borderColor: colors.border,
-              backgroundColor: colors['surface-2'],
-            },
-          ]}
-        >
+        <SelfTile top={insets.top + size.header + space[3]}>
           <Pressable
             accessibilityRole="button"
             accessibilityLabel={t('call.swap')}
@@ -429,7 +490,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             />
           </Pressable>
           {!mineBig && !hidden && <View style={styles.flipOnTile}>{flip}</View>}
-        </View>
+        </SelfTile>
       )}
       {/* calling-video / swapped: my camera is the background; same height as the tile. */}
       {local.camera && !hidden && (v.state === 'calling-video' || mineBig) && (
@@ -510,7 +571,8 @@ const styles = StyleSheet.create({
   flipAlone: { position: 'absolute', left: space[2] },
   self: {
     position: 'absolute',
-    right: space[3],
+    left: 0,
+    top: 0,
     ...SELF,
     borderRadius: radius.button,
     borderWidth: 1,

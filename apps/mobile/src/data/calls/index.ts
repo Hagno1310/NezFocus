@@ -8,6 +8,12 @@ import {
   createCallSession,
   type CallRepository,
 } from '../../domain/calls/callSession';
+import { dmStore } from '../../domain/dm/dmStore';
+import { dmName } from '../../features/dm/screens/DmList';
+import { sessionStore } from '../../domain/session/sessionStore';
+import { avatarUri } from '../../features/me/avatarUri';
+import { i18n } from '../../shared/i18n';
+import { showToast } from '../../shared/ui/Toast';
 import { api } from '../api';
 import { createLiveKitVoiceClient } from '../voice/LiveKitVoiceClient';
 
@@ -29,6 +35,19 @@ export const callLiveKit = createLiveKitVoiceClient();
 export const callSession = createCallSession({
   repo: callRepository,
   client: callLiveKit,
+  me: () => sessionStore.getState().user?.id ?? null,
+  // ponytail: the caller from the DM list (READY); a call in a DM not loaded yet rings nothing.
+  peerOf: async (call) => {
+    const dm = dmStore.getState().byId[call.channel_id];
+    if (!dm || dm.recipient.id !== call.caller_id) return null;
+    return {
+      id: dm.recipient.id,
+      name: dmName(dm, i18n.t('dm.deleted')),
+      avatar: avatarUri(dm.recipient.avatar, '256') ?? null,
+    };
+  },
+  onAnsweredElsewhere: () =>
+    showToast({ message: i18n.t('call.answeredElsewhere') }),
   token: async (callId) =>
     VoiceTokenResponse.parse(
       await api.request(VoiceRoutes.token, {

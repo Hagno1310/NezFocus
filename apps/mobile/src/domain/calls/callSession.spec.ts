@@ -21,10 +21,12 @@ const base: Call = {
   accepted_at: null,
   ended_at: null,
 };
-const event = (t: 'CALL_UPDATE' | 'CALL_DELETE', d: Partial<Call>) =>
-  ({ t, s: 1, d: { ...base, ...d } }) as DispatchEvent;
+const event = (
+  t: 'CALL_CREATE' | 'CALL_UPDATE' | 'CALL_DELETE',
+  d: Partial<Call>,
+) => ({ t, s: 1, d: { ...base, ...d } }) as DispatchEvent;
 
-function setup(opts: { createFails?: boolean } = {}) {
+function setup(opts: { createFails?: boolean; acceptFails?: boolean } = {}) {
   const store = createCallStore();
   const client = createFakeVoiceClient();
   const calls: string[] = [];
@@ -35,18 +37,22 @@ function setup(opts: { createFails?: boolean } = {}) {
       if (opts.createFails) throw new Error('offline');
       return { ...base, has_video: video };
     },
-    accept: async (id) => ({
-      ...base,
-      id,
-      status: 'active',
-      accepted_at: base.started_at,
-    }),
-    decline: async (id) => ({
-      ...base,
-      id,
-      status: 'declined',
-      end_reason: 'declined',
-    }),
+    accept: async (id) => {
+      calls.push(`accept ${id}`);
+      if (opts.acceptFails) throw new Error('gone');
+      return {
+        ...base,
+        id,
+        caller_id: BINH.id,
+        callee_id: ME,
+        status: 'active',
+        accepted_at: base.started_at,
+      };
+    },
+    decline: async (id) => {
+      calls.push(`decline ${id}`);
+      return { ...base, id, status: 'declined', end_reason: 'declined' };
+    },
     end: async (id) => {
       calls.push(`end ${id}`);
       const c = store.getState().call!;
@@ -60,8 +66,12 @@ function setup(opts: { createFails?: boolean } = {}) {
           };
     },
   };
+  const elsewhere: string[] = [];
   const session = createCallSession({
     repo,
+    me: () => ME,
+    peerOf: async (call) => (call.caller_id === BINH.id ? BINH : null),
+    onAnsweredElsewhere: () => elsewhere.push('toast'),
     client,
     token: async (id) => ({ token: `call-${id}`, url: 'ws://lk' }),
     store,
@@ -76,7 +86,7 @@ function setup(opts: { createFails?: boolean } = {}) {
   const fire = (ms: number) =>
     timers.filter((t) => t.live && t.ms === ms).forEach((t) => t.fn());
   const settle = () => new Promise((r) => setTimeout(r, 0));
-  return { store, client, calls, session, fire, settle, timers };
+  return { store, client, calls, session, fire, settle, timers, elsewhere };
 }
 
 describe('call session (REQ-DMVC-01, S-CALL-01)', () => {
@@ -218,5 +228,123 @@ describe('call session (REQ-DMVC-01, S-CALL-01)', () => {
       'camera true',
       'speaker true',
     ]);
+  });
+});
+
+describe('incoming call (REQ-DMVC-01 AC1 / AC4, DMVC-03, S-CALL-02)', () => {
+  const incoming: Partial<Call> = {
+    id: '20',
+    caller_id: BINH.id,
+    callee_id: ME,
+  };
+
+  it('AC1: CALL_CREATE to me → S-CALL-02 shown, ringing, the caller as peer', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', { ...incoming, has_video: true }));
+    await t.settle();
+    expect(t.store.getState()).toMatchObject({
+      call: { id: '20', status: 'ringing' },
+      peer: BINH,
+      shown: true,
+      speaker: true,
+      local: { incoming: true, camera: true },
+    });
+  });
+
+  it('my own CALL_CREATE (calling out) is not an incoming call', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', { id: '20' }));
+    await t.settle();
+    expect(t.store.getState().call).toBeNull();
+  });
+
+  it('AC4: a second call while one rings → nothing on this phone', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    t.session.apply(event('CALL_CREATE', { ...incoming, id: '21' }));
+    await t.settle();
+    expect(t.store.getState().call?.id).toBe('20');
+  });
+
+  it('Nghe → accept, active → LiveKit (connecting → connected)', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    await t.session.accept();
+    await t.settle();
+    expect(t.calls).toContain('accept 20');
+    expect(t.client.state.log[0]).toBe('connect call-20');
+    expect(t.store.getState().local.link).toBe('connected');
+  });
+
+  it('the CALL_UPDATE of my own answer, before the reply, is not "elsewhere"', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    const answering = t.session.accept();
+    t.session.apply(
+      event('CALL_UPDATE', {
+        ...incoming,
+        status: 'active',
+        accepted_at: base.started_at,
+      }),
+    );
+    await answering;
+    expect(t.elsewhere).toEqual([]);
+    expect(t.store.getState().call?.status).toBe('active');
+  });
+
+  it('answered on another device → closes with the Toast', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    t.session.apply(
+      event('CALL_UPDATE', {
+        ...incoming,
+        status: 'active',
+        accepted_at: base.started_at,
+      }),
+    );
+    expect(t.elsewhere).toEqual(['toast']);
+    expect(t.store.getState().call).toBeNull();
+  });
+
+  it('DMVC-03: Từ chối → POST decline, the screen closes', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    await t.session.decline();
+    expect(t.calls).toContain('decline 20');
+    expect(t.store.getState().call).toBeNull();
+  });
+
+  it('accept fails (the caller just hung up) → closes', async () => {
+    const t = setup({ acceptFails: true });
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    await t.session.accept();
+    expect(t.store.getState().call).toBeNull();
+  });
+
+  it('caller cancels → CALL_DELETE missed: the store keeps it for the view to close', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    t.session.apply(
+      event('CALL_DELETE', {
+        ...incoming,
+        status: 'missed',
+        end_reason: 'caller_cancelled',
+      }),
+    );
+    expect(t.store.getState().call?.status).toBe('missed');
+  });
+
+  it('an unknown caller (no DM loaded) rings nothing', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', { ...incoming, caller_id: '99' }));
+    await t.settle();
+    expect(t.store.getState().call).toBeNull();
   });
 });

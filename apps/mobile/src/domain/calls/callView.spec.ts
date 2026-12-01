@@ -170,3 +170,41 @@ describe('callClock (spec 09 › Thời gian)', () => {
     [3735, '1:02:15'],
   ])('%i s → %s', (s, text) => expect(callClock(s)).toBe(text));
 });
+
+describe('S-CALL-02 incoming (REQ-DMVC-01 AC1, DMVC-03)', () => {
+  it('foreground: "Cuộc gọi thoại đến", Từ chối · Nghe, no top row', () => {
+    const v = view(call(), { incoming: true });
+    expect(v).toMatchObject({
+      state: 'incoming',
+      status: { text: 'incomingVoice' },
+      controls: ['decline', 'accept'],
+      top: { minimize: false, chat: false },
+      autoClose: false,
+    });
+  });
+
+  it('video: "Cuộc gọi video đến"', () => {
+    const v = view(call({ has_video: true }), { incoming: true });
+    expect(v.state).toBe('incoming-video');
+    expect(v.status).toEqual({ text: 'incomingVideo' });
+  });
+
+  it.each([
+    ['caller_cancelled', 'missed'],
+    ['no_answer', 'missed'],
+    ['declined', 'declined'],
+  ] as const)(
+    '%s → the screen closes (no end screen for me)',
+    (reason, status) => {
+      const v = view(call({ status, end_reason: reason }), { incoming: true });
+      expect(v.state).toBe('closed');
+    },
+  );
+
+  it('answered: the same S-CALL-01 states as the caller', () => {
+    const v = view(call({ status: 'active', accepted_at: T0 }), {
+      incoming: true,
+    });
+    expect(v.state).toBe('connecting');
+  });
+});

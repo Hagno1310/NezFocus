@@ -28,6 +28,13 @@ export function useStartCall() {
       return showToast({ message: t('call.failed') });
     if (video && !camera) await callSession.setCamera(false);
   };
+  // S-CALL-02 Nghe: the same mic / camera checks; no mic keeps it ringing with the sheet up.
+  const answer = async (video: boolean) => {
+    if (!(await media.ensure('mic'))) return;
+    const camera = video && (await media.ensure('camera'));
+    await callSession.accept();
+    if (video && !camera) await callSession.setCamera(false);
+  };
   const sheet = (callee: string) => (
     <MediaSheet
       sheet={media.sheet}
@@ -37,5 +44,5 @@ export function useStartCall() {
       onLater={media.onLater}
     />
   );
-  return { call, sheet };
+  return { call, answer, sheet };
 }

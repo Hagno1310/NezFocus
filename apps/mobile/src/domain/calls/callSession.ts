@@ -50,10 +50,13 @@ export function createCallSession(deps: {
   repo: CallRepository;
   client: VoiceClient;
   token: (callId: string) => Promise<VoiceTokenResponse>;
+  me: () => string | null;
+  peerOf: (call: Call) => Promise<CallPeer | null>; // the caller of an incoming call
+  onAnsweredElsewhere?: () => void; // spec 09 › Nghe máy ở máy khác cùng tài khoản
   store?: StoreApi<CallState>;
   after?: (ms: number, fn: () => void) => () => void;
 }) {
-  const { repo, client, token } = deps;
+  const { repo, client, token, me, peerOf } = deps;
   const store = deps.store ?? callStore;
   const after =
     deps.after ??
@@ -69,6 +72,16 @@ export function createCallSession(deps: {
   const settle = (call: Call) => {
     const was = get().call;
     if (!was || was.id !== call.id) return;
+    const { incoming, answering } = get().local;
+    if (
+      incoming &&
+      !answering &&
+      was.status === 'ringing' &&
+      call.status === 'active'
+    ) {
+      deps.onAnsweredElsewhere?.();
+      return close();
+    }
     store.setState({ call });
     if (call.status === 'active' && was.status !== 'active')
       void connect(call.id);
@@ -132,6 +145,26 @@ export function createCallSession(deps: {
     }
   }
 
+  function close() {
+    void leave();
+    store.setState(idle);
+  }
+
+  // S-CALL-02 holds one call: a second one while this phone has a call stays silent (AC4).
+  async function ring(call: Call) {
+    if (get().call) return;
+    const peer = await peerOf(call);
+    if (!peer || get().call) return;
+    store.setState({
+      ...idle,
+      call,
+      peer,
+      shown: true,
+      speaker: call.has_video,
+      local: { ...idle.local, camera: call.has_video, incoming: true },
+    });
+  }
+
   return {
     async start(channelId: string, peer: CallPeer, hasVideo: boolean) {
       try {
@@ -152,6 +185,29 @@ export function createCallSession(deps: {
     },
     apply(e: DispatchEvent) {
       if (e.t === 'CALL_UPDATE' || e.t === 'CALL_DELETE') settle(e.d);
+      else if (
+        e.t === 'CALL_CREATE' &&
+        e.d.status === 'ringing' &&
+        e.d.callee_id === me()
+      )
+        void ring(e.d);
+    },
+    ring,
+    async accept() {
+      const call = get().call;
+      if (!call || !get().local.incoming || call.status !== 'ringing') return;
+      patchLocal({ answering: true });
+      try {
+        settle(await repo.accept(call.id));
+      } catch {
+        close(); // the caller hung up meanwhile: CALL_DELETE closes it anyway
+      }
+    },
+    async decline() {
+      const call = get().call;
+      if (!call) return;
+      close();
+      await repo.decline(call.id).catch(() => undefined);
     },
     end,
     async setMic(on: boolean) {
@@ -168,10 +224,7 @@ export function createCallSession(deps: {
     },
     flipCamera: () => client.flipCamera(),
     // After an end state is read (Đóng, 💬, 2 s of `ended`).
-    close() {
-      void leave();
-      store.setState(idle);
-    },
+    close,
   };
 }
 

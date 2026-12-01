@@ -8,6 +8,8 @@
 //   decline     decline → `declined`
 //   ignore      never answer → `no-answer` after 45 s
 //   busy        Chi keeps ringing Bình, so An's call is `busy` at once (DMVC-01 AC4)
+//   call <user> [video] [s]  PEER rings <user> (the phone, S-CALL-02); cancel after s seconds,
+//                otherwise join in the browser once answered
 //
 // Env: API (default http://localhost:3000), LIVEKIT_BROWSER_URL (default ws://localhost:7880),
 // PEER (default binh.tran): the seed user to play; seed friendships are all with An, so a phone
@@ -19,8 +21,9 @@ const API = process.env.API ?? 'http://localhost:3000';
 const LIVEKIT = process.env.LIVEKIT_BROWSER_URL ?? 'ws://localhost:7880';
 const PEER = process.env.PEER ?? 'binh.tran';
 const PASSWORD = 'NezFocus@2026'; // users.seed.ts DEV_PASSWORD
-const [mode = 'answer', after] = process.argv.slice(2);
-const MODES = ['answer', 'nomedia', 'decline', 'ignore', 'busy'];
+const [mode = 'answer', ...rest] = process.argv.slice(2);
+const after = mode === 'call' ? undefined : rest[0];
+const MODES = ['answer', 'nomedia', 'decline', 'ignore', 'busy', 'call'];
 if (!MODES.includes(mode)) {
   console.error(`mode: ${MODES.join(' | ')}`);
   process.exit(1);
@@ -132,9 +135,63 @@ if (mode === 'busy') {
   await ring();
 }
 
-await gateway(binh.token, (t, call) =>
-  onCall(t, call).catch((e) => log('failed:', e.message)),
-);
+// call: PEER rings the phone's user (S-CALL-02); joins in the browser once answered.
+if (mode === 'call') {
+  const [user, ...opts] = rest;
+  if (!user) {
+    console.error('call <username> [video] [cancel-after-seconds]');
+    process.exit(1);
+  }
+  const video = opts.includes('video');
+  const cancel = opts.find((o) => /^\d+$/.test(o));
+  const target = await api(
+    binh.token,
+    `/users/lookup?username=${encodeURIComponent(user)}`,
+  ).then(
+    (r) => r.user.id,
+    () => null,
+  );
+  if (!target) {
+    console.error(`no user ${user}`);
+    process.exit(1);
+  }
+  const dm = await api(binh.token, '/users/@me/channels', {
+    recipient_id: target,
+  });
+  let current = null;
+  await gateway(binh.token, async (t, c) => {
+    if (!t.startsWith('CALL_') || c.id !== current) return;
+    log(t, c.status, c.end_reason ?? '');
+    if (t === 'CALL_UPDATE' && c.status === 'active') {
+      const { token } = await api(binh.token, '/voice/token', {
+        call_id: c.id,
+      });
+      log('answered; join within 15 s in the browser (opening it)');
+      openBrowser(
+        `https://meet.livekit.io/custom?liveKitUrl=${encodeURIComponent(LIVEKIT)}&token=${token}`,
+      );
+    }
+    if (t === 'CALL_DELETE') process.exit(0);
+  });
+  const c = await api(binh.token, `/channels/${dm.id}/calls`, {
+    has_video: video,
+  });
+  current = c.id;
+  log(`${PEER} rings ${user} (${video ? 'video' : 'thoại'}, call ${c.id})`);
+  if (cancel)
+    setTimeout(
+      () => {
+        log(`cancelling after ${cancel}s`);
+        void api(binh.token, `/calls/${c.id}/end`, {}).catch((e) =>
+          log(e.message),
+        );
+      },
+      Number(cancel) * 1000,
+    );
+} else
+  await gateway(binh.token, (t, call) =>
+    onCall(t, call).catch((e) => log('failed:', e.message)),
+  );
 
 async function onCall(t, call) {
   if (!t.startsWith('CALL_')) return;
@@ -169,4 +226,5 @@ async function onCall(t, call) {
       Number(after) * 1000,
     );
 }
-log(`waiting for the phone to call ${PEER} (Ctrl+C to stop)`);
+if (mode !== 'call')
+  log(`waiting for the phone to call ${PEER} (Ctrl+C to stop)`);

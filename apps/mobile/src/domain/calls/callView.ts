@@ -83,6 +83,9 @@ export function callView(call: Call, local: CallLocal, now: Date): CallView {
   // Đổi camera sits on my tile, not in the row (spec 09, chốt 01/12/2026).
   const media: CallControl[] = ['mic', 'speaker', 'camera'];
   if (local.incoming) {
+    // Nghe pressed: `connecting` at once, not the ringing screen until the server answers.
+    if (call.status === 'ringing' && local.answering)
+      return live('connecting', { text: 'connecting' }, [...media, 'end']);
     // S-CALL-02: Từ chối / Nghe only; it closes when it stops ringing unanswered.
     if (call.status === 'ringing')
       return {

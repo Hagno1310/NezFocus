@@ -206,4 +206,10 @@ describe('S-CALL-02 incoming (REQ-DMVC-01 AC1, DMVC-03)', () => {
     });
     expect(v.state).toBe('connecting');
   });
+
+  it('Nghe pressed, the server not active yet: connecting at once, not the ringing screen (AC8)', () => {
+    const v = view(call(), { incoming: true, answering: true });
+    expect(v.state).toBe('connecting');
+    expect(v.controls).toEqual(['mic', 'speaker', 'camera', 'end']);
+  });
 });

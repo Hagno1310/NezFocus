@@ -222270,7 +222270,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -222560,6 +222560,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -222841,7 +222844,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -223105,7 +223108,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -223503,6 +223506,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -223851,7 +223857,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -224107,7 +224113,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -224452,6 +224458,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },
@@ -224707,7 +224716,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -226382,7 +226391,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -226646,7 +226655,7 @@
               "name": "RC Loa ngoài",
               "descendants": {
                 "iLiSU": {
-                  "icon": "volume-2"
+                  "icon": "volume-off"
                 },
                 "E2Dei": {
                   "content": "Loa ngoài"
@@ -630123,6 +630132,9 @@
               "ref": "J5hIh",
               "name": "RC Loa ngoài",
               "descendants": {
+                "d7xjf": {
+                  "fill": "$surface-3"
+                },
                 "iLiSU": {
                   "icon": "volume-2"
                 },

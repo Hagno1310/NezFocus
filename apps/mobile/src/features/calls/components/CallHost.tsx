@@ -9,6 +9,7 @@ import {
   Video,
   VideoOff,
   Volume2,
+  VolumeOff,
   X,
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
@@ -181,7 +182,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
         return (
           <RoomControl
             key={c}
-            icon={Volume2}
+            icon={speaker ? Volume2 : VolumeOff}
             label={t('call.speaker')}
             state={speaker ? 'on' : 'off'}
             onPress={() => void callSession.setSpeaker(!speaker)}

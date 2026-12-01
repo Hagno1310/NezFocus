@@ -247,8 +247,10 @@ describe('CallsService (REQ-DMVC-01, DMVC-03, SRS 8.4.1)', () => {
     await t.call(CHI, DM_CHI_BINH); // Bình rings with Chi's call
     t.events.length = 0;
     t.pushes.length = 0;
+    t.left.length = 0;
     const c = await t.call(AN, DM_AN_BINH);
     expect(c).toMatchObject({ status: 'missed', end_reason: 'busy' });
+    expect(t.left).toEqual([]); // no call token: An keeps the room
     expect(t.sent(BINH)).toEqual([]);
     expect(t.sent(AN)).toEqual(['CALL_DELETE']);
     expect(t.pushes).toEqual([]);

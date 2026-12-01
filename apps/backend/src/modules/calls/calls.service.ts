@@ -130,11 +130,11 @@ export class CallsService {
       // AC4: missed at once, the callee never rings.
       ...(busy && { status: 'missed', endReason: 'busy', endedAt: now }),
     });
-    await this.leaveRoom(callerId);
     if (busy) {
       await this.finished(call);
       return toCallJson(call);
     }
+    await this.leaveRoom(callerId); // before the call token (VC-01); a busy call gets none
     const json = toCallJson(call);
     await this.events.toUser(callerId, 'CALL_CREATE', json);
     await this.events.toUser(calleeId, 'CALL_CREATE', json);

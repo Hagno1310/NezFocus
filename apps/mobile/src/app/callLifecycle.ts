@@ -1,4 +1,6 @@
+import * as Notifications from 'expo-notifications';
 import { callSession } from '../data/calls';
+import { callNotificationId } from './callPushTask';
 import { backgroundService } from '../data/voice/backgroundService';
 import { gatewayClient } from '../data/gateway';
 import { callStore } from '../domain/calls/callSession';
@@ -15,7 +17,13 @@ export function startCallLifecycle() {
     const ringing = !!s.local.incoming && s.call?.status === 'ringing';
     const rang = !!prev.local.incoming && prev.call?.status === 'ringing';
     if (ringing && (!rang || s.call?.id !== prev.call?.id)) callRing?.start();
-    else if (!ringing && rang) callRing?.stop();
+    else if (!ringing && rang) {
+      callRing?.stop();
+      // The background push of this call, if the app showed one (S-CALL-02 `notification`).
+      void Notifications.dismissNotificationAsync(
+        callNotificationId(prev.call!.id),
+      ).catch(() => undefined);
+    }
     const on = s.call?.status === 'active';
     const was = prev.call?.status === 'active';
     if (on && (!was || s.local.camera !== prev.local.camera)) {

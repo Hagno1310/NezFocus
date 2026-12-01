@@ -46,11 +46,13 @@ describe('toFcmMessage (SRS 5.6)', () => {
     const message = toFcmMessage('tok', call);
     expect(message.notification).toBeUndefined();
     expect(message.android).toEqual({ priority: 'high' });
+    // No `title` key: expo-notifications would show it itself, without the call buttons.
     expect(message.data).toMatchObject({
       type: 'call',
-      title: call.title,
+      heading: call.title,
       body: call.body,
     });
+    expect(message.data).not.toHaveProperty('title');
   });
 });
 

@@ -347,4 +347,33 @@ describe('incoming call (REQ-DMVC-01 AC1 / AC4, DMVC-03, S-CALL-02)', () => {
     await t.settle();
     expect(t.store.getState().call).toBeNull();
   });
+
+  it('AC2: "Nghe" on the notification → accept by id, S-CALL-01 connecting → connected', async () => {
+    const t = setup();
+    await t.session.answerPushed('20');
+    await t.settle();
+    expect(t.calls).toContain('accept 20');
+    expect(t.store.getState()).toMatchObject({
+      call: { id: '20', status: 'active' },
+      peer: BINH,
+      shown: true,
+      local: { incoming: true, answering: true, link: 'connected' },
+    });
+  });
+
+  it('"Nghe" too late (the caller hung up) → nothing on screen', async () => {
+    const t = setup({ acceptFails: true });
+    await t.session.answerPushed('20');
+    expect(t.store.getState().call).toBeNull();
+  });
+
+  it('"Nghe" on the notification for the call the Gateway already rang → accepts that one', async () => {
+    const t = setup();
+    t.session.apply(event('CALL_CREATE', incoming));
+    await t.settle();
+    await t.session.answerPushed('20');
+    await t.settle();
+    expect(t.calls.filter((c) => c === 'accept 20')).toHaveLength(1);
+    expect(t.store.getState().local.link).toBe('connected');
+  });
 });

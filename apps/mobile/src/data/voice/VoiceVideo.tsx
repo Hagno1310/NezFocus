@@ -62,13 +62,10 @@ export function useCameraTrack(
 export function ParticipantVideo({
   userId,
   mirror = false,
-  zOrder,
   call,
 }: {
   userId: string;
   mirror?: boolean;
-  // Android: two video surfaces overlap; the higher zOrder draws on top (the small tile).
-  zOrder?: number;
   call?: { source: RoomSource; link: string };
 }) {
   const track = useCameraTrack(userId, call);
@@ -79,7 +76,6 @@ export function ParticipantVideo({
       style={StyleSheet.absoluteFill}
       objectFit="cover"
       mirror={mirror}
-      zOrder={zOrder}
     />
   );
 }

@@ -64,7 +64,7 @@ const HALO = 12; // S-CALL-02 › foreground: a soft `border` halo 12 wide at 60
 export function CallHost({ onOpenDm }: { onOpenDm: () => void }) {
   const s = useStore(callStore);
   if (!s.call || !s.peer || !s.shown) return null;
-  return <CallScreen onOpenDm={onOpenDm} />;
+  return <CallScreen key={s.call.id} onOpenDm={onOpenDm} />;
 }
 
 function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
@@ -86,6 +86,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   if (peerVideo && !peerHadVideo) setPeerHadVideo(true);
   // in-call-video-swapped (spec 09, chốt 01/12/2026): tapping the small tile swaps the two cameras.
   const [swapped, setSwapped] = useState(false);
+  // in-call-video: tapping the video hides / shows the top strip and the buttons (spec 09).
+  const [chrome, setChrome] = useState(true);
   const v = callView(call!, local, now);
   const ringing = v.state === 'incoming' || v.state === 'incoming-video';
   const cameraAllowed = useCameraAllowed(v.state === 'incoming-video');
@@ -155,7 +157,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const fullVideo =
     peerVideo && (v.state === 'in-call' || v.state === 'reconnecting');
   const mineBig = swapped && fullVideo && local.camera;
-  if (swapped && !mineBig) setSwapped(false); // a camera went off: back to the usual layout
+  const hidden = fullVideo && !chrome;
   const statusText = v.status.text
     ? t(`call.${v.status.text}` as 'call.calling', {
         name: peer!.name,
@@ -192,7 +194,10 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             icon={local.camera ? Video : VideoOff}
             label={t('call.camera')}
             state={local.camera ? 'on' : 'off'}
-            onPress={() => void callSession.setCamera(!local.camera)}
+            onPress={() => {
+              if (local.camera) setSwapped(false); // my camera off: back to the usual layout
+              void callSession.setCamera(!local.camera);
+            }}
           />
         );
       case 'cancel':
@@ -332,13 +337,20 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           </View>
         )}
       {fullVideo && (
-        <ParticipantVideo
-          userId={mineBig ? me : peer!.id}
-          mirror={mineBig}
-          call={room}
-        />
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={t('call.toggleControls')}
+          onPress={() => setChrome(!chrome)}
+          style={StyleSheet.absoluteFill}
+        >
+          <ParticipantVideo
+            userId={mineBig ? me : peer!.id}
+            mirror={mineBig}
+            call={room}
+          />
+        </Pressable>
       )}
-      {fullVideo && (
+      {fullVideo && !hidden && (
         <View
           style={[
             styles.scrimTop,
@@ -346,12 +358,12 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           ]}
         />
       )}
-      {v.top.chat || v.top.minimize ? (
+      {!hidden && (v.top.chat || v.top.minimize) ? (
         topRow
       ) : (
         <View style={{ height: insets.top + size.header }} />
       )}
-      <View style={styles.center}>
+      <View style={styles.center} pointerEvents={fullVideo ? 'none' : 'auto'}>
         {!fullVideo && (
           <>
             <View
@@ -411,14 +423,15 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             <ParticipantVideo
               userId={mineBig ? peer!.id : me}
               mirror={!mineBig}
+              zOrder={1}
               call={room}
             />
           </Pressable>
-          {!mineBig && <View style={styles.flipOnTile}>{flip}</View>}
+          {!mineBig && !hidden && <View style={styles.flipOnTile}>{flip}</View>}
         </View>
       )}
       {/* calling-video / swapped: my camera is the background; same height as the tile. */}
-      {local.camera && (v.state === 'calling-video' || mineBig) && (
+      {local.camera && !hidden && (v.state === 'calling-video' || mineBig) && (
         <View
           style={[
             styles.flipAlone,
@@ -428,7 +441,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           {flip}
         </View>
       )}
-      {v.controls.length > 0 && (
+      {v.controls.length > 0 && !hidden && (
         <View
           style={[
             styles.controls,

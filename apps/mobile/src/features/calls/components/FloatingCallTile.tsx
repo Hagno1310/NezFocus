@@ -9,6 +9,7 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useStore } from 'zustand';
 import { scheduleOnRN } from 'react-native-worklets';
 import { callLiveKit } from '../../../data/calls';
 import { tileCorner } from '../../../data/calls/tileCorner';
@@ -26,6 +27,7 @@ import {
   nextCorner,
   type Corner,
 } from '../../../domain/calls/floatingTile';
+import { dmView } from '../../../domain/dm/dmStore';
 import { motion, radius, size, space, useTheme } from '../../../shared/theme';
 import { ActionSheet } from '../../../shared/ui/Overlay';
 import { Avatar } from '../../../shared/ui/People';
@@ -36,8 +38,8 @@ import { useLiveCall } from '../hooks/useLiveCall';
 const W = 108;
 const H = 144;
 const EDGE = space[3];
-// ponytail: one bottom line for every screen (TabBar + MiniPlayer + a Composer); measure the
-// Composer / keyboard when a corner is seen to cover them.
+// ponytail: khi một góc dưới che Composer / bàn phím trên máy thật: đo chúng thay vì một mức
+// đáy chung (TabBar + MiniPlayer + Composer).
 const COMPOSER = 56;
 
 // S-CALL-01 `minimized-video` / `tile-menu`: their camera while the call is minimized.
@@ -57,6 +59,7 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
   const video = !!useCameraTrack(live.peer.id, room);
   const [corner, setCorner] = useState<Corner | null>(null);
   const [menu, setMenu] = useState(false);
+  const openDm = useStore(dmView, (s) => s.open);
 
   // Shown once their camera is on while minimized; stays until the call ends (spec 09).
   useEffect(() => {
@@ -67,14 +70,10 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
   }, []);
 
   const top = insets.top + size.header + EDGE;
+  // The call's own DM has its `call-active` strip, not MiniPlayer · call.
+  const mini = openDm === live.call.channel_id ? 0 : size.miniPlayer;
   const bottom =
-    height -
-    insets.bottom -
-    size.tabBar -
-    size.miniPlayer -
-    COMPOSER -
-    EDGE -
-    H;
+    height - insets.bottom - size.tabBar - mini - COMPOSER - EDGE - H;
   const spot = (c: Corner) => ({
     x: c.endsWith('left') ? EDGE : width - EDGE - W,
     y: c.startsWith('top') ? top : bottom,

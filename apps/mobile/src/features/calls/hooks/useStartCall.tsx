@@ -27,17 +27,20 @@ export function useStartCall() {
     // S-DM-02 `offline`: the buttons stay, the Toast says why.
     if (!online) return showToast({ message: t('call.offline') });
     if (room) {
-      const go = () => {
-        room.leave();
-        void place(channelId, peer, video);
-      };
+      const go = () => void place(channelId, peer, video, room.leave);
       return setPending(() => go);
     }
     return place(channelId, peer, video);
   };
-  const place = async (channelId: string, peer: CallPeer, video: boolean) => {
-    // REQ-DMVC-01: no mic, no call; stay on the DM.
+  const place = async (
+    channelId: string,
+    peer: CallPeer,
+    video: boolean,
+    leaveRoom?: () => void,
+  ) => {
+    // REQ-DMVC-01: no mic, no call; stay on the DM (and in the room).
     if (!(await media.ensure('mic'))) return;
+    leaveRoom?.();
     // No camera: the call goes on by voice, camera off (S-MOD-05).
     const camera = video && (await media.ensure('camera'));
     if ((await callSession.start(channelId, peer, video)) === 'failed')
@@ -58,7 +61,7 @@ export function useStartCall() {
       <Dialog
         visible={!!pending && !!room}
         title={t('call.leave.callTitle', { room: room?.room ?? '' })}
-        body={room?.parts.length ? `${room.parts.join(' · ')}.` : undefined}
+        body={room?.parts.length ? sentence(room.parts.join(' · ')) : undefined}
         confirm={{
           label: t('call.leave.call'),
           onPress: () => {
@@ -81,3 +84,5 @@ export function useStartCall() {
   );
   return { call, answer, sheet, room };
 }
+
+const sentence = (s: string) => (s.endsWith('.') ? s : `${s}.`);

@@ -1,9 +1,9 @@
-import { CallRoutes, PushChannel } from '@nezfocus/shared';
+import { PushChannel } from '@nezfocus/shared';
 import * as Notifications from 'expo-notifications';
 import * as TaskManager from 'expo-task-manager';
 import { AppState } from 'react-native';
 import callRing from '../../modules/call-ring';
-import { api } from '../data/api';
+import { callRepository } from '../data/calls';
 import { callPushOf } from '../domain/push/callPush';
 
 // REQ-DMVC-01 AC2, S-CALL-02 `notification`: a call while the app is in the background rings
@@ -58,9 +58,7 @@ TaskManager.defineTask<Notifications.NotificationTaskPayload>(
       callRing?.stop();
       if (!callId) return;
       await Notifications.dismissNotificationAsync(callNotificationId(callId));
-      await api
-        .request(CallRoutes.decline.replace(':id', callId), { method: 'POST' })
-        .catch(() => undefined);
+      await callRepository.decline(callId).catch(() => undefined);
       return;
     }
     const push = callPushOf(dataOf(data.data));
@@ -82,7 +80,9 @@ TaskManager.defineTask<Notifications.NotificationTaskPayload>(
         categoryIdentifier: CALL_CATEGORY,
         data: { call_id: push.id, has_video: push.hasVideo },
         priority: Notifications.AndroidNotificationPriority.MAX,
-        autoDismiss: true,
+        // A tap on the body opens the app (S-CALL-02 if the Gateway brought the call); the
+        // buttons stay until it stops ringing — call_cancel / Nghe / Từ chối dismiss it.
+        autoDismiss: false,
         sticky: true,
       },
       trigger: { channelId: PushChannel.enum.calls },

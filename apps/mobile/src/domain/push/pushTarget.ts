@@ -7,8 +7,8 @@ export type PushTarget =
 
 const ID = /^\d{1,20}$/;
 
-// SRS 5.6 payload (strings, as FCM delivers data) → the screen a tap opens. Calls are
-// P3-B6.4 (#158); anything else (a Solo alert) is not ours.
+// SRS 5.6 payload (strings, as FCM delivers data) → the screen a tap opens. A call has no
+// screen here: its notification is app/callPushTask's; anything else (a Solo alert) is not ours.
 export function pushTarget(data: unknown): PushTarget | null {
   if (!data || typeof data !== 'object') return null;
   const d = data as Record<string, unknown>;

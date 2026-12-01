@@ -18,6 +18,8 @@ export type CallState = {
   speaker: boolean;
   speaking: boolean; // the peer, from LiveKit active speakers (speaking-ring)
   shown: boolean; // S-CALL-01 on screen; false = minimized (⌄ / Back / 💬)
+  // Ô nổi: shown once their camera is on while minimized, until the call ends or "Ẩn ô".
+  tile: 'none' | 'shown' | 'hidden';
 };
 
 export interface CallRepository {
@@ -35,12 +37,16 @@ const idle: CallState = {
   speaker: false,
   speaking: false,
   shown: false,
+  tile: 'none',
 };
 
 export const createCallStore = () => createStore<CallState>(() => idle);
 export const callStore = createCallStore();
 
 export const showCall = (shown: boolean) => callStore.setState({ shown });
+export const showTile = () =>
+  callStore.setState((s) => (s.tile === 'none' ? { tile: 'shown' } : s));
+export const hideTile = () => callStore.setState({ tile: 'hidden' });
 
 const over = (c: Call | null) =>
   !!c && c.status !== 'ringing' && c.status !== 'active';

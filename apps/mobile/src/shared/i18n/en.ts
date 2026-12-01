@@ -1619,6 +1619,12 @@ export const en: Strings = {
     },
   },
   call: {
+    ongoing: 'In a call · {{clock}}',
+    back: 'Back',
+    cameraOff: 'Turn camera off',
+    tileMove: 'Move to the next corner',
+    tileHide: 'Hide tile',
+    tileOpen: 'Open the call with {{name}}',
     incomingVoice: 'Incoming voice call',
     incomingVideo: 'Incoming video call',
     decline: 'Decline',

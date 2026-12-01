@@ -88,6 +88,9 @@ import { OverwriteEditScreen } from '../../features/servers/screens/OverwriteEdi
 import { MemberDetailScreen } from '../../features/servers/screens/MemberDetailScreen';
 import { RemovalHost } from '../../features/servers/components/RemovalDialog';
 import { CallHost } from '../../features/calls/components/CallHost';
+import { CallMiniPlayer } from '../../features/calls/components/CallMiniPlayer';
+import { FloatingCallTile } from '../../features/calls/components/FloatingCallTile';
+import { callStore } from '../../domain/calls/callSession';
 import {
   askToLeave,
   LeaveServerDialogs,
@@ -689,6 +692,15 @@ function MainTabBar({
     route?.name === 'Home' &&
     (!focused || focused === 'HomeRoot') &&
     openRoom === call.channelId;
+  // S-DM-02 `call-active`: the call's own DM shows its strip, not MiniPlayer · call.
+  const callDm = useStore(callStore, (s) => s.call?.channel_id ?? null);
+  const openDm = useStore(dmView, (s) => s.open);
+  const onCallDm =
+    !!callDm &&
+    route?.name === 'Home' &&
+    (!focused || focused === 'HomeRoot') &&
+    openDm === callDm &&
+    !openRoom;
   // In a room the Solo shows as `voice-solo`, except on that room's screen without a session.
   const soloMini = !onSolo && (!call || (onOwnRoom && !roomHasSession));
   return (
@@ -705,6 +717,7 @@ function MainTabBar({
               props.navigation.navigate('Home', { screen: 'HomeRoot' })
             }
           />
+          <CallMiniPlayer hidden={onCallDm} />
           <TabBar {...props} tabs={tabs} />
         </>
       )}
@@ -1068,6 +1081,8 @@ function MainTabs() {
           )}
         </Tab.Screen>
       </Tab.Navigator>
+      {/* Ô nổi over the screens, under S-CALL-01; sheets and dialogs cover it (09 › Tương tác). */}
+      <FloatingCallTile />
       {/* S-CALL-01: over every tab and the TabBar (09 › Vị trí). */}
       <CallHost onOpenDm={toHome} />
     </>

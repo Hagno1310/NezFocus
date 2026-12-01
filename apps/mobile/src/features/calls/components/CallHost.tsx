@@ -485,7 +485,6 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             <ParticipantVideo
               userId={mineBig ? peer!.id : me}
               mirror={!mineBig}
-              zOrder={1}
               call={room}
             />
           </Pressable>

@@ -5,6 +5,7 @@ import {
   useAnimatedStyle,
   useSharedValue,
   withSpring,
+  withTiming,
 } from 'react-native-reanimated';
 import { scheduleOnRN } from 'react-native-worklets';
 import {
@@ -12,17 +13,18 @@ import {
   nearestCorner,
   type Corner,
 } from '../../../domain/calls/floatingTile';
-import { snapSpring, space } from '../../../shared/theme';
+import { motion, snapSpring, space } from '../../../shared/theme';
 
 type Size = { width: number; height: number };
 type Bounds = { width: number; edge: number; top: number; bottom: number };
 
 // DESIGN.md › Motion › snap; Giảm chuyển động: straight into the corner.
-const snap = (to: number, velocity = 0) => {
+const snap = (to: number, velocity: number) => {
   'worklet';
   return withSpring(to, {
     ...snapSpring,
     velocity,
+    overshootClamping: true, // "không nảy": a hard fling must not carry it past the corner
     reduceMotion: ReduceMotion.System,
   });
 };
@@ -51,7 +53,7 @@ export function useCornerDrag({
 
   useEffect(() => {
     if (!corner) return;
-    const p = cornerSpot(corner, tile, { width, edge, top, bottom });
+    const p = cornerSpot(corner, tile, bounds);
     const was = target.get();
     if (was && was.x === p.x && was.y === p.y) return;
     target.set(p);
@@ -60,8 +62,9 @@ export function useCornerDrag({
       y.set(p.y);
       return;
     }
-    x.set(snap(p.x));
-    y.set(snap(p.y));
+    // Not dragged ("Đổi góc", bounds moving): DESIGN.md › Motion keeps `snap` for a drop only.
+    x.set(withTiming(p.x, { duration: motion.short }));
+    y.set(withTiming(p.y, { duration: motion.short }));
     // oxlint-disable-next-line react-hooks/exhaustive-deps -- shared values are stable
   }, [corner, width, edge, top, bottom, tile.width, tile.height]);
 
@@ -83,7 +86,7 @@ export function useCornerDrag({
         { x: x.get() + tile.width / 2, y: y.get() + tile.height / 2 },
         area,
       );
-      const p = cornerSpot(c, tile, { width, edge, top, bottom });
+      const p = cornerSpot(c, tile, bounds);
       target.set(p);
       x.set(snap(p.x, e.velocityX));
       y.set(snap(p.y, e.velocityY));

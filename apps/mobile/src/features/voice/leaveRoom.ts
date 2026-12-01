@@ -23,7 +23,12 @@ export const shortName = (name: string) => {
 
 // S-ROOM-05 › Rời phòng: back to the channel before, with my minutes if I took part
 // ("Đã rời {phòng} · {31} phút đã được tính · Vào lại"); "Vào lại" = the same room, mic off.
-export function leaveRoom(target: VoiceTarget, name: string) {
+// `quiet`: left to answer / make a call — the call sheet already said it, no Toast (spec 03).
+export function leaveRoom(
+  target: VoiceTarget,
+  name: string,
+  opts: { quiet?: boolean } = {},
+) {
   const { byChannel, ended, offsetMs } = roomSessionsStore.getState();
   const f = byChannel[target.channelId];
   const seconds = f?.me
@@ -34,6 +39,7 @@ export function leaveRoom(target: VoiceTarget, name: string) {
   void voiceSession.leave();
   closeVoice();
   dropSummary(target.channelId);
+  if (opts.quiet) return;
   // Frames S-ROOM-EDGE `left-room-toast`, `left-voice-toast`: icon `log-out`.
   showToast({
     icon: LogOut,

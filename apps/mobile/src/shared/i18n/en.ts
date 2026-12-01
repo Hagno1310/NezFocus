@@ -1619,6 +1619,11 @@ export const en: Strings = {
     },
   },
   call: {
+    incomingVoice: 'Incoming voice call',
+    incomingVideo: 'Incoming video call',
+    decline: 'Decline',
+    accept: 'Answer',
+    answeredElsewhere: 'Answered on another device',
     calling: 'Calling…',
     callingVideo: 'Video calling…',
     connecting: 'Connecting…',

@@ -5,9 +5,13 @@ export type CallLocal = {
   link: 'idle' | 'connected' | 'reconnecting';
   camera: boolean;
   dropped: boolean; // S-CALL-EDGE `call-dropped`: I ended it after 30 s of `reconnecting`
+  incoming?: boolean; // they called me (S-CALL-02 while it rings)
+  answering?: boolean; // I pressed Nghe here: an `active` from elsewhere is not mine
 };
 
 export type CallState =
+  | 'incoming'
+  | 'incoming-video'
   | 'calling'
   | 'calling-video'
   | 'connecting'
@@ -29,7 +33,9 @@ export type CallControl =
   | 'cancel'
   | 'end'
   | 'close'
-  | 'callBack';
+  | 'callBack'
+  | 'decline'
+  | 'accept';
 
 // `text` is an i18n key under `call.`; `clock` the mm:ss part.
 export type CallStatusLine = { text?: string; clock?: string };
@@ -78,6 +84,18 @@ export function callView(call: Call, local: CallLocal, now: Date): CallView {
   const media: CallControl[] = local.camera
     ? ['mic', 'speaker', 'camera', 'flip']
     : ['mic', 'speaker', 'camera'];
+  if (local.incoming) {
+    // S-CALL-02: Từ chối / Nghe only; it closes when it stops ringing unanswered.
+    if (call.status === 'ringing')
+      return {
+        state: call.has_video ? 'incoming-video' : 'incoming',
+        status: { text: call.has_video ? 'incomingVideo' : 'incomingVoice' },
+        controls: ['decline', 'accept'],
+        top: { minimize: false, chat: false },
+        autoClose: false,
+      };
+    if (call.status === 'missed' || call.status === 'declined') return closed;
+  }
   switch (call.status) {
     case 'ringing':
       // Audio calling has no Camera (S-CALL-01 `calling`); video starts with it on.

@@ -14,9 +14,18 @@ import {
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { BackHandler, StyleSheet, View } from 'react-native';
+import Animated, {
+  Easing,
+  useAnimatedStyle,
+  useReducedMotion,
+  useSharedValue,
+  withRepeat,
+  withTiming,
+} from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { callLiveKit, callSession } from '../../../data/calls';
+import { cameraPermission } from '../../../data/voice/cameraPermission';
 import {
   CameraPreview,
   ParticipantVideo,
@@ -29,6 +38,7 @@ import { callView, type CallControl } from '../../../domain/calls/callView';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import {
   fontFamily,
+  motion,
   radius,
   size,
   space,
@@ -47,6 +57,7 @@ import { useStartCall } from '../hooks/useStartCall';
 const RING = 104;
 const SELF = { width: 96, height: 128 };
 const ENDED_MS = 2000;
+const HALO = 12; // S-CALL-02 › foreground: a soft `border` halo 12 wide at 60%
 
 // S-CALL-01 over everything but the system bars, no TabBar (09 › Vị trí).
 export function CallHost({ onOpenDm }: { onOpenDm: () => void }) {
@@ -73,6 +84,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const [peerHadVideo, setPeerHadVideo] = useState(false);
   if (peerVideo && !peerHadVideo) setPeerHadVideo(true);
   const v = callView(call!, local, now);
+  const ringing = v.state === 'incoming' || v.state === 'incoming-video';
+  const cameraAllowed = useCameraAllowed(v.state === 'incoming-video');
 
   const close = () => callSession.close();
   // 💬: minimize (or close an end screen) and open this call's DM (CR-25 #8).
@@ -93,12 +106,13 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   // Back = ⌄ while calling; on an end screen it closes it.
   useEffect(() => {
     const sub = BackHandler.addEventListener('hardwareBackPress', () => {
+      if (ringing) return true; // S-CALL-02: Từ chối / Nghe only
       if (v.top.minimize) minimize();
       else close();
       return true;
     });
     return () => sub.remove();
-  }, [v.top.minimize]);
+  }, [v.top.minimize, ringing]);
 
   if (v.state === 'closed') return null;
   const fullVideo =
@@ -171,6 +185,28 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             onPress={close}
           />
         );
+      case 'decline':
+        return (
+          <RoomControl
+            key={c}
+            main
+            icon={PhoneOff}
+            tone="danger"
+            label={t('call.decline')}
+            onPress={() => void callSession.decline()}
+          />
+        );
+      case 'accept':
+        return (
+          <RoomControl
+            key={c}
+            main
+            icon={call!.has_video ? Video : Phone}
+            tone="success"
+            label={t('call.accept')}
+            onPress={() => void starter.answer(call!.has_video)}
+          />
+        );
       case 'callBack':
         return (
           <RoomControl
@@ -235,12 +271,14 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
       style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}
       accessibilityViewIsModal
     >
-      {/* calling-video: my camera behind, 30% (frame). */}
-      {v.state === 'calling-video' && local.camera && (
-        <View style={[StyleSheet.absoluteFill, styles.dim]}>
-          <CameraPreview style={StyleSheet.absoluteFill} />
-        </View>
-      )}
+      {/* calling-video / S-CALL-02 `video`: my camera behind, 30% (frame). */}
+      {(v.state === 'calling-video' ||
+        (v.state === 'incoming-video' && cameraAllowed)) &&
+        local.camera && (
+          <View style={[StyleSheet.absoluteFill, styles.dim]}>
+            <CameraPreview style={StyleSheet.absoluteFill} />
+          </View>
+        )}
       {fullVideo && <ParticipantVideo userId={peer!.id} call={room} />}
       {fullVideo && (
         <View
@@ -267,6 +305,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
                   },
               ]}
             >
+              {ringing && <RingHalo />}
               <Avatar name={peer!.name} uri={peer!.avatar} size={96} />
             </View>
             <Text variant="title-1" numberOfLines={2} style={styles.text}>
@@ -314,6 +353,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             { paddingBottom: space[4] + insets.bottom },
             fullVideo && { backgroundColor: colors.scrim },
             v.controls.length === 2 && styles.two,
+            ringing && styles.answer,
           ]}
         >
           {v.controls.map(control)}
@@ -373,4 +413,53 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[2],
   },
   two: { justifyContent: 'space-evenly' },
+  // S-CALL-02: Từ chối left, Nghe right, in the thumb zone.
+  answer: { justifyContent: 'space-between', paddingHorizontal: 48 },
+  halo: {
+    position: 'absolute',
+    width: 96 + 2 * HALO,
+    height: 96 + 2 * HALO,
+    borderRadius: radius.full,
+    borderWidth: HALO,
+  },
 });
+
+// S-CALL-02: the halo breathes with the ring (`medium` each way); Reduce motion holds it full.
+function RingHalo() {
+  const { colors } = useTheme();
+  const reduced = useReducedMotion();
+  const o = useSharedValue(0.6);
+  useEffect(() => {
+    if (reduced) return;
+    o.set(
+      withRepeat(
+        withTiming(0.2, {
+          duration: motion.medium,
+          easing: Easing.inOut(Easing.ease),
+        }),
+        -1,
+        true,
+      ),
+    );
+  }, [reduced, o]);
+  const style = useAnimatedStyle(() => ({ opacity: o.value }));
+  return (
+    <Animated.View
+      pointerEvents="none"
+      style={[styles.halo, { borderColor: colors.border }, style]}
+    />
+  );
+}
+
+// The blurred own camera of S-CALL-02 `video` only when the permission is already there.
+function useCameraAllowed(want: boolean) {
+  const [ok, setOk] = useState(false);
+  useEffect(() => {
+    if (!want) return;
+    void cameraPermission
+      .check()
+      .then((p) => setOk(p.granted))
+      .catch(() => undefined);
+  }, [want]);
+  return ok;
+}

@@ -1633,6 +1633,11 @@ export const vi = {
   },
   // 09 S-CALL-01 (P3-B6.3); spec 09 › Chốt 30/11/2026.
   call: {
+    incomingVoice: 'Cuộc gọi thoại đến',
+    incomingVideo: 'Cuộc gọi video đến',
+    decline: 'Từ chối',
+    accept: 'Nghe',
+    answeredElsewhere: 'Đã nghe trên thiết bị khác',
     calling: 'Đang gọi…',
     callingVideo: 'Đang gọi video…',
     connecting: 'Đang kết nối…',

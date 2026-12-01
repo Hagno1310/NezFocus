@@ -384,7 +384,7 @@ Không áp dụng: `forbidden` RBAC (DM không dùng quyền server; thay bằng
 │   Mic   Loa ngoài  Camera  Kết thúc      │
 └──────────────────────────────────────────┘
 ```
-Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (chế độ Experience). Nút theo C-17: Mic / Camera / Loa ngoài **bật** = nền `surface-3` + icon bật (`mic`, `video`), **tắt** = nền `surface-2` + icon tắt; chỉ nút Kết thúc / Từ chối (`danger`) và Nghe / Gọi lại (`success`) có màu. Camera của mình đang bật: **Đổi camera** là nút chỉ có icon (`refresh-ccw`, `accessibilityLabel` "Đổi camera", vùng chạm 48, icon `text-primary` trên đĩa 32 nền `scrim`) ở góc trên trái ô camera của mình, cách mép ô 4; không nằm trong hàng nút (chốt 01/12/2026). Khi người kia đang nói, avatar có **speaking-ring** chuẩn (DESIGN.md: vòng 2 `text-primary`, khe 2 cùng màu nền, hiện ≤ 300ms, mờ dần khi ngừng, không nhấp nháy) — không dùng `success` (D2, 22/10/2026).
+Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (chế độ Experience). Nút theo C-17: Mic / Camera / Loa ngoài **bật** = nền `surface-3` + icon bật (`mic`, `video`, `volume-2`), **tắt** = nền `surface-2` + icon tắt (`mic-off`, `video-off`, `volume-off`); chỉ nút Kết thúc / Từ chối (`danger`) và Nghe / Gọi lại (`success`) có màu. Camera của mình đang bật: **Đổi camera** là nút chỉ có icon (`refresh-ccw`, `accessibilityLabel` "Đổi camera", vùng chạm 48, icon `text-primary` trên đĩa 32 nền `scrim`) ở góc trên trái ô camera của mình, cách mép ô 4; không nằm trong hàng nút (chốt 01/12/2026). Khi người kia đang nói, avatar có **speaking-ring** chuẩn (DESIGN.md: vòng 2 `text-primary`, khe 2 cùng màu nền, hiện ≤ 300ms, mờ dần khi ngừng, không nhấp nháy) — không dùng `success` (D2, 22/10/2026).
 
 **Hàng đầu màn hình** (v1.9, CR-25 #8): ⌄ trái, `IconButton` 💬 (`message-square`, `accessibilityLabel` "Nhắn tin") phải, kèm `Badge · count` khi DM có tin chưa đọc (cùng số với `DMRow`). Có ở mọi state đang gọi (`calling`, `calling-video`, `connecting`, `in-call-*`, `camera-on`, `muted`, `peer-camera-off`, `reconnecting`). Màn kết thúc có "Gọi lại" / "Đóng" (`declined`, `busy`, `no-answer`, `connect-failed`, `call-dropped`): không có ⌄ (không còn gì để thu nhỏ), vẫn có 💬 (chạm → đóng màn, mở DM). `ended` (tự đóng sau 2 giây): không có hàng này. Gọi video: ⌄ · tên + giờ · 💬 nằm trên cùng dải mờ đầu màn hình.
 
@@ -578,6 +578,7 @@ Frame đối chiếu bằng pen.dev trước khi code; frame thắng trừ khi l
 | S-ROOM-EDGE `incoming-call` | Tên trong frame ("Minh", "Bình") là dữ liệu mẫu; code dùng tên thật |
 | S-CALL-01 Đổi camera (thử máy 01/12/2026) | Bỏ khỏi hàng nút (5 nút tràn màn 392dp); thành nút chỉ icon ở góc trên trái ô camera của mình; `calling-video` đặt dưới hàng đầu ở mép trái. Đã sửa frame |
 | S-CALL-01 chạm ô camera nhỏ (thử máy 01/12/2026) | Đổi chỗ hai camera (state mới `in-call-video-swapped`), chạm lần nữa đổi lại. Đã thêm frame |
+| Loa ngoài tắt (thử máy 01/12/2026) | Icon `volume-off` (gạch chéo như Mic tắt), không chỉ khác màu nền. Đã sửa board và frame |
 
 ## Câu hỏi còn mở
 

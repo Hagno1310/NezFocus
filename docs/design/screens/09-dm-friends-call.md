@@ -384,7 +384,7 @@ Không áp dụng: `forbidden` RBAC (DM không dùng quyền server; thay bằng
 │   Mic   Loa ngoài  Camera  Kết thúc      │
 └──────────────────────────────────────────┘
 ```
-Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (chế độ Experience). Nút theo C-17: Mic / Camera / Loa ngoài **bật** = nền `surface-3` + icon bật (`mic`, `video`), **tắt** = nền `surface-2` + icon tắt; chỉ nút Kết thúc / Từ chối (`danger`) và Nghe / Gọi lại (`success`) có màu. Đang gọi video có thêm nút "Đổi camera". Khi người kia đang nói, avatar có **speaking-ring** chuẩn (DESIGN.md: vòng 2 `text-primary`, khe 2 cùng màu nền, hiện ≤ 300ms, mờ dần khi ngừng, không nhấp nháy) — không dùng `success` (D2, 22/10/2026).
+Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (chế độ Experience). Nút theo C-17: Mic / Camera / Loa ngoài **bật** = nền `surface-3` + icon bật (`mic`, `video`), **tắt** = nền `surface-2` + icon tắt; chỉ nút Kết thúc / Từ chối (`danger`) và Nghe / Gọi lại (`success`) có màu. Camera của mình đang bật: **Đổi camera** là nút chỉ có icon (`refresh-ccw`, `accessibilityLabel` "Đổi camera", vùng chạm 48, icon `text-primary` trên đĩa 32 nền `scrim`) ở góc trên trái ô camera của mình, cách mép ô 4; không nằm trong hàng nút (chốt 01/12/2026). Khi người kia đang nói, avatar có **speaking-ring** chuẩn (DESIGN.md: vòng 2 `text-primary`, khe 2 cùng màu nền, hiện ≤ 300ms, mờ dần khi ngừng, không nhấp nháy) — không dùng `success` (D2, 22/10/2026).
 
 **Hàng đầu màn hình** (v1.9, CR-25 #8): ⌄ trái, `IconButton` 💬 (`message-square`, `accessibilityLabel` "Nhắn tin") phải, kèm `Badge · count` khi DM có tin chưa đọc (cùng số với `DMRow`). Có ở mọi state đang gọi (`calling`, `calling-video`, `connecting`, `in-call-*`, `camera-on`, `muted`, `peer-camera-off`, `reconnecting`). Màn kết thúc có "Gọi lại" / "Đóng" (`declined`, `busy`, `no-answer`, `connect-failed`, `call-dropped`): không có ⌄ (không còn gì để thu nhỏ), vẫn có 💬 (chạm → đóng màn, mở DM). `ended` (tự đóng sau 2 giây): không có hàng này. Gọi video: ⌄ · tên + giờ · 💬 nằm trên cùng dải mờ đầu màn hình.
 
@@ -392,14 +392,14 @@ Nền `bg`, nội dung căn giữa ở 1/3 trên, nút ở vùng ngón cái (ch�
 | State | Khác gì so với `in-call-audio` | Chữ |
 |---|---|---|
 | `calling` | Gọi đi, chưa ai nghe: dòng giờ thay bằng "Đang gọi…"; chỉ còn Mic · Loa · Kết thúc (hủy). Người kia hiện Ngoại tuyến vẫn gọi bình thường (CR-25 #4) | "Đang gọi…" |
-| `calling-video` | Gọi video: nền là camera của mình (mờ 30%; trên canvas là ô giữ chỗ "(camera của bạn)" như ô của Bình ở `in-call-video`), avatar Bình ở giữa; nút Mic · Loa ngoài · Camera (bật) · Đổi camera · Hủy | "Đang gọi video…" |
+| `calling-video` | Gọi video: nền là camera của mình (mờ 30%; trên canvas là ô giữ chỗ "(camera của bạn)" như ô của Bình ở `in-call-video`), avatar Bình ở giữa; nút Mic · Loa ngoài · Camera (bật) · Hủy; không có ô camera nên Đổi camera nằm dưới hàng đầu màn hình ở mép trái (cách mép 16, cùng độ cao với ô camera ở `camera-on`) | "Đang gọi video…" |
 | `connecting` | Bình vừa nghe: "Đang kết nối…" (mục tiêu ≤ 3 giây, DMVC-01 AC3; quá 15 giây → `connect-failed`) | |
 | `in-call-audio` | Như bố cục; 💬 không badge (DM Bình đã đọc hết) | |
 | `camera-on` | Đang gọi thoại, An bật camera (cả hai phía đều bật được, CR-06): chuyển sang bố cục `in-call-video` ở phía Bình; phía An thấy camera mình ở ô nhỏ 96 × 128 góc phải, **ngay dưới hàng đầu màn hình** (không chồng 💬), ô Bình vẫn là avatar | |
 | `minimized` | Bấm ⌄ hoặc Back: về màn trước. Frame mẫu: từ `camera-on` (camera An đang bật), An sang tab Thông báo: `MiniPlayer · call` trên `TabBar` ("Bình" · "03:12" · **Camera** (`video`, `on`) · Mic · Kết thúc — v1.9, CR-25 #6); không ô nổi (camera Bình tắt). Chạm Camera = tắt camera, nút ẩn đi, không Toast; bật camera chỉ ở màn cuộc gọi. Camera của mình tắt: không có nút Camera. Trong DM của chính cuộc gọi đó: chỉ có dải `call-active` dưới header, **không** `MiniPlayer` (tránh hai chỗ cùng nói một việc) | |
 | `minimized-video` 🆕 | (v1.9, CR-25 #7) Thu nhỏ từ `in-call-video` sang 02 S-HOME-01 `#hoi-dap`: ô nổi `ParticipantTile · floating` 108 × 144 của Bình (hình camera, dải tên "Bình" ở đáy, viền 2 `text-primary` khi Bình nói, **không đồng hồ**) ở góc dưới phải, cách mép phải 16, đáy cách đỉnh `Composer` 16; `MiniPlayer · call` có Camera (camera An đang bật) | |
 | `tile-menu` 🆕 | (v1.9) Nhấn giữ ô nổi ở `minimized-video` → `ActionSheet` tiêu đề "Bình": "Đổi góc" (sang góc kế tiếp theo chiều kim đồng hồ) · "Ẩn ô" (ẩn tới hết cuộc gọi, `MiniPlayer` vẫn còn). Hai mục này cũng là `accessibilityActions` của ô (thay cho kéo) | |
-| `in-call-video` | Camera Bình phủ màn hình (`ParticipantTile · video`), camera mình ô nhỏ 96 × 128 góc phải **dưới dải đầu màn hình** (kéo được), thêm nút "Đổi camera"; dải mờ đầu màn hình: ⌄ · "Bình" + "03:12" · 💬 với `Badge` "1" (Bình vừa gửi một tin); chạm màn hình ẩn / hiện nút | |
+| `in-call-video` | Camera Bình phủ màn hình (`ParticipantTile · video`), camera mình ô nhỏ 96 × 128 góc phải **dưới dải đầu màn hình** (kéo được), Đổi camera ở góc trên trái ô đó; dải mờ đầu màn hình: ⌄ · "Bình" + "03:12" · 💬 với `Badge` "1" (Bình vừa gửi một tin); chạm màn hình ẩn / hiện nút | |
 | `muted` | Mic tắt: nút Mic `off`; phía Bình thấy icon `mic-off` cạnh tên | |
 | `peer-camera-off` | Bình tắt camera trong cuộc gọi video: ô Bình thành avatar 96 trên `surface-2`; dưới đồng hồ có dòng `video-off` "Bình đã tắt camera"; ô camera của mình ghi "Bạn" (chốt 30/11/2026) | "Bình đã tắt camera" |
 | `reconnecting` | Mất mạng: "Đang kết nối lại…" thay giờ, nút vẫn bấm được; quá 30 giây thì kết thúc | |
@@ -575,6 +575,7 @@ Frame đối chiếu bằng pen.dev trước khi code; frame thắng trừ khi l
 | `reconnecting` quá 30 giây | App gọi `POST /calls/{id}/end`; backend cũng kết thúc qua webhook LiveKit (SRS CR-28 #49) |
 | S-CALL-02 `notification` | Chuông lặp bằng module native `call-ring` (Kotlin, như `phase-alert`); nút "Từ chối" / "Nghe" là nút chữ của hệ thống, không tô màu (tô màu cần `CallStyle` + full-screen intent: v1.x, DMVC-04); đã sửa frame |
 | S-ROOM-EDGE `incoming-call` | Tên trong frame ("Minh", "Bình") là dữ liệu mẫu; code dùng tên thật |
+| S-CALL-01 Đổi camera (thử máy 01/12/2026) | Bỏ khỏi hàng nút (5 nút tràn màn 392dp); thành nút chỉ icon ở góc trên trái ô camera của mình; `calling-video` đặt dưới hàng đầu ở mép trái. Đã sửa frame |
 
 ## Câu hỏi còn mở
 

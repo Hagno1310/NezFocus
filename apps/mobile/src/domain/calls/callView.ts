@@ -29,7 +29,6 @@ export type CallControl =
   | 'mic'
   | 'speaker'
   | 'camera'
-  | 'flip'
   | 'cancel'
   | 'end'
   | 'close'
@@ -81,9 +80,8 @@ const over = (state: CallState, status: CallStatusLine): CallView => ({
 });
 
 export function callView(call: Call, local: CallLocal, now: Date): CallView {
-  const media: CallControl[] = local.camera
-    ? ['mic', 'speaker', 'camera', 'flip']
-    : ['mic', 'speaker', 'camera'];
+  // Đổi camera sits on my tile, not in the row (spec 09, chốt 01/12/2026).
+  const media: CallControl[] = ['mic', 'speaker', 'camera'];
   if (local.incoming) {
     // S-CALL-02: Từ chối / Nghe only; it closes when it stops ringing unanswered.
     if (call.status === 'ringing')

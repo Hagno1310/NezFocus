@@ -37,11 +37,11 @@ describe('S-CALL-01 states (REQ-DMVC-01 / 03, spec 09)', () => {
     expect(v.top).toEqual({ minimize: true, chat: true });
   });
 
-  it('calling-video: "Đang gọi video…", camera on with Đổi camera', () => {
+  it('calling-video: "Đang gọi video…", camera on; Đổi camera is not in the row (chốt 01/12)', () => {
     const v = view(call({ has_video: true }), { camera: true });
     expect(v.state).toBe('calling-video');
     expect(v.status).toEqual({ text: 'callingVideo' });
-    expect(v.controls).toEqual(['mic', 'speaker', 'camera', 'flip', 'cancel']);
+    expect(v.controls).toEqual(['mic', 'speaker', 'camera', 'cancel']);
   });
 
   it('connecting: answered, media not up yet; Camera shown (chốt 30/11)', () => {
@@ -51,7 +51,7 @@ describe('S-CALL-01 states (REQ-DMVC-01 / 03, spec 09)', () => {
     expect(v.controls).toEqual(['mic', 'speaker', 'camera', 'end']);
   });
 
-  it('in-call: the clock counts from accepted_at; Đổi camera only with my camera on', () => {
+  it('in-call: the clock counts from accepted_at; my camera on keeps four buttons', () => {
     const c = call({ status: 'active', accepted_at: T0 });
     const v = view(c, { link: 'connected' }, at(192));
     expect(v.state).toBe('in-call');
@@ -61,7 +61,6 @@ describe('S-CALL-01 states (REQ-DMVC-01 / 03, spec 09)', () => {
       'mic',
       'speaker',
       'camera',
-      'flip',
       'end',
     ]);
   });

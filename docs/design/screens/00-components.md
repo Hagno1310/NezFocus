@@ -627,7 +627,7 @@ Màu icon + nhãn + thời gian = màu pha (`phase-focus` / `phase-short` / `pha
 | Điều khiển khác | Host, `MANAGE_STUDY_ROOMS` | `sliders-horizontal` → sheet S-ROOM-04 (sửa chu kỳ, Dừng phiên) |
 | Rời phòng | Mọi người | `log-out` |
 | Loa ngoài (S-CALL-01, 20/10/2026) | Trong cuộc gọi | `volume-2`; `on` nền `surface-3` |
-| Đổi camera (S-CALL-01) | Khi camera của mình đang bật | `refresh-ccw` |
+| Đổi camera (S-CALL-01) | Khi camera của mình đang bật | `refresh-ccw`; từ 01/12/2026 không còn là `RoomControl`: nút chỉ icon ở góc trên trái ô camera của mình (09 › S-CALL-01) |
 | Kết thúc / Từ chối · Nghe / Gọi lại (S-CALL-01/02) | Cuộc gọi | Nút tròn 56 nền `danger` (`phone-off`) / `success` (`phone`, `video`), icon `bg` — ngoại lệ duy nhất có màu, chỉ ở màn cuộc gọi |
 
 - Không dùng màu pha hay `primary` cho nút trong phòng (DESIGN.md › Components).

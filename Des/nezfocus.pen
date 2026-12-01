@@ -9624,7 +9624,7 @@
                           "name": "RC Loa ngoài off",
                           "descendants": {
                             "iLiSU": {
-                              "icon": "volume-2"
+                              "icon": "volume-off"
                             },
                             "E2Dei": {
                               "content": "Loa ngoài"
@@ -342400,7 +342400,7 @@
                           "name": "RC Loa ngoài off",
                           "descendants": {
                             "iLiSU": {
-                              "icon": "volume-2"
+                              "icon": "volume-off"
                             },
                             "E2Dei": {
                               "content": "Loa ngoài"

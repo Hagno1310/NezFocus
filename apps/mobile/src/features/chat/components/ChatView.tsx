@@ -92,6 +92,7 @@ import {
   type ComposerContext,
 } from '../../../shared/ui/Composer';
 import { Skeleton } from '../../../shared/ui/Feedback';
+import { contentShown } from '../../../shared/ui/Splash';
 import { Icon } from '../../../shared/ui/Icon';
 import { MentionSuggest } from '../../../shared/ui/MentionSuggest';
 import { MessageText } from '../../../shared/ui/MessageText';
@@ -216,6 +217,11 @@ export function ChatView({
     loadOlder: view.loadOlder,
     atBottom: leftAt === null,
   });
+
+  // The launch splash holds until a chat has its first page.
+  useEffect(() => {
+    if (!view.loading) contentShown();
+  }, [view.loading]);
 
   // FRIEND-03 AC2: "Hiện" opens a folded run until the channel is left (this view unmounts).
   const [revealed, setRevealed] = useState<ReadonlySet<string>>(new Set());

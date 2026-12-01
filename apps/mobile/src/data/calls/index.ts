@@ -38,6 +38,9 @@ export const callSession = createCallSession({
   me: () => sessionStore.getState().user?.id ?? null,
   // ponytail: the caller from the DM list (READY); a call in a DM not loaded yet rings nothing.
   peerOf: async (call) => {
+    // Opened cold from "Nghe": READY brings the DM list a moment later.
+    for (let i = 0; i < 50 && !dmStore.getState().loaded; i++)
+      await new Promise((r) => setTimeout(r, 200));
     const dm = dmStore.getState().byId[call.channel_id];
     if (!dm || dm.recipient.id !== call.caller_id) return null;
     return {

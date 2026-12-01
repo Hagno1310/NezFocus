@@ -156,6 +156,17 @@ export function createCallSession(deps: {
     store.setState(idle);
   }
 
+  async function accept() {
+    const call = get().call;
+    if (!call || !get().local.incoming || call.status !== 'ringing') return;
+    patchLocal({ answering: true });
+    try {
+      settle(await repo.accept(call.id));
+    } catch {
+      close(); // the caller hung up meanwhile: CALL_DELETE closes it anyway
+    }
+  }
+
   // S-CALL-02 holds one call: a second one while this phone has a call stays silent (AC4).
   async function ring(call: Call) {
     if (get().call) return;
@@ -199,14 +210,32 @@ export function createCallSession(deps: {
         void ring(e.d);
     },
     ring,
-    async accept() {
-      const call = get().call;
-      if (!call || !get().local.incoming || call.status !== 'ringing') return;
-      patchLocal({ answering: true });
+    accept,
+    // REQ-DMVC-01 AC2: "Nghe" on the call notification (app was in the background).
+    async answerPushed(callId: string) {
+      // The Gateway already brought it (app only in the background): answer that one.
+      if (get().call?.id === callId) return accept();
+      if (get().call) return;
       try {
-        settle(await repo.accept(call.id));
+        const call = await repo.accept(callId);
+        const peer = await peerOf(call);
+        if (!peer || get().call) return;
+        store.setState({
+          ...idle,
+          call,
+          peer,
+          shown: true,
+          speaker: call.has_video,
+          local: {
+            ...idle.local,
+            camera: call.has_video,
+            incoming: true,
+            answering: true,
+          },
+        });
+        void connect(call.id);
       } catch {
-        close(); // the caller hung up meanwhile: CALL_DELETE closes it anyway
+        // Already over: the DM has the missed call.
       }
     },
     async decline() {

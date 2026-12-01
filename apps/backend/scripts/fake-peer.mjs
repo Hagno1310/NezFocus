@@ -9,12 +9,15 @@
 //   ignore      never answer → `no-answer` after 45 s
 //   busy        Chi keeps ringing Bình, so An's call is `busy` at once (DMVC-01 AC4)
 //
-// Env: API (default http://localhost:3000), LIVEKIT_BROWSER_URL (default ws://localhost:7880).
+// Env: API (default http://localhost:3000), LIVEKIT_BROWSER_URL (default ws://localhost:7880),
+// PEER (default binh.tran): the seed user to play; seed friendships are all with An, so a phone
+// signed in as someone else (Tuấn…) calls PEER=an.nguyen.
 import { exec } from 'node:child_process';
 import WebSocket from 'ws';
 
 const API = process.env.API ?? 'http://localhost:3000';
 const LIVEKIT = process.env.LIVEKIT_BROWSER_URL ?? 'ws://localhost:7880';
+const PEER = process.env.PEER ?? 'binh.tran';
 const PASSWORD = 'NezFocus@2026'; // users.seed.ts DEV_PASSWORD
 const [mode = 'answer', after] = process.argv.slice(2);
 const MODES = ['answer', 'nomedia', 'decline', 'ignore', 'busy'];
@@ -106,8 +109,10 @@ const openBrowser = (url) =>
         : `xdg-open "${url}"`,
   );
 
-const binh = await signIn('binh.tran');
-log(`Bình signed in (${binh.id}), mode: ${mode}${after ? ` ${after}s` : ''}`);
+const binh = await signIn(PEER);
+log(
+  `${PEER} signed in (${binh.id}), mode: ${mode}${after ? ` ${after}s` : ''}`,
+);
 
 // busy: Chi rings Bình and keeps ringing (a new call when the 45 s run out).
 if (mode === 'busy') {
@@ -139,7 +144,7 @@ async function onCall(t, call) {
     call.end_reason ?? '',
     `(${call.has_video ? 'video' : 'thoại'}, call ${call.id})`,
   );
-  // Only An's calls to Bình; the busy helper's own call is Chi's.
+  // Only calls to PEER; the busy helper's own call is Chi's.
   if (t !== 'CALL_CREATE' || call.callee_id !== binh.id || mode === 'busy')
     return;
   if (mode === 'ignore') return log('not answering: missed after 45 s');
@@ -164,4 +169,4 @@ async function onCall(t, call) {
       Number(after) * 1000,
     );
 }
-log('waiting for An to call Bình from the phone (Ctrl+C to stop)');
+log(`waiting for the phone to call ${PEER} (Ctrl+C to stop)`);

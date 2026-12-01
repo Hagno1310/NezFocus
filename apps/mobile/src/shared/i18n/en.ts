@@ -1493,6 +1493,9 @@ export const en: Strings = {
   },
   // Spec 03 S-ROOM-02 / S-ROOM-03 and Edge case (Room Session).
   room: {
+    shareMessage:
+      "I'm studying in {{room}} ({{server}}), come study with me: {{url}}",
+    shareFailed: "Couldn't make the invite link. Try again later.",
     chip: {
       me: 'You are in control',
       other: '{{name}} is in control',

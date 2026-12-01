@@ -1674,6 +1674,7 @@ export const vi = {
     camera: 'Camera',
     flip: 'Đổi camera',
     swap: 'Đổi chỗ hai camera',
+    toggleControls: 'Ẩn / hiện nút',
     cancel: 'Hủy',
     end: 'Kết thúc',
     close: 'Đóng',

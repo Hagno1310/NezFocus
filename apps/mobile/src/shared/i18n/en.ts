@@ -1660,6 +1660,7 @@ export const en: Strings = {
     camera: 'Camera',
     flip: 'Flip camera',
     swap: 'Swap cameras',
+    toggleControls: 'Hide / show controls',
     cancel: 'Cancel',
     end: 'End',
     close: 'Close',

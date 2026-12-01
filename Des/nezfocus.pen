@@ -11831,7 +11831,7 @@
                   "padding": [
                     0,
                     0,
-                    4,
+                    2,
                     0
                   ],
                   "children": [
@@ -11840,7 +11840,7 @@
                       "id": "l5PLDR",
                       "name": "CR main",
                       "width": "fill_container",
-                      "height": 40,
+                      "height": 36,
                       "gap": 8,
                       "padding": [
                         0,
@@ -11883,9 +11883,9 @@
                           "textGrowth": "fixed-width",
                           "width": "fill_container",
                           "content": "hoi-dap",
-                          "lineHeight": 1.3,
+                          "lineHeight": 1.33,
                           "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
+                          "fontSize": 15,
                           "fontWeight": "500"
                         },
                         {

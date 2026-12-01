@@ -199,10 +199,10 @@ function CategoryHeader({
           accessibilityLabel={t('servers.channels.categoryCreate', {
             name: title,
           })}
-          hitSlop={touchSlop(size.icon.xl)}
+          hitSlop={touchSlop(size.icon.base)}
           onPress={onAdd}
         >
-          <Icon as={Plus} size="xl" color="text-tertiary" />
+          <Icon as={Plus} size="base" color="text-tertiary" />
         </Pressable>
       )}
     </Pressable>

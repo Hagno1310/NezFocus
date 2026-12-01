@@ -275,7 +275,9 @@ export const fontScale = {
   large: 2,
 };
 
-// DESIGN.md › Elevation: only sheets and dialogs cast a shadow.
-export const sheetShadow = (colors: Colors) => ({
-  boxShadow: `0px -4px 24px ${colors.shadow}`,
-});
+// DESIGN.md › Elevation: only sheets and dialogs cast a shadow, in the light theme. Dark has a
+// 1 `border` edge instead: a shadow there reads as a glow (chốt 01/12/2026).
+export const sheetShadow = (colors: Colors) =>
+  colors === darkColors
+    ? { borderWidth: 1, borderColor: colors.border }
+    : { boxShadow: `0px -4px 24px ${colors.shadow}` };

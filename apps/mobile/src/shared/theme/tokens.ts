@@ -248,6 +248,8 @@ export const size = {
   // C-07 `video`: the name strip (board PT/video); the self tile of the room preview (CR-22 #4);
   // the tile of S-ROOM-01 `camera-self-preview`.
   videoTileBar: 32,
+  // S-CALL-01 Đổi camera: the disc on my camera tile (chốt 01/12/2026).
+  tileButton: 32,
   videoTileSelf: 96,
   videoTilePreview: 240,
   // C-17 RoomControl discs; C-08 MiniPlayer height.

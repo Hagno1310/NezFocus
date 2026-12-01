@@ -159,6 +159,9 @@ export const motion = {
   long: 1200,
 };
 
+// DESIGN.md › Motion › snap: a dragged tile let go goes on with the hand's speed, no bounce.
+export const snapSpring = { damping: 30, stiffness: 220, mass: 1 };
+
 // Fixed component sizes from DESIGN.md › Components / Layout and docs/design/screens/00-components.md.
 export const size = {
   touch: 48,

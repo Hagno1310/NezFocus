@@ -446,6 +446,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 - **Cách tiếp cận:** có chủ đích — chậm, đồng bộ, biên độ nhỏ.
 - **Easing:** enter(ease-out) exit(ease-in) move(ease-in-out).
 - **Thời lượng:** micro 120ms · short 200ms · medium 320ms · long 1200ms (chỉ cho chuyển pha).
+- **Lò xo `snap`:** chỉ cho vật được kéo rồi thả (ô camera, ô nổi cuộc gọi): lò xo damping 30, stiffness 220, nối tiếp vận tốc lúc thả tay, không nảy (chốt 01/12/2026, thử máy).
 - **Giảm chuyển động:** mọi chuyển động thành crossfade 200ms; vẫn rung và vẫn thông báo bằng lời.
 - **Khoảnh khắc được dàn dựng — "Cả phòng thở ra":** lúc 00:00, theo cùng timestamp của backend cho mọi máy: vòng khép lại → nền phòng crossfade sang màu pha mới trong 1200ms → nhãn pha trượt lên 8 và nhường chỗ nhãn mới → avatar quanh vòng "thở" lần lượt cách nhau 40ms theo thứ tự vào phòng → một nhịp rung. Chữ số đồng hồ không có hiệu ứng.
 

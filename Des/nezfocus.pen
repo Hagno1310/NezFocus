@@ -222588,20 +222588,6 @@
               }
             },
             {
-              "id": "LMqLA",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
-                }
-              }
-            },
-            {
               "id": "JG3tR",
               "type": "ref",
               "ref": "J5hIh",
@@ -222639,6 +222625,32 @@
               "height": 4,
               "fill": "$text-tertiary",
               "cornerRadius": "$radius-full"
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "ZND9U",
+          "layoutPosition": "absolute",
+          "x": 16,
+          "y": 112,
+          "name": "Flip camera",
+          "width": 32,
+          "height": 32,
+          "fill": "$scrim",
+          "cornerRadius": "$radius-full",
+          "justifyContent": "center",
+          "alignItems": "center",
+          "children": [
+            {
+              "type": "icon",
+              "id": "Ovnh7",
+              "name": "Flip icon",
+              "width": 20,
+              "height": 20,
+              "icon": "refresh-ccw",
+              "library": "lucide",
+              "fill": "$text-primary"
             }
           ]
         }
@@ -223425,6 +223437,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "cg5ci",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "xvnLu",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -223489,20 +223527,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "PQfxX",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -223761,6 +223785,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "C0qrff",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "u1ieH5",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -223824,20 +223874,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "U1POci",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },
@@ -224351,6 +224387,32 @@
               "fontFamily": "$font-text",
               "fontSize": "$type-label",
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "N52bj3",
+              "layoutPosition": "absolute",
+              "x": 4,
+              "y": 4,
+              "name": "Flip camera",
+              "width": 32,
+              "height": 32,
+              "fill": "$scrim",
+              "cornerRadius": "$radius-full",
+              "justifyContent": "center",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "icon",
+                  "id": "yjDtu",
+                  "name": "Flip icon",
+                  "width": 20,
+                  "height": 20,
+                  "icon": "refresh-ccw",
+                  "library": "lucide",
+                  "fill": "$text-primary"
+                }
+              ]
             }
           ]
         },
@@ -224414,20 +224476,6 @@
                 },
                 "E2Dei": {
                   "content": "Camera"
-                }
-              }
-            },
-            {
-              "id": "L1NfAn",
-              "type": "ref",
-              "ref": "J5hIh",
-              "name": "RC Đổi camera",
-              "descendants": {
-                "iLiSU": {
-                  "icon": "refresh-ccw"
-                },
-                "E2Dei": {
-                  "content": "Đổi camera"
                 }
               }
             },

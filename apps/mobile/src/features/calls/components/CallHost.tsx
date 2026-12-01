@@ -13,7 +13,7 @@ import {
 } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { BackHandler, StyleSheet, View } from 'react-native';
+import { BackHandler, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   Easing,
   useAnimatedStyle,
@@ -191,15 +191,6 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
             onPress={() => void callSession.setCamera(!local.camera)}
           />
         );
-      case 'flip':
-        return (
-          <RoomControl
-            key={c}
-            icon={RefreshCw}
-            label={t('call.flip')}
-            onPress={() => void callSession.flipCamera()}
-          />
-        );
       case 'cancel':
       case 'end':
         return (
@@ -301,6 +292,28 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
     </View>
   );
 
+  // Spec 09 S-CALL-01 (chốt 01/12/2026): icon only, top-left of my tile; a 48 touch around a 32 disc.
+  const flip = (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={t('call.flip')}
+      onPress={() => void callSession.flipCamera()}
+      style={styles.flip}
+    >
+      {({ pressed }) => (
+        <View
+          style={[
+            styles.flipDisc,
+            { backgroundColor: colors.scrim },
+            pressed && { opacity: 0.7 },
+          ]}
+        >
+          <Icon as={RefreshCw} size="md" color="text-primary" />
+        </View>
+      )}
+    </Pressable>
+  );
+
   return (
     <View
       style={[StyleSheet.absoluteFill, { backgroundColor: colors.bg }]}
@@ -379,6 +392,18 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
           ]}
         >
           <ParticipantVideo userId={me} mirror call={room} />
+          <View style={styles.flipOnTile}>{flip}</View>
+        </View>
+      )}
+      {/* calling-video: no tile, my camera is the background; same height as the tile. */}
+      {local.camera && v.state === 'calling-video' && (
+        <View
+          style={[
+            styles.flipAlone,
+            { top: insets.top + size.header + space[3] - space[2] },
+          ]}
+        >
+          {flip}
         </View>
       )}
       {v.controls.length > 0 && (
@@ -431,6 +456,22 @@ const styles = StyleSheet.create({
   // Frame: the clock is headline 500 in Unbounded, tabular (09 › Thời gian).
   clock: { fontFamily: fontFamily.numeric, fontVariant: ['tabular-nums'] },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  flip: {
+    width: size.touch,
+    height: size.touch,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flipDisc: {
+    width: 32,
+    height: 32,
+    borderRadius: radius.full,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  // Disc 4 from the tile's corner; the tile clips the 4 of the touch area that hangs outside.
+  flipOnTile: { position: 'absolute', left: -4, top: -4 },
+  flipAlone: { position: 'absolute', left: space[2] },
   self: {
     position: 'absolute',
     right: space[3],

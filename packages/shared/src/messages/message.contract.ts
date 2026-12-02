@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { CallSystemData } from '../calls/call.contract.js';
+import { TaskReminderSystemData } from '../study/task-items.contract.js';
 import {
   MAX_ATTACHMENTS_PER_MESSAGE,
   MessageAttachment,
@@ -169,6 +170,11 @@ export const MessageResponse = z.discriminatedUnion('type', [
     // Author = who stopped / turned the Phòng học off; the room left empty: who started it.
     type: z.literal('focus_session_end'),
     system_data: FocusSessionEndData,
+  }),
+  z.object({
+    ...messageFields,
+    type: z.literal('task_reminder'), // REQ-STUDY-06 AC14: author = the task's creator
+    system_data: TaskReminderSystemData,
   }),
 ]);
 export type MessageResponse = z.infer<typeof MessageResponse>;

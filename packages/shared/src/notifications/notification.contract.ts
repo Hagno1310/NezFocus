@@ -4,6 +4,11 @@ import {
   ReportsPendingData,
 } from '../safety/report.contract.js';
 import { SnowflakeId } from '../snowflake.js';
+import {
+  TaskAssignedData,
+  TaskReminderData,
+  TaskUnassignedData,
+} from '../study/task-items.contract.js';
 
 // REQ-NOTIF-05 (v1.10): the one list for notifications.type at MVP. Order matters to no one.
 export const NotificationType = z.enum([
@@ -76,9 +81,9 @@ export const NotificationData = {
   reply: MessageSource,
   friend_request: FromUser, // REQ-FRIEND-01: the message is friendships.request_message
   friend_accepted: FromUser, // REQ-FRIEND-02: item of the request's sender
-  task_assigned: Pending,
-  task_reminder: Pending,
-  task_unassigned: Pending,
+  task_assigned: TaskAssignedData, // REQ-STUDY-06 AC15, CR-28 #50 (P4-A1.1 #162)
+  task_reminder: TaskReminderData,
+  task_unassigned: TaskUnassignedData,
   missed_call: MissedCallData,
   owner_transferred: OwnerTransferredData,
   moderation: ModerationData,

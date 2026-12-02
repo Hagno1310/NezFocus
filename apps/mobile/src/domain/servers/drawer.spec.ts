@@ -31,6 +31,7 @@ const ch = (
   default_cycle_config:
     type === 'voice' ? { focus_min: 25, short_break_min: 5 } : null,
   permissions_synced: true,
+  task_board_enabled: false,
   permission_overwrites: [],
   last_message_id: null,
 });

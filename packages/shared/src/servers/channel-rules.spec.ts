@@ -22,6 +22,7 @@ const ch = (
   focus_control: 'off',
   default_cycle_config: null,
   permissions_synced,
+  task_board_enabled: false,
   permission_overwrites: [],
   last_message_id: null,
 });

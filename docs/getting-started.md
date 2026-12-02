@@ -334,6 +334,9 @@ Chạy ở thư mục gốc repo, trừ khi ghi khác.
 | `pnpm format`                                | Định dạng code bằng Prettier              |
 | `pnpm --filter backend test:e2e`             | E2E test backend (cần `pnpm dev:infra`)   |
 | `pnpm build`                                 | Build mọi package                         |
+| `pnpm --filter backend admin`                | Menu quản lý tài khoản web quản trị       |
+
+Menu admin trên máy chủ (image production không có pnpm): `docker compose exec backend node dist/modules/admin/cli/admin-cli.js`. Seed dev có sẵn admin `hieupt1003@gmail.com` / `NezFocus@2026`.
 
 Thêm thư viện cho app: `cd apps/mobile` rồi `pnpm exec expo install <tên>` (không dùng `pnpm add`, để Expo chọn đúng phiên bản).
 

@@ -28,6 +28,15 @@ export class AdminAccountError extends Error {
   }
 }
 
+const problemOf = (work: Promise<unknown>) =>
+  work.then(
+    () => null,
+    (err: unknown) => {
+      if (err instanceof AdminAccountError) return err.problem;
+      throw err;
+    },
+  );
+
 // SRS 4.11: names clash ignoring case but not accents ("Hiếu" = "hiếu", "Hiếu" ≠ "Hiểu").
 export const adminNameKey = (name: string) =>
   name.normalize('NFC').toLocaleLowerCase('vi');
@@ -49,17 +58,28 @@ export class AdminAccountsService {
     return this.accounts.list();
   }
 
+  // The CLI checks each answer as it is typed, so it can ask that one again; the change
+  // itself checks once more.
+  emailProblem(email: string) {
+    return problemOf(this.freeEmail(email));
+  }
+
+  nameProblem(name: string, self?: bigint) {
+    return problemOf(this.freeName(name, self));
+  }
+
+  // DEC-37 only: the "not your username / email" rule (CR-28 #9) belongs to user accounts.
+  passwordProblem(password: string): AdminAccountProblem | null {
+    const issues = checkPassword(password);
+    return issues.length ? { code: 'PASSWORD_RULES', issues } : null;
+  }
+
   async create(input: {
     email: string;
     displayName: string;
     password: string;
   }): Promise<AdminAccountRow> {
-    const parsed = Email.safeParse(input.email);
-    if (!parsed.success) throw new AdminAccountError({ code: 'EMAIL_INVALID' });
-    const email = parsed.data;
-    // A user account with the same email is fine: the two never meet (DEC-44).
-    if (await this.accounts.findByEmail(email))
-      throw new AdminAccountError({ code: 'EMAIL_TAKEN' });
+    const email = await this.freeEmail(input.email);
     const displayName = await this.freeName(input.displayName);
     const passwordHash = await this.newPasswordHash(input.password);
 
@@ -134,6 +154,15 @@ export class AdminAccountsService {
     return admin;
   }
 
+  private async freeEmail(input: string) {
+    const parsed = Email.safeParse(input);
+    if (!parsed.success) throw new AdminAccountError({ code: 'EMAIL_INVALID' });
+    // A user account with the same email is fine: the two never meet (DEC-44).
+    if (await this.accounts.findByEmail(parsed.data))
+      throw new AdminAccountError({ code: 'EMAIL_TAKEN' });
+    return parsed.data;
+  }
+
   private async freeName(name: string, self?: bigint) {
     const displayName = name.normalize('NFC').trim();
     if (!displayName || [...displayName].length > ADMIN_NAME_MAX)
@@ -146,11 +175,9 @@ export class AdminAccountsService {
     return displayName;
   }
 
-  // DEC-37 only: the "not your username / email" rule (CR-28 #9) belongs to user accounts.
   private async newPasswordHash(password: string) {
-    const issues = checkPassword(password);
-    if (issues.length)
-      throw new AdminAccountError({ code: 'PASSWORD_RULES', issues });
+    const problem = this.passwordProblem(password);
+    if (problem) throw new AdminAccountError(problem);
     return this.hasher.hash(password);
   }
 

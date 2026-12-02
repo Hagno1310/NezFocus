@@ -900,7 +900,7 @@ Ví dụ cấu hình 25/5, long break 15 phút sau mỗi 4 pha focus:
 - **Thông báo cho admin:** không push, không email khi có báo cáo mới; số đối tượng đang chờ hiện trên sidebar, cập nhật khi mở trang.
 - **Ngày giờ:** mọi số liệu theo ngày dùng giờ Việt Nam (Asia/Ho_Chi_Minh); ngày giờ luôn có năm: trong câu và ô nhãn–giá trị viết "18/10/2026 lúc 20:07", trong cột bảng, Nhật ký và biên nhận viết "18/10/2026 20:07" (bổ sung khi làm W1, 01/11/2026).
 
-**Quản lý tài khoản admin — menu CLI.** Một cấp admin, không có màn quản lý admin trên web; web chỉ đăng nhập và dùng. Người vận hành chạy `pnpm --filter backend admin` trên máy chủ backend: menu chọn bằng phím mũi tên hoặc gõ số, xong một việc quay lại menu; việc cần chọn tài khoản thì chọn trong danh sách (gõ để lọc theo email). Ranh giới bảo mật: chỉ người vào được máy chủ mới tạo và sửa được admin. Dữ liệu mẫu (seed) tạo sẵn một tài khoản admin demo.
+**Quản lý tài khoản admin — menu CLI.** Một cấp admin, không có màn quản lý admin trên web; web chỉ đăng nhập và dùng. Người vận hành chạy `pnpm --filter backend admin` trên máy chủ backend (**P4-A3, 03/12/2026:** image production không có pnpm, chạy `docker compose exec backend node dist/modules/admin/cli/admin-cli.js`): menu chọn bằng phím mũi tên hoặc gõ số, xong một việc quay lại menu; việc cần chọn tài khoản thì chọn trong danh sách (gõ để lọc theo email). Ranh giới bảo mật: chỉ người vào được máy chủ mới tạo và sửa được admin. Dữ liệu mẫu (seed) tạo sẵn một tài khoản admin demo.
 
 | Mục menu | Kết quả |
 | --- | --- |

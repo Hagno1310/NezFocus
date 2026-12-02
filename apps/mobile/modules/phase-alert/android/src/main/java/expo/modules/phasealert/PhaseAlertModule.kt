@@ -6,6 +6,7 @@ import android.media.AudioAttributes
 import android.media.AudioManager
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.VibrationAttributes
 import android.os.VibrationEffect
@@ -15,8 +16,8 @@ import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
-// SRS 3.3 phase-change alert in the foreground (and S-ME-05 "Nghe thử"): the phone's default
-// notification sound + one vibration, like the "Nhắc học tập" notification when the app is closed.
+// SRS 3.3 phase-change alert in the foreground (and S-ME-05 "Nghe thử"): NezFocus's own sound
+// (DESIGN.md › Âm thanh) + one vibration, like the "Nhắc học tập" notification when locked.
 class PhaseAlertModule : Module() {
   private val context: Context
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -38,7 +39,7 @@ class PhaseAlertModule : Module() {
     // force: "Luôn phát âm báo chuyển pha" while silenced — played as an alarm, which silent mode
     // lets through; otherwise as a notification, at the notification volume.
     Function("play") { force: Boolean ->
-      val uri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
+      val uri = phaseSound()
       ringtone?.stop()
       ringtone = RingtoneManager.getRingtone(context, uri)?.apply {
         audioAttributes = AudioAttributes.Builder()
@@ -54,6 +55,14 @@ class PhaseAlertModule : Module() {
 
     // Silenced and the switch off: no sound, but the vibration the phone allows (SRS 3.3 Haptics).
     Function("vibrate") { vibrate() }
+  }
+
+  // res/raw/phase_alert from the expo-notifications plugin; the phone's default sound only in a
+  // dev client built before it.
+  private fun phaseSound(): Uri {
+    val id = context.resources.getIdentifier("phase_alert", "raw", context.packageName)
+    return if (id != 0) Uri.parse("android.resource://${context.packageName}/$id")
+    else RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
   }
 
   // The phone's vibration setting: none on silent, otherwise one short double pulse.

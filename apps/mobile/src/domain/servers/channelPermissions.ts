@@ -272,6 +272,7 @@ export function privateHidesCreator(
     focus_control: 'off',
     default_cycle_config: null,
     permissions_synced: false,
+    task_board_enabled: false,
     permission_overwrites: privateChannelOverwrites(
       server.id,
       parent?.permission_overwrites ?? [],

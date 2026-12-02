@@ -78,6 +78,7 @@ export const PushPayload = z
     server_id: SnowflakeId.optional(),
     channel_id: SnowflakeId.optional(),
     message_id: SnowflakeId.optional(),
+    task_id: SnowflakeId.optional(), // task_assigned, deadline: opens S-TASK-02 (CR-28 #50)
     has_video: z.enum(['0', '1']).optional(), // `call`: FCM data values are strings
     title: z.string(),
     body: z.string(),

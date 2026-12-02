@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { messageTypeCode } from '@nezfocus/shared';
-import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
+import { and, eq, inArray, isNull, sql, type SQL } from 'drizzle-orm';
 import { DB, type Db } from '../../db/db.module.js';
 import { channelRecipients } from '../channels/dm.schema.js';
 import {
@@ -17,11 +17,12 @@ export type ChannelReadState = {
   lastMessageId: bigint | null;
   lastReadMessageId: bigint; // 0 = nothing read
   mentionCount: number;
-  unreadCount: number; // DMs only, 0 in a server channel
+  unreadCount: number; // DMs and voice channel chats; 0 in a text channel
 };
 
-// C-32 DMRow badge: the DM's messages after my last read, not mine, not deleted.
-const dmUnreadCount = (
+// C-32 DMRow badge, and the room's chat button (S-HOME-08 › Chốt khi làm code #2, #3): messages
+// after my last read, not mine, not deleted; system ones count too.
+const unreadCount = (
   userId: bigint,
   channelId: SQL | bigint,
   lastRead: SQL | bigint,
@@ -89,7 +90,8 @@ export class ReadStatesRepository {
       const [{ unread }] = (await tx
         .select({
           unread: sql<number>`CASE WHEN ${channels.serverId} IS NULL
-            THEN ${dmUnreadCount(userId, channelId, lastRead)} ELSE 0 END`,
+            OR ${channels.type} = ${ChannelTypeCode.voice}
+            THEN ${unreadCount(userId, channelId, lastRead)} ELSE 0 END`,
         })
         .from(channels)
         .where(eq(channels.id, channelId))) as [{ unread: number }];
@@ -127,9 +129,8 @@ export class ReadStatesRepository {
       });
   }
 
-  // READY: every live text channel of my servers, read state or not, and my DMs not closed
-  // (chốt 25/11/2026); the caller filters server channels by view.
-  // ponytail: voice channel chat adds its type with P3-B7 (#160).
+  // READY: every live text and voice channel (DEC-35) of my servers, read state or not, and my
+  // DMs not closed (chốt 25/11/2026); the caller filters server channels by view.
   async forUser(userId: bigint): Promise<ChannelReadState[]> {
     const inServers = await this.db
       .select({
@@ -138,7 +139,12 @@ export class ReadStatesRepository {
         lastMessageId: channels.lastMessageId,
         lastReadMessageId: readStates.lastReadMessageId,
         mentionCount: readStates.mentionCount,
-        unreadCount: sql<number>`0`,
+        unreadCount: sql<number>`CASE WHEN ${channels.type} = ${ChannelTypeCode.voice}
+          THEN ${unreadCount(
+            userId,
+            sql`${channels.id}`,
+            sql`COALESCE(${readStates.lastReadMessageId}, 0)`,
+          )} ELSE 0 END`,
       })
       .from(channels)
       .innerJoin(
@@ -157,7 +163,7 @@ export class ReadStatesRepository {
       )
       .where(
         and(
-          eq(channels.type, ChannelTypeCode.text),
+          inArray(channels.type, [ChannelTypeCode.text, ChannelTypeCode.voice]),
           isNull(channels.deletedAt),
         ),
       );
@@ -168,7 +174,7 @@ export class ReadStatesRepository {
         lastMessageId: channels.lastMessageId,
         lastReadMessageId: readStates.lastReadMessageId,
         mentionCount: readStates.mentionCount,
-        unreadCount: dmUnreadCount(
+        unreadCount: unreadCount(
           userId,
           sql`${channels.id}`,
           sql`COALESCE(${readStates.lastReadMessageId}, 0)`,

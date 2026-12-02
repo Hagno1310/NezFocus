@@ -59,6 +59,11 @@ const badAttachments = () =>
     ],
   });
 
+const CHAT_TYPES = new Set<number>([
+  ChannelTypeCode.text,
+  ChannelTypeCode.voice,
+]);
+
 // REQ-MSG-08: 5 messages / 5 s / channel and 30 / minute across every channel, per user.
 const PER_CHANNEL = { limit: 5, windowMs: 5_000 };
 const PER_USER = { limit: 30, windowMs: 60_000 };
@@ -148,7 +153,7 @@ export class MessagesService {
 
   // REQ-MSG-11: a system message is stored as kind + parameters (CR-24) and sent like any
   // other. Calls (P3-B6 #156), reminders (P4-A1 #164) and room sessions (P3-B7 #160) add
-  // their type to MessageResponse and call this.
+  // their type to MessageResponse and call this. No mention, no inbox item (MSG-11).
   async createSystemMessage<T extends Exclude<MessageType, 'default'>>(
     channelId: bigint,
     authorId: bigint,
@@ -289,7 +294,7 @@ export class MessagesService {
   }
 
   // REQ-ROLE-03 AC3: a channel one cannot view does not exist for them (40401).
-  // ponytail: text channels and DMs; voice channel chat opens here with P3-B7 (#160).
+  // DEC-35: a voice channel has its own chat, by its own permissions; no seat needed.
   async viewable(userId: bigint, channelId: bigint): Promise<ChannelRow> {
     const channel = await this.servers.findChannel(channelId);
     // REQ-DM-01: a DM is not under server RBAC.
@@ -298,8 +303,8 @@ export class MessagesService {
       throw unknownChannel();
     }
     if (
-      channel?.type !== ChannelTypeCode.text ||
-      !channel.serverId ||
+      !CHAT_TYPES.has(channel?.type ?? -1) ||
+      !channel?.serverId ||
       !(await this.servers.isMember(channel.serverId, userId)) ||
       !(await this.permissions.can(
         userId,

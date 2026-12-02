@@ -1,5 +1,6 @@
 import { isDeepStrictEqual } from 'node:util';
 import { Injectable, Logger } from '@nestjs/common';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import {
   ErrorCode,
   Permission,
@@ -43,6 +44,12 @@ import {
   type Participation,
   type RoomRecord,
 } from './room-session.repository.js';
+import {
+  ROOM_SESSION_ENDED,
+  ROOM_SESSION_STARTED,
+  type RoomSessionEnded,
+  type RoomSessionStarted,
+} from './room-session-events.js';
 import { SoloSessionService } from './solo-session.service.js';
 import { StreakService } from './streak.service.js';
 import { StudyStatsRepository } from './study-stats.repository.js';
@@ -93,6 +100,7 @@ export class RoomSessionService {
     private readonly voice: VoiceService,
     private readonly solo: SoloSessionService,
     private readonly presence: PresenceSink,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   async start(
@@ -168,6 +176,13 @@ export class RoomSessionService {
       now,
     };
     await this.announce(view, 'FOCUS_SESSION_START');
+    const started: RoomSessionStarted = {
+      sessionId: record.id,
+      channelId,
+      startedBy: userId,
+      cycleConfig: body.cycle_config,
+    };
+    await this.emitter.emitAsync(ROOM_SESSION_STARTED, started);
     // Someone who sat down after the occupants were read missed both the start and VOICE_JOINED.
     const counted = new Set(view.parts.map((p) => p.userId));
     for (const o of await this.voice.occupants(channelId))
@@ -569,5 +584,17 @@ export class RoomSessionService {
       );
       await this.presence.roomSessionChanged(userId, null);
     }
+    const { state } = record;
+    const ended: RoomSessionEnded = {
+      sessionId: record.id,
+      channelId: record.channelId,
+      startedBy: record.startedBy,
+      startedAt: record.startedAt,
+      endedAt: state.endedAt!,
+      endReason: state.endReason!,
+      endedBy: state.endedBy,
+      participantCount: tookPart.length,
+    };
+    await this.emitter.emitAsync(ROOM_SESSION_ENDED, ended);
   }
 }

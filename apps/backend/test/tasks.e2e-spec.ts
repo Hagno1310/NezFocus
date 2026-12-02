@@ -193,6 +193,15 @@ describe('Task Board (e2e)', () => {
           .expect(200)
       ).body as TaskBoardResponse;
       expect(off.hidden_open_count).toBe(2);
+      // S-SET-06 opened again later: the line under the switch still knows.
+      expect(
+        (await an.get(path(TaskRoutes.board, s.channel)).expect(200)).body,
+      ).toEqual({
+        channel_id: s.channel,
+        enabled: false,
+        hidden_open_count: 2,
+      });
+      await an.get(path(TaskRoutes.board, s.voice)).expect(404);
       await an.get(path(TaskRoutes.list, s.channel)).expect(404);
       await an.get(path(TaskRoutes.byId, t.id)).expect(404);
       await boardOn(an, s.channel);
@@ -634,6 +643,7 @@ describe('Task Board (e2e)', () => {
         .body as TaskListResponse;
       expect(first.done).toHaveLength(50);
       expect(first.done[0]!.title).toBe('Xong 54');
+      expect(first.done_count).toBe(55);
       expect(first.next_cursor).not.toBeNull();
       const second = (
         await an

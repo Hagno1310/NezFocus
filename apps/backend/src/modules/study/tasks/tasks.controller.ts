@@ -38,6 +38,14 @@ const targetOf = (t: string) => (t === '@me' ? null : BigInt(t));
 export class TasksController {
   constructor(private readonly tasks: TasksService) {}
 
+  @Get(TaskRoutes.board)
+  board(
+    @CurrentUser() user: AuthUser,
+    @Param('id', Id) channelId: string,
+  ): Promise<TaskBoardResponse> {
+    return this.tasks.board(user.userId, BigInt(channelId));
+  }
+
   @Patch(TaskRoutes.board)
   setBoard(
     @CurrentUser() user: AuthUser,

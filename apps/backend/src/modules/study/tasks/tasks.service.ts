@@ -97,6 +97,21 @@ export class TasksService {
     private readonly clock: Clock,
   ) {}
 
+  async board(userId: bigint, channelId: bigint): Promise<TaskBoardResponse> {
+    const channel = await this.repo.channel(channelId);
+    if (
+      channel?.type !== ChannelTypeCode.text ||
+      !(await this.canView(userId, channelId))
+    )
+      throw notFound();
+    const enabled = channel.taskBoardEnabled;
+    return {
+      channel_id: channelId.toString(),
+      enabled,
+      hidden_open_count: enabled ? 0 : await this.repo.countOpen(channelId),
+    };
+  }
+
   async setBoard(
     userId: bigint,
     channelId: bigint,
@@ -127,6 +142,7 @@ export class TasksService {
       TASK_DONE_PAGE + 1,
     );
     const page = done.slice(0, TASK_DONE_PAGE);
+    const doneCount = await this.repo.countDone(channelId, q);
     const last = page.at(-1);
     const all = await this.toTasks(
       await this.repo.views([...open, ...page.map((d) => d.id)]),
@@ -134,6 +150,7 @@ export class TasksService {
     return {
       open: all.slice(0, open.length),
       done: all.slice(open.length),
+      done_count: doneCount,
       next_cursor:
         done.length > TASK_DONE_PAGE && last?.completedAt
           ? encodeCursor(last.completedAt, last.id)

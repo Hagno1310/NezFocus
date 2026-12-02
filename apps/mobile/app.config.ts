@@ -90,6 +90,8 @@ const config: ExpoConfig = {
     // no permission.
     'expo-image-picker',
     'expo-image', // chat images and the viewer (REQ-MSG-04, S-HOME-11)
+    // S-TASK-03 `date-picker` / `time-picker`: the Android dialogs (`OS/DatePicker`, `OS/TimePicker`).
+    '@react-native-community/datetimepicker',
     // DESIGN.md › Logo › Splash. imageWidth 77 → N 64dp tall in Android 12's 240/288 icon slot;
     // keep in sync with SPLASH_LOGO_HEIGHT in src/shared/ui/Splash.tsx.
     [

@@ -159,7 +159,8 @@ export function AvatarStack({
   size: s = 24,
   ring = 'bg',
 }: {
-  people: { name: string; uri?: string | null }[];
+  // `self`: me in `primary` (C-12: An always first, C-13).
+  people: { name: string; uri?: string | null; self?: boolean }[];
   size?: AvatarSize;
   ring?: ColorToken;
 }) {
@@ -178,7 +179,7 @@ export function AvatarStack({
             },
           ]}
         >
-          <Avatar name={p.name} uri={p.uri} size={s} />
+          <Avatar name={p.name} uri={p.uri} size={s} self={p.self} />
         </View>
       ))}
       {more > 0 && (

@@ -214,6 +214,33 @@ Không áp dụng: `loading` (form trống / dữ liệu có sẵn), `empty`, `f
 
 ---
 
+## Chốt khi làm code (P4-A1 #32, 02/12/2026)
+
+Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành vi / API: `SRS_v1.2_change_notes.md` CR-28 #50.
+
+**Chi tiết việc (S-TASK-02)**
+- ⋯ có "Sửa" · "Sao chép link việc" · "Xóa việc"; "Sửa" và "Xóa việc" chỉ với người tạo / `MANAGE_TASKS`. Người chỉ xem vẫn có ⋯ với một mục "Sao chép link việc".
+- "Thêm người" mở cùng sheet chọn người của S-TASK-03 `assignee-picker`, chỉ liệt kê người chưa được giao; "Xong" lưu ngay, không Toast.
+- Gỡ người (`x`) và "Rút khỏi việc này": không hỏi lại, không Hoàn tác; `Toast` "Đã gỡ {Tên} khỏi việc" / "Đã rút khỏi việc". "Tôi làm" khi offline: `disabled` kèm dòng lý do như "Nhận việc".
+- Hàng Kênh ghi tên server đầy đủ, thiếu chỗ thì cắt "…" (frame viết tắt "Ôn thi GT2" là lỗi vẽ).
+- Câu Lịch sử ("Bạn" / "bạn" cho người đang xem, theo Quy ước chung): "{X} đã tạo việc" · "{X} đã đổi tiêu đề thành “{mới}”" · "{X} đã sửa mô tả" · "{X} đã đặt hạn {d}" · "{X} đã đổi hạn {cũ} → {mới}" · "{X} đã bỏ hạn" · "{X} đã thêm {Y}" · "{X} đã tự nhận việc" · "{X} đã gỡ {Y}" · "{X} đã rút khỏi việc" · "{Y} đã rời server" (CR-28 #50) · "{X} đã đổi trạng thái {cũ} → {mới}". Hạn trong Lịch sử: "dd/MM" khi giờ là 23:59, ngược lại "dd/MM · HH:mm" (cả khi chỉ đổi giờ). Ngày ở năm khác ghi năm ("05/01/2025"), ở dòng ngắn lẫn tiêu đề nhóm của màn `history`.
+
+**Thêm / sửa việc (S-TASK-03)**
+- Sheet Hạn: chip sáng khi ngày đang chọn trùng ngày của chip (kể cả khi chọn bằng bộ chọn ngày); chạm chip giữ giờ đang chọn (mặc định 23:59). "Bỏ hạn" và "Xong" nằm cạnh nhau như frame.
+- Mô tả: không đếm ký tự, chặn ở 2000; placeholder "Ghi chú cho người được giao" (theo frame).
+- Hàng chọn người cao 56 như `MemberRow · username` (frame 52 là lỗi vẽ).
+
+**Việc cần làm (S-TASK-01)**
+- `all-done`: nhóm "ĐÃ XONG" thu gọn như chữ của spec (frame vẽ mở là lỗi vẽ).
+- Quá hạn: cả dòng phụ màu `danger`, kể cả tên server (theo frame; C-12 đã ghi).
+- Menu nhấn giữ: icon trạng thái cùng màu chữ, không có hàng "Hủy" (theo frame; Back hoặc vuốt xuống để đóng).
+- Empty state `inline`: tiêu đề `headline`, nội dung `body-sm` (theo frame; C-14 đã ghi).
+- Chip lọc cao theo chữ ở cỡ chữ lớn (frame `large-text-list` giữ 36 là lỗi vẽ). `SegmentedControl` ở `large-text-detail` phóng tối đa ×1,3 như C-20 (frame ×2 là lỗi vẽ). Tiêu đề `title-2` đậm 600 theo token (frame 700 là lỗi vẽ).
+
+**Frame còn nợ** (sửa qua pen.dev khi làm màn, P4-A1.4–A1.6 #165–#167): `S-TASK-01 · all-done` thu gọn nhóm Đã xong; `S-TASK-02 · offline` segmented về "Cần làm"; 7 frame S-TASK-02 có "Ôn thi GT2" → "Ôn thi Giải tích 2"; `S-TASK-02 · creator` / `delete-confirm` avatar An không `primary`; `S-TASK-03 · assignee-picker` hàng 56; `S-TASK-EDGE · large-text-detail` segmented ×1,3; `S-TASK-EDGE · large-text-list` chip cao theo chữ; tiêu đề `title-2` 600 ở S-TASK-02 / 03; `S-HOME-03 · loading` thêm 4 hàng task; `S-SET-06 · text` núm công tắc `on-primary`.
+
+---
+
 ## Ma trận trạng thái chuẩn
 
 | Màn hình | default | loading | empty | error | offline | forbidden | os-permission |

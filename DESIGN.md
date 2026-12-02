@@ -518,7 +518,7 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 
 **Mascot:** đúng một chỗ — hàng đợi "Đang chờ" trống, Runtime `neutral` 96, ảnh PNG tĩnh từ `build/moods/` (không nạp Rive trên web). Không bao giờ ở cạnh bằng chứng hay quyết định, trong dialog, Tổng quan, Người dùng, Server, Nhật ký, màn đăng nhập hay trang lỗi. Logo: chữ N `primary` ở sidebar và màn đăng nhập.
 
-**Elevation:** như app — chiều sâu bằng bậc bề mặt và kẻ mảnh. Dialog và menu bật lên (menu tài khoản, ô chọn) dùng bóng `shadow` của dialog.
+**Elevation:** như app — chiều sâu bằng bậc bề mặt và kẻ mảnh. Dialog và menu bật lên (menu tài khoản, ô chọn) dùng màu bóng `shadow`: dialog `0 8 32`, menu `0 4 24` (nhẹ hơn vì menu nhỏ và nằm sát nút mở); cả hai có viền 1px `border`.
 
 **Màn đăng nhập:** form căn trái trong một cột hẹp, chữ N phía trên; không panel thương hiệu, không mascot.
 
@@ -572,3 +572,4 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 | 01/12/2026 | Ngoại lệ của Giảm chuyển động: ô vừa kéo thả (ô camera, ô nổi cuộc gọi) nhảy thẳng vào góc, không crossfade 200ms | Ô đã đi theo tay người dùng; crossfade từ chỗ thả sang góc chỉ thêm một lần nháy. Code review P3-B6 (#30), user chọn theo khuyến nghị |
 | 02/12/2026 | Âm báo chuyển pha riêng của NezFocus (mục Âm thanh) thay âm thông báo mặc định của máy | Âm mặc định trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có" (bàn giao P1-A5 #10, chốt 12/11/2026). User chọn làm ngay ở P3-B4 (#151); kênh "Nhắc học tập" đổi id sang `study-alerts` vì Android giữ âm đầu tiên của kênh |
 | 03/12/2026 | Web quản trị: nút tắt = `surface-3` + chữ `text-tertiary` (ngoại lệ của luật "không đặt `text-tertiary` trên `surface-3`") | Frame S-ADM-AUTH-01 `rate-limited` vẽ vậy; điều khiển đang tắt không thuộc yêu cầu tương phản của WCAG. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |
+| 03/12/2026 | Web quản trị: bóng menu `0 4 24`, dialog `0 8 32`; dialog (C-53) có viền 1px `border` | Frame C-42 (menu tài khoản) và C-53 vẽ vậy; viền giữ mép dialog rõ trên scrim sáng. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |

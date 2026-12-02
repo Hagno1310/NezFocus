@@ -1,0 +1,98 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  color: var(--color-text-primary);
+}
+
+.title {
+  margin: 0;
+  font: var(--font-title-1);
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  margin: 0;
+  font: var(--font-title-2);
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.cellLabel {
+  color: var(--color-text-tertiary);
+  font: var(--font-label);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.row {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 360px);
+  gap: var(--space-4);
+}
+
+.panelCell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.panelBox {
+  height: 640px;
+}
+
+.subject {
+  padding: 14px;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.devToggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.serverIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-3);
+  color: var(--color-text-secondary);
+}
+
+.warning {
+  color: var(--color-warning);
+}
+
+.success {
+  color: var(--color-success);
+}

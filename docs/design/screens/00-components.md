@@ -1908,7 +1908,7 @@ Nhóm Hành động là `radiogroup` "Hành động"; nút xác nhận đọc đ
 ### Cấu tạo
 ```
 ░░░░░░░░░░░░░░░░░ scrim ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░   ┌─ rộng 480, nền surface-1, bo sheet, bóng shadow, đệm 24 ─┐
+░   ┌─ rộng 480, nền surface-1, viền 1 border, bo sheet, bóng 0 8 32 shadow, đệm 24 ─┐
 ░   │ Khóa vĩnh viễn khanh.le?                  ← title-2 700      │
 ░   │ khanh.le không đăng nhập được nữa cho tới  ← body text-secondary, mỗi hệ quả một đoạn
 ░   │ khi admin mở khóa.                                       │
@@ -1922,7 +1922,7 @@ Dialog căn giữa khung nhìn; nút căn phải theo thứ tự đọc "Hủy" 
 | Biến thể | Khác gì | Ghi chú |
 |---|---|---|
 | `confirm` | tiêu đề + 1–3 đoạn hệ quả + hai nút | Khóa vĩnh viễn |
-| `type-name` | thêm `TextField` 40 "Gõ tên server để xác nhận" (nhãn `label` 500 trên ô); nút hành động vô hiệu tới khi chữ gõ **đúng** tên (so phân biệt hoa thường và dấu, bỏ khoảng trắng hai đầu) | Gỡ server (REQ-ADMIN-05 AC2) |
+| `type-name` | thêm `TextField` 40 "Gõ tên server để xác nhận" (nhãn `label` 500 trên ô; placeholder là chính tên server, `text-tertiary` — P4-A3 #33, 03/12/2026); nút hành động vô hiệu tới khi chữ gõ **đúng** tên (so phân biệt hoa thường và dấu, bỏ khoảng trắng hai đầu) | Gỡ server (REQ-ADMIN-05 AC2) |
 | `discard` | nút "Ở lại" (`secondary`) + "Bỏ và sang việc" (`primary`, không `danger` — chỉ mất chữ chưa gửi); trang người dùng / server: "Bỏ và rời trang" | Chuyển việc khi đã gõ lời nhắn / ghi chú (W1 Q14); rời trang qua link trong trang (W2 Q13 — Back / tải lại / đóng tab của trình duyệt không hỏi) |
 
 ### Trạng thái

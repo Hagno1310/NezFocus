@@ -501575,8 +501575,8 @@
                           "type": "icon",
                           "id": "oLeKq",
                           "name": "DP error icon",
-                          "width": 16,
-                          "height": 16,
+                          "width": 18,
+                          "height": 18,
                           "icon": "octagon-x",
                           "library": "lucide",
                           "fill": "$danger"
@@ -501592,7 +501592,7 @@
                           "lineHeight": 1.43,
                           "fontFamily": "$font-text",
                           "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "fontWeight": "500"
                         }
                       ]
                     },
@@ -502109,7 +502109,14 @@
                               "icon": "loader-circle"
                             },
                             "S1HEBd/FJZf9": {
-                              "content": "Đang xử lý…"
+                              "type": "icon",
+                              "id": "tK4ge",
+                              "name": "Btn spinner",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "loader-circle",
+                              "library": "lucide",
+                              "fill": "$bg"
                             }
                           }
                         }
@@ -502844,7 +502851,14 @@
                               "icon": "loader-circle"
                             },
                             "S1HEBd/FJZf9": {
-                              "content": "Đang xử lý…"
+                              "type": "icon",
+                              "id": "yrRhI",
+                              "name": "Btn spinner",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "loader-circle",
+                              "library": "lucide",
+                              "fill": "$bg"
                             }
                           }
                         }

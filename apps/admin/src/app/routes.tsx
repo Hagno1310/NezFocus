@@ -1,5 +1,6 @@
 import { Outlet, type RouteObject } from 'react-router';
 import { TokenGallery } from '../features/dev/TokenGallery';
+import { UiGallery } from '../features/dev/UiGallery';
 import { LoginPage } from '../features/login/LoginPage';
 import { PlaceholderPage } from '../features/pages/PlaceholderPage';
 import { RequireSession } from '../features/session/session';
@@ -20,7 +21,10 @@ const framePages: RouteObject[] = [
     element: <PlaceholderPage title={item.label} />,
   })),
   ...(import.meta.env.DEV
-    ? [{ path: '/dev/tokens', element: <TokenGallery /> }]
+    ? [
+        { path: '/dev/tokens', element: <TokenGallery /> },
+        { path: '/dev/ui/*', element: <UiGallery /> },
+      ]
     : []),
   { path: '*', element: <NotFoundPage /> },
 ].map((route) => ({ ...route, errorElement: <CrashPage /> }));

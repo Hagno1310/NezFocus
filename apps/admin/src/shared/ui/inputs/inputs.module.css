@@ -1,0 +1,286 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* C-50 group label: `label` 600 `text-secondary`. */
+.groupLabel {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+/* C-45 SegmentFilter */
+.segment {
+  display: inline-flex;
+  overflow: hidden;
+  border-radius: var(--radius-input);
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+}
+
+.segmentBlock {
+  display: flex;
+  width: 100%;
+}
+
+.segmentBlock .segmentItem {
+  flex: 1;
+}
+
+.segmentItem {
+  padding: 0 14px;
+  border: 0;
+  border-left: 1px solid var(--color-border-input);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.segmentItem:first-child {
+  border-left: 0;
+}
+
+.segmentItem:hover:not([aria-checked='true']) {
+  background: var(--color-surface-2);
+}
+
+.segmentItem[aria-checked='true'] {
+  background: var(--color-text-primary);
+  color: var(--color-bg);
+  font-weight: 600;
+}
+
+.segmentItem:focus-visible {
+  outline-offset: -2px;
+}
+
+.segmentItem:disabled {
+  color: var(--color-text-tertiary);
+  cursor: not-allowed;
+}
+
+/* C-45 SearchInput */
+.search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 340px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+}
+
+.search:focus-within {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.searchIcon {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+}
+
+.searchInput::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+.searchInput:focus-visible {
+  outline: none;
+}
+
+.searchInput::-webkit-search-cancel-button {
+  display: none;
+}
+
+.searchClear {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.searchClear:hover {
+  background: var(--color-surface-2);
+}
+
+/* C-23 Checkbox */
+.checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  position: absolute;
+  opacity: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+}
+
+.checkboxBox {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 4px;
+  box-shadow: inset 0 0 0 2px var(--color-border-input);
+  color: var(--color-on-primary);
+}
+
+.checkboxInput:checked + .checkboxBox {
+  background: var(--color-primary);
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.checkboxInput:focus-visible + .checkboxBox {
+  outline: var(--focus-ring-border-width) solid var(--focus-ring-border-color);
+  outline-offset: var(--focus-ring-gap);
+}
+
+.checkboxInput:disabled + .checkboxBox {
+  background: var(--color-surface-3);
+  box-shadow: none;
+}
+
+/* C-50 TextArea: padding 10 / 12, up to 6 lines then it scrolls inside. */
+.textarea {
+  width: 100%;
+  max-height: calc(6 * 1.25rem + 22px);
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  resize: none;
+}
+
+.textarea:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--color-text-tertiary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.counterFull {
+  color: var(--color-danger);
+}
+
+/* C-50 SelectField */
+.selectRoot {
+  display: flex;
+}
+
+.select {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  text-align: left;
+  cursor: pointer;
+}
+
+.select:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.select.selectError {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.selectValue {
+  flex: 1;
+}
+
+.selectPlaceholder {
+  flex: 1;
+  color: var(--color-text-tertiary);
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.errorLine {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-danger);
+  font: var(--font-label);
+  font-weight: 500;
+}
+
+.filterBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.clearFilters {
+  height: 36px;
+  padding: 0 var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--color-primary);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.clearFilters:hover {
+  text-decoration: underline;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

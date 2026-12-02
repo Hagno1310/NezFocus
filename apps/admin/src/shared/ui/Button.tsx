@@ -3,7 +3,7 @@ import type { ButtonHTMLAttributes, Ref } from 'react';
 import styles from './Button.module.css';
 
 type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: 'primary' | 'secondary';
+  variant?: 'primary' | 'secondary' | 'danger';
   // C-01 on the web: S 40 (toolbars, page messages), M 44 (DecisionPanel), L 48 (sign-in).
   size?: 'S' | 'M' | 'L';
   block?: boolean;

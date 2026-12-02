@@ -1,0 +1,252 @@
+/* C-50: ruled on the left, 28 in (20 at 1024); the choices scroll, the confirm button stays. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  height: 100%;
+  min-height: 0;
+  padding-left: 28px;
+  border-left: 1px solid var(--color-border);
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.scroll {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.foot {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.groupLabel {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.option {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 32px;
+  padding: 7px 10px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.option:hover:not(:disabled),
+.option[aria-checked='true'] {
+  background: var(--color-surface-2);
+}
+
+.option[aria-checked='true'] {
+  font-weight: 600;
+}
+
+.option:focus-visible {
+  outline: var(--focus-ring-border-width) solid var(--focus-ring-border-color);
+  outline-offset: 0;
+}
+
+.option:disabled {
+  color: var(--color-text-tertiary);
+  cursor: default;
+}
+
+.optionRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.radio {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.option[aria-checked='true'] .radio {
+  color: var(--color-primary);
+}
+
+.option:disabled .radio {
+  color: var(--color-text-tertiary);
+}
+
+.optionWhy {
+  padding-left: 28px;
+  color: var(--color-text-tertiary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+/* `DP info` and `already-suspended`: icon 16 + a `label` line, `text-secondary`. */
+.info {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.info svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* C-50 Receipt. */
+.receipt {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.receiptBox {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+  animation: print-down 320ms ease-out;
+}
+
+.receiptHead {
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  font-weight: 600;
+}
+
+.receiptHead svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+.done {
+  color: var(--color-success);
+}
+
+.byOther {
+  color: var(--color-text-secondary);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  gap: 12px;
+}
+
+.fact dt {
+  flex: none;
+  width: 80px;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.fact dd {
+  min-width: 0;
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.none {
+  color: var(--color-text-tertiary);
+}
+
+.receiptLine {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.logLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 2px;
+  color: var(--color-primary);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.logLink:hover {
+  text-decoration: underline;
+}
+
+/* DESIGN.md › Web quản trị › Motion: "Dấu vết in xuống". */
+@keyframes print-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .receiptBox {
+    animation: fade-in 200ms;
+  }
+}
+
+@media (max-width: 1279px) {
+  .panel {
+    padding-left: 20px;
+  }
+}

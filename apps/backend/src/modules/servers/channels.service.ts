@@ -303,6 +303,41 @@ export class ChannelsService {
     return channel;
   }
 
+  // REQ-STUDY-06: a text channel's Task Board switch (MANAGE_CHANNELS). Tasks stay as they
+  // are; off hides them (TasksService reads the flag).
+  async setTaskBoard(
+    userId: bigint,
+    channelId: bigint,
+    enabled: boolean,
+  ): Promise<ChannelResponse> {
+    const row = await this.manageable(userId, channelId);
+    if (row.type !== ChannelTypeCode.text)
+      throw invalid(
+        'enabled',
+        'NOT_TEXT',
+        'Only a text channel has a Task Board',
+      );
+    const serverId = row.serverId!;
+    const channel = await this.repo.locked(serverId, async (locked) => {
+      await locked.update(row.id, { taskBoardEnabled: enabled });
+      return toChannelResponse((await locked.reload(row.id))!);
+    });
+    if (row.taskBoardEnabled !== enabled) {
+      await this.channelEvents.updated(serverId, [channel], { by: userId });
+      await this.audit.record({
+        serverId,
+        actorId: userId,
+        targetId: row.id,
+        action: 'CHANNEL_UPDATE',
+        changes: {
+          before: { task_board_enabled: row.taskBoardEnabled },
+          after: { task_board_enabled: enabled },
+        },
+      });
+    }
+    return channel;
+  }
+
   async reorder(
     userId: bigint,
     serverId: bigint,

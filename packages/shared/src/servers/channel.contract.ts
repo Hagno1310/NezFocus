@@ -81,6 +81,7 @@ export const ChannelResponse = z.object({
   // REQ-STUDY-11 (CR-28 #37): a voice channel always has one (DB NULL = 25/5); others null.
   default_cycle_config: CycleConfig.nullable(),
   permissions_synced: z.boolean(), // REQ-ROLE-03: follows the category's overwrites
+  task_board_enabled: z.boolean().default(false), // REQ-STUDY-06: text channels only
   // The channel's own; while synced the category's apply (computeChannelPermissions).
   permission_overwrites: z.array(PermissionOverwrite),
   // Newest message, null if none; the app fetches after= its cache (7.3.2) and acks it (NOTIF-01).

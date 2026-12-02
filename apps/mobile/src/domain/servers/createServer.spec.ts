@@ -21,6 +21,7 @@ const channel = (
   focus_control: 'off' as const,
   default_cycle_config: null,
   permissions_synced: true,
+  task_board_enabled: false,
   permission_overwrites: [],
   last_message_id: null,
 });

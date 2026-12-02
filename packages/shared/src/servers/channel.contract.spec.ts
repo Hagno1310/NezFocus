@@ -59,6 +59,7 @@ describe('CHANNEL_UPDATE (CR-28 #37)', () => {
     focus_control: 'everyone',
     default_cycle_config: { focus_min: 25, short_break_min: 5 },
     permissions_synced: true,
+    task_board_enabled: false,
     permission_overwrites: [],
     last_message_id: null,
   };

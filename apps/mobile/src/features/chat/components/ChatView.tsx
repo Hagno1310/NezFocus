@@ -686,7 +686,8 @@ export function ChatView({
   ) => {
     const m = row.message;
     if (m.type === 'call') return callSystemLine(row, m, lifted);
-    if (m.type === 'default') return null;
+    // ponytail: the deadline reminder line is drawn by P4-A1.4 (#165); hidden until then.
+    if (m.type === 'default' || m.type === 'task_reminder') return null;
     const name =
       m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
     // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem" · S-HOME-08:
@@ -735,7 +736,10 @@ export function ChatView({
     );
   };
 
-  type Worded = Exclude<MessageResponse, { type: 'default' | 'call' }>;
+  type Worded = Exclude<
+    MessageResponse,
+    { type: 'default' | 'call' | 'task_reminder' }
+  >;
   const systemWording = (
     m: Worded,
   ): {

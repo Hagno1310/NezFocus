@@ -92,7 +92,14 @@ describe('NotificationService.create (REQ-NOTIF-05)', () => {
     await service.create(
       AN,
       'task_assigned',
-      { actor_id: '2' },
+      {
+        actor_id: '2',
+        task_id: '9',
+        server_id: '3',
+        channel_id: '4',
+        title: 'Nộp báo cáo',
+        due_at: null,
+      },
       {
         task_id: 9n,
         read: true,

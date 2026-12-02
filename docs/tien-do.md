@@ -188,7 +188,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - Cần trước: P2-A4 (Hiếu), P2-B3, P3-B1, P3-B3, P3-B5
   - Trong lúc làm: P3-B6.5 chờ P2-A1 (Hiếu)
   - [x] mốc **P3-B6.1** [#155](https://github.com/Hagno1310/NezFocus/issues/155) Hợp đồng cuộc gọi 1-1 trong shared (kèm tin hệ thống cuộc gọi) · hợp đồng
-- [ ] **P3-B7** [#31](https://github.com/Hagno1310/NezFocus/issues/31) Chat trong phòng voice (S-HOME-08, DEC-35) · **Thùy chạy phiên**
+- [x] **P3-B7** [#31](https://github.com/Hagno1310/NezFocus/issues/31) Chat trong phòng voice (S-HOME-08, DEC-35) · **Thùy chạy phiên**
   - Cần trước: P2-A3.2 (Hiếu), P2-A4.1 (Hiếu), P3-B3
   - Trong lúc làm: P3-B7.2 chờ P2-A3.4 (Hiếu); P3-B7.2 chờ P2-A4.4 (Hiếu); P3-B7.2 chờ P2-A2.3 (Hiếu)
 

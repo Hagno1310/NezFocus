@@ -11,7 +11,9 @@ export type Unread = {
   lastRead: string | null; // null = nothing read
   lastMessage: string | null;
   mentions: number; // CR-12: unread messages that concern me
-  count: number; // C-32: a DM's unread messages (the backend counts; 0 in a server channel)
+  // C-32 DMRow / the room's chat button: unread messages of a DM or a voice channel's chat (the
+  // backend counts; 0 in a text channel).
+  count: number;
 };
 export type UnreadState = Record<string, Unread>;
 
@@ -30,7 +32,8 @@ const max = (a: string | null, b: string | null) => (newer(a, b) ? a : b);
 export const isUnread = (u: Unread | undefined) =>
   !!u && newer(u.lastMessage, u.lastRead);
 
-// C-32 DMRow badge: the real count; at least 1 while unread (a backend without the count).
+// C-32 DMRow badge, the room chat button too: the real count; at least 1 while unread (a backend
+// without the count).
 export const dmUnreadCount = (u: Unread | undefined) =>
   isUnread(u) ? Math.max(1, u!.count) : 0;
 
@@ -40,7 +43,13 @@ export function reduceUnread(
   {
     myId,
     concerns,
-  }: { myId: string; concerns: (m: MessageCreateEvent) => boolean },
+    counted = () => false,
+  }: {
+    myId: string;
+    concerns: (m: MessageCreateEvent) => boolean;
+    // A server channel whose messages are counted like a DM's: a voice channel's chat (DEC-35).
+    counted?: (m: MessageCreateEvent) => boolean;
+  },
 ): UnreadState {
   switch (event.t) {
     case 'READY':
@@ -66,7 +75,7 @@ export function reduceUnread(
         count: 0,
       };
       const mine = m.author.id === myId;
-      const dm = m.server_id === null;
+      const counts = m.server_id === null || counted(m);
       return {
         ...state,
         [m.channel_id]: {
@@ -75,8 +84,8 @@ export function reduceUnread(
           // The backend marks my own message read and sends MESSAGE_ACK; this is not to wait.
           lastRead: mine ? max(m.id, u.lastRead) : u.lastRead,
           mentions: !mine && concerns(m) ? u.mentions + 1 : u.mentions,
-          // My own message reads the whole DM (NOTIF-01 AC2).
-          count: !dm ? u.count : mine ? 0 : u.count + 1,
+          // My own message reads the whole chat (NOTIF-01 AC2).
+          count: !counts ? u.count : mine ? 0 : u.count + 1,
         },
       };
     }

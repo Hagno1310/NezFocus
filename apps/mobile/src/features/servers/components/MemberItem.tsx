@@ -34,7 +34,8 @@ export function MemberItem({
   variant?: 'inline' | 'username';
   activity?: boolean; // S-HOME-03: line 2 when they are studying
   right?: ReactNode;
-  label?: string; // replaces the role label ("Đã có vai trò")
+  // Replaces the role label ("Đã có vai trò"); null: none (C-28 `in-room`, S-HOME-08).
+  label?: string | null;
   timeout?: boolean; // S-SET-03: "Tạm khóa tới …" in place of the role
   onPress?: () => void;
 }) {
@@ -43,16 +44,17 @@ export function MemberItem({
   const name = memberName(member);
   const side = memberRightLabel(server, roles, member, timeout ? now : null);
   const label =
-    own ??
-    (side?.kind === 'owner'
-      ? t('servers.members.owner')
-      : side?.kind === 'role'
-        ? side.name
-        : side?.kind === 'timeout'
-          ? t('servers.members.timedOut', {
-              time: untilText(side.until, now, timeZone),
-            })
-          : null);
+    own !== undefined
+      ? own
+      : side?.kind === 'owner'
+        ? t('servers.members.owner')
+        : side?.kind === 'role'
+          ? side.name
+          : side?.kind === 'timeout'
+            ? t('servers.members.timedOut', {
+                time: untilText(side.until, now, timeZone),
+              })
+            : null;
   return (
     <MemberRow
       name={name}

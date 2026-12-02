@@ -7,29 +7,39 @@ import type { VoiceTarget } from './voiceSession';
 // `intent`: a "Vào" or "Rời phòng" pressed elsewhere (tab Học, MiniPlayer) that the room screen
 // carries out with its own questions (S-ROOM-06, S-ROOM-05 `host-leave`).
 // `visible`: the channel whose room screen is focused now (not under another tab).
+// `chat`: the room's chat (S-HOME-08, DEC-35) shows in place of the room screen; Back → the room.
 export const voiceView = createStore<{
   open: VoiceTarget | null;
   intent: 'join' | 'leave' | null;
   visible: string | null;
-}>(() => ({ open: null, intent: null, visible: null }));
+  chat: boolean;
+}>(() => ({ open: null, intent: null, visible: null, chat: false }));
 
 // Every way into a room opens the preview (`not-joined`), never the room itself (VC-01).
 export function openVoice(target: VoiceTarget) {
   selectServer(target.serverId);
-  voiceView.setState({ open: target, intent: null });
+  voiceView.setState({ open: target, intent: null, chat: false });
 }
 
 export function enterRoom(target: VoiceTarget) {
   selectServer(target.serverId);
-  voiceView.setState({ open: target, intent: 'join' });
+  voiceView.setState({ open: target, intent: 'join', chat: false });
 }
 
 export function askLeaveRoom(target: VoiceTarget) {
   selectServer(target.serverId);
-  voiceView.setState({ open: target, intent: 'leave' });
+  voiceView.setState({ open: target, intent: 'leave', chat: false });
 }
+
+// 💬 on the room header, a mention push in the room's chat (S-HOME-08 › Mở từ).
+export function openRoomChat(target: VoiceTarget) {
+  selectServer(target.serverId);
+  voiceView.setState({ open: target, intent: null, chat: true });
+}
+
+export const closeRoomChat = () => voiceView.setState({ chat: false });
 
 export const clearVoiceIntent = () => voiceView.setState({ intent: null });
 
 export const closeVoice = () =>
-  voiceView.setState({ open: null, intent: null });
+  voiceView.setState({ open: null, intent: null, chat: false });

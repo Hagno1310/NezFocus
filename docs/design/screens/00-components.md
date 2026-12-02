@@ -548,7 +548,7 @@ Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors ›
    Thêm việc đầu tiên để cả nhóm cùng theo dõi.   ← body, text-secondary, tối đa 2 dòng
             [ Thêm việc đầu tiên ]        ← Button · primary hoặc secondary
 ```
-Căn giữa (ngoại lệ có chủ đích: một khối duy nhất trên màn hình trống). Câu chữ lấy từ SRS 3.5. Biến thể `inline` (không mascot, trong một khu vực của màn hình, ví dụ "Chưa có phòng nào đang học").
+Căn giữa (ngoại lệ có chủ đích: một khối duy nhất trên màn hình trống). Câu chữ lấy từ SRS 3.5. Biến thể `inline` (không mascot, trong một khu vực của màn hình, ví dụ "Chưa có phòng nào đang học"); (chốt 02/12/2026, #32, theo frame Việc) tiêu đề `headline`, nội dung `body-sm`.
 
 ### Skeleton
 Khối `surface-2` đúng hình dạng nội dung thật (hàng kênh, hàng task, tin nhắn), `rounded.badge`. Chuyển động nhịp sáng nhẹ 1.2 giây; **tắt** khi bật Giảm chuyển động. Không spinner toàn màn hình quá 1 giây (SRS 3.5).
@@ -1005,6 +1005,8 @@ State: `default`, `pressed`, `done` (dòng phụ "Xong · …" — v1.9), `overd
 ### Checklist duyệt
 - [ ] 7 state; tiêu đề dài 2 dòng; ở 200% avatar xuống dưới dòng phụ.
 - [ ] (v1.9) `done` với "Xong · Hôm nay · 20:12"; `overdue` "Quá hạn · 16/10 · 23:59"; `overdue-today` "Quá hạn · Hôm nay · 21:00"; ở khung 360 dòng phụ dài nhất "Quá hạn · 16/10 · 23:59 · Nhóm đồ án Mobile" cắt tên server; `lifted` + `ActionSheet` menu hàng việc (đủ mục và bản người chỉ xem: chỉ "Sao chép link việc").
+
+(Chốt 02/12/2026, #32, theo frame) Việc quá hạn: **cả dòng phụ** `danger`, kể cả tên server. Menu nhấn giữ: icon trạng thái cùng màu chữ, không có hàng "Hủy".
 
 Chữ cái trong avatar 20 dùng `type-tab` (11), avatar 28 (200%) dùng `type-label` — trước 22/10 vẽ cứng 10. **Xem ở màn:** `pressed` không vẽ; `pending` — S-TASK-01 `offline`; `overdue` / các nhóm — S-TASK-01 `default`.
 

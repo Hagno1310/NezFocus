@@ -129,6 +129,7 @@ function buildServer(
       default_cycle_config: type === 'voice' ? DEFAULT_CYCLE_CONFIG : null,
       // SRS 8.5.3: #thong-bao has its own @everyone deny SEND_MESSAGES.
       permissions_synced: name !== 'thong-bao',
+      task_board_enabled: false,
       permission_overwrites:
         name === 'thong-bao'
           ? [
@@ -506,6 +507,7 @@ export function createFakeServerRepository(
           body.type === 'voice' ? DEFAULT_CYCLE_CONFIG : null,
         permissions_synced:
           body.type === 'category' || (parent_id !== null && !viewers),
+        task_board_enabled: false,
         // v1.9 CR-17: private at creation, from the category's overwrites.
         permission_overwrites: viewers
           ? privateChannelOverwrites(

@@ -53,6 +53,7 @@ import {
 import { SoloSessionResponse } from '../study/solo.contract.js';
 import { StreakState } from '../study/stats.contract.js';
 import { DmChannel } from '../dm/dm.contract.js';
+import { Task, TaskDeleted, TaskUpdateEvent } from '../study/task.contract.js';
 import { VoiceRoomMember, VoiceState } from '../voice/voice.contract.js';
 import type { DispatchFrame } from './gateway.contract.js';
 
@@ -86,6 +87,10 @@ export const DispatchEvents = {
   SOLO_SESSION_UPDATE: SoloSessionResponse, // REQ-STUDY-10: every change, to every session of the user
   PRESENCE_UPDATE: PresenceEvent, // REQ-AUTH-05: to the people who receive this user's presence, activity filtered per receiver
   STREAK_UPDATE: StreakState, // REQ-STUDY-03: when the streak or today's minutes change, to every session of the user
+  // REQ-STUDY-06: to who can view the channel while its Task Board is on.
+  TASK_CREATE: Task,
+  TASK_UPDATE: TaskUpdateEvent, // assignees and status too; updated_by for "… đã gỡ bạn"
+  TASK_DELETE: TaskDeleted,
   SERVER_CREATE: ServerResponse, // REQ-SRV-01 / SRV-04: to every session of the creator, or of who joins
   SERVER_UPDATE: ServerSummary, // to the members
   SERVER_DELETE: ServerDeleted, // REQ-SRV-05 AC4: to the members (a restore sends SERVER_CREATE)

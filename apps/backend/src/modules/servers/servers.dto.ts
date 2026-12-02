@@ -81,6 +81,7 @@ export const toChannelResponse = (
       ? (c.defaultCycleConfig ?? DEFAULT_CYCLE_CONFIG)
       : null,
   permissions_synced: c.permissionsSynced,
+  task_board_enabled: false, // ponytail: the column comes with P4-A1.2 (#163)
   permission_overwrites: [...c.overwrites]
     .sort(byTarget)
     .map(toOverwriteResponse),

@@ -107,7 +107,7 @@ describe('useListQuery (C-45 › Cách tìm, C-44 › Số mục mỗi trang)', 
     expect(router.state.location.search).toBe('?sort=members&dir=desc');
   });
 
-  it('searches 300 ms after the last key, replacing the history entry', () => {
+  it('searches 300 ms after the last key; a new search is one history step, refining replaces it', () => {
     vi.useFakeTimers();
     const { router, list } = renderList('/users?page=2');
     act(() => list().setSearch('kha'));
@@ -118,7 +118,15 @@ describe('useListQuery (C-45 › Cách tìm, C-44 › Số mục mỗi trang)', 
     expect(list().search).toBe('khanh');
     act(() => vi.advanceTimersByTime(1));
     expect(router.state.location.search).toBe('?q=khanh');
+    expect(router.state.historyAction).toBe('PUSH');
+
+    act(() => list().setSearch('khanh.le'));
+    act(() => vi.advanceTimersByTime(300));
+    expect(router.state.location.search).toBe('?q=khanh.le');
     expect(router.state.historyAction).toBe('REPLACE');
+
+    act(() => void router.navigate(-1));
+    expect(router.state.location.search).toBe('?page=2');
     vi.useRealTimers();
   });
 

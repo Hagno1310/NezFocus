@@ -33,6 +33,7 @@ import { Text } from '../../../shared/ui/Text';
 import { avatarUri } from '../../me/avatarUri';
 import { useMessageReportCount } from '../../safety/hooks/useServerReports';
 import type { MessageActions } from '../hooks/useMessageActions';
+import { sessionValues } from '../chatText';
 
 const ICONS: Record<SheetRow, IconComponent> = {
   reply: Reply,
@@ -176,9 +177,16 @@ export function MessageSheets({
               {/* No content of its own: a system message's wording (CR-24), "Đã gửi một ảnh" for images. */}
               {deleting.type === 'member_join'
                 ? t('chat.memberJoin', { name: nameOf(deleting.author) })
-                : imagesOnly(deleting)
-                  ? t('chat.imageOnly')
-                  : textOf(deleting)}
+                : deleting.type === 'focus_session_start'
+                  ? t('chat.sessionStarted', {
+                      ...sessionValues(deleting),
+                      name: nameOf(deleting.author),
+                    })
+                  : deleting.type === 'focus_session_end'
+                    ? t('chat.sessionEnded', sessionValues(deleting))
+                    : imagesOnly(deleting)
+                      ? t('chat.imageOnly')
+                      : textOf(deleting)}
             </Text>
           </View>
         )}

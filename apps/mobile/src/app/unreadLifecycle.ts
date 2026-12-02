@@ -34,6 +34,13 @@ export function startUnreadLifecycle() {
                 myId,
                 homeStore.getState().myRoleIds[m.server_id] ?? [],
               ),
+            // DEC-35: the room's chat button shows a count (S-HOME-08 › Chốt khi làm code #2).
+            counted: (m) =>
+              m.server_id !== null &&
+              homeStore
+                .getState()
+                .channels[m.server_id]?.find((c) => c.id === m.channel_id)
+                ?.type === 'voice',
           },
         ),
       true,

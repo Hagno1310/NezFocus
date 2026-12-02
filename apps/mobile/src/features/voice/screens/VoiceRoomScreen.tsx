@@ -49,6 +49,7 @@ import { voiceNotice } from '../../../domain/voice/voiceNotice';
 import {
   clearVoiceIntent,
   closeVoice,
+  openRoomChat,
   openVoice,
   voiceView,
 } from '../../../domain/voice/voiceView';
@@ -102,7 +103,9 @@ import { homeStore } from '../../../domain/servers/homeStore';
 import { seatsIn } from '../../../domain/voice/voiceRooms';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { roomTimer } from '@nezfocus/shared';
+import { showMembersTab } from '../../servers/screens/RightDrawer';
 import { CameraPreviewSheet } from '../components/CameraPreviewSheet';
+import { RoomChatButton } from '../components/RoomChatButton';
 import { MediaSheet } from '../components/MediaSheet';
 import { useMediaFlow } from '../hooks/useMediaFlow';
 import { useVoiceRoom } from '../hooks/useVoiceRoom';
@@ -121,7 +124,8 @@ export function VoiceRoomScreen({
   serverId,
   channelId,
   onOpenLeft,
-}: VoiceTarget & { onOpenLeft: () => void }) {
+  onOpenRight,
+}: VoiceTarget & { onOpenLeft: () => void; onOpenRight: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
@@ -474,6 +478,14 @@ export function VoiceRoomScreen({
         icon={channelIcon(channel)}
         title={channel.name}
         onMenu={onOpenLeft}
+        // S-ROOM-01/02 ô phải: 💬 → S-HOME-08 even before joining (DEC-35); 👥 → the drawer.
+        right={
+          <RoomChatButton
+            channelId={channelId}
+            onPress={() => openRoomChat(target)}
+          />
+        }
+        onMembers={onOpenRight}
       />
       {banner}
       <View style={styles.body}>
@@ -498,8 +510,11 @@ export function VoiceRoomScreen({
             tiles={room.tiles}
             nameOf={room.nameOf}
             onToastTop={(y) => setToastTop(space[2] + y)}
-            // ponytail: the right drawer's member tab opens from here with P3-B7.2 (#161).
-            onMore={() => {}}
+            // Spec 03 › Tương tác: "+N" → the right drawer, tab Thành viên.
+            onMore={() => {
+              showMembersTab(channelId);
+              onOpenRight();
+            }}
             onInvite={() => void shareRoom()}
           />
         ) : (

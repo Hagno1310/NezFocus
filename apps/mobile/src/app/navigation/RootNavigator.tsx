@@ -681,6 +681,8 @@ function MainTabBar({
     s.call?.phase === 'in' ? s.call : null,
   );
   const openRoom = useStore(voiceView, (s) => s.open?.channelId ?? null);
+  // S-HOME-08 `default`: the room's chat over its screen shows the room's MiniPlayer.
+  const roomChat = useStore(voiceView, (s) => s.chat);
   const roomHasSession = useStore(
     roomSessionsStore,
     (s) => !!call && !!s.byChannel[call.channelId],
@@ -689,7 +691,8 @@ function MainTabBar({
     !!call &&
     route?.name === 'Home' &&
     (!focused || focused === 'HomeRoot') &&
-    openRoom === call.channelId;
+    openRoom === call.channelId &&
+    !roomChat;
   // S-DM-02 `call-active`: the call's own DM shows its strip, not MiniPlayer · call.
   const callDm = useStore(callStore, (s) => s.call?.channel_id ?? null);
   const openDm = useStore(dmView, (s) => s.open);

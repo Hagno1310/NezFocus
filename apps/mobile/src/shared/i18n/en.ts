@@ -1232,6 +1232,8 @@ export const en: Strings = {
     rateLimited_other:
       'You are sending too fast · retrying in {{count}} seconds',
     memberJoin: '{{name}} joined the server',
+    sessionStarted: '{{name}} started a study session · {{cycle}}',
+    sessionEnded: 'Study session ended · {{duration}}',
     pin: 'Pin message',
     unpin: 'Unpin',
     maxPins:
@@ -1683,6 +1685,19 @@ export const en: Strings = {
       blockedBody:
         'Allow the mic for NezFocus in your phone settings so {{name}} can hear you.',
     },
+  },
+  roomChat: {
+    subtitle: 'Room chat',
+    placeholder: 'Message {{name}}',
+    emptyTitle: 'Chat of {{name}}',
+    emptyBody:
+      'Messages here are for people in and out of the room. Study session updates show here too.',
+    open: 'Room chat',
+    openUnread: 'Room chat, {{count}} unread',
+    inRoom: 'IN THE ROOM — {{count}}',
+    more: '+{{count}} more',
+    micOn: 'Mic on',
+    modMuted: 'Muted by a moderator',
   },
   voice: {
     join: 'Join room',

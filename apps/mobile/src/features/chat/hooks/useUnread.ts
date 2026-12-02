@@ -1,14 +1,21 @@
 import { useMemo } from 'react';
 import { useStore } from 'zustand';
 import { messageRepository } from '../../../data/messages';
-import { isUnread, totals, unreadStore } from '../../../domain/messages/unread';
+import {
+  dmUnreadCount,
+  isUnread,
+  totals,
+  unreadStore,
+} from '../../../domain/messages/unread';
 
-// REQ-NOTIF-01 for one channel (or DM): ChannelRow, DMRow (P2-B3.3 #116).
+// REQ-NOTIF-01 for one channel (or DM): ChannelRow, DMRow (P2-B3.3 #116), the room's chat
+// button (`count`, DEC-35).
 export function useUnread(channelId: string) {
   const u = useStore(unreadStore, (s) => s[channelId]);
   return {
     unread: isUnread(u),
     mentions: u?.mentions ?? 0,
+    count: dmUnreadCount(u),
     lastRead: u?.lastRead ?? null,
     lastMessage: u?.lastMessage ?? null,
   };

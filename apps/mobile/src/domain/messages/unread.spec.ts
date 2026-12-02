@@ -283,3 +283,56 @@ describe('firstUnread', () => {
     expect(firstUnread(items, null, AN)).toBe('4');
   });
 });
+
+describe('room chat badge (DEC-35, S-HOME-08 › Chốt khi làm code #2, #3)', () => {
+  const room = {
+    ...ctx,
+    counted: (m: MessageCreateEvent) => m.channel_id === 'v',
+  };
+  const start = reduceUnread(
+    {},
+    {
+      t: 'READY',
+      read_states: [
+        read({
+          channel_id: 'v',
+          last_read_message_id: '5',
+          last_message_id: '9',
+          unread_count: 2,
+        }),
+      ],
+    },
+    room,
+  );
+  const create = (
+    s: UnreadState,
+    channel: string,
+    id: string,
+    author: string,
+    o: Partial<MessageCreateEvent> = {},
+  ) =>
+    reduceUnread(
+      s,
+      { t: 'MESSAGE_CREATE', d: created(channel, id, author, o) },
+      room,
+    );
+
+  it("a voice channel's chat counts each message from others, a session line too; mine reads it", () => {
+    let s = create(start, 'v', '10', '2');
+    s = create(s, 'v', '11', '2', {
+      type: 'focus_session_start',
+      system_data: {
+        session_id: '7',
+        user_id: '2',
+        cycle_config: { focus_min: 25, short_break_min: 5 },
+      },
+    } as Partial<MessageCreateEvent>);
+    expect(dmUnreadCount(s.v)).toBe(4);
+    s = create(s, 'v', '12', AN);
+    expect(dmUnreadCount(s.v)).toBe(0);
+  });
+
+  it('a text channel still keeps count 0', () => {
+    expect(create(start, 'a', '10', '2').a!.count).toBe(0);
+  });
+});

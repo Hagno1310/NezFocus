@@ -10,7 +10,7 @@ import { actionFailure } from '../../domain/messages/actionFailure';
 import { requestJump } from '../../domain/messages/jumps';
 import type { NezfocusLink } from '../../domain/messages/links';
 import { homeStore, openChannel } from '../../domain/servers/homeStore';
-import { openVoice } from '../../domain/voice/voiceView';
+import { openRoomChat, openVoice } from '../../domain/voice/voiceView';
 import { i18n } from '../../shared/i18n';
 import { showToast } from '../../shared/ui/Toast';
 
@@ -19,6 +19,11 @@ export type OpenResult = 'opened' | 'not-member' | 'failed';
 // REQ-MSG-05 CR-19 (AC8, AC9), REQ-NOTIF-02 AC3: opens a channel / DM link on the Home tab and,
 // for a message, brings it into view with `highlight`. Push (P3-B5.3 #154) calls this too.
 // `fromOutside` (App Link): a server I am not in is S-MOD-01 `members-only`, not a Toast.
+// A message in a voice channel opens the room's chat at it (S-HOME-08 › Mở từ, DEC-35).
+const isVoice = (serverId: string, channelId: string) =>
+  homeStore.getState().channels[serverId]?.find((c) => c.id === channelId)
+    ?.type === 'voice';
+
 export async function openMessageLink(
   link: NezfocusLink,
   { fromOutside = false }: { fromOutside?: boolean } = {},
@@ -39,10 +44,7 @@ export async function openMessageLink(
       .servers?.some((s) => s.id === link.serverId);
     if (!member) return fromOutside ? 'not-member' : cannotView();
     // A link to a voice channel itself opens the room preview (S-ROOM-01 `not-joined`).
-    const channel = homeStore
-      .getState()
-      .channels[link.serverId]?.find((c) => c.id === link.channelId);
-    if (channel?.type === 'voice' && !link.messageId) {
+    if (isVoice(link.serverId, link.channelId) && !link.messageId) {
       openVoice({ serverId: link.serverId, channelId: link.channelId });
       return 'opened';
     }
@@ -63,7 +65,10 @@ export async function openMessageLink(
     return 'failed';
   }
   if (link.kind === 'channel')
-    openChannel({ serverId: link.serverId, channelId: link.channelId });
+    (isVoice(link.serverId, link.channelId) ? openRoomChat : openChannel)({
+      serverId: link.serverId,
+      channelId: link.channelId,
+    });
   else showDm(link.channelId);
   if (!link.messageId) return 'opened';
   if (exists)

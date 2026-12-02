@@ -2,11 +2,13 @@ import type { INestApplication } from '@nestjs/common';
 import {
   ChannelRoutes,
   MemberRoutes,
+  MessageRoutes,
   ErrorCode,
   Permission as P,
   ServerRoutes,
   TaskRoutes,
   type ChannelUpdateEvent,
+  type MessageResponse,
   type ServerResponse,
   type Task,
   type TaskBoardResponse,
@@ -18,8 +20,11 @@ import {
 import { and, eq } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
+import { readStates } from '../src/modules/messaging/messages.schema.js';
 import { notifications } from '../src/modules/notifications/notifications.schema.js';
 import { serverMembers } from '../src/modules/servers/servers.schema.js';
+import { TaskRemindersService } from '../src/modules/study/tasks/task-reminders.service.js';
+import { TasksRepository } from '../src/modules/study/tasks/tasks.repository.js';
 import { tasks } from '../src/modules/study/tasks/tasks.schema.js';
 import { users } from '../src/modules/users/users.schema.js';
 import {
@@ -681,6 +686,195 @@ describe('Task Board (e2e)', () => {
         .from(tasks)
         .where(and(eq(tasks.id, BigInt(other.id))));
       expect(rows[0]!.deletedAt).not.toBeNull();
+    });
+  });
+
+  // P4-A1.3 (#164). The clock is the `now` handed to remind(): the real sweep runs each minute.
+  describe('deadline reminders', () => {
+    const HOUR = 3_600_000;
+    const remind = (t: Task, hoursBefore: number) =>
+      app
+        .get(TaskRemindersService)
+        .remind(
+          BigInt(t.id),
+          new Date(Date.parse(t.due_at!) - hoursBefore * HOUR),
+        );
+    const reminders = async (userId: bigint) =>
+      (await itemsOf(userId)).filter((i) => i.type === 'task_reminder');
+    const board = async (...members: Me[]) => {
+      const an = await signedIn();
+      const s = await serverOf(an, ...members);
+      await boardOn(an, s.channel);
+      return { an, s };
+    };
+    const lastLine = async (me: Me, channelId: string) =>
+      (
+        (await me.get(MessageRoutes.list.replace(':id', channelId)).expect(200))
+          .body as MessageResponse[]
+      )[0];
+
+    it('AC1: B and C assigned, due 18:00, at 16:00 both get the 2-hour reminder', async () => {
+      const [binh, chi] = [await signedIn('Bình'), await signedIn('Chi')];
+      const { an, s } = await board(binh, chi);
+      const t = await created(an, s.channel, {
+        title: 'Nộp báo cáo giữa kỳ',
+        due_at: inDays(3),
+        assignee_ids: [binh.id, chi.id],
+      });
+      expect(await remind(t, 2)).toBe('2h');
+      for (const who of [binh, chi])
+        expect((await reminders(who.userId)).map((i) => i.data)).toEqual([
+          {
+            task_id: t.id,
+            server_id: s.id,
+            channel_id: s.channel,
+            title: 'Nộp báo cáo giữa kỳ',
+            due_at: t.due_at,
+            window: '2h',
+            unassigned: false,
+          },
+        ]);
+      expect(await reminders(an.userId)).toEqual([]);
+      expect(await remind(t, 2)).toBeNull(); // once
+    });
+
+    it('AC2: nobody assigned → only the creator, "Chưa có ai làm"', async () => {
+      const binh = await signedIn('Bình');
+      const { an, s } = await board(binh);
+      const t = await created(an, s.channel, {
+        title: 'Làm slide thuyết trình',
+        due_at: inDays(3),
+      });
+      expect(await remind(t, 24)).toBe('24h');
+      expect((await reminders(an.userId)).map((i) => i.data)).toMatchObject([
+        { window: '24h', unassigned: true },
+      ]);
+      expect(await reminders(binh.userId)).toEqual([]);
+    });
+
+    it('AC8: B lost VIEW_CHANNEL → only C; both lost → the creator', async () => {
+      const [binh, chi] = [await signedIn('Bình'), await signedIn('Chi')];
+      const { an, s } = await board(binh, chi);
+      const t = await created(an, s.channel, {
+        title: 'Ôn chương 4',
+        due_at: inDays(3),
+        assignee_ids: [binh.id, chi.id],
+      });
+      await denyView(an, s.channel, binh.id);
+      expect(await remind(t, 24)).toBe('24h');
+      expect(await reminders(binh.userId)).toEqual([]);
+      expect(await reminders(chi.userId)).toHaveLength(1);
+      expect(await reminders(an.userId)).toEqual([]);
+      await denyView(an, s.channel, chi.id);
+      expect(await remind(t, 2)).toBe('2h');
+      expect(await reminders(chi.userId)).toHaveLength(1);
+      expect((await reminders(an.userId)).map((i) => i.data)).toMatchObject([
+        { window: '2h', unassigned: true },
+      ]);
+    });
+
+    it('AC14: TASK_REMINDER in the channel carries the task and the people; no mention, no mention_count', async () => {
+      const binh = await signedIn('Bình');
+      const { an, s } = await board(binh);
+      const t = await created(an, s.channel, {
+        title: 'Đọc tài liệu chương 5',
+        due_at: inDays(3),
+        assignee_ids: [an.id, binh.id],
+      });
+      await remind(t, 2);
+      expect(await lastLine(an, s.channel)).toMatchObject({
+        type: 'task_reminder',
+        system_data: {
+          task_id: t.id,
+          title: 'Đọc tài liệu chương 5',
+          window: '2h',
+          // Added together: the app puts the viewer first ("bạn, Bình").
+          user_ids: expect.arrayContaining([an.id, binh.id]),
+        },
+      });
+      await new Promise((r) => setTimeout(r, 200));
+      for (const who of [an, binh]) {
+        expect((await itemsOf(who.userId)).map((i) => i.type)).not.toContain(
+          'mention',
+        );
+        const [state] = await db
+          .select()
+          .from(readStates)
+          .where(
+            and(
+              eq(readStates.userId, who.userId),
+              eq(readStates.channelId, BigInt(s.channel)),
+            ),
+          );
+        expect(state?.mentionCount ?? 0).toBe(0);
+      }
+    });
+
+    it('nobody left who can view → the line names the creator', async () => {
+      const binh = await signedIn('Bình');
+      const { an, s } = await board(binh);
+      const t = await created(an, s.channel, {
+        title: 'a',
+        due_at: inDays(3),
+        assignee_ids: [binh.id],
+      });
+      await denyView(an, s.channel, binh.id);
+      await remind(t, 2);
+      expect(await lastLine(an, s.channel)).toMatchObject({
+        system_data: { user_ids: [an.id] },
+      });
+    });
+
+    it('done, board off or deleted → no reminder', async () => {
+      const { an, s } = await board();
+      const due = { due_at: inDays(3) };
+      const done = await created(an, s.channel, { title: 'xong', ...due });
+      await an
+        .patch(path(TaskRoutes.byId, done.id))
+        .send({ status: 'done' })
+        .expect(200);
+      const gone = await created(an, s.channel, { title: 'xóa', ...due });
+      await an.delete(path(TaskRoutes.byId, gone.id)).expect(204);
+      const hidden = await created(an, s.channel, { title: 'ẩn', ...due });
+      await an
+        .patch(path(TaskRoutes.board, s.channel))
+        .send({ enabled: false })
+        .expect(200);
+      const at = new Date(Date.parse(due.due_at) - 2 * HOUR);
+      const swept = await app
+        .get(TasksRepository)
+        .reminderCandidates(at, 100_000);
+      for (const t of [done, gone, hidden]) {
+        expect(swept).not.toContain(BigInt(t.id));
+        expect(await remind(t, 2)).toBeNull();
+      }
+      expect(await reminders(an.userId)).toEqual([]);
+    });
+
+    it('a new deadline is reminded again; one under 2 hours away gets only what is ahead', async () => {
+      const { an, s } = await board();
+      const t = await created(an, s.channel, {
+        title: 'Nộp báo cáo',
+        due_at: inDays(3),
+      });
+      expect(await remind(t, 24)).toBe('24h');
+      const moved = (
+        await an
+          .patch(path(TaskRoutes.byId, t.id))
+          .send({ due_at: inDays(5) })
+          .expect(200)
+      ).body as Task;
+      expect(await remind(moved, 24)).toBe('24h');
+      const soon = await created(an, s.channel, {
+        title: 'Gấp',
+        due_at: new Date(Date.now() + HOUR).toISOString(),
+      });
+      expect(await remind(soon, 0.5)).toBeNull();
+      const tonight = await created(an, s.channel, {
+        title: 'Tối nay',
+        due_at: new Date(Date.now() + 10 * HOUR).toISOString(),
+      });
+      expect(await remind(tonight, 2)).toBe('2h');
     });
   });
 });

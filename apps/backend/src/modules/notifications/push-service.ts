@@ -29,13 +29,14 @@ export abstract class PushService {
   abstract send(userId: bigint, request: PushRequest): Promise<void>;
 }
 
-// Inbox types that push. ponytail: task_reminder → deadline comes with P4-A1.3 (#164).
+// Inbox types that push.
 const ITEM_PUSH: Partial<Record<NotificationType, PushType>> = {
   mention: 'mention',
   reply: 'reply',
   friend_request: 'friend_request',
   owner_transferred: 'owner_transferred',
   task_assigned: 'task_assigned', // REQ-STUDY-06 AC15
+  task_reminder: 'deadline', // REQ-STUDY-06 nhắc hạn
 };
 
 // What a push is about, before its text is written in the recipient's language.
@@ -106,9 +107,30 @@ export class PushDispatcher extends PushService {
   ) {
     const pushType = ITEM_PUSH[type];
     if (!pushType) return;
-    const actorId = BigInt((data as { actor_id: string }).actor_id);
+    // A reminder has no actor: nobody to be blocked by.
+    const actor = (data as { actor_id?: string }).actor_id;
+    const actorId = actor === undefined ? null : BigInt(actor);
     const id = String(itemId);
     await this.deliver(userId, pushType, async (locale, timeZone) => {
+      if (pushType === 'deadline') {
+        const task = data as NotificationData<'task_reminder'>;
+        return {
+          type: 'deadline',
+          id,
+          server_id: task.server_id,
+          channel_id: task.channel_id,
+          task_id: task.task_id,
+          actorId: null,
+          subject: {
+            type: 'deadline',
+            window: task.window,
+            task: task.title,
+            due: dueText(task.due_at, new Date(), timeZone),
+            unassigned: task.unassigned,
+          },
+        };
+      }
+      if (actorId === null) return null;
       if (pushType === 'task_assigned') {
         const task = data as NotificationData<'task_assigned'>;
         return {

@@ -243,6 +243,28 @@ describe('PushDispatcher (REQ-NOTIF-02)', () => {
     });
   });
 
+  it('REQ-STUDY-06 nhắc hạn: task_reminder pushes as deadline, with no actor to block', async () => {
+    const { push, jobs } = setup();
+    await push.forItem(AN, 94n, 'task_reminder', {
+      task_id: '77',
+      server_id: '22',
+      channel_id: '33',
+      title: 'Đọc tài liệu chương 5',
+      due_at: `${new Date().getUTCFullYear()}-10-18T14:00:00.000Z`,
+      window: '2h',
+      unassigned: true,
+    });
+    expect(jobs[0]?.payload).toEqual({
+      type: 'deadline',
+      id: '94',
+      server_id: '22',
+      channel_id: '33',
+      task_id: '77',
+      title: 'Còn 2 giờ tới hạn: Đọc tài liệu chương 5',
+      body: 'Chưa có ai làm · Hạn 18/10 · 21:00',
+    });
+  });
+
   it('has no push for an inbox type without one', async () => {
     const { push, jobs } = setup();
     await push.forItem(AN, 92n, 'friend_accepted', { actor_id: '2' });

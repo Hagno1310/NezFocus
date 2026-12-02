@@ -8,14 +8,11 @@ import {
   type ServerResponse,
 } from '@nezfocus/shared';
 import { eq } from 'drizzle-orm';
-import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
 import {
   PermissionService,
   type PermissionScope,
 } from '../src/modules/permissions/permission.service.js';
-import { buildServer } from '../src/modules/servers/server-templates.js';
-import { ServersRepository } from '../src/modules/servers/servers.repository.js';
 import {
   channels,
   serverMembers,
@@ -106,18 +103,15 @@ describe('Channels (e2e)', () => {
         .expect(201)
     ).body as ServerResponse;
 
-  // Study Server comes from the seed path: the API opens that template in P4-A2 (#168).
-  const createStudyServer = async (me: Me) => {
-    const ids = app.get(SnowflakeGenerator);
-    const rows = buildServer('study_server', {
-      name: 'Ôn thi Giải tích 2',
-      ownerId: me.userId,
-      now: new Date(),
-      nextId: () => ids.next(),
-    });
-    await app.get(ServersRepository).create(rows, 100);
-    return rows.server.id!.toString();
-  };
+  const createStudyServer = async (me: Me) =>
+    (
+      (
+        await me
+          .post(ServerRoutes.create)
+          .send({ name: 'Ôn thi Giải tích 2', template: 'study_server' })
+          .expect(201)
+      ).body as ServerResponse
+    ).id;
 
   const join = (serverId: string, who: Me) =>
     db

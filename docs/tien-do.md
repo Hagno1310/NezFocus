@@ -214,7 +214,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - Trong lúc làm: P4-A1.3 chờ P3-B5.2 (Hoàng)
   - [x] mốc **P4-A1.1** [#162](https://github.com/Hagno1310/NezFocus/issues/162) Hợp đồng Task trong shared · hợp đồng
   - [x] mốc **P4-A1.5** [#166](https://github.com/Hagno1310/NezFocus/issues/166) Chi tiết việc (S-TASK-02) · người kia chờ: P4-B1 (Hoàng)
-- [ ] **P4-A2** [#168](https://github.com/Hagno1310/NezFocus/issues/168) Template Study Server (STUDY-05)
+- [x] **P4-A2** [#168](https://github.com/Hagno1310/NezFocus/issues/168) Template Study Server (STUDY-05) · **Thùy chạy phiên**
   - Cần trước: P1-A1, P3-B2.1 (Hoàng), P4-A1
 
 ### P4 · Hoàng

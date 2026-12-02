@@ -24,6 +24,25 @@ describe('FakeServerRepository (EXPO_PUBLIC_FAKE=servers)', () => {
     expect(s.roles[0]!.permissions).toBe(String(DEFAULT_EVERYONE_PERMISSIONS));
   });
 
+  it('builds the Study Server template like STUDY-05 AC1', async () => {
+    const s = await repo.createServer({
+      name: 'Ôn thi Giải tích 2',
+      template: 'study_server',
+    });
+    expect(s.channels.map((c) => c.name)).toEqual([
+      'THÔNG TIN',
+      'chao-mung',
+      'thong-bao',
+      'tai-lieu',
+      'hoi-dap',
+      'viec-nhom',
+      'PHÒNG HỌC',
+      'Phòng học im lặng',
+      'Phòng thảo luận nhóm',
+    ]);
+    expect(s.system_channel_id).toBe(s.channels[1]!.id);
+  });
+
   it('plays 40011, 40001 and a lost request', async () => {
     const code = (name: string, template = 'general' as const) =>
       repo

@@ -70,6 +70,38 @@ describe('createServer (S-HOME-06)', () => {
     expect(r).toEqual({ ok: true, server, channel: server.channels[2] });
   });
 
+  it('STUDY-05 (P4-A2): a new Study Server opens on #chao-mung', async () => {
+    // THÔNG TIN (0): chao-mung … viec-nhom; PHÒNG HỌC (1): two voice rooms.
+    const names = [
+      'chao-mung',
+      'thong-bao',
+      'tai-lieu',
+      'hoi-dap',
+      'viec-nhom',
+    ];
+    const study: ServerResponse = {
+      ...server,
+      template: 'study_server',
+      channels: [
+        channel('310', 'category', null, 1),
+        channel('311', 'voice', '310', 0),
+        channel('300', 'category', null, 0),
+        ...names
+          .map((n, i) => ({
+            ...channel(`30${i + 1}`, 'text', '300', i),
+            name: n,
+          }))
+          .reverse(),
+      ],
+    };
+    const r = await createServer(
+      repo(async () => study),
+      'study_server',
+      'Ôn thi Giải tích 2',
+    );
+    expect(r.ok && r.channel?.name).toBe('chao-mung');
+  });
+
   it('P1-A4.7 (#211): an uploaded icon goes along as icon_attachment_id', async () => {
     const sent: unknown[] = [];
     await createServer(

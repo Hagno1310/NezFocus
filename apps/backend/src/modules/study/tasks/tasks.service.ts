@@ -4,7 +4,12 @@ import {
   MAX_OPEN_TASKS_PER_CHANNEL,
   Permission,
   TASK_DONE_PAGE,
+  canAddAssignee,
+  canChangeStatus,
+  canEditTask,
+  canRemoveAssignee,
   normalizeTaskSearch,
+  type TaskActor,
   type CreateTaskRequest,
   type Task,
   type TaskBoardResponse,
@@ -24,15 +29,8 @@ import { NotificationService } from '../../notifications/notification-service.js
 import { PermissionService } from '../../permissions/permission.service.js';
 import { ChannelsService } from '../../servers/channels.service.js';
 import { ChannelTypeCode } from '../../servers/servers.schema.js';
-import {
-  canAddAssignee,
-  canChangeStatus,
-  canEditTask,
-  canRemoveAssignee,
-  type TaskActor,
-} from './task-rules.js';
 import { passedReminders } from './task-reminders.js';
-import { toHistoryEntry, toTask } from './tasks.dto.js';
+import { statusName, toHistoryEntry, toTask } from './tasks.dto.js';
 import {
   TasksRepository,
   type BoardChannel,
@@ -307,7 +305,7 @@ export class TasksService {
     if (status !== undefined && status !== t.status) {
       changes.push({
         action: 'status_changed',
-        oldValue: statusOf(t.status),
+        oldValue: statusName(t.status),
         newValue: body.status!,
       });
       set.status = status;
@@ -572,5 +570,3 @@ export class TasksService {
     return views.map((v) => toTask(v, canView.get(v.task.channelId)!));
   }
 }
-
-const statusOf = (code: number) => (['todo', 'doing', 'done'] as const)[code]!;

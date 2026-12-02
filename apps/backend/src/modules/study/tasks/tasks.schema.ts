@@ -20,7 +20,6 @@ const tz = (name?: string) =>
 
 // SRS 8.2 tasks.status 0=todo, 1=doing, 2=done (8.4.4).
 export const TaskStatusCode = { todo: 0, doing: 1, done: 2 } as const;
-export const TASK_STATUSES = ['todo', 'doing', 'done'] as const;
 
 // SRS 8.2 `tasks` (REQ-STUDY-06). title_search: normalizeTaskSearch(title), written with it.
 export const tasks = pgTable(

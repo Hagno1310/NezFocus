@@ -22,6 +22,7 @@ export * from './study/task.contract.js';
 export * from './study/task-items.contract.js';
 export * from './study/task-search.js';
 export * from './study/task-groups.js';
+export * from './study/task-rules.js';
 export * from './permissions/permissions.js';
 export * from './permissions/compute-permissions.js';
 export * from './permissions/permission-groups.js';

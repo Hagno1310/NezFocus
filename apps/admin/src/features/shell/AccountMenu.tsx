@@ -1,8 +1,8 @@
 import type { AdminProfile } from '@nezfocus/shared';
 import { Check, ChevronsUpDown, LogOut } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
 import type { ThemePreference } from '../../shared/theme/theme';
 import styles from './AccountMenu.module.css';
+import { useMenu } from '../../shared/ui/menu/useMenu';
 
 const THEMES: { value: ThemePreference; label: string }[] = [
   { value: 'system', label: 'Theo hệ thống' },
@@ -27,28 +27,7 @@ export function AccountMenu({
   onSignOut,
   defaultOpen = false,
 }: Props) {
-  const [open, setOpen] = useState(defaultOpen);
-  const root = useRef<HTMLDivElement>(null);
-  const button = useRef<HTMLButtonElement>(null);
-  const menuId = useId();
-
-  useEffect(() => {
-    if (!open) return;
-    const outside = (e: PointerEvent) => {
-      if (!root.current?.contains(e.target as Node)) setOpen(false);
-    };
-    const escape = (e: KeyboardEvent) => {
-      if (e.key !== 'Escape') return;
-      setOpen(false);
-      button.current?.focus();
-    };
-    document.addEventListener('pointerdown', outside);
-    document.addEventListener('keydown', escape);
-    return () => {
-      document.removeEventListener('pointerdown', outside);
-      document.removeEventListener('keydown', escape);
-    };
-  }, [open]);
+  const { open, setOpen, root, button, menuId } = useMenu(defaultOpen);
 
   const initial =
     [...admin.display_name.trim()][0]?.toLocaleUpperCase('vi') ?? '?';

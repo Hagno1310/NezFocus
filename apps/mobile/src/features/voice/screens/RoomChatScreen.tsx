@@ -18,7 +18,7 @@ import { channelIcon } from '../../servers/components/ChannelRow';
 import { useMyTimeout } from '../../servers/hooks/useMyTimeout';
 import { TypingLine } from '../../typing/components/TypingLine';
 
-// S-HOME-08 (DEC-35): the voice channel's own chat, Hiếu's ChatView with the `room-chat` header.
+// S-HOME-08 (DEC-35): the voice channel's own chat, ChatView with the `room-chat` header.
 // A Home root over the room screen; ‹ and Back go back to it (Chốt khi làm code #8).
 export function RoomChatScreen({
   serverId,

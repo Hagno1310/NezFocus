@@ -51,6 +51,7 @@ import {
   closeVoice,
   openRoomChat,
   openVoice,
+  stayInRoom,
   voiceView,
 } from '../../../domain/voice/voiceView';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
@@ -319,6 +320,11 @@ export function VoiceRoomScreen({
   };
 
   const leaveNow = () => leaveRoom(target, channel.name);
+  // Spec 03 › Tương tác: "+N" or 👥 → the right drawer, tab Thành viên.
+  const openMembers = () => {
+    showMembersTab(channelId);
+    onOpenRight();
+  };
   const successorHere = () =>
     successorOf(room.seats, meId, channel.focus_control, (id) =>
       hasPermission(room.permsOf(id), Permission.MANAGE_STUDY_ROOMS),
@@ -485,7 +491,7 @@ export function VoiceRoomScreen({
             onPress={() => openRoomChat(target)}
           />
         }
-        onMembers={onOpenRight}
+        onMembers={openMembers}
       />
       {banner}
       <View style={styles.body}>
@@ -510,11 +516,7 @@ export function VoiceRoomScreen({
             tiles={room.tiles}
             nameOf={room.nameOf}
             onToastTop={(y) => setToastTop(space[2] + y)}
-            // Spec 03 › Tương tác: "+N" → the right drawer, tab Thành viên.
-            onMore={() => {
-              showMembersTab(channelId);
-              onOpenRight();
-            }}
+            onMore={openMembers}
             onInvite={() => void shareRoom()}
           />
         ) : (
@@ -787,12 +789,14 @@ export function VoiceRoomScreen({
           onPress: () => {
             act.reset();
             setConfirm(null);
+            stayInRoom();
           },
         }}
         onDismiss={() => {
           if (act.isPending) return;
           act.reset();
           setConfirm(null);
+          stayInRoom();
         }}
       />
       <RoomSummarySheet

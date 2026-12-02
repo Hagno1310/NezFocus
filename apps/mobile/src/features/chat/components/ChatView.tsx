@@ -119,6 +119,7 @@ import { useChatClock } from '../hooks/useChatClock';
 import { useSendMessage } from '../hooks/useSendMessage';
 import { dayText, sessionValues, timeText } from '../chatText';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
+import { openVoice } from '../../../domain/voice/voiceView';
 
 const RATE_LIMITED = String(ErrorCode.RateLimited);
 const CANNOT_MESSAGE = String(ErrorCode.CannotMessageUser);
@@ -708,6 +709,14 @@ export function ChatView({
                 label: t('chat.pinnedSee'),
                 onPress: () => jumpTo(m.system_data.message_id),
               }
+            : undefined
+        }
+        onPress={
+          (m.type === 'focus_session_start' ||
+            m.type === 'focus_session_end') &&
+          serverId &&
+          !lifted
+            ? () => openVoice({ serverId, channelId })
             : undefined
         }
         accessibilityLabel={`${t(sentence, { ...values, name })}, ${timeText(t, row.time, true)}`}

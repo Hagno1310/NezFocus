@@ -428,6 +428,7 @@ export function SystemLine({
   onLongPress,
   deleteLabel,
   action,
+  onPress,
 }: {
   icon: IconComponent;
   iconColor?: ColorToken; // C-10: a missed call's `phone-missed` is `danger`
@@ -440,6 +441,7 @@ export function SystemLine({
   deleteLabel?: string; // the same, for a screen reader
   // C-10 › Tin hệ thống: "· **Xem**" (`primary`, 600) after the sentence (a pin → the message).
   action?: { label: string; onPress: () => void };
+  onPress?: () => void; // S-HOME-08: a session line → the room (S-ROOM-01/02 `not-joined`)
 }) {
   const { colors } = useTheme();
   const row = useRef<ComponentRef<typeof View>>(null);
@@ -460,7 +462,8 @@ export function SystemLine({
           ? action?.onPress()
           : row.current?.measureInWindow((_x, top) => onLongPress?.({ top }))
       }
-      disabled={!onLongPress}
+      disabled={!onLongPress && !onPress}
+      onPress={onPress}
       onLongPress={
         onLongPress &&
         (() => row.current?.measureInWindow((_x, top) => onLongPress({ top })))
@@ -599,8 +602,7 @@ export function JumpPill({
 }
 const PILL = 36;
 
-// S-HOME-01 `empty` and the top of every history: the channel start block, at the bottom.
-// S-HOME-01 top of a channel; S-HOME-08 `empty` with the room's own icon and words.
+// S-HOME-01 `empty` and the top of every history; S-HOME-08 `empty` with the room's own words.
 export function ChannelStart({
   name,
   icon = Hash,

@@ -4,8 +4,10 @@ import {
   closeRoomChat,
   closeVoice,
   enterRoom,
+  leftRoom,
   openRoomChat,
   openVoice,
+  stayInRoom,
   voiceView,
 } from './voiceView';
 
@@ -33,6 +35,31 @@ describe('room chat in voiceView', () => {
   it('closing the room closes its chat', () => {
     openRoomChat(room);
     closeVoice();
+    expect(voiceView.getState()).toMatchObject({ open: null, chat: false });
+  });
+
+  it('left from the chat (plain or via the Host question), the chat stays: `not-in-room`', () => {
+    openRoomChat(room);
+    leftRoom();
+    expect(voiceView.getState()).toMatchObject({ open: room, chat: true });
+    askLeaveRoom(room);
+    expect(voiceView.getState().chat).toBe(false);
+    leftRoom();
+    expect(voiceView.getState()).toMatchObject({ open: room, chat: true });
+  });
+
+  it('"Ở lại" on the Host question asked from the chat goes back to the chat', () => {
+    openRoomChat(room);
+    askLeaveRoom(room);
+    stayInRoom();
+    expect(voiceView.getState()).toMatchObject({ open: room, chat: true });
+  });
+
+  it('left from the room screen, the room closes; staying there keeps it', () => {
+    askLeaveRoom(room);
+    stayInRoom();
+    expect(voiceView.getState()).toMatchObject({ open: room, chat: false });
+    leftRoom();
     expect(voiceView.getState()).toMatchObject({ open: null, chat: false });
   });
 });

@@ -5,10 +5,11 @@ import {
   type ExecutionContext,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { ADMIN_SESSION_COOKIE, ErrorCode } from '@nezfocus/shared';
+import { ErrorCode } from '@nezfocus/shared';
 import type { Request, Response } from 'express';
 import { AppError } from '../../common/app-error.js';
 import { AdminAuthService, type AdminContext } from './admin-auth.service.js';
+import { adminSessionToken } from './admin.dto.js';
 
 const IS_ADMIN_PUBLIC = 'admin:public';
 
@@ -39,8 +40,7 @@ export class AdminSessionGuard implements CanActivate {
       [ctx.getHandler(), ctx.getClass()],
     );
     if (isPublic) return true;
-    const cookies = req.cookies as Record<string, string> | undefined;
-    req.admin = await this.auth.authenticate(cookies?.[ADMIN_SESSION_COOKIE]);
+    req.admin = await this.auth.authenticate(adminSessionToken(req));
     return true;
   }
 }

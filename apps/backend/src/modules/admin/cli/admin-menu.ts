@@ -150,7 +150,21 @@ export async function runAdminMenu(
   };
 
   const actions: Record<Exclude<Action, 'exit'>, () => Promise<void>> = {
-    list: async () => io.print(adminListText(await admins.list())),
+    // SRS 4.11 › menu CLI: "1. Xem danh sách admin … gõ để lọc theo email".
+    list: async () => {
+      const typed = await io.input(
+        'Lọc theo email (Enter: xem tất cả)',
+        async () => null,
+      );
+      const q = typed.trim().toLowerCase();
+      const all = await admins.list();
+      const shown = q ? all.filter((a) => a.email.includes(q)) : all;
+      io.print(
+        q && all.length && !shown.length
+          ? `Không có admin nào có email chứa “${typed.trim()}”.`
+          : adminListText(shown),
+      );
+    },
 
     create: async () => {
       const email = await io.input('Email', (v) =>

@@ -15,6 +15,7 @@ import type {
   AdminSessionsRepository,
   AdminSessionState,
 } from './admin-sessions.repository.js';
+import { toAdminSessionJson } from './admin.dto.js';
 import type {
   AdminAccountRow,
   AdminRevokeReason,
@@ -154,10 +155,11 @@ describe('AdminAuthService (REQ-ADMIN-01)', () => {
     expect(admin.email).toBe('hieu@nezfocus.app');
     expect(admin.passwordHash).toBe(`hashed:${PASSWORD}`);
 
-    const { token, session } = await auth.login(
+    const { token, ...signedIn } = await auth.login(
       { email: 'hieu@nezfocus.app', password: PASSWORD },
       IP,
     );
+    const session = toAdminSessionJson(signedIn);
     expect(session).toEqual({
       admin: {
         id: admin.id.toString(),
@@ -169,7 +171,7 @@ describe('AdminAuthService (REQ-ADMIN-01)', () => {
     expect(accounts.get(admin.id)!.lastLoginAt).toEqual(
       new Date('2026-12-03T01:00:00.000Z'),
     );
-    expect((await auth.authenticate(token)).session).toEqual(session);
+    expect(toAdminSessionJson(await auth.authenticate(token))).toEqual(session);
   });
 
   it('AC1 (negative): a user account email and password are wrong credentials, no session', async () => {

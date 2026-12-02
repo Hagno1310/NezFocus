@@ -74,7 +74,7 @@ export function TaskRow({
   onToggle?: () => void;
   dimmed?: boolean;
   onPress?: () => void;
-  onLongPress?: (at: { top: number }) => void;
+  onLongPress?: (at: { top: number; left: number; width: number }) => void;
   menuLabel?: string; // the long-press menu, as a TalkBack action
   lifted?: boolean; // drawn again over the scrim (C-09 "Nhấn giữ một hàng")
 }) {
@@ -111,7 +111,10 @@ export function TaskRow({
   );
   const longPress =
     onLongPress &&
-    (() => row.current?.measureInWindow((_x, top) => onLongPress({ top })));
+    (() =>
+      row.current?.measureInWindow((left, top, width) =>
+        onLongPress({ top, left, width }),
+      ));
   const actions: AccessibilityActionInfo[] = [
     ...(onToggle && !dimmed ? [{ name: 'toggle', label: statusLabel }] : []),
     ...(onLongPress && menuLabel

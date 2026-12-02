@@ -2,6 +2,7 @@ import type { ServerMember } from '@nezfocus/shared';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { pickableMembers } from '../../../domain/tasks/taskPeople';
 import { space } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
@@ -35,6 +36,7 @@ export function AssigneePicker({
 }) {
   const { t } = useTranslation();
   const { height } = useWindowDimensions();
+  const { top, bottom } = useSafeAreaInsets(); // the sheet adds the bottom inset under its content
   const [query, setQuery] = useState('');
   const [picked, setPicked] = useState<string[]>([...chosen]);
   const [shown, setShown] = useState(visible);
@@ -52,7 +54,9 @@ export function AssigneePicker({
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (
     <PlainSheet visible={visible} onDismiss={onDismiss}>
-      <View style={[styles.body, { height: height * SHEET_SHARE }]}>
+      <View
+        style={[styles.body, { height: height * SHEET_SHARE - top - bottom }]}
+      >
         <Text variant="title-2" accessibilityRole="header">
           {t('tasks.assignees')}
         </Text>
@@ -80,6 +84,8 @@ export function AssigneePicker({
               <MemberRow
                 variant="username"
                 name={m.user.id === meId ? t('tasks.pickerMe', { name }) : name}
+                avatarName={name}
+                self={m.user.id === meId}
                 username={m.user.username}
                 avatar={m.user.avatar?.['128']}
                 accessibilityLabel={name}

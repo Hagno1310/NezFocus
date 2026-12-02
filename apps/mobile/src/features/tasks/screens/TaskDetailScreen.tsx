@@ -39,7 +39,7 @@ import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { useChatClock } from '../../chat/hooks/useChatClock';
-import { usePresence } from '../../presence/hooks/usePresence';
+import { useShownPresence } from '../../presence/hooks/usePresence';
 import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
@@ -230,29 +230,32 @@ function Detail({
             />
             {reason}
           </View>
-        ) : (
+        ) : null}
+        <View style={styles.rows}>
+          {!can.status && (
+            <SettingsRow
+              icon={Circle}
+              label={t('tasks.status')}
+              value={statusLabel(t, task.status)}
+              chevron={false}
+            />
+          )}
           <SettingsRow
-            icon={Circle}
-            label={t('tasks.status')}
-            value={statusLabel(t, task.status)}
+            icon={Calendar}
+            label={t('tasks.due')}
+            value={due}
             chevron={false}
           />
-        )}
-        <SettingsRow
-          icon={Calendar}
-          label={t('tasks.due')}
-          value={due}
-          chevron={false}
-        />
-        <SettingsRow
-          icon={Hash}
-          label={t('tasks.channel')}
-          value={t('tasks.channelLine', {
-            channel: `#${task.channel_name}`,
-            server: task.server_name,
-          })}
-          onPress={() => onOpenChannel(task)}
-        />
+          <SettingsRow
+            icon={Hash}
+            label={t('tasks.channel')}
+            value={t('tasks.channelLine', {
+              channel: `#${task.channel_name}`,
+              server: task.server_name,
+            })}
+            onPress={() => onOpenChannel(task)}
+          />
+        </View>
         <Group label={t('tasks.creatorGroup')} />
         <Creator task={task} meId={meId} />
         <Group
@@ -383,7 +386,7 @@ function Group({ label }: { label: string }) {
 function Creator({ task, meId }: { task: Task; meId: string | null }) {
   const { t } = useTranslation();
   const c = task.creator;
-  const presence = usePresence(c.id);
+  const presence = useShownPresence(c.id);
   const name = nameOf(c);
   const me = c.id === meId;
   if (name === null)
@@ -430,7 +433,7 @@ function Assignee({
   offline: boolean;
 }) {
   const { t } = useTranslation();
-  const presence = usePresence(person.id);
+  const presence = useShownPresence(person.id);
   const name = nameOf(person);
   const shown = name
     ? me
@@ -478,6 +481,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   body: { paddingTop: space[1], paddingBottom: space[3] },
   title: { paddingTop: space[2], paddingHorizontal: space[3] },
+  rows: { paddingHorizontal: space[3] }, // C-15: the screen sets the row padding
   segment: {
     paddingTop: space[2] + space[1],
     paddingBottom: space[2],

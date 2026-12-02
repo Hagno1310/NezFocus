@@ -218,6 +218,7 @@ export function MyTasksScreen({
         <ScrollView
           ref={chips}
           horizontal
+          style={styles.chipBar}
           showsHorizontalScrollIndicator={false}
           onLayout={(e) => setChipsWidth(e.nativeEvent.layout.width)}
           contentContainerStyle={styles.chips}
@@ -494,6 +495,7 @@ const styles = StyleSheet.create({
     paddingTop: space[2],
   },
   offlineSearch: { paddingHorizontal: space[3], paddingTop: space[1] },
+  chipBar: { flexGrow: 0 }, // a horizontal ScrollView grows to fill the screen by default
   chips: {
     gap: space[2],
     paddingHorizontal: space[3],

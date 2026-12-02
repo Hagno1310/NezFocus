@@ -2,9 +2,8 @@ import {
   type MessageAuthor,
   type Task,
   type TaskAssignee,
-  type TaskStatus,
+  TaskStatus,
 } from '@nezfocus/shared';
-import { useQueryClient } from '@tanstack/react-query';
 import {
   Calendar,
   Circle,
@@ -22,7 +21,6 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
-import { taskRepository } from '../../../data/tasks';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
 import { homeStore } from '../../../domain/servers/homeStore';
@@ -40,29 +38,21 @@ import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
-import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { usePresence } from '../../presence/hooks/usePresence';
 import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
+import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import { AssigneePicker } from '../components/AssigneePicker';
 import { HistoryLines } from '../components/HistoryLines';
 import { DeleteTaskDialog, TaskMenu } from '../components/TaskMenu';
-import { putTask, withStatus } from '../hooks/useBoardTasks';
-import {
-  refreshHistory,
-  useTaskDetail,
-  useTaskHistory,
-} from '../hooks/useTaskDetail';
-import { failToast } from '../hooks/useTaskStatus';
+import { useTaskDetail, useTaskHistory } from '../hooks/useTaskDetail';
+import { useTaskDetailActions } from '../hooks/useTaskActions';
 import { stampText, statusLabel, whenText } from '../taskText';
 
 const HISTORY_SHORT = 3; // S-TASK-02: the newest 3, then "Xem toàn bộ lịch sử"
-const STATUSES = ['todo', 'doing', 'done'] as const;
 
-// S-TASK-02 Chi tiết việc: `assignee`, `creator`, `viewer`, `unassigned`, `lost-access-assignee`,
-// `delete-confirm`, `lost-access`, `loading`, `offline`; Edge `removed-while-viewing`,
-// `long-title-detail`, `many-assignees`, `large-text-detail` (REQ-STUDY-06 AC7, AC9, AC10).
+// S-TASK-02 Chi tiết việc, every state and Edge case of spec 05 (REQ-STUDY-06 AC7, AC9, AC10).
 export function TaskDetailScreen({
   taskId,
   onBack,
@@ -178,10 +168,10 @@ function Detail({
   onOpenChannel: (task: Task) => void;
 }) {
   const { t } = useTranslation();
-  const client = useQueryClient();
   const { bottom } = useSafeAreaInsets();
   const { now, timeZone } = useChatClock();
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
+  useServerChannels([task.server_id]);
   const access = useServerAccess(task.server_id);
   const channel = useStore(homeStore, (s) =>
     s.channels[task.server_id]?.find((c) => c.id === task.channel_id),
@@ -193,67 +183,8 @@ function Detail({
   const [menu, setMenu] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [picking, setPicking] = useState(false);
-  const [busy, setBusy] = useState(false);
-
-  const done = (saved: Task) => {
-    putTask(client, saved);
-    void refreshHistory(client, task.id);
-  };
-  // One change at a time; a refusal tells why (C-12 toasts) and puts the server's copy back.
-  const run = async (work: () => Promise<Task>, after?: () => void) => {
-    if (busy) return;
-    setBusy(true);
-    try {
-      done(await work());
-      after?.();
-    } catch (err) {
-      putTask(client, task);
-      failToast(t, err, false);
-    } finally {
-      setBusy(false);
-    }
-  };
-
-  const setStatus = (next: TaskStatus) => {
-    if (next === task.status || busy) return;
-    putTask(client, withStatus(task, next));
-    setBusy(true);
-    taskRepository
-      .update(task.id, { status: next })
-      .then(done, (err: unknown) => {
-        putTask(client, task);
-        failToast(t, err, task.status === 'done');
-      })
-      .finally(() => setBusy(false));
-  };
-  const take = () => run(() => taskRepository.assign(task.id, '@me'));
-  const leave = () =>
-    run(
-      () => taskRepository.unassign(task.id, '@me'),
-      () => showToast({ icon: LogOut, message: t('tasks.left') }),
-    );
-  const removePerson = (a: TaskAssignee) =>
-    run(
-      () => taskRepository.unassign(task.id, a.id),
-      () =>
-        showToast({
-          icon: X,
-          message: t('tasks.removedPerson', {
-            name: nameOf(a) ?? t('tasks.deletedAccount'),
-          }),
-        }),
-    );
-  // Chốt #32: "Xong" saves at once, no Toast.
-  const addPeople = (ids: string[]) => {
-    setPicking(false);
-    const fresh = ids.filter((id) => !task.assignees.some((a) => a.id === id));
-    if (!fresh.length) return;
-    void run(async () => {
-      let saved = task;
-      for (const id of fresh) saved = await taskRepository.assign(task.id, id);
-      return saved;
-    });
-  };
+  const { busy, setStatus, take, leave, removePerson, addPeople } =
+    useTaskDetailActions(task);
 
   const due = task.due_at
     ? whenText(
@@ -289,7 +220,7 @@ function Detail({
         {can.status ? (
           <View style={styles.segment}>
             <SegmentedControl
-              segments={STATUSES.map((s) => ({
+              segments={TaskStatus.options.map((s) => ({
                 key: s,
                 label: statusLabel(t, s),
                 disabled: offline,
@@ -433,7 +364,10 @@ function Detail({
         meId={meId}
         chosen={[]}
         exclude={task.assignees.map((a) => a.id)}
-        onDone={addPeople}
+        onDone={(ids) => {
+          setPicking(false);
+          void addPeople(ids);
+        }}
         onDismiss={() => setPicking(false)}
       />
     </Screen>

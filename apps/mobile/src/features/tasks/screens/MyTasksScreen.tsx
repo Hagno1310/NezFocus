@@ -50,6 +50,7 @@ import { SearchField } from '../../../shared/ui/TextField';
 import { TaskRow } from '../../../shared/ui/TaskRow';
 import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import {
   DeleteTaskDialog,
   TaskMenu,
@@ -75,9 +76,7 @@ const GROUP_LABEL = {
   todo: 'tasks.groupTodo',
 } as const satisfies Record<MyGroup | BoardGroup, string>;
 
-// S-TASK-01 Việc cần làm: `default`, `loading`, `empty`, `all-done`, `offline`, `filter-server`,
-// `done-expanded`, `marked-done`, `marked-doing`, `reopened`, `search`, `search-empty`,
-// `row-menu`; Edge `many-tasks`, `many-done`, `long-title-list`, `large-text-list` (STUDY-08).
+// S-TASK-01 Việc cần làm, every state and Edge case of spec 05 (REQ-STUDY-08).
 export function MyTasksScreen({
   onOpen,
   onEdit,
@@ -102,6 +101,7 @@ export function MyTasksScreen({
   const [serverId, setServerId] = useState<string | null>(null);
   const all = useMyTasks(null, '', offline);
   const list = useMyTasks(serverId, q, offline);
+  useServerChannels((all.tasks ?? []).map((x) => x.server_id));
   // 05 › Chỉ ghi luật: rows change group only on coming back to the tab or pulling to refresh.
   const [groupNow, setGroupNow] = useState(Date.now);
   useFocusEffect(useCallback(() => setGroupNow(nowMs()), []));

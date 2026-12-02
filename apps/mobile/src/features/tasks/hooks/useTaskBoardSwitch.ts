@@ -5,7 +5,7 @@ import { useStore } from 'zustand';
 import { taskRepository } from '../../../data/tasks';
 import { homeStore, upsertChannel } from '../../../domain/servers/homeStore';
 import { showToast } from '../../../shared/ui/Toast';
-import { failToast } from './useTaskStatus';
+import { failToast } from './useTaskActions';
 
 const stateKey = (channelId: string) => ['tasks', 'board-state', channelId];
 

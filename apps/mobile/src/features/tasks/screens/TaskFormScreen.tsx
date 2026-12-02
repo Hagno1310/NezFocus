@@ -4,7 +4,6 @@ import {
   type ServerMember,
   type Task,
 } from '@nezfocus/shared';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Calendar,
   CircleAlert,
@@ -23,7 +22,6 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
-import { taskRepository } from '../../../data/tasks';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { sessionStore } from '../../../domain/session/sessionStore';
@@ -34,6 +32,7 @@ import {
   zonedMoment,
   type DueDraft,
 } from '../../../domain/tasks/taskDates';
+import { dueChanged } from '../../../domain/tasks/taskChanges';
 import { taskFailure } from '../../../domain/tasks/taskFailure';
 import { meFirst } from '../../../domain/tasks/taskPeople';
 import { space, useTheme } from '../../../shared/theme';
@@ -48,9 +47,11 @@ import { TextField } from '../../../shared/ui/TextField';
 import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useMembers } from '../../servers/hooks/useMembers';
+import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import { AssigneePicker } from '../components/AssigneePicker';
 import { DeadlineSheet } from '../components/DeadlineSheet';
-import { putTask, taskKey } from '../hooks/useBoardTasks';
+import { useSaveTask } from '../hooks/useTaskActions';
+import { useTaskToEdit } from '../hooks/useTaskDetail';
 import { namesText, whenText } from '../taskText';
 
 // DEC-42 (40017): a deadline must lie ahead of now.
@@ -60,9 +61,7 @@ const NAMES_MAX = 2; // "An, Bình"; from 3 people "3 người" (S-TASK-03 `fill
 
 type Person = { id: string; name: string; uri?: string | null };
 
-// S-TASK-03 Thêm / sửa việc: `create`, `filled`, `edit`, `keyboard-open`, `deadline-sheet`,
-// `date-picker`, `time-picker`, `assignee-picker`, `invalid-assignee`, `saving`, `past-due`;
-// Edge case `board-disabled` (REQ-STUDY-06 AC3 / AC6, DEC-42, CR-28 #7: no saving offline).
+// S-TASK-03 Thêm / sửa việc (REQ-STUDY-06 AC3, AC6, DEC-42); CR-28 #7: no saving offline.
 export function TaskFormScreen({
   serverId,
   channelId,
@@ -79,7 +78,6 @@ export function TaskFormScreen({
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();
-  const client = useQueryClient();
   const { now, timeZone } = useChatClock();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
@@ -89,12 +87,10 @@ export function TaskFormScreen({
   const server = useStore(homeStore, (s) =>
     s.servers?.find((x) => x.id === serverId),
   );
+  useServerChannels([serverId]);
   const members = useMembers(serverId, channelId);
-  const editing = useQuery({
-    queryKey: taskKey(taskId ?? ''),
-    queryFn: () => taskRepository.get(taskId!),
-    enabled: !!taskId,
-  });
+  const editing = useTaskToEdit(taskId);
+  const save = useSaveTask(channelId);
   const old = editing.data;
   const description = useRef<ComponentRef<typeof TextInput>>(null);
 
@@ -187,7 +183,7 @@ export function TaskFormScreen({
         if (off) return setFormError(t('tasks.boardDisabled'));
         return setFormError(
           taskFailure(err) === 'gone'
-            ? t('tasks.gone')
+            ? t('tasks.lostTitle')
             : t('chat.noLongerAllowed'),
         );
       }
@@ -201,42 +197,25 @@ export function TaskFormScreen({
     }
   };
 
-  const save = async () => {
+  const submit = async () => {
     const title = form.title.trim();
-    const pastDue = dueMoment !== null && passed(dueMoment);
+    const due_at = form.due && dueAtOf(form.due, timeZone);
+    const pastDue =
+      dueChanged(old, due_at) && dueMoment !== null && passed(dueMoment);
     setTitleError(title ? null : t('tasks.titleRequired'));
     setDueError(pastDue);
     if (!title || pastDue) return;
     setSaving(true);
     setFormError(null);
-    const due_at = form.due && dueAtOf(form.due, timeZone);
     try {
-      if (!old) {
-        const task = await taskRepository.create(channelId, {
+      onSaved(
+        await save(old, {
           title,
           description: form.description,
           due_at,
           assignee_ids: form.assignees,
-        });
-        return onSaved(task);
-      }
-      let task = old;
-      const patch = {
-        ...(title !== old.title && { title }),
-        ...(form.description.trim() !== (old.description ?? '') && {
-          description: form.description,
         }),
-        ...(due_at !== old.due_at && { due_at }),
-      };
-      if (Object.keys(patch).length)
-        task = await taskRepository.update(old.id, patch);
-      const before = old.assignees.map((a) => a.id);
-      for (const id of form.assignees.filter((x) => !before.includes(x)))
-        task = await taskRepository.assign(old.id, id);
-      for (const id of before.filter((x) => !form.assignees.includes(x)))
-        task = await taskRepository.unassign(old.id, id);
-      putTask(client, task);
-      onSaved(task);
+      );
     } catch (err) {
       await fail(err);
     } finally {
@@ -339,7 +318,7 @@ export function TaskFormScreen({
           label={old ? t('tasks.save') : t('tasks.formCreate')}
           loading={saving}
           disabled={offline}
-          onPress={() => void save()}
+          onPress={() => void submit()}
         />
       </View>
       <DeadlineSheet

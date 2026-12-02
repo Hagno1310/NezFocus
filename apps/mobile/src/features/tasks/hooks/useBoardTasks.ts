@@ -2,7 +2,6 @@ import {
   matchesTaskSearch,
   type Task,
   type TaskListResponse,
-  type TaskStatus,
 } from '@nezfocus/shared';
 import {
   useInfiniteQuery,
@@ -127,18 +126,6 @@ export function putTask(client: QueryClient, task: Task) {
         },
     );
 }
-
-export const withStatus = (task: Task, status: TaskStatus): Task => ({
-  ...task,
-  status,
-  // SRS 8.4.4: set entering done, cleared leaving it.
-  completed_at:
-    status === 'done'
-      ? task.status === 'done'
-        ? task.completed_at
-        : new Date().toISOString()
-      : null,
-});
 
 export function dropTask(client: QueryClient, task: Task) {
   client.removeQueries({ queryKey: taskKey(task.id) });

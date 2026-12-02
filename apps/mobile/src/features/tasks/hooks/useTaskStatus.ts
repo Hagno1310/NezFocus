@@ -1,21 +1,12 @@
 import type { Task, TaskStatus } from '@nezfocus/shared';
-import { useQueryClient } from '@tanstack/react-query';
 import type { TFunction } from 'i18next';
-import {
-  Circle,
-  CircleAlert,
-  CircleCheck,
-  CircleDot,
-  RotateCcw,
-  WifiOff,
-} from 'lucide-react-native';
+import { Circle, CircleCheck, CircleDot, RotateCcw } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { taskRepository } from '../../../data/tasks';
-import { taskFailure } from '../../../domain/tasks/taskFailure';
+import { withStatus } from '../../../domain/tasks/taskChanges';
 import { showToast } from '../../../shared/ui/Toast';
 import { toastDuration } from '../../../shared/ui/toastQueue';
-import { putTask, withStatus } from './useBoardTasks';
+import { useSendStatus } from './useTaskActions';
 
 // C-12: a changed row keeps its group while its toast shows (the toast with "Hoàn tác" lasts 6 s).
 const HOLD_MS = toastDuration({
@@ -50,31 +41,6 @@ export function useHeldTasks() {
   return { held, hold };
 }
 
-export function failToast(t: TFunction, err: unknown, reopening: boolean) {
-  switch (taskFailure(err)) {
-    case 'max-open':
-      // 05 › Edge case "Hoàn tác vướng 500 việc": no undo on this one.
-      return showToast({
-        icon: CircleAlert,
-        message: reopening ? t('tasks.maxOpenReopen') : t('tasks.maxOpen'),
-      });
-    case 'forbidden':
-      return showToast({
-        icon: CircleAlert,
-        message: t('chat.noLongerAllowed'),
-      });
-    case 'gone':
-      return showToast({ icon: CircleAlert, message: t('tasks.gone') });
-    case 'offline':
-      return showToast({ icon: WifiOff, message: t('chat.cannotConnect') });
-    default:
-      return showToast({
-        icon: CircleAlert,
-        message: t('chat.somethingWrong'),
-      });
-  }
-}
-
 const toastOf = (
   t: TFunction,
   from: TaskStatus,
@@ -92,22 +58,7 @@ const toastOf = (
 // C-12 / DEC-41: sent at once; "Hoàn tác" is one more change back to the status before it.
 export function useTaskStatus(hold: (task: Task) => void) {
   const { t } = useTranslation();
-  const client = useQueryClient();
-  const send = useCallback(
-    async (task: Task, next: TaskStatus) => {
-      putTask(client, withStatus(task, next));
-      try {
-        const saved = await taskRepository.update(task.id, { status: next });
-        putTask(client, saved);
-        return saved;
-      } catch (err) {
-        putTask(client, task);
-        failToast(t, err, task.status === 'done');
-        return null;
-      }
-    },
-    [client, t],
-  );
+  const send = useSendStatus();
   return useCallback(
     (task: Task, next: TaskStatus, by: 'tap' | 'menu') => {
       if (next === task.status) return;

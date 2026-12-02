@@ -11,11 +11,8 @@ export type MyRow<T> =
 
 const ORDER = ['overdue', 'today', 'next7Days', 'later', 'noDue'] as const;
 
-// S-TASK-01: Quá hạn / Hôm nay / 7 ngày tới / Sau đó / Không hạn, then Đã xong folded until
-// tapped, 50 at a time (DEC-40); empty groups hidden. A search groups as the Task Board does
-// (ĐANG LÀM / CẦN LÀM / XONG open). `groupNow`: the moment of the last load — a row changes
-// group only on reopening the tab or pulling to refresh (05 › Chỉ ghi luật); `held`: rows just
-// changed stay where they were until their toast hides (C-12).
+// S-TASK-01 (DEC-40): `groupNow` = last load, a row moves group only on reopen or refresh (05).
+// `held`: rows just changed stay put until their toast hides (C-12). A search groups as the board.
 export function myTaskRows<T extends GroupableTask>({
   tasks,
   held,

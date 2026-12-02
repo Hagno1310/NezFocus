@@ -190,15 +190,6 @@ describe('Servers (e2e)', () => {
     ]);
   });
 
-  it('template study_server is 40001 until P4-A2 (#168)', async () => {
-    const me = await signedIn();
-    const res = await me
-      .post(ServerRoutes.create)
-      .send({ name: 'Ôn thi Giải tích 2', template: 'study_server' })
-      .expect(400);
-    expect(res.body.errors).toHaveProperty('template');
-  });
-
   it('GET /servers/:id: a member reads the full server, anyone else 40401', async () => {
     const me = await signedIn();
     const other = await signedIn();

@@ -63,13 +63,6 @@ export class ServersService {
     userId: bigint,
     body: CreateServerRequest,
   ): Promise<ServerResponse> {
-    // ponytail: the Study Server template (REQ-STUDY-05) opens to the API in P4-A2 (#168).
-    if (body.template === 'study_server')
-      throw invalid(
-        'template',
-        'NOT_AVAILABLE',
-        'The Study Server template is not available yet',
-      );
     const iconKey = body.icon_attachment_id
       ? await this.iconKey(userId, body.icon_attachment_id)
       : null;
@@ -78,6 +71,7 @@ export class ServersService {
       ownerId: userId,
       now: this.clock.now(),
       nextId: () => this.ids.next(),
+      locale: await this.repo.localeOf(userId),
     });
     rows.server.iconKey = iconKey;
     if (!(await this.repo.create(rows, MAX_SERVERS_PER_USER)))

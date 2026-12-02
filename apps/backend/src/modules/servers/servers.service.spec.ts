@@ -13,7 +13,7 @@ const AN = 1n;
 const BINH = 2n;
 
 // In-memory stand-in: just enough of the repository for the service rules.
-function memoryRepo(atLimit = false) {
+function memoryRepo(atLimit = false, locale: 'vi' | 'en' = 'vi') {
   const made: ServerRows[] = [];
   const members = new Map<bigint, Set<bigint>>();
   const full = (rows: ServerRows): FullServer => ({
@@ -49,12 +49,15 @@ function memoryRepo(atLimit = false) {
       Object.assign(find(s)!.server, patch);
     },
     summariesForUser: async () => [],
+    localeOf: async () => locale,
   };
   return repo;
 }
 
-function setup(o: { atLimit?: boolean; allowed?: boolean } = {}) {
-  const repo = memoryRepo(o.atLimit);
+function setup(
+  o: { atLimit?: boolean; allowed?: boolean; locale?: 'vi' | 'en' } = {},
+) {
+  const repo = memoryRepo(o.atLimit, o.locale);
   const events: { to: string; id: bigint; t: string; d: unknown }[] = [];
   const asked: bigint[] = [];
   let next = 100n;
@@ -120,14 +123,38 @@ describe('ServersService.create (REQ-SRV-01)', () => {
     expect(events).toEqual([]);
   });
 
-  it('template study_server is not open through the API yet: 40001 on template', async () => {
-    const { service, repo } = setup();
-    const err = await rejectsWith(
-      service.create(AN, { ...create, template: 'study_server' }),
-      ErrorCode.ValidationError,
-    );
-    expect(Object.keys(err.errors!)).toEqual(['template']);
-    expect(repo.made).toEqual([]);
+  it('REQ-STUDY-05 AC1: study_server opens #chao-mung first with Trưởng nhóm for the Owner', async () => {
+    const { service } = setup();
+    const server = await service.create(AN, {
+      name: 'Ôn thi Giải tích 2',
+      template: 'study_server',
+    });
+    expect(server.channels.map((c) => c.name)).toEqual([
+      'THÔNG TIN',
+      'chao-mung',
+      'thong-bao',
+      'tai-lieu',
+      'hoi-dap',
+      'viec-nhom',
+      'PHÒNG HỌC',
+      'Phòng học im lặng',
+      'Phòng thảo luận nhóm',
+    ]);
+    expect(server.system_channel_id).toBe(server.channels[1]!.id);
+    expect(server.roles.map((r) => r.name)).toEqual([
+      '@everyone',
+      'Trưởng nhóm',
+    ]);
+  });
+
+  it('REQ-STUDY-05 AC4: names follow the creator language at creation', async () => {
+    const { service } = setup({ locale: 'en' });
+    const server = await service.create(AN, {
+      name: 'Calculus 2 exam prep',
+      template: 'study_server',
+    });
+    expect(server.channels[1]!.name).toBe('welcome');
+    expect(server.roles.map((r) => r.name)).toContain('Group Lead');
   });
 });
 

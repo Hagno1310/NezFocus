@@ -49,7 +49,7 @@ describe('buildServer (REQ-SRV-01)', () => {
     expect(rows.overwrites).toEqual([]);
   });
 
-  it('study_server (STUDY-05, seed only in P1): #chao-mung welcomes, two Phòng học, Trưởng nhóm for the Owner', () => {
+  it('study_server (STUDY-05 AC1): #chao-mung welcomes, two Phòng học, Trưởng nhóm for the Owner', () => {
     const rows = buildServer('study_server', {
       name: 'Ôn thi Giải tích 2',
       ownerId: 1n,
@@ -118,6 +118,50 @@ describe('buildServer (REQ-SRV-01)', () => {
     });
     expect(rows.channels.map((c) => c.position)).toEqual([
       0, 0, 1, 2, 3, 4, 1, 0, 1,
+    ]);
+  });
+
+  it('STUDY-05 AC4 / NFR-I18N-04: an English creator gets the English names', () => {
+    const rows = buildServer('study_server', {
+      name: 'Calculus 2 exam prep',
+      ownerId: 1n,
+      now,
+      nextId: ids(),
+      locale: 'en',
+    });
+    expect(rows.channels.map((c) => c.name)).toEqual([
+      'INFO',
+      'welcome',
+      'announcements',
+      'resources',
+      'q-and-a',
+      'group-tasks',
+      'STUDY ROOMS',
+      'Quiet study room',
+      'Group discussion room',
+    ]);
+    expect(rows.roles.map((r) => r.name)).toEqual(['@everyone', 'Group Lead']);
+    expect(
+      rows.channels.filter((c) => c.taskBoardEnabled).map((c) => c.name),
+    ).toEqual(['group-tasks']);
+    expect(rows.overwrites.map((o) => o.channelId)).toEqual([
+      rows.channels.find((c) => c.name === 'announcements')!.id,
+    ]);
+    expect(rows.server.systemChannelId).toBe(rows.channels[1]!.id);
+  });
+
+  it('REQ-SRV-01 keeps the general names in every language', () => {
+    const rows = buildServer('general', {
+      name: 'Guitar club',
+      ownerId: 1n,
+      now,
+      nextId: ids(),
+      locale: 'en',
+    });
+    expect(rows.channels.map((c) => c.name)).toEqual([
+      'Kênh chung',
+      'general',
+      'Phòng thoại chung',
     ]);
   });
 });

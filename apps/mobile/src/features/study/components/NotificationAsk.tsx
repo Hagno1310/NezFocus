@@ -8,15 +8,14 @@ import { size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { Mascot } from '../../../shared/ui/Mascot';
 import { Text } from '../../../shared/ui/Text';
-import { notificationAsk } from '../hooks/useSoloAlerts';
+import { notificationAsk } from '../notificationPermission';
 
 const COPY = {
   'first-focus': ['study.alerts.askTitle', 'study.alerts.askBody'],
   'first-server': ['study.alerts.askServerTitle', 'study.alerts.askServerBody'],
 } as const;
 
-// S-ROOM-09: Runtime, title, body and the two buttons in the middle of the screen (spec 03 ›
-// Chốt khi làm code, 29/11/2026).
+// S-ROOM-09: centred, not at the bottom (spec 03 › Chốt khi làm code, 29/11/2026).
 export function NotificationAskView({
   kind,
   loading = false,
@@ -58,13 +57,14 @@ export function NotificationAskView({
   );
 }
 
-// S-ROOM-09 over whatever asked for it (requestNotificationPermission), full screen.
+// Full screen over the flow that asked: the frames have no tab bar.
 export function NotificationAskHost() {
   const { colors } = useTheme();
   const { kind, answer } = useStore(notificationAsk.store);
   const [busy, setBusy] = useState(false);
   if (!kind || !answer) return null;
   const reply = (allow: boolean) => {
+    if (busy) return; // Back while "Cho phép" waits on the system dialog
     setBusy(true);
     void answer(allow).finally(() => setBusy(false));
   };

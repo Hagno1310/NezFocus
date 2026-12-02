@@ -40,8 +40,7 @@ export type PushType = z.infer<typeof PushType>;
 export const PushChannel = z.enum([
   'messages',
   'calls',
-  // "Nhắc học tập" with NezFocus's own phase sound (P3-B4 #151); a channel's sound is fixed
-  // when Android first creates it, so the sound came with a new id (the old 'study' is deleted).
+  // "Nhắc học tập": Android fixes a channel's sound at creation, so the own sound took a new id.
   'study-alerts',
   'room-running',
 ]);

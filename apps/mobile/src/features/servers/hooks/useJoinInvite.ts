@@ -10,7 +10,7 @@ import {
 } from '../../../domain/invites/joinInvite';
 import { addServer } from '../../../domain/servers/homeStore';
 import { useGuardedMutation } from '../../../shared/hooks/useGuardedMutation';
-import { requestNotificationPermission } from '../../study/hooks/useSoloAlerts';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 
 // S-MOD-01 "Tham gia" → `joining` → the server, or `expired` / `banned` / `max-servers`.
 // A second tap while joining is ignored (Chỉ ghi luật: hai lần thật nhanh).

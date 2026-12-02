@@ -209,11 +209,11 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - Cần trước: P0-4, P3-A4, P3-A5, P4-A3
   - Trong lúc làm: P4-A4.2 chờ P4-B1.1 (Hoàng); P4-A4.8 chờ P1-B3.2 (Hoàng); P4-A4.8 chờ P1-B4.2 (Hoàng)
   - [ ] mốc **P4-A4.8** [#182](https://github.com/Hagno1310/NezFocus/issues/182) Backend Tổng quan và user_daily_activity (ADMIN-02) · người kia chờ: P4-B2 (Hoàng)
-- [ ] **P4-A1** [#32](https://github.com/Hagno1310/NezFocus/issues/32) Task Board và Việc cần làm (STUDY-06, STUDY-08)
+- [x] **P4-A1** [#32](https://github.com/Hagno1310/NezFocus/issues/32) Task Board và Việc cần làm (STUDY-06, STUDY-08)
   - Cần trước: P1-A2, P1-A3, P2-A4, P3-A4, P3-B5.1 (Hoàng)
   - Trong lúc làm: P4-A1.3 chờ P3-B5.2 (Hoàng)
   - [x] mốc **P4-A1.1** [#162](https://github.com/Hagno1310/NezFocus/issues/162) Hợp đồng Task trong shared · hợp đồng
-  - [ ] mốc **P4-A1.5** [#166](https://github.com/Hagno1310/NezFocus/issues/166) Chi tiết việc (S-TASK-02) · người kia chờ: P4-B1 (Hoàng)
+  - [x] mốc **P4-A1.5** [#166](https://github.com/Hagno1310/NezFocus/issues/166) Chi tiết việc (S-TASK-02) · người kia chờ: P4-B1 (Hoàng)
 - [ ] **P4-A2** [#168](https://github.com/Hagno1310/NezFocus/issues/168) Template Study Server (STUDY-05)
   - Cần trước: P1-A1, P3-B2.1 (Hoàng), P4-A1
 

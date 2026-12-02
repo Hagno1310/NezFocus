@@ -175707,7 +175707,7 @@
                       "name": "Group chevron",
                       "width": 14,
                       "height": 14,
-                      "icon": "chevron-down",
+                      "icon": "chevron-right",
                       "library": "lucide",
                       "fill": "$text-tertiary"
                     },
@@ -175729,7 +175729,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Tóm tắt chương 3 — đạo hàm riêng",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -175781,7 +175782,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Đặt phòng thư viện cho buổi ôn",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -175833,7 +175835,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Thiết kế màn hình đăng nhập",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -194002,6 +194005,11 @@
                       "fill": "$surface-3",
                       "stroke": "$primary",
                       "strokeWidth": 2,
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Tất cả",
@@ -194016,6 +194024,11 @@
                       "type": "ref",
                       "ref": "VcZBA",
                       "name": "FC Ôn thi Giải tích 2",
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Ôn thi Giải tích 2",
@@ -194028,6 +194041,11 @@
                       "type": "ref",
                       "ref": "VcZBA",
                       "name": "FC Nhóm đồ án Mobile",
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Nhóm đồ án Mobile",

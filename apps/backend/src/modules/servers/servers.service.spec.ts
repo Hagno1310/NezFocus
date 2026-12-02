@@ -1,4 +1,4 @@
-import { ErrorCode, Permission } from '@nezfocus/shared';
+import { ErrorCode, Permission, type Locale } from '@nezfocus/shared';
 import { AppError } from '../../common/app-error.js';
 import { fixedClock } from '../../common/clock.js';
 import type { EventPublisher } from '../gateway/event-publisher.js';
@@ -13,7 +13,7 @@ const AN = 1n;
 const BINH = 2n;
 
 // In-memory stand-in: just enough of the repository for the service rules.
-function memoryRepo(atLimit = false, locale: 'vi' | 'en' = 'vi') {
+function memoryRepo(atLimit = false, locale: Locale = 'vi') {
   const made: ServerRows[] = [];
   const members = new Map<bigint, Set<bigint>>();
   const full = (rows: ServerRows): FullServer => ({
@@ -55,7 +55,7 @@ function memoryRepo(atLimit = false, locale: 'vi' | 'en' = 'vi') {
 }
 
 function setup(
-  o: { atLimit?: boolean; allowed?: boolean; locale?: 'vi' | 'en' } = {},
+  o: { atLimit?: boolean; allowed?: boolean; locale?: Locale } = {},
 ) {
   const repo = memoryRepo(o.atLimit, o.locale);
   const events: { to: string; id: bigint; t: string; d: unknown }[] = [];

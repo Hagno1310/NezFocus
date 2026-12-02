@@ -211,7 +211,11 @@ describe('Study Server template (e2e)', () => {
         'Group discussion room',
       ]),
     );
-    expect(server.roles.map((r) => r.name)).toContain('Group Lead');
+    expect(names).toHaveLength(9);
+    expect(server.roles.map((r) => r.name)).toEqual([
+      '@everyone',
+      'Group Lead',
+    ]);
     expect(server.system_channel_id).toBe(channel(server, 'welcome').id);
 
     await an.patch(SettingsRoutes.settings).send({ locale: 'vi' }).expect(200);

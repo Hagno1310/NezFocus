@@ -30,29 +30,43 @@ type Template = {
   ownerRole?: { name: string; permissions: bigint };
 };
 
+type StudyNames = {
+  info: string;
+  welcome: string;
+  news: string;
+  resources: string;
+  questions: string;
+  tasks: string;
+  rooms: string;
+  quietRoom: string;
+  groupRoom: string;
+  lead: string;
+};
+
 // REQ-STUDY-05 / NFR-I18N-04: names follow the creator's UI language at creation, then stay as data.
-const STUDY_NAMES: Record<
-  Locale,
-  {
-    info: string;
-    text: [string, string, string, string, string]; // chao-mung, thong-bao, tai-lieu, hoi-dap, viec-nhom
-    rooms: string;
-    voice: [string, string];
-    lead: string;
-  }
-> = {
+const STUDY_NAMES: Record<Locale, StudyNames> = {
   vi: {
     info: 'THÔNG TIN',
-    text: ['chao-mung', 'thong-bao', 'tai-lieu', 'hoi-dap', 'viec-nhom'],
+    welcome: 'chao-mung',
+    news: 'thong-bao',
+    resources: 'tai-lieu',
+    questions: 'hoi-dap',
+    tasks: 'viec-nhom',
     rooms: 'PHÒNG HỌC',
-    voice: ['Phòng học im lặng', 'Phòng thảo luận nhóm'],
+    quietRoom: 'Phòng học im lặng',
+    groupRoom: 'Phòng thảo luận nhóm',
     lead: 'Trưởng nhóm',
   },
   en: {
     info: 'INFO',
-    text: ['welcome', 'announcements', 'resources', 'q-and-a', 'group-tasks'],
+    welcome: 'welcome',
+    news: 'announcements',
+    resources: 'resources',
+    questions: 'q-and-a',
+    tasks: 'group-tasks',
     rooms: 'STUDY ROOMS',
-    voice: ['Quiet study room', 'Group discussion room'],
+    quietRoom: 'Quiet study room',
+    groupRoom: 'Group discussion room',
     lead: 'Group Lead',
   },
 };
@@ -73,33 +87,35 @@ const general = (): Template => ({
 
 // REQ-STUDY-05. The first text channel welcomes.
 const studyServer = (locale: Locale): Template => {
-  const n = STUDY_NAMES[locale];
-  const [, news, , , tasks] = n.text;
+  const names = STUDY_NAMES[locale];
+  const text = (name: string): Plan => ({ type: 'text', name });
+  const room = (name: string): Plan => ({
+    type: 'voice',
+    name,
+    focusControl: 'everyone',
+  });
   return {
     channels: [
       {
         type: 'category',
-        name: n.info,
-        children: n.text.map((name) => ({
-          type: 'text',
-          name,
+        name: names.info,
+        children: [
+          text(names.welcome),
           // SRS 8.5.3: only the managers post announcements.
-          everyoneDeny: name === news ? ['SEND_MESSAGES' as const] : undefined,
-          taskBoard: name === tasks || undefined,
-        })),
+          { ...text(names.news), everyoneDeny: ['SEND_MESSAGES'] },
+          text(names.resources),
+          text(names.questions),
+          { ...text(names.tasks), taskBoard: true },
+        ],
       },
       {
         type: 'category',
-        name: n.rooms,
-        children: n.voice.map((name) => ({
-          type: 'voice',
-          name,
-          focusControl: 'everyone',
-        })),
+        name: names.rooms,
+        children: [room(names.quietRoom), room(names.groupRoom)],
       },
     ],
     ownerRole: {
-      name: n.lead, // SRS 8.5.3
+      name: names.lead, // SRS 8.5.3
       permissions: permissionBits(
         'MANAGE_STUDY_ROOMS',
         'MANAGE_TASKS',

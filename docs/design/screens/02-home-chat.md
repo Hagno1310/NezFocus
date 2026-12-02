@@ -608,7 +608,18 @@ Các state khác (loading, offline, message-states, keyboard-open…) giống h�
 
 Dữ liệu mẫu của S-HOME-08 theo 03: bây giờ **21:47**, phiên học "Phòng học im lặng" bắt đầu 21:11 (25/5), Tập trung còn 18:42; tin chat lúc nghỉ ngắn 21:37–21:39. S-ROOM-02 `short-break` (22:07, nghỉ ngắn vòng 2) có badge "2" trên nút chat: hai tin mới gửi trong lúc nghỉ, không toast, không xem trước.
 
-**Trong Study Room** (đã sửa 03 › S-ROOM-01/02): header phòng là `≡ [lamp] Tên phòng  [message-square] [👥]` — nút chat nằm ở **ô phải** của `ChannelHeader`, cùng chỗ mà kênh text để trống ở MVP (C-04). Từ v1.x, 🔍 đặt ở header của màn chat này, không thêm vào header phòng. Tin mới chỉ tăng badge trên nút chat (số; `danger` khi có mention), **không** toast hay xem trước nội dung trong phòng, ở mọi pha.
+**Trong Study Room** (đã sửa 03 › S-ROOM-01/02): header phòng là `≡ [lamp] Tên phòng  [message-square] [👥]` — nút chat nằm ở **ô phải** của `ChannelHeader`, cùng chỗ mà kênh text để trống ở MVP (C-04). Từ v1.x, 🔍 đặt ở header của màn chat này, không thêm vào header phòng. Tin mới chỉ tăng badge trên nút chat (`Badge · count` đỏ, số tin chưa đọc — chốt 02/12/2026), **không** toast hay xem trước nội dung trong phòng, ở mọi pha.
+
+### Chốt khi làm code
+(02/12/2026, P3-B7 #31, chủ dự án chọn "theo khuyến nghị" cả 8 câu)
+1. Badge trên 💬 là `Badge · count` đỏ (C-13: đỏ = chưa đọc / nhắc tới), có mention hay không — như frame `S-ROOM-02 · short-break`.
+2. Số trên badge = số tin chưa đọc của chat phòng (không phải của mình, chưa xóa): backend đếm `unread_count` cho kênh voice như DM (READY, `MESSAGE_ACK`); app cộng theo `MESSAGE_CREATE`.
+3. Tin hệ thống phiên học tính là chưa đọc như mọi tin (trừ với người tạo ra nó).
+4. Người gửi của "Phiên học đã kết thúc": người bấm Dừng / tắt Phòng học; phiên tự kết thúc vì phòng trống thì là người đã bắt đầu phiên.
+5. Phiên kết thúc vì kênh bị xóa: không ghi tin kết thúc.
+6. `system_data` (SRS 8.2.1): type 8 `{session_id, user_id, cycle_config}`; type 9 `{session_id, duration_minutes, participant_count, end_reason, ended_by}`. Thời lượng từ lúc bắt đầu tới lúc kết thúc (gồm nghỉ, tạm dừng), ghi như tin cuộc gọi ("dưới 1 phút" · "12 phút" · "1 giờ 2 phút"). Câu luôn dùng tên người, kể cả khi người xem tự bắt đầu (như tin ghim / tham gia). Icon: bắt đầu `lamp-desk` `phase-focus`, kết thúc `square` `text-tertiary` (frame).
+7. Nhóm TRONG PHÒNG của drawer: tối đa 6 hàng, rồi dòng "+N người"; chạm dòng đó mở hết nhóm (tới khi đóng drawer). Drawer phải ở màn phòng (👥, chip "+N" trên vòng ghế) là cùng biến thể kênh voice này.
+8. Đang ở chat của phòng mà rời phòng (MiniPlayer "Rời phòng"): ở lại chat, màn thành `not-in-room`. Chat của phòng là gốc của tab Home như màn phòng; Back hệ thống về S-ROOM-01/02.
 
 ### Checklist duyệt
 - [ ] 5 state (gồm `members-drawer`); `default` cả hai theme.

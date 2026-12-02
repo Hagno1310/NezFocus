@@ -344,6 +344,7 @@ Vẽ: một frame `S-ROOM-07 · lock-screen` — màn hình khóa Android lúc 2
 ### Chốt khi làm code
 - (02/12/2026, P3-B4 #151) Kênh "Nhắc học tập" dùng âm báo riêng của NezFocus (DESIGN.md › Âm thanh), id kênh Android `study-alerts`. App đang mở thì notification không hiện, app tự phát âm báo (SRS 3.3).
 - (02/12/2026, P3-B4 #151) Chạm notification của Phòng học mở phòng đó như chạm hàng phòng: còn trong phòng → S-ROOM-02; đã rời → màn xem trước.
+- (02/12/2026, P3-B4 #151) Có quyền báo đúng giờ thì báo chuyển pha (Phòng học và Solo) đặt kiểu đồng hồ báo thức (Android `setAlarmClock`): trên Realme / ColorOS kiểu báo đúng giờ thường bị hoãn tới gần 4 phút khi máy khóa, kiểu đồng hồ báo thức trễ 0,1 giây. Hệ quả chấp nhận: trong lúc học, "báo thức tiếp theo" của hệ thống (màn hình khóa, widget đồng hồ, có máy hiện chuông trên thanh trạng thái) là mốc chuyển pha kế tiếp; rời phòng / dừng phiên thì trả lại. Thiếu quyền thì vẫn là báo thường, trễ vài phút như dòng `exact-alarm-off` nói.
 
 ---
 

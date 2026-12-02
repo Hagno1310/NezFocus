@@ -41,6 +41,8 @@ jobs:
       - run: pnpm format:check
       - run: pnpm typecheck
       - run: pnpm test
+      # The admin web is only built here: Vite catches what tsc alone does not (imports, CSS).
+      - run: pnpm --filter admin build
       - run: pnpm --filter backend test:e2e
 
   backend-image:

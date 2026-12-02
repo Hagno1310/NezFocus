@@ -40,7 +40,8 @@ export type PushType = z.infer<typeof PushType>;
 export const PushChannel = z.enum([
   'messages',
   'calls',
-  'study',
+  // "Nhắc học tập": Android fixes a channel's sound at creation, so the own sound took a new id.
+  'study-alerts',
   'room-running',
 ]);
 export type PushChannel = z.infer<typeof PushChannel>;
@@ -52,8 +53,8 @@ export const PUSH_CHANNEL = {
   friend_request: 'messages',
   call: 'calls',
   call_cancel: 'calls',
-  deadline: 'study',
-  task_assigned: 'study', // REQ-NOTIF-02 (v1.9): "Nhắc học tập"
+  deadline: 'study-alerts',
+  task_assigned: 'study-alerts', // REQ-NOTIF-02 (v1.9): "Nhắc học tập"
   owner_transferred: 'messages',
 } as const satisfies Record<PushType, PushChannel>;
 

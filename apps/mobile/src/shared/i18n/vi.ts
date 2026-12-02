@@ -200,15 +200,20 @@ export const vi = {
       toBreak: 'Hết giờ tập trung — nghỉ ngắn {{minutes}} phút',
       toLongBreak: 'Hết giờ tập trung — nghỉ dài {{minutes}} phút',
       waiting: 'Hết giờ nghỉ, bấm để học tiếp',
+      toFocus: 'Hết giờ nghỉ — tập trung {{minutes}} phút',
       exactAlarmOff: 'Báo chuyển pha có thể trễ vài phút',
       exactAlarmAllow: 'Cho phép báo đúng giờ',
       denied: 'Thông báo đang tắt · bạn sẽ không biết lúc hết giờ nghỉ',
       enable: 'Bật thông báo',
+      roomDenied: 'Bạn sẽ không được báo khi chuyển pha',
       askTitle: 'Báo khi hết giờ học',
       askBody:
         'NezFocus sẽ nhắc khi chuyển sang nghỉ và khi hết giờ nghỉ, kể cả lúc bạn khóa màn hình.',
       askAllow: 'Cho phép thông báo',
       askLater: 'Để sau',
+      askServerTitle: 'Báo khi được nhắc tới',
+      askServerBody:
+        'Nhận thông báo khi có người nhắc tên bạn hoặc trả lời bạn.',
     },
     waitingLeft: 'Còn {{time}} để học tiếp',
     sheet: {

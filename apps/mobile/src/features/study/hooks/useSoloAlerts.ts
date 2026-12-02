@@ -8,6 +8,7 @@ import {
 } from '../../../data/notifications';
 import type { SoloSnapshot } from '../../../domain/study/solo';
 import { soloAlerts } from '../../../domain/study/soloAlerts';
+import { alertBody } from '../alertText';
 
 // SRS 7.3.6 step 3: any change of the session (each SOLO_SESSION_UPDATE lands here) reschedules.
 export function useSoloAlertSchedule(snap: SoloSnapshot | null) {
@@ -23,18 +24,11 @@ export function useSoloAlertSchedule(snap: SoloSnapshot | null) {
   useEffect(() => {
     const items = (snap ? soloAlerts(snap, new Date()) : []).map((a) => ({
       at: a.at,
+      data: { open: 'solo' },
       title: t('study.solo'),
-      body:
-        a.kind === 'solo-waiting'
-          ? t('study.alerts.waiting')
-          : t(
-              a.kind === 'to-long-break'
-                ? 'study.alerts.toLongBreak'
-                : 'study.alerts.toBreak',
-              { minutes: a.minutes },
-            ),
+      body: alertBody(t, a),
     }));
-    void studyNotifications.replace(items);
+    void studyNotifications.replace('solo', items, true);
   }, [snap, t, returns]);
 }
 
@@ -58,16 +52,6 @@ export function useNotificationAccess() {
   }, []);
   return state;
 }
-
-// S-ROOM-09 first-focus: whether to explain before starting, and the user's answer.
-export const notificationPrompt = {
-  needed: async () => (await studyNotifications.access()) === 'undetermined',
-  answer: (allow: boolean) =>
-    (allow
-      ? studyNotifications.request().then(() => undefined)
-      : studyNotifications.markAsked()
-    ).catch(() => undefined),
-};
 
 export const openExactAlarmSettings = () =>
   void studyNotifications.openExactAlarmSettings();

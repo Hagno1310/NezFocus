@@ -96,6 +96,7 @@ import {
 } from '../../../domain/study/roomSessions';
 import { soloSecondsNow } from '../../../domain/study/solo';
 import { useSolo } from '../../study/hooks/useSolo';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 import { leaveRoom } from '../leaveRoom';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { seatsIn } from '../../../domain/voice/voiceRooms';
@@ -294,6 +295,8 @@ export function VoiceRoomScreen({
       });
       return;
     }
+    // REQ-NOTIF-02: joining a running session is the first Focus Session too (S-ROOM-09).
+    if (session) await requestNotificationPermission('first-focus');
     setJoining(true);
     const result = await voiceSession.join(target, {
       mic: previewMic,
@@ -550,7 +553,12 @@ export function VoiceRoomScreen({
                   <Button
                     label={t('voice.startSession')}
                     size="S"
-                    onPress={() => setStarting(true)}
+                    // S-ROOM-01 › Tương tác: S-ROOM-09 the first time, then S-ROOM-03.
+                    onPress={() =>
+                      void requestNotificationPermission('first-focus').then(
+                        () => setStarting(true),
+                      )
+                    }
                   />
                 )}
               </View>

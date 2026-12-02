@@ -10,6 +10,7 @@ import {
 } from '../../../domain/invites/joinInvite';
 import { addServer } from '../../../domain/servers/homeStore';
 import { useGuardedMutation } from '../../../shared/hooks/useGuardedMutation';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 
 // S-MOD-01 "Tham gia" → `joining` → the server, or `expired` / `banned` / `max-servers`.
 // A second tap while joining is ignored (Chỉ ghi luật: hai lần thật nhanh).
@@ -29,6 +30,8 @@ export function useJoinInvite(
     const to = joinDestination(result.server, preview, channelParam);
     if (to) arrive(result.server.id, to);
     onJoined(result.server, to);
+    // REQ-NOTIF-02: joining a server is the other first time S-ROOM-09 asks (`first-server`).
+    void requestNotificationPermission('first-server');
   };
   return { join, joining: mutation.pending, error };
 }

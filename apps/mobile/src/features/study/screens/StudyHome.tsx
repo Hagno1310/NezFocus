@@ -50,14 +50,12 @@ import { useRefreshStudy, useStudyStats } from '../hooks/useStudyStats';
 // S-STUDY-01.
 export function StudyHome({
   onOpenSolo,
-  onAskNotifications,
   onOpenStats,
   onCreateServer,
   onShowRoom,
   onSeeAllRooms,
 }: {
   onOpenSolo: () => void;
-  onAskNotifications: () => void;
   onOpenStats: (date: string) => void;
   onCreateServer: () => void;
   onShowRoom: () => void;
@@ -69,10 +67,7 @@ export function StudyHome({
   const stats = useStudyStats('week');
   const refresh = useRefreshStudy();
   const [refreshing, setRefreshing] = useState(false);
-  const { begin, cycle, setCycle, starting } = useBeginSolo({
-    onOpenSolo,
-    onAskNotifications,
-  });
+  const { begin, cycle, setCycle, starting } = useBeginSolo({ onOpenSolo });
 
   const active = useActiveRooms();
   const pull = async () => {

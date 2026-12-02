@@ -32,6 +32,7 @@ import { fontFamily, useTheme, type Theme } from '../shared/theme';
 import { useStore } from 'zustand';
 import { Splash } from '../shared/ui/Splash';
 import { ToastHost } from '../shared/ui/Toast';
+import { NotificationAskHost } from '../features/study/components/NotificationAsk';
 import { startMessagesLifecycle } from './messagesLifecycle';
 import { startGatewayLifecycle } from './gatewayLifecycle';
 import { startTypingLifecycle } from './typingLifecycle';
@@ -213,6 +214,7 @@ export default function App() {
             {ready && <RootNavigator />}
           </NavigationContainer>
           <ToastHost />
+          <NotificationAskHost />
           <Splash mounted={navReady} signedIn={signedIn} />
           <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>

@@ -23,6 +23,16 @@ describe('pushTarget (REQ-NOTIF-02 "bấm notification mở đúng màn hình")'
     });
   });
 
+  it('S-ROOM-07: a phase alert of a Room Session opens its room (S-ROOM-02)', () => {
+    expect(
+      pushTarget({ type: 'room_phase', server_id: '22', channel_id: '33' }),
+    ).toEqual({
+      kind: 'link',
+      link: { kind: 'channel', serverId: '22', channelId: '33' },
+    });
+    expect(pushTarget({ type: 'room_phase', channel_id: '33' })).toBeNull();
+  });
+
   it('a DM opens the DM at that message', () => {
     expect(
       pushTarget({ type: 'dm', id: '44', channel_id: '33', message_id: '44' }),

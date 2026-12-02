@@ -244,7 +244,7 @@ Bản gốc của SRS, `GLOSSARY.md`, `DESIGN.md`, spec màn hình và `Des/nezf
 
 - **Agent được** commit và merge giữa các branch **trên máy mình** (branch ticket, integration branch); trên GitHub được gán issue, bình luận / tích AC, và mở PR khi người bảo. **Người** push và merge vào `main`. Agent không push, không merge vào `main`, không `reset --hard` / `rebase` branch đã push, không sửa lịch sử.
 - **Commit không có dòng `Co-Authored-By`** (của bất kỳ agent nào).
-- Conventional Commits, scope: `mobile backend shared mascot infra docs ci deps` (hook chặn sai), footer `Refs #<số>`.
+- Conventional Commits, scope: `mobile backend admin shared mascot infra docs ci deps` (hook chặn sai), footer `Refs #<số>`.
 - **Migration Drizzle**: trước khi merge PR có đổi schema, cập nhật branch từ `main`, xóa migration của branch mình, chạy lại `pnpm --filter backend db:generate`. Không sửa migration đã merge.
 - **File chung hay conflict**: `app.module.ts`, `src/db/schema.ts`, `packages/shared/src/index.ts`, file điều hướng gốc của app. Chỉ thêm dòng, không sắp xếp lại; PR nhỏ, merge sớm.
 - **Thư viện có native code** (LiveKit, FCM…): người thêm build lại dev client và báo người kia cài APK mới.

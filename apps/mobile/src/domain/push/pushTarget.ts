@@ -8,7 +8,7 @@ export type PushTarget =
 const ID = /^\d{1,20}$/;
 
 // SRS 5.6 payload (strings, as FCM delivers data) → the screen a tap opens. A call has no
-// screen here: its notification is app/callPushTask's; anything else (a Solo alert) is not ours.
+// screen here: its notification is app/callPushTask's; a Solo alert (`open: 'solo'`) is not ours.
 export function pushTarget(data: unknown): PushTarget | null {
   if (!data || typeof data !== 'object') return null;
   const d = data as Record<string, unknown>;
@@ -20,7 +20,9 @@ export function pushTarget(data: unknown): PushTarget | null {
   const messageId = id('message_id');
   switch (d.type) {
     case 'mention':
-    case 'reply': {
+    case 'reply':
+    // S-ROOM-07: the local phase alert of a Room Session; no message, so the room itself opens.
+    case 'room_phase': {
       const serverId = id('server_id');
       if (!serverId || !channelId) return null;
       return {

@@ -64,6 +64,10 @@ import { Text } from '../../../shared/ui/Text';
 import { showToast } from '../../../shared/ui/Toast';
 import type { RoomTile } from '../../voice/hooks/useVoiceRoom';
 import { cycleText, hhmm } from '../format';
+import {
+  openExactAlarmSettings,
+  useNotificationAccess,
+} from '../hooks/useSoloAlerts';
 import { useStudyStats } from '../hooks/useStudyStats';
 
 const BODY_X = space[3];
@@ -165,6 +169,8 @@ export function RoomSessionBody({
   const count = countLine(v);
   const sub = subLine(v);
   const paused = timer.status === 'paused';
+  // My phase alerts come only while the session counts me.
+  const counted = joined && !!session.me;
   const phaseLabel = t(`study.phase.${timer.phase}`);
   const label = paused
     ? t('room.pausedLabel', { phase: phaseLabel })
@@ -252,6 +258,7 @@ export function RoomSessionBody({
               cameras,
             })}
           />
+          {counted && <AlertNotice />}
           <VideoGrid>
             {people.map((tile) => (
               <ParticipantTile
@@ -335,6 +342,7 @@ export function RoomSessionBody({
                 : []),
             ]}
           />
+          {counted && <AlertNotice />}
           <Text weight="600" style={styles.center}>
             {countText(t, count)}
           </Text>
@@ -356,6 +364,32 @@ export function RoomSessionBody({
           )}
         </ScrollView>
       )}
+    </View>
+  );
+}
+
+// S-ROOM-09 `denied` / S-ROOM-07 `exact-alarm-off`: under the clock, as in S-STUDY-02.
+function AlertNotice() {
+  const { t } = useTranslation();
+  const access = useNotificationAccess();
+  if (access?.access === 'denied')
+    return (
+      <Text variant="label" color="text-secondary" style={styles.center}>
+        {t('study.alerts.roomDenied')}
+      </Text>
+    );
+  if (access?.access !== 'granted' || access.exactAlarm) return null;
+  return (
+    <View style={styles.notice}>
+      <Text variant="label" color="text-secondary" style={styles.center}>
+        {t('study.alerts.exactAlarmOff')}
+      </Text>
+      <Button
+        variant="text"
+        size="S"
+        label={t('study.alerts.exactAlarmAllow')}
+        onPress={openExactAlarmSettings}
+      />
     </View>
   );
 }
@@ -567,4 +601,5 @@ const styles = StyleSheet.create({
   gridBody: { gap: space[3], paddingBottom: space[3] },
   center: { textAlign: 'center' },
   aloneInvite: { marginTop: space[1] },
+  notice: { alignItems: 'center' },
 });

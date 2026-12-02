@@ -14,34 +14,9 @@
 }
 
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
   height: 52px;
   margin-bottom: 12px;
   padding: 0 12px;
-}
-
-.logo {
-  display: flex;
-  color: var(--color-primary);
-}
-
-.brandText {
-  display: flex;
-  flex-direction: column;
-}
-
-.brandName {
-  color: var(--color-text-primary);
-  font: var(--font-headline);
-  font-weight: 700;
-}
-
-.brandSub {
-  color: var(--color-text-secondary);
-  font: var(--font-label);
-  font-weight: 400;
 }
 
 .nav {

@@ -1,0 +1,41 @@
+.boot {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  background: var(--color-surface-1);
+}
+
+.mark {
+  display: flex;
+  color: var(--color-primary);
+}
+
+/* Centred at 1024 and up (frame); below that it shrinks with the window, top at a quarter of
+   the height, like the sign-in page (spec W4 › Dưới 1024). */
+.error {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 0 var(--space-4);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  max-width: 360px;
+  text-align: center;
+}
+
+/* Frame: 20 + two gaps of 12 between the brand and the icon. */
+.rule {
+  height: 20px;
+}
+
+@media (max-width: 1023px) {
+  .error {
+    place-items: start center;
+    padding-top: 25vh;
+  }
+}

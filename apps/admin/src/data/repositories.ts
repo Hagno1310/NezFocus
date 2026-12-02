@@ -1,6 +1,10 @@
+import type { AdminSessionEndReason } from '@nezfocus/shared';
 import type { AdminAuthRepository } from '../domain/auth/AdminAuthRepository';
 import { createApiClient } from './api/client';
-import { FakeAdminAuthRepository } from './auth/FakeAdminAuthRepository';
+import {
+  FakeAdminAuthRepository,
+  type FakeFailure,
+} from './auth/FakeAdminAuthRepository';
 import { RemoteAdminAuthRepository } from './auth/RemoteAdminAuthRepository';
 import { pickRepository } from './fake';
 
@@ -15,14 +19,16 @@ export function onSessionEnded(listener: SessionEndedListener) {
   };
 }
 
+const emitSessionEnded = (reason: string | undefined) => {
+  for (const listener of sessionEndedListeners) listener(reason);
+};
+
 let serverOffsetMs = 0;
 // Server time minus local time, from the last response's Date header (spec W4 B2).
 export const serverClockOffset = () => serverOffsetMs;
 
 export const api = createApiClient({
-  onSessionEnded: (reason) => {
-    for (const listener of sessionEndedListeners) listener(reason);
-  },
+  onSessionEnded: emitSessionEnded,
   onServerDate: (date) => {
     serverOffsetMs = date.getTime() - Date.now();
   },
@@ -30,5 +36,23 @@ export const api = createApiClient({
 
 export const adminAuth = pickRepository<AdminAuthRepository>('admin-auth', {
   remote: () => new RemoteAdminAuthRepository(api),
-  fake: () => new FakeAdminAuthRepository(),
+  fake: () => new FakeAdminAuthRepository({ jar: localStorage }),
 });
+
+// Dev only, with VITE_FAKE=admin-auth: drive the fake from the browser console to see every
+// sign-in state, e.g. `nezfocusFake.endSession('password_reset')`.
+if (import.meta.env.DEV && adminAuth instanceof FakeAdminAuthRepository) {
+  const fake = adminAuth;
+  Object.assign(window, {
+    nezfocusFake: {
+      // As if the next API call answered 40100 with this reason.
+      endSession(reason: AdminSessionEndReason) {
+        fake.end(reason);
+        emitSessionEnded(reason);
+      },
+      expireIn: (seconds: number) => fake.expireIn(seconds),
+      failWith: (kind: FakeFailure) => fake.failWith(kind),
+      blockIp: (seconds = 2280) => fake.blockIp(seconds),
+    },
+  });
+}

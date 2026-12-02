@@ -1,14 +1,35 @@
-import type { AdminProfile } from '@nezfocus/shared';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+  ErrorCode,
+  type AdminProfile,
+  type AdminSessionResponse,
+} from '@nezfocus/shared';
+import {
+  useQuery,
+  useQueryClient,
+  type QueryClient,
+} from '@tanstack/react-query';
 import {
   createContext,
   useCallback,
   useContext,
   useEffect,
+  useRef,
+  useState,
   type ReactNode,
 } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router';
-import { adminAuth, onSessionEnded } from '../../data/repositories';
+import { ApiError } from '../../data/api/client';
+import {
+  adminAuth,
+  onSessionEnded,
+  serverClockOffset,
+} from '../../data/repositories';
+import { BootErrorScreen, BootScreen, useBootPhase } from './boot';
+import { createCrossTab } from './crossTab';
+import { keepDrafts } from './drafts';
+import { watchExpiry } from './expiry';
+import { setLoginNotice } from './loginNotice';
+import { loginPath } from './next';
 
 type Session = { admin: AdminProfile; signOut: () => Promise<void> };
 
@@ -16,49 +37,106 @@ const SessionContext = createContext<Session | null>(null);
 
 export const SESSION_KEY = ['admin', 'session'] as const;
 
+export const crossTab = createCrossTab();
+
 export function useSession(): Session {
   const session = useContext(SessionContext);
   if (!session) throw new Error('useSession() outside <RequireSession>');
   return session;
 }
 
-const loginPath = (next: string) =>
-  next === '/' ? '/login' : `/login?next=${encodeURIComponent(next)}`;
+export const isSessionEnded = (error: unknown): error is ApiError =>
+  error instanceof ApiError && error.code === ErrorCode.TokenInvalid;
 
-// Pages inside the frame need a live admin session; without one they go to sign-in and come
-// back to the same page after (REQ-ADMIN-01).
-// ponytail: boot / boot-error screens and the reason sentence on sign-in are P4-A3.4 (#172).
+// GET /admin/auth/me, shared by the frame and the sign-in page.
+export const useSessionQuery = () =>
+  useQuery({
+    queryKey: SESSION_KEY,
+    queryFn: () => adminAuth.me(),
+    retry: false,
+    staleTime: Infinity,
+  });
+
+// Asking again after a failed boot or another tab's sign-in.
+export const refetchSession = (queryClient: QueryClient) =>
+  queryClient.refetchQueries({ queryKey: SESSION_KEY });
+
+// Pages inside the frame need a live admin session (REQ-ADMIN-01). However it ends — expiry,
+// a 40100 from any call, signing out here or in another tab — the tab goes to sign-in with the
+// reason, keeps open Decision drafts and comes back to the same page after.
 export function RequireSession({ children }: { children: ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const here = location.pathname + location.search;
-  const query = useQuery({
-    queryKey: SESSION_KEY,
-    queryFn: () => adminAuth.me(),
-    retry: false,
-  });
+  const query = useSessionQuery();
+  const ended = useRef(false); // guards against a second end (expiry and a 40100 together)
+  const [gone, setGone] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const boot = useBootPhase(query.isFetching && !query.data, attempt);
 
-  useEffect(
-    () =>
-      onSessionEnded(() => {
-        queryClient.removeQueries({ queryKey: SESSION_KEY });
-        navigate(loginPath(here), { replace: true });
-      }),
+  const endSession = useCallback(
+    (reason: string | undefined) => {
+      if (ended.current) return;
+      ended.current = true;
+      setGone(true);
+      const admin =
+        queryClient.getQueryData<AdminSessionResponse>(SESSION_KEY)?.admin;
+      if (admin) keepDrafts(admin.id);
+      setLoginNotice(reason, admin?.email);
+      navigate(loginPath(here), { replace: true });
+      // Nothing of the old session stays to be drawn again (spec W4 › Sau khi đăng nhập).
+      queryClient.removeQueries();
+    },
     [here, navigate, queryClient],
   );
 
-  const signOut = useCallback(async () => {
-    await adminAuth.logout();
-    queryClient.clear();
-    navigate('/login', { replace: true });
-  }, [navigate, queryClient]);
+  useEffect(() => onSessionEnded(endSession), [endSession]);
 
-  if (query.isPending) return null;
-  if (query.isError) return <Navigate to={loginPath(here)} replace />;
-  return (
-    <SessionContext.Provider value={{ admin: query.data.admin, signOut }}>
-      {children}
-    </SessionContext.Provider>
+  useEffect(
+    () =>
+      crossTab.listen((message) => {
+        if (message === 'signed_out') endSession('signed_out');
+        // Another tab signed in, maybe as another admin: this tab follows the cookie.
+        else void refetchSession(queryClient);
+      }),
+    [endSession, queryClient],
   );
+
+  const expiresAt = query.data?.expires_at;
+  useEffect(() => {
+    if (!expiresAt) return;
+    return watchExpiry(expiresAt, serverClockOffset, () =>
+      endSession('expired'),
+    );
+  }, [expiresAt, endSession]);
+
+  const signOut = useCallback(async () => {
+    // A failed call still signs this tab out; the cookie then dies at expires_at.
+    await adminAuth.logout().catch(() => undefined);
+    crossTab.post('signed_out');
+    endSession('signed_out');
+  }, [endSession]);
+
+  if (gone) return null;
+  if (query.data)
+    return (
+      <SessionContext.Provider value={{ admin: query.data.admin, signOut }}>
+        {children}
+      </SessionContext.Provider>
+    );
+  if (isSessionEnded(query.error)) {
+    setLoginNotice(query.error.body?.reason);
+    return <Navigate to={loginPath(here)} replace />;
+  }
+  if ((query.isError && !query.isFetching) || boot === 'slow')
+    return (
+      <BootErrorScreen
+        onRetry={() => {
+          setAttempt((n) => n + 1);
+          void refetchSession(queryClient);
+        }}
+      />
+    );
+  return boot === 'boot' ? <BootScreen /> : null;
 }

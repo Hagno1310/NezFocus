@@ -17,7 +17,7 @@ import {
 } from '../../../domain/invites/inviteSheetStore';
 import { addServer, openChannel } from '../../../domain/servers/homeStore';
 import { useGuardedMutation } from '../../../shared/hooks/useGuardedMutation';
-import { requestNotificationPermission } from '../../study/hooks/useSoloAlerts';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 
 // S-HOME-06 name-server → creating → created / create-error. A second tap while creating is
 // ignored, so "Tạo server" twice never makes two servers.

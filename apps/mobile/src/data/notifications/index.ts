@@ -4,18 +4,17 @@ import * as Notifications from 'expo-notifications';
 import { Linking } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
-// SRS 7.3.5: Android channel "Nhắc học tập" for phase changes, with NezFocus's own sound
-// (DESIGN.md › Âm thanh); the file ships in res/raw through the expo-notifications plugin.
+// SRS 7.3.5 "Nhắc học tập"; its sound (DESIGN.md › Âm thanh) is res/raw from app.config.ts.
 const STUDY_CHANNEL = PushChannel.enum['study-alerts'];
 const OLD_STUDY_CHANNEL = 'study'; // before the sound: Android keeps a channel's first sound
-export const PHASE_SOUND = 'phase_alert.wav';
+const PHASE_SOUND = 'phase_alert.wav';
 const ASKED_KEY = 'notifications.asked';
 
 export type NotificationAccess = 'granted' | 'denied' | 'undetermined';
 
 // Solo and Room Session alarms are replaced apart, so one never cancels the other's.
-export type AlarmGroup = 'solo' | 'room';
-export type Alarm = {
+type AlarmGroup = 'solo' | 'room';
+type Alarm = {
   at: Date;
   title: string;
   body: string;
@@ -24,12 +23,15 @@ export type Alarm = {
 
 let queue: Promise<void> = Promise.resolve();
 
-// One id per alarm, so a reschedule leaves the unchanged ones alone.
+// Due within this, the alarm is the phase change the update brings (phone clock a little behind).
+const DUE_MS = 10_000;
+
+// Unchanged alarms keep their place on a reschedule; the time is read back to tell the due ones.
+// voice-service's VoiceForegroundService cancels the `room:` ones when the app is swiped away.
 const idOf = (group: AlarmGroup, a: Alarm) =>
   `${group}:${a.at.getTime()}:${a.title}:${a.body}`;
 
-// redo: set again even the unchanged ones (alarms set before the exact-alarm permission stay
-// inexact unless redone).
+// redo: alarms set before the exact-alarm permission stay inexact unless set again.
 async function schedule(group: AlarmGroup, items: Alarm[], redo: boolean) {
   const want = new Map(items.map((a) => [idOf(group, a), a]));
   const now = Date.now();
@@ -37,9 +39,8 @@ async function schedule(group: AlarmGroup, items: Alarm[], redo: boolean) {
     const id = n.identifier;
     if (!id.startsWith(`${group}:`)) continue;
     if (!redo && want.delete(id)) continue;
-    // Due but not shown yet (an inexact alarm comes minutes late): the phase change it tells
-    // happened, so the update it brought does not cancel it. Leaving / stopping (no items) does.
-    if (items.length && Number(id.split(':')[1]) <= now) continue;
+    // Due (an inexact one comes minutes late): its change happened; only leaving / stopping cancels.
+    if (items.length && Number(id.split(':')[1]) <= now + DUE_MS) continue;
     await Notifications.cancelScheduledNotificationAsync(id);
   }
   for (const [identifier, { at, title, body, data }] of want)

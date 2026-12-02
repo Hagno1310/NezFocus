@@ -16,6 +16,7 @@ import { serverRepository } from '../data/servers';
 import { homeStore, setServerDetail } from '../domain/servers/homeStore';
 import { voiceView } from '../domain/voice/voiceView';
 import { voiceStore } from '../domain/voice/voiceSession';
+import { alertBody } from '../features/study/alertText';
 import { i18n } from '../shared/i18n';
 import { showToast } from '../shared/ui/Toast';
 
@@ -45,14 +46,7 @@ function announcePhase() {
   );
 }
 
-const ALERT_BODY = {
-  'to-break': 'study.alerts.toBreak',
-  'to-long-break': 'study.alerts.toLongBreak',
-  'to-focus': 'study.alerts.toFocus',
-} as const;
-
-// S-ROOM-07 (SRS 7.3.6 steps 2–3): my Room Session's phase changes as local notifications,
-// titled with the room; leaving the room (no session of mine) clears them.
+// S-ROOM-07 (SRS 7.3.6 steps 2–3): none once I am out of the session, so leaving clears them.
 function roomAlarms() {
   const f = mine();
   if (!f) return [];
@@ -64,7 +58,7 @@ function roomAlarms() {
   return roomAlerts(f, offsetMs, Date.now()).map((a) => ({
     at: a.at,
     title: name,
-    body: i18n.t(ALERT_BODY[a.kind], { minutes: a.minutes }),
+    body: alertBody(i18n.t, a),
     data: {
       type: 'room_phase',
       server_id: f.server_id,

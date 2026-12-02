@@ -7,8 +7,8 @@ import {
   type NotificationAccess,
 } from '../../../data/notifications';
 import type { SoloSnapshot } from '../../../domain/study/solo';
-import { createNotificationAsk } from '../../../domain/study/notificationAsk';
 import { soloAlerts } from '../../../domain/study/soloAlerts';
+import { alertBody } from '../alertText';
 
 // SRS 7.3.6 step 3: any change of the session (each SOLO_SESSION_UPDATE lands here) reschedules.
 export function useSoloAlertSchedule(snap: SoloSnapshot | null) {
@@ -26,15 +26,7 @@ export function useSoloAlertSchedule(snap: SoloSnapshot | null) {
       at: a.at,
       data: { open: 'solo' },
       title: t('study.solo'),
-      body:
-        a.kind === 'solo-waiting'
-          ? t('study.alerts.waiting')
-          : t(
-              a.kind === 'to-long-break'
-                ? 'study.alerts.toLongBreak'
-                : 'study.alerts.toBreak',
-              { minutes: a.minutes },
-            ),
+      body: alertBody(t, a),
     }));
     void studyNotifications.replace('solo', items, true);
   }, [snap, t, returns]);
@@ -60,20 +52,6 @@ export function useNotificationAccess() {
   }, []);
   return state;
 }
-
-// S-ROOM-09 first-focus: whether to explain before starting, and the user's answer.
-export const notificationPrompt = {
-  needed: async () => (await studyNotifications.access()) === 'undetermined',
-  answer: (allow: boolean) =>
-    (allow
-      ? studyNotifications.request().then(() => undefined)
-      : studyNotifications.markAsked()
-    ).catch(() => undefined),
-};
-
-// S-ROOM-09 for anything that starts a Focus Session or enters a server (REQ-NOTIF-02).
-export const notificationAsk = createNotificationAsk(notificationPrompt);
-export const requestNotificationPermission = notificationAsk.request;
 
 export const openExactAlarmSettings = () =>
   void studyNotifications.openExactAlarmSettings();

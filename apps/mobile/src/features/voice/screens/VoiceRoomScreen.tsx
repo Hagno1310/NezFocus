@@ -96,7 +96,7 @@ import {
 } from '../../../domain/study/roomSessions';
 import { soloSecondsNow } from '../../../domain/study/solo';
 import { useSolo } from '../../study/hooks/useSolo';
-import { requestNotificationPermission } from '../../study/hooks/useSoloAlerts';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 import { leaveRoom } from '../leaveRoom';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { seatsIn } from '../../../domain/voice/voiceRooms';

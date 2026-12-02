@@ -5,6 +5,7 @@ import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
 import android.app.Service
+import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
@@ -13,6 +14,7 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
+import expo.modules.notifications.service.NotificationsService
 
 // SRS 7.3.5: type microphone / camera while those permissions are granted; listening only
 // (no mic permission yet) runs as mediaPlayback, since Android 14 refuses a microphone type
@@ -55,7 +57,16 @@ class VoiceForegroundService : Service() {
 
   // The app swiped away: the room is left like a lost connection (3 minutes, VC-01).
   override fun onTaskRemoved(rootIntent: Intent?) {
+    cancelRoomAlerts()
     stopSelf()
+  }
+
+  // SRS 7.3.6 step 3: leaving cancels the room's phase alerts; swiped away, no JS is left to.
+  private fun cancelRoomAlerts() {
+    val ids = getSharedPreferences(EXPO_STORE, Context.MODE_PRIVATE).all.keys
+      .filter { it.startsWith(EXPO_KEY + "room:") }
+      .map { it.removePrefix(EXPO_KEY) }
+    if (ids.isNotEmpty()) NotificationsService.removeScheduledNotifications(this, ids)
   }
 
   private fun granted(permission: String) =
@@ -80,6 +91,9 @@ class VoiceForegroundService : Service() {
     const val CAMERA = "camera"
     // SRS 7.3.5: the Android channel "Phòng học đang chạy".
     const val CHANNEL_ID = "room-running"
+    // expo-notifications' store of scheduled requests (SharedPreferencesNotificationsStore).
+    private const val EXPO_STORE = "expo.modules.notifications.SharedPreferencesNotificationsStore"
+    private const val EXPO_KEY = "notification_request-"
     const val NOTIFICATION_ID = 4210
   }
 }

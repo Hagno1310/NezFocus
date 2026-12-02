@@ -16,8 +16,7 @@ import expo.modules.kotlin.exception.Exceptions
 import expo.modules.kotlin.modules.Module
 import expo.modules.kotlin.modules.ModuleDefinition
 
-// SRS 3.3 phase-change alert in the foreground (and S-ME-05 "Nghe thử"): NezFocus's own sound
-// (DESIGN.md › Âm thanh) + one vibration, like the "Nhắc học tập" notification when locked.
+// SRS 3.3: the same sound as the "Nhắc học tập" channel (DESIGN.md › Âm thanh), + one vibration.
 class PhaseAlertModule : Module() {
   private val context: Context
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
@@ -57,8 +56,7 @@ class PhaseAlertModule : Module() {
     Function("vibrate") { vibrate() }
   }
 
-  // res/raw/phase_alert from the expo-notifications plugin; the phone's default sound only in a
-  // dev client built before it.
+  // The phone's default sound only in a dev client built before res/raw/phase_alert.
   private fun phaseSound(): Uri {
     val id = context.resources.getIdentifier("phase_alert", "raw", context.packageName)
     return if (id != 0) Uri.parse("android.resource://${context.packageName}/$id")

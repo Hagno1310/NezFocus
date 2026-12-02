@@ -43,7 +43,6 @@ import { voiceStore } from '../../domain/voice/voiceSession';
 import { voiceView } from '../../domain/voice/voiceView';
 import { useSolo, useSoloSync } from '../../features/study/hooks/useSolo';
 import { useUnreadTotals } from '../../features/chat/hooks/useUnread';
-import { AskNotifications } from '../../features/study/screens/AskNotifications';
 import { SoloScreen } from '../../features/study/screens/SoloScreen';
 import { StatsScreen } from '../../features/study/screens/StatsScreen';
 import { StudyHome } from '../../features/study/screens/StudyHome';
@@ -150,7 +149,6 @@ export type RootStackParamList = {
 type StudyParamList = {
   StudyHome: undefined; // S-STUDY-01
   Solo: undefined; // S-STUDY-02
-  AskNotifications: undefined; // S-ROOM-09 first-focus
   Stats: { date?: string } | undefined; // S-STUDY-03
   ActiveRooms: undefined; // S-STUDY-06
 };
@@ -738,7 +736,6 @@ function StudyTab() {
         {({ navigation }) => (
           <StudyHome
             onOpenSolo={() => navigation.navigate('Solo')}
-            onAskNotifications={() => navigation.navigate('AskNotifications')}
             onOpenStats={(date) => navigation.navigate('Stats', { date })}
             onCreateServer={() =>
               (
@@ -765,16 +762,10 @@ function StudyTab() {
             initialDate={route.params?.date}
             onBack={navigation.goBack}
             onOpenSolo={() => navigation.navigate('Solo')}
-            onAskNotifications={() => navigation.navigate('AskNotifications')}
           />
         )}
       </StudyStack.Screen>
       <StudyStack.Screen name="Solo" component={SoloScreen} />
-      <StudyStack.Screen name="AskNotifications">
-        {({ navigation }) => (
-          <AskNotifications onStarted={() => navigation.replace('Solo')} />
-        )}
-      </StudyStack.Screen>
     </StudyStack.Navigator>
   );
 }

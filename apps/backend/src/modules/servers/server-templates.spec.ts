@@ -133,7 +133,7 @@ describe('buildServer (REQ-SRV-01)', () => {
       'INFO',
       'welcome',
       'announcements',
-      'resources',
+      'materials',
       'q-and-a',
       'group-tasks',
       'STUDY ROOMS',

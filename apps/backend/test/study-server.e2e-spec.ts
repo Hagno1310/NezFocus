@@ -203,7 +203,7 @@ describe('Study Server template (e2e)', () => {
         'INFO',
         'welcome',
         'announcements',
-        'resources',
+        'materials',
         'q-and-a',
         'group-tasks',
         'STUDY ROOMS',

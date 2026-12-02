@@ -61,7 +61,7 @@ const STUDY_NAMES: Record<Locale, StudyNames> = {
     info: 'INFO',
     welcome: 'welcome',
     news: 'announcements',
-    resources: 'resources',
+    resources: 'materials',
     questions: 'q-and-a',
     tasks: 'group-tasks',
     rooms: 'STUDY ROOMS',

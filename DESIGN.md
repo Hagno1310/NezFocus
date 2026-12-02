@@ -450,6 +450,15 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 - **Giảm chuyển động:** mọi chuyển động thành crossfade 200ms; vẫn rung và vẫn thông báo bằng lời.
 - **Khoảnh khắc được dàn dựng — "Cả phòng thở ra":** lúc 00:00, theo cùng timestamp của backend cho mọi máy: vòng khép lại → nền phòng crossfade sang màu pha mới trong 1200ms → nhãn pha trượt lên 8 và nhường chỗ nhãn mới → avatar quanh vòng "thở" lần lượt cách nhau 40ms theo thứ tự vào phòng → một nhịp rung. Chữ số đồng hồ không có hiệu ứng.
 
+## Âm thanh
+
+Thêm 02/12/2026 (P3-B4 #151; bàn giao từ P1-A5 #10, chốt 12/11/2026).
+
+- **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt Mi5 → La5 (659 → 880 Hz) cách nhau 160ms, mỗi nốt vào 8ms rồi tắt dần; dài 0,95 giây, mono 44,1 kHz, đỉnh −6 dBFS. Tự tổng hợp bằng script (sóng sin và vài họa âm nhỏ), không lấy từ thư viện âm thanh nên không vướng bản quyền.
+- **Một âm cho mọi chuyển pha**, Học một mình và Phòng học như nhau; không âm riêng cho từng pha.
+- **Dùng ở hai nơi:** notification của kênh Android "Nhắc học tập" (khóa máy / app ở nền: kêu theo cài đặt kênh của Android, không vượt Không làm phiền) và âm báo khi app đang mở (`playPhaseAlert()`, S-ME-05 "Nghe thử"), kèm một nhịp rung kép 250 · 150 · 250ms.
+- **Không nên:** dùng âm thông báo mặc định của máy cho chuyển pha (trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có").
+
 ## Web quản trị
 
 Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `ui-design-system-vi`, có hai góc nhìn độc lập). Web cho đội vận hành (`apps/admin`), cùng thương hiệu và token với app; mục này chỉ ghi phần riêng của desktop. Bản xem trước đã duyệt: các frame `Preview · Web quản trị · …`, `Preview · Báo cáo #57 · …`, `Preview · Người dùng · …` trong `Des/nezfocus.pen` (vùng x ≥ 66000).
@@ -561,3 +570,4 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 | 25/11/2026 | Thêm `profile-bg-1…6`: nền mặc định ở đầu sheet hồ sơ S-HOME-10 (board C-41 `Background/default`), màu theo id người dùng (id mod 6); tài khoản đã xóa dùng `surface-3`. Banner cao 128 để ⋯ nằm ở góc trên phải; khi người đó đang học (pha đang chạy) banner có quầng sáng radial màu pha từ góc trên phải (đèn bàn) và avatar có vòng 2 màu pha, dùng `phase-*` sẵn có, không thêm token | Người dùng yêu cầu khi thử P2-B3 (#20) trên máy. Ngoại lệ có chủ đích của "mọi nơi khác giữ trung tính": sáu tông trầm cùng họ navy / xanh thương hiệu, không mang chữ nên không cần tỉ lệ tương phản; ảnh bìa do người dùng đặt vẫn là v1.x (REQ-AUTH-06 v1.7) |
 | 28/11/2026 | Thêm cỡ icon `status` 48: `circle-check` `success` mở đầu màn xác nhận (S-MOD-02 `sent`, `sent-server`) | Frame S-MOD-02 vẽ icon 48, lớn hơn cỡ `hero` 32 sẵn có; dùng một token thay cho số gõ tay (bảng hỏi #25) |
 | 01/12/2026 | Ngoại lệ của Giảm chuyển động: ô vừa kéo thả (ô camera, ô nổi cuộc gọi) nhảy thẳng vào góc, không crossfade 200ms | Ô đã đi theo tay người dùng; crossfade từ chỗ thả sang góc chỉ thêm một lần nháy. Code review P3-B6 (#30), user chọn theo khuyến nghị |
+| 02/12/2026 | Âm báo chuyển pha riêng của NezFocus (mục Âm thanh) thay âm thông báo mặc định của máy | Âm mặc định trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có" (bàn giao P1-A5 #10, chốt 12/11/2026). User chọn làm ngay ở P3-B4 (#151); kênh "Nhắc học tập" đổi id sang `study-alerts` vì Android giữ âm đầu tiên của kênh |

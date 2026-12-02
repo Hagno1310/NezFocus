@@ -5,7 +5,6 @@ import {
   ErrorCode,
   type AdminLoginRequest,
   type AdminSessionEndReason,
-  type AdminSessionResponse,
 } from '@nezfocus/shared';
 import { AppError } from '../../common/app-error.js';
 import { Clock } from '../../common/clock.js';
@@ -18,7 +17,11 @@ import { AdminAccountsRepository } from './admin-accounts.repository.js';
 import { AdminSessionsRepository } from './admin-sessions.repository.js';
 import type { AdminAccountRow } from './admin.schema.js';
 
-export type AdminContext = { adminId: bigint; session: AdminSessionResponse };
+export type AdminContext = {
+  adminId: bigint;
+  admin: Pick<AdminAccountRow, 'id' | 'email' | 'displayName'>;
+  expiresAt: Date;
+};
 
 export const hashAdminToken = (token: string) =>
   createHash('sha256').update(token).digest();
@@ -31,18 +34,6 @@ const sessionEnded = (reason?: AdminSessionEndReason) =>
     undefined,
     reason ? { reason } : {},
   );
-
-const toResponse = (
-  admin: AdminAccountRow,
-  expiresAt: Date,
-): AdminSessionResponse => ({
-  admin: {
-    id: admin.id.toString(),
-    email: admin.email,
-    display_name: admin.displayName,
-  },
-  expires_at: expiresAt.toISOString(),
-});
 
 @Injectable()
 export class AdminAuthService {
@@ -59,7 +50,7 @@ export class AdminAuthService {
   async login(
     body: AdminLoginRequest,
     ip: string,
-  ): Promise<{ token: string; session: AdminSessionResponse }> {
+  ): Promise<AdminContext & { token: string }> {
     const attempt = await this.limiter.begin('admin-login', body.email, ip);
     const admin = await this.accounts.findByEmail(body.email);
     const valid = await verifyAccountPassword(
@@ -90,7 +81,7 @@ export class AdminAuthService {
       createdAt: now,
     });
     await this.accounts.recordLogin(admin.id, now);
-    return { token, session: toResponse(admin, expiresAt) };
+    return { token, adminId: admin.id, admin, expiresAt };
   }
 
   // AC3, AC6: the reason a session stopped working; none when the cookie is missing or unknown.
@@ -103,7 +94,8 @@ export class AdminAuthService {
     if (state.expiresAt <= this.clock.now()) throw sessionEnded('expired');
     return {
       adminId: state.admin.id,
-      session: toResponse(state.admin, state.expiresAt),
+      admin: state.admin,
+      expiresAt: state.expiresAt,
     };
   }
 

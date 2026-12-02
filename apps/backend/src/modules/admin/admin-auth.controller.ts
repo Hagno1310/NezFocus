@@ -8,6 +8,7 @@ import {
 import type { CookieOptions, Request, Response } from 'express';
 import { ZodValidationPipe } from '../../common/zod-validation.pipe.js';
 import { AdminAuthService, type AdminContext } from './admin-auth.service.js';
+import { adminSessionToken, toAdminSessionJson } from './admin.dto.js';
 import {
   AdminController,
   AdminPublic,
@@ -35,13 +36,12 @@ export class AdminAuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<AdminSessionResponse> {
-    const { token, session } = await this.auth.login(body, req.ip ?? 'unknown');
-    res.cookie(
-      ADMIN_SESSION_COOKIE,
-      token,
-      cookieOptions(new Date(session.expires_at)),
+    const { token, ...signedIn } = await this.auth.login(
+      body,
+      req.ip ?? 'unknown',
     );
-    return session;
+    res.cookie(ADMIN_SESSION_COOKIE, token, cookieOptions(signedIn.expiresAt));
+    return toAdminSessionJson(signedIn);
   }
 
   @AdminPublic()
@@ -51,13 +51,12 @@ export class AdminAuthController {
     @Req() req: Request,
     @Res({ passthrough: true }) res: Response,
   ): Promise<void> {
-    const cookies = req.cookies as Record<string, string> | undefined;
-    await this.auth.logout(cookies?.[ADMIN_SESSION_COOKIE]);
+    await this.auth.logout(adminSessionToken(req));
     res.clearCookie(ADMIN_SESSION_COOKIE, cookieOptions());
   }
 
   @Get(AdminAuthRoutes.me)
   me(@CurrentAdmin() admin: AdminContext): AdminSessionResponse {
-    return admin.session;
+    return toAdminSessionJson(admin);
   }
 }

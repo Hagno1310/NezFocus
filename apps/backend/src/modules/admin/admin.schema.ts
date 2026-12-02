@@ -1,3 +1,4 @@
+import type { AdminSessionEndReason } from '@nezfocus/shared';
 import {
   bigint,
   customType,
@@ -25,7 +26,7 @@ export const adminAccounts = pgTable('admin_accounts', {
   createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
 });
 
-export type AdminRevokeReason = 'signed_out' | 'password_reset' | 'disabled';
+export type AdminRevokeReason = Exclude<AdminSessionEndReason, 'expired'>;
 
 // SRS 8.2: only the SHA-256 of the cookie token is stored. `expired` is never stored, it is
 // read from expires_at (12 hours, never extended).

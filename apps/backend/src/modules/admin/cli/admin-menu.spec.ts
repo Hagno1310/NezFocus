@@ -120,11 +120,13 @@ const fakeService = (admins: AdminAccountRow[] = [HIEU, TRAM]) => {
 describe('admin CLI menu (SRS 4.11)', () => {
   it('shows the six items and goes back to the menu after each job; 0 quits', async () => {
     const { service } = fakeService();
-    const s = scriptedIO(['1', '1', '0']);
+    const s = scriptedIO(['1', '', '1', '', '0']);
     await runAdminMenu(s.io, service);
     expect(s.asked).toEqual([
       'NezFocus · Quản lý tài khoản admin',
+      'Lọc theo email (Enter: xem tất cả)',
       'NezFocus · Quản lý tài khoản admin',
+      'Lọc theo email (Enter: xem tất cả)',
       'NezFocus · Quản lý tài khoản admin',
     ]);
     expect(s.printed).toHaveLength(2);
@@ -143,6 +145,16 @@ describe('admin CLI menu (SRS 4.11)', () => {
     expect(formatVnTime(new Date('2026-12-31T17:30:00Z'))).toBe(
       '01/01/2027 00:30',
     );
+  });
+
+  it('1. typing part of an email filters the list (SRS 4.11)', async () => {
+    const { service } = fakeService();
+    const s = scriptedIO(['1', ' TRAM ', '1', 'binh', '0']);
+    await runAdminMenu(s.io, service);
+    expect(s.printed[0]!.split('\n')).toHaveLength(2);
+    expect(s.printed[0]).toContain('tram@nezfocus.app');
+    expect(s.printed[0]).not.toContain('hieupt1003@gmail.com');
+    expect(s.printed[1]).toBe('Không có admin nào có email chứa “binh”.');
   });
 
   it('2. create: a taken email or name is asked again, the password twice by DEC-37', async () => {

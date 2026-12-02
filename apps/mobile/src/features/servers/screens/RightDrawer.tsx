@@ -37,6 +37,7 @@ import { requestJump } from '../../../domain/messages/jumps';
 import { PinnedList } from '../../chat/components/PinnedList';
 import { useChannelAbilities } from '../../chat/hooks/useCanSend';
 import { usePins } from '../../chat/hooks/usePins';
+import { TaskBoard } from '../../tasks/components/TaskBoard';
 
 type Tab = 'members' | 'tasks' | 'pins';
 
@@ -50,7 +51,7 @@ export const showMembersTab = (channelId: string) =>
 // S-HOME-08 `members-drawer` (Chốt khi làm code #7): the first rows of TRONG PHÒNG, then "+N người".
 const IN_ROOM_ROWS = 6;
 
-// S-HOME-03 drawer phải: `members`, `loading`, `offline`; Edge case `alone-in-server`. A room
+// S-HOME-03 drawer phải: `members`, `loading`, `offline`, mục Việc (TaskBoard); Edge case `alone-in-server`. A room
 // on screen (S-ROOM-01/02 or its chat S-HOME-08): the voice channel's variant.
 export function RightDrawer({
   open,
@@ -242,10 +243,12 @@ function ChannelMembers({
           }}
         />
       ) : tab === 'tasks' ? (
-        // ponytail: Việc is P4-A1 (#32); until then the placeholder sentence.
-        <Text variant="body-sm" color="text-secondary" style={styles.soon}>
-          {t('placeholder.noteTicket', { ticket: 'P4-A1 (#32)' })}
-        </Text>
+        <TaskBoard
+          serverId={serverId}
+          channelId={channelId}
+          open={open}
+          offline={offline}
+        />
       ) : !list ? (
         <View style={styles.loading}>
           {Array.from({ length: 8 }, (_, i) => (
@@ -375,7 +378,6 @@ const styles = StyleSheet.create({
     paddingTop: space[2],
     paddingHorizontal: space[3],
   },
-  soon: { padding: space[3] },
   loading: { paddingHorizontal: space[3], gap: space[3], paddingTop: space[3] },
   skeletonRow: {
     flexDirection: 'row',

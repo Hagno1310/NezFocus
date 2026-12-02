@@ -51,7 +51,8 @@ export function SettingsRow({
   const { fontScale } = useWindowDimensions();
   // C-15: at 200% the value moves under the label.
   const stacked = fontScale >= textScale.large && !wrapValue;
-  const valueText = people ? people.map((p) => p.name).join(', ') : value;
+  // S-TASK-03: from 3 people the names give way to "3 người" (`value`).
+  const valueText = value ?? people?.map((p) => p.name).join(', ');
   const fg = disabled ? 'text-tertiary' : danger ? 'danger' : 'text-primary';
   const secondaryFg = disabled
     ? 'text-tertiary'

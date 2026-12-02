@@ -4,8 +4,9 @@ import { SnowflakeId } from '../snowflake.js';
 
 // Paths are relative to /api/v1 (SRS 5.3 Task). Board off, or a task I cannot view: 40401.
 export const TaskRoutes = {
-  // REQ-STUDY-06 · PATCH SetTaskBoardRequest → TaskBoardResponse, CHANNEL_UPDATE · 40001
-  // (not a text channel), 40302 (MANAGE_CHANNELS), 40401
+  // REQ-STUDY-06 · GET → TaskBoardResponse (anyone who views the channel; S-SET-06 keeps its
+  // `taskboard-off` line) · PATCH SetTaskBoardRequest → TaskBoardResponse, CHANNEL_UPDATE ·
+  // 40001 (not a text channel), 40302 (MANAGE_CHANNELS), 40401
   board: '/channels/:id/task-board',
   // GET TaskListQuery → TaskListResponse · POST CreateTaskRequest → 201 Task · 40001,
   // 40016 (assignee cannot view the channel), 40017 (deadline passed), 40018 (500 open),
@@ -87,7 +88,8 @@ const DueAt = z.iso.datetime({ offset: true }).nullable();
 export const SetTaskBoardRequest = z.object({ enabled: z.boolean() });
 export type SetTaskBoardRequest = z.infer<typeof SetTaskBoardRequest>;
 
-// REQ-STUDY-06 v1.9: "Đã tắt Task Board · {hidden_open_count} việc chưa xong đã ẩn".
+// REQ-STUDY-06 v1.9: "Đã tắt Task Board · {hidden_open_count} việc chưa xong đã ẩn", and the
+// line under the switch until it is on again or none is left (S-SET-06 `taskboard-off`).
 export const TaskBoardResponse = z.object({
   channel_id: SnowflakeId,
   enabled: z.boolean(),
@@ -142,9 +144,11 @@ export type MyTasksQuery = z.infer<typeof MyTasksQuery>;
 
 // open: every todo / doing task (the app groups them, task-groups.ts); empty on a cursor page.
 // done: newest done first, TASK_DONE_PAGE at most; next_cursor null = no more.
+// done_count: every done one matching (S-HOME-03 "XONG — 64").
 export const TaskListResponse = z.object({
   open: z.array(Task),
   done: z.array(Task),
+  done_count: z.number().int().min(0),
   next_cursor: Cursor.nullable(),
 });
 export type TaskListResponse = z.infer<typeof TaskListResponse>;

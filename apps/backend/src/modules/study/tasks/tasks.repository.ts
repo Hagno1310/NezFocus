@@ -295,6 +295,21 @@ export class TasksRepository {
     return rows.map((r) => r.id);
   }
 
+  async countDone(channelId: bigint, q?: string) {
+    const [row] = await this.db
+      .select({ n: sql<number>`count(*)::int` })
+      .from(tasks)
+      .where(
+        and(
+          eq(tasks.channelId, channelId),
+          isNull(tasks.deletedAt),
+          eq(tasks.status, TaskStatusCode.done),
+          matching(q),
+        ),
+      );
+    return row!.n;
+  }
+
   // DEC-40: done ones newest first; after = the last (completed_at, id) of the page before.
   async doneIds(
     channelId: bigint,

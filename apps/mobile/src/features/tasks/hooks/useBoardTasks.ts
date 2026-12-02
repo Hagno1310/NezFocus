@@ -82,8 +82,12 @@ export function useBoardTasks(
   };
 }
 
+export const taskKey = (taskId: string) => ['tasks', 'one', taskId];
+
 // C-12: the row changes at once; the answer (or a refusal) puts the server's copy in place.
+// S-TASK-02 open on the task follows too.
 export function putBoardTask(client: QueryClient, task: Task) {
+  client.setQueryData(taskKey(task.id), task);
   client.setQueriesData<Pages>(
     { queryKey: boardRoot(task.channel_id) },
     (data) =>

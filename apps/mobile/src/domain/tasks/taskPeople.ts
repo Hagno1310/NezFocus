@@ -33,8 +33,9 @@ export function pickableMembers(
   return me ? [me, ...shown.filter((m) => m !== me)] : shown;
 }
 
-// REQ-STUDY-06 AC4 / AC9: edit and delete — creator or MANAGE_TASKS; the status — them or an
-// assignee. Copying the link is for anyone who sees the task.
+// REQ-STUDY-06 › Quyền (AC4, AC9, AC10): edit and delete — creator or MANAGE_TASKS; the status
+// and adding people — them or an assignee; removing someone else — creator or MANAGE_TASKS;
+// "Tôi làm" / "Rút khỏi việc này" — anyone who views the channel. Copying the link: anyone.
 export function taskAbilities(
   task: { creator: { id: string }; assignees: readonly { id: string }[] },
   meId: string | null,
@@ -43,9 +44,14 @@ export function taskAbilities(
   const edit =
     task.creator.id === meId ||
     hasPermission(channelPerms, Permission.MANAGE_TASKS);
+  const assigned = task.assignees.some((a) => a.id === meId);
   return {
-    status: edit || task.assignees.some((a) => a.id === meId),
+    status: edit || assigned,
     edit,
     remove: edit,
+    addPeople: edit || assigned,
+    removePeople: edit,
+    take: !assigned,
+    leave: assigned,
   };
 }

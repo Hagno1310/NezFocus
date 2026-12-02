@@ -57,6 +57,14 @@ export type DetailState =
   | { kind: 'ready'; task: Task };
 
 // S-TASK-02 with the current data (CR-21): TASK_UPDATE redraws it, TASK_DELETE turns it into
+// S-TASK-03 edit: the task as last loaded, asked again when the screen opens.
+export const useTaskToEdit = (taskId: string | undefined) =>
+  useQuery({
+    queryKey: taskKey(taskId ?? ''),
+    queryFn: () => taskRepository.get(taskId!),
+    enabled: !!taskId,
+  });
+
 // "Việc này đã bị xóa"; losing the channel or its Task Board turns it into `lost-access`.
 export function useTaskDetail(taskId: string): DetailState {
   const { t } = useTranslation();

@@ -1,6 +1,11 @@
 import {
   Permission,
+  canAddAssignee,
+  canChangeStatus,
+  canEditTask,
+  canRemoveAssignee,
   hasPermission,
+  type TaskActor,
   normalizeTaskSearch,
   type ServerMember,
 } from '@nezfocus/shared';
@@ -33,24 +38,24 @@ export function pickableMembers(
   return me ? [me, ...shown.filter((m) => m !== me)] : shown;
 }
 
-// REQ-STUDY-06 › Quyền (AC4, AC9, AC10): edit and delete — creator or MANAGE_TASKS; the status
-// and adding people — them or an assignee; removing someone else — creator or MANAGE_TASKS;
-// "Tôi làm" / "Rút khỏi việc này" — anyone who views the channel. Copying the link: anyone.
+// S-TASK-01/02 and the Task Board show only what REQ-STUDY-06 › Quyền allows (task-rules).
 export function taskAbilities(
   task: { creator: { id: string }; assignees: readonly { id: string }[] },
   meId: string | null,
   channelPerms: bigint,
 ) {
-  const edit =
-    task.creator.id === meId ||
-    hasPermission(channelPerms, Permission.MANAGE_TASKS);
   const assigned = task.assignees.some((a) => a.id === meId);
+  const actor: TaskActor = {
+    isCreator: task.creator.id === meId,
+    isAssignee: assigned,
+    manageTasks: hasPermission(channelPerms, Permission.MANAGE_TASKS),
+  };
   return {
-    status: edit || assigned,
-    edit,
-    remove: edit,
-    addPeople: edit || assigned,
-    removePeople: edit,
+    status: canChangeStatus(actor),
+    edit: canEditTask(actor),
+    remove: canEditTask(actor),
+    addPeople: canAddAssignee(actor, false),
+    removePeople: canRemoveAssignee(actor, false),
     take: !assigned,
     leave: assigned,
   };

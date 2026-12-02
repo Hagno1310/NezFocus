@@ -1,7 +1,9 @@
-import { groupMyTasks, myTasksBadge } from '@nezfocus/shared';
+import { TaskListResponse, groupMyTasks, myTasksBadge } from '@nezfocus/shared';
 import { useQueryClient } from '@tanstack/react-query';
 import { useEffect } from 'react';
+import { localKv } from '../../../data/db/kv';
 import { taskRepository } from '../../../data/tasks';
+import { taskFailure } from '../../../domain/tasks/taskFailure';
 import { onGatewayEvent } from '../../../domain/gateway/gatewayStore';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { mineRoot, useTaskPages } from './useBoardTasks';
@@ -12,19 +14,31 @@ const mineKey = (serverId: string | null, q: string) => [
   q,
 ];
 
-// What may add a task to my list or take one away: a task changing, a Task Board or a channel's
-// overwrites changing (AC2), a server or my place in it going.
-const ASK_AGAIN = new Set([
-  'TASK_CREATE',
-  'TASK_UPDATE',
-  'TASK_DELETE',
-  'CHANNEL_UPDATE',
-  'CHANNEL_DELETE',
-  'SERVER_DELETE',
-  'SERVER_MEMBER_UPDATE',
-  'SERVER_MEMBER_REMOVE',
-  'SERVER_ROLE_UPDATE',
-]);
+// A task given to me or changed; losing a channel shows at the next refresh (STUDY-08 AC2).
+const ASK_AGAIN = new Set(['TASK_CREATE', 'TASK_UPDATE', 'TASK_DELETE']);
+
+const SAVED_KEY = 'tasks.mine';
+
+// STUDY-08 AC3 / SRS 7.3.2: the first page of the whole list stays on the device (Đã xong only
+// its first 50), for opening the tab offline.
+async function mineFirstPage(q: string, serverId: string | null) {
+  const whole = !q && !serverId;
+  try {
+    const page = await taskRepository.mine({
+      q: q || undefined,
+      server_id: serverId ?? undefined,
+    });
+    if (whole) void localKv.set(SAVED_KEY, page).catch(() => {});
+    return page;
+  } catch (err) {
+    if (!whole || taskFailure(err) !== 'offline') throw err;
+    const saved = TaskListResponse.safeParse(
+      await localKv.get(SAVED_KEY).catch(() => null),
+    );
+    if (!saved.success) throw err;
+    return saved.data;
+  }
+}
 
 // REQ-STUDY-08 Việc cần làm: mine from every server, or one (chip lọc), searched by title.
 export function useMyTasks(
@@ -44,11 +58,13 @@ export function useMyTasks(
   return useTaskPages({
     key: (asked) => mineKey(serverId, asked),
     fetch: (asked, cursor) =>
-      taskRepository.mine({
-        q: asked || undefined,
-        cursor,
-        server_id: serverId ?? undefined,
-      }),
+      cursor
+        ? taskRepository.mine({
+            q: asked || undefined,
+            cursor,
+            server_id: serverId ?? undefined,
+          })
+        : mineFirstPage(asked, serverId),
     q,
     enabled: true,
     offline,

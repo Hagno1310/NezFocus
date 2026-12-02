@@ -1,5 +1,4 @@
-import { taskLink, type Task, type TaskStatus } from '@nezfocus/shared';
-import { useQueryClient } from '@tanstack/react-query';
+import { TaskStatus, taskLink, type Task } from '@nezfocus/shared';
 import * as Clipboard from 'expo-clipboard';
 import {
   Circle,
@@ -11,12 +10,10 @@ import {
 } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { taskRepository } from '../../../data/tasks';
 import type { taskAbilities } from '../../../domain/tasks/taskPeople';
 import { ActionSheet, Dialog, type Lifted } from '../../../shared/ui/Overlay';
 import { showToast } from '../../../shared/ui/Toast';
-import { dropTask } from '../hooks/useBoardTasks';
-import { failToast } from '../hooks/useTaskStatus';
+import { failToast, useDeleteTask } from '../hooks/useTaskActions';
 import { statusLabel } from '../taskText';
 
 const STATUS_ICON = { todo: Circle, doing: CircleDot, done: CircleCheck };
@@ -61,7 +58,7 @@ export function TaskMenu({
           ? [
               {
                 title: t('tasks.statusGroup'),
-                items: (['todo', 'doing', 'done'] as const).map((s) => ({
+                items: TaskStatus.options.map((s) => ({
                   label: statusLabel(t, s),
                   icon: STATUS_ICON[s],
                   selected: task?.status === s,
@@ -123,7 +120,7 @@ export function DeleteTaskDialog({
   onDeleted?: () => void;
 }) {
   const { t } = useTranslation();
-  const client = useQueryClient();
+  const remove = useDeleteTask();
   const [busy, setBusy] = useState(false);
   return (
     <Dialog
@@ -138,12 +135,8 @@ export function DeleteTaskDialog({
         onPress: () => {
           if (!task) return;
           setBusy(true);
-          void taskRepository
-            .remove(task.id)
-            .then(() => {
-              dropTask(client, task);
-              onDeleted?.();
-            })
+          void remove(task)
+            .then(() => onDeleted?.())
             .catch((err: unknown) => failToast(t, err, false))
             .finally(() => {
               setBusy(false);

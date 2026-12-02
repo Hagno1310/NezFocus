@@ -61,6 +61,7 @@ function setup(
         ({
           locale: opts.locale ?? 'vi',
           hide_push_content: opts.hide ?? false,
+          timezone: 'Asia/Ho_Chi_Minh',
         }) as UserSettings,
     } as unknown as SettingsService,
     {
@@ -219,6 +220,49 @@ describe('PushDispatcher (REQ-NOTIF-02)', () => {
       },
       { type: 'call_cancel', id: '9', title: '', body: '' },
     ]);
+  });
+
+  it('REQ-STUDY-06 AC15: task_assigned pushes the item sentence and opens the task', async () => {
+    const { push, jobs } = setup();
+    await push.forItem(AN, 93n, 'task_assigned', {
+      actor_id: '2',
+      task_id: '77',
+      server_id: '22',
+      channel_id: '33',
+      title: 'Nộp báo cáo giữa kỳ',
+      due_at: `${new Date().getUTCFullYear()}-10-20T16:59:00.000Z`,
+    });
+    expect(jobs[0]?.payload).toEqual({
+      type: 'task_assigned',
+      id: '93',
+      server_id: '22',
+      channel_id: '33',
+      task_id: '77',
+      title: 'Bình giao cho bạn: Nộp báo cáo giữa kỳ',
+      body: 'Hạn 20/10 · 23:59',
+    });
+  });
+
+  it('REQ-STUDY-06 nhắc hạn: task_reminder pushes as deadline, with no actor to block', async () => {
+    const { push, jobs } = setup();
+    await push.forItem(AN, 94n, 'task_reminder', {
+      task_id: '77',
+      server_id: '22',
+      channel_id: '33',
+      title: 'Đọc tài liệu chương 5',
+      due_at: `${new Date().getUTCFullYear()}-10-18T14:00:00.000Z`,
+      window: '2h',
+      unassigned: true,
+    });
+    expect(jobs[0]?.payload).toEqual({
+      type: 'deadline',
+      id: '94',
+      server_id: '22',
+      channel_id: '33',
+      task_id: '77',
+      title: 'Còn 2 giờ tới hạn: Đọc tài liệu chương 5',
+      body: 'Chưa có ai làm · Hạn 18/10 · 21:00',
+    });
   });
 
   it('has no push for an inbox type without one', async () => {

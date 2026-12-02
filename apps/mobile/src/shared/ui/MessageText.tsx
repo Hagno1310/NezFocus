@@ -26,13 +26,20 @@ import {
 } from '../theme';
 import {
   parseNezfocusLink,
+  taskIdOfLink,
   type NezfocusLink,
 } from '../../domain/messages/links';
+import { requestTaskScreen } from '../../domain/tasks/taskNav';
 import { Icon, type IconComponent } from './Icon';
 import { holdSwipe } from './swipeGuard';
 import { Text } from './Text';
 
-const open = (url: string) => void Linking.openURL(url).catch(() => {});
+// SRS 3.1: a `/tasks/<id>` link stays a plain link but opens S-TASK-02 in the app (CR-19).
+const open = (url: string) => {
+  const taskId = taskIdOfLink(url);
+  if (taskId) return requestTaskScreen({ screen: 'detail', taskId });
+  void Linking.openURL(url).catch(() => {});
+};
 
 // How the screen shows a mention: its label ("@Bình", "#tai-lieu"), or null for plain text
 // (MSG-03 AC1: @everyone that did not work); `isMe` gets the `surface-3` chip (C-10).

@@ -21,6 +21,7 @@ import { NotificationsEraser } from '../notifications/notifications-eraser.js';
 import { PermissionCache } from '../permissions/permission-cache.js';
 import { ServersRepository } from '../servers/servers.repository.js';
 import { StudyDataEraser } from '../study/study-data-eraser.js';
+import { TasksService } from '../study/tasks/tasks.service.js';
 import {
   AccountDeletionRepository,
   type OwnedServerRow,
@@ -49,6 +50,7 @@ export class AccountDeletionService implements OnModuleInit, OnModuleDestroy {
     private readonly auth: AuthService,
     private readonly sessions: SessionService,
     private readonly study: StudyDataEraser,
+    private readonly tasks: TasksService,
     private readonly friends: FriendsEraser,
     private readonly inbox: NotificationsEraser,
     private readonly servers: ServersRepository,
@@ -124,6 +126,8 @@ export class AccountDeletionService implements OnModuleInit, OnModuleDestroy {
     for (const { id: userId, requestedAt } of due) {
       // The others first: a failure leaves the account pending, so the next run retries it.
       await this.study.eraseUser(userId);
+      // REQ-STUDY-06 AC5: no longer an assignee anywhere ("Tài khoản đã bị xóa" for the creator).
+      await this.tasks.leftEverywhere(userId);
       await this.friends.eraseUser(userId);
       await this.inbox.eraseUser(userId);
       await this.servers.purgeDeletedWith(userId, requestedAt);

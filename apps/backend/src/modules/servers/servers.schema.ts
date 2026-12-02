@@ -62,6 +62,7 @@ export const channels = pgTable(
     focusControl: varchar({ length: 10 }).notNull().default('off'), // everyone | managers | off
     defaultCycleConfig: jsonb().$type<CycleConfig>(), // REQ-STUDY-11; NULL = 25/5 (SRS 8.2)
     permissionsSynced: boolean().notNull().default(true),
+    taskBoardEnabled: boolean().notNull().default(false), // REQ-STUDY-06, text channels
     lastMessageId: id(), // SRS 8.2, no FK; the app fetches after= it (7.3.2)
     createdAt: tz().notNull().defaultNow(),
     // REQ-SRV-02: deleting is a soft-delete; every read of live channels filters on it.

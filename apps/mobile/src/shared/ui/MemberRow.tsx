@@ -14,6 +14,9 @@ export function MemberRow({
   name,
   username,
   avatar,
+  self,
+  avatarName,
+  deleted,
   presence,
   label,
   labelColor = 'text-tertiary',
@@ -26,6 +29,9 @@ export function MemberRow({
   name: string;
   username: string | null;
   avatar?: string | null;
+  self?: boolean; // my own row: the `primary` avatar
+  avatarName?: string; // the initial when `name` is a label such as "Tôi (An)"
+  deleted?: boolean; // "Tài khoản đã bị xóa": the `deleted` avatar
   presence?: Presence;
   label?: string | null; // "Owner" / highest role / "Tạm khóa tới 21:12"
   labelColor?: ColorToken;
@@ -82,7 +88,14 @@ export function MemberRow({
         pressed && { backgroundColor: colors['overlay-pressed'] },
       ]}
     >
-      <Avatar name={name} uri={avatar} size={32} presence={presence} />
+      <Avatar
+        name={avatarName ?? name}
+        uri={avatar}
+        size={32}
+        self={self}
+        deleted={deleted}
+        presence={presence}
+      />
       <View style={styles.body}>
         {stacked ? (
           <>

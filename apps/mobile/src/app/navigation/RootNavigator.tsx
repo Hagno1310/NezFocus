@@ -20,7 +20,7 @@ import {
   ListChecks,
   Timer,
 } from 'lucide-react-native';
-import { useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import {
@@ -75,7 +75,11 @@ import { useMeSync } from '../../features/me/hooks/useMe';
 import { Button } from '../../shared/ui/Button';
 import { StyleSheet, View } from 'react-native';
 import { space } from '../../shared/theme';
-import { homeStore, selectServer } from '../../domain/servers/homeStore';
+import {
+  homeStore,
+  openChannel,
+  selectServer,
+} from '../../domain/servers/homeStore';
 import { openInviteSheet } from '../../domain/invites/inviteSheetStore';
 import { InviteSheet } from '../../features/servers/components/InviteSheet';
 import { NoServerHome } from '../../features/servers/screens/LeftDrawer';
@@ -121,6 +125,13 @@ import { HomeDrawers } from './HomeDrawers';
 import { InviteRoute } from './InviteRoute';
 import { MessageLinkRoute } from './MessageLinkRoute';
 import { Placeholder } from './Placeholder';
+import { taskNav, type TaskNavRequest } from '../../domain/tasks/taskNav';
+import { useMyTasksBadge } from '../../features/tasks/hooks/useMyTasks';
+import { MyTasksScreen } from '../../features/tasks/screens/MyTasksScreen';
+import { TaskDetailScreen } from '../../features/tasks/screens/TaskDetailScreen';
+import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
+import { TaskHistoryScreen } from '../../features/tasks/screens/TaskHistoryScreen';
+import { TaskLinkRoute } from './TaskLinkRoute';
 import { openVoice } from '../../domain/voice/voiceView';
 // Metro folds __DEV__ before collecting dependencies, so release bundles leave the gallery out.
 const UiGallery: ComponentType | null = __DEV__
@@ -144,6 +155,7 @@ export type RootStackParamList = {
   // SRS 7.3.5 App Links (REQ-MSG-05 CR-19): MessageLinkRoute.
   ChannelLink: { serverId: string; channelId: string; messageId?: string };
   DmLink: { channelId: string; messageId?: string };
+  TaskLink: { taskId: string }; // SRS 3.1 `/tasks/<id>` → S-TASK-02
 };
 
 type StudyParamList = {
@@ -185,6 +197,10 @@ type HomeParamList = {
     from: 'open' | 'handled';
   };
   ChannelSettings: { serverId: string; channelId: string }; // S-SET-06
+  // S-TASK-03 `create` / `edit` (P4-A1.4 #165)
+  TaskForm: { serverId: string; channelId: string; taskId?: string };
+  TaskDetail: { taskId: string }; // S-TASK-02 (P4-A1.5 #166)
+  TaskHistory: { taskId: string }; // S-TASK-02 `history`
   // S-SET-06 `overwrites` (a category: `category-overwrites`)
   ChannelPermissions: { serverId: string; channelId: string };
   OverwriteEdit: {
@@ -202,10 +218,18 @@ type HomeParamList = {
   PasswordCode: undefined;
 };
 
+// Spec 05: S-TASK-01 is the tab root; its task screens keep the TabBar on Việc.
+type TasksParamList = {
+  TasksRoot: undefined; // S-TASK-01
+  TaskDetail: { taskId: string }; // S-TASK-02
+  TaskHistory: { taskId: string }; // S-TASK-02 `history`
+  TaskForm: { serverId: string; channelId: string; taskId?: string }; // S-TASK-03 `edit`
+};
+
 type TabParamList = {
   Home: NavigatorScreenParams<HomeParamList> | undefined;
   Study: NavigatorScreenParams<StudyParamList> | undefined;
-  Tasks: undefined;
+  Tasks: NavigatorScreenParams<TasksParamList> | undefined;
   Inbox: undefined;
   Me: NavigatorScreenParams<MeParamList> | undefined;
 };
@@ -229,6 +253,129 @@ const Tab = createBottomTabNavigator<TabParamList>();
 const StudyStack = createNativeStackNavigator<StudyParamList>();
 const MeStack = createNativeStackNavigator<MeParamList>();
 const HomeStack = createNativeStackNavigator<HomeParamList>();
+const TasksStack = createNativeStackNavigator<TasksParamList>();
+
+type TaskStackNav = {
+  getState: () => { routes: readonly { name: string; params?: object }[] };
+  goBack: () => void;
+  replace: (name: 'TaskDetail', params: { taskId: string }) => void;
+};
+
+// Spec 05 S-TASK-03 › Đi tới: the task just saved; Back from it to where it began. Edited from
+// its own S-TASK-02: back to that one rather than a second copy.
+function afterTaskSaved(navigation: TaskStackNav, task: { id: string }) {
+  const routes = navigation.getState().routes;
+  const before = routes[routes.length - 2];
+  if (
+    before?.name === 'TaskDetail' &&
+    (before.params as { taskId: string }).taskId === task.id
+  )
+    navigation.goBack();
+  else navigation.replace('TaskDetail', { taskId: task.id });
+}
+
+// The Việc tab (P4-A1.6 #167): S-TASK-01 and the task screens opened from it.
+function TasksTab() {
+  return (
+    <TasksStack.Navigator screenOptions={{ headerShown: false }}>
+      <TasksStack.Screen name="TasksRoot">
+        {({ navigation }) => (
+          <MyTasksScreen
+            onOpen={(task) =>
+              navigation.navigate('TaskDetail', { taskId: task.id })
+            }
+            onEdit={(task) =>
+              navigation.navigate('TaskForm', {
+                serverId: task.server_id,
+                channelId: task.channel_id,
+                taskId: task.id,
+              })
+            }
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskDetail">
+        {({ navigation, route }) => (
+          <TaskDetailScreen
+            taskId={route.params.taskId}
+            onBack={navigation.goBack}
+            onEdit={(task) =>
+              navigation.navigate('TaskForm', {
+                serverId: task.server_id,
+                channelId: task.channel_id,
+                taskId: task.id,
+              })
+            }
+            onHistory={() =>
+              navigation.navigate('TaskHistory', {
+                taskId: route.params.taskId,
+              })
+            }
+            // STUDY-08 AC1: from the task to its channel, on the Home tab.
+            onOpenChannel={(task) => {
+              openChannel({
+                serverId: task.server_id,
+                channelId: task.channel_id,
+              });
+              navigation.getParent()?.navigate('Home', { screen: 'HomeRoot' });
+            }}
+            onTasks={() => navigation.popToTop()}
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskHistory">
+        {({ navigation, route }) => (
+          <TaskHistoryScreen
+            taskId={route.params.taskId}
+            onBack={navigation.goBack}
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskForm">
+        {({ navigation, route }) => (
+          <TaskFormScreen
+            {...route.params}
+            onBack={navigation.goBack}
+            onSaved={(task) => afterTaskSaved(navigation, task)}
+          />
+        )}
+      </TasksStack.Screen>
+    </TasksStack.Navigator>
+  );
+}
+
+// Task screens asked from the drawer or the chat ("Xem việc", CR-20 #4) open in the Home stack.
+function TaskRequests({
+  navigation,
+}: {
+  navigation: NativeStackNavigationProp<HomeParamList>;
+}) {
+  useEffect(() => {
+    const open = (r: TaskNavRequest | null) => {
+      if (!r) return;
+      taskNav.setState(null, true);
+      // Asked from another tab (an App Link, a chat link in a room): the Home tab comes forward.
+      navigation.getParent()?.navigate('Home');
+      if (r.screen === 'detail')
+        navigation.navigate('TaskDetail', { taskId: r.taskId });
+      else if (r.screen === 'form')
+        navigation.navigate('TaskForm', {
+          serverId: r.serverId,
+          channelId: r.channelId,
+          taskId: r.taskId,
+        });
+      else
+        navigation.navigate('ChannelSettings', {
+          serverId: r.serverId,
+          channelId: r.channelId,
+        });
+    };
+    // A request made before this mounted (an App Link on a cold start) is still waiting.
+    open(taskNav.getState());
+    return taskNav.subscribe(open);
+  }, [navigation]);
+  return null;
+}
 
 // CR-15: S-HOME-06 and other Home screens stack above the drawers; Back pops them first.
 function HomeTab() {
@@ -243,57 +390,111 @@ function HomeTab() {
           {({ navigation }) => {
             const dm = showDmList;
             const friends = () => navigation.navigate('Friends');
-            return noServer && !dmOpen ? (
-              <NoServerHome
-                onCreate={() => navigation.navigate('CreateServer')}
-                onJoinByCode={() => navigation.navigate('JoinByCode')}
-                onDirectMessages={dm}
-                onFriends={friends}
-              />
-            ) : (
-              <HomeDrawers
-                actions={{
-                  onAdd: () => navigation.navigate('CreateServer'),
-                  onOpenVoice: (channel) =>
-                    openVoice({
-                      serverId: channel.server_id,
-                      channelId: channel.id,
-                    }),
-                  onDirectMessages: dm,
-                  onFriends: friends,
-                  onInvite: openInviteSheet,
-                  menu: {
-                    invite: () => {
-                      const { selectedServerId } = homeStore.getState();
-                      if (selectedServerId) openInviteSheet(selectedServerId);
-                    },
-                    settings: (serverId) =>
-                      navigation.navigate('ServerSettings', { serverId }),
-                    report: () => {
-                      const { selectedServerId, servers } =
-                        homeStore.getState();
-                      const server = servers?.find(
-                        (s) => s.id === selectedServerId,
-                      );
-                      if (server) openReport({ type: 'server', server });
-                    },
-                    leave: () =>
-                      askToLeave(homeStore.getState().selectedServerId),
-                  },
-                  onChannelSettings: (channel) =>
-                    navigation.navigate('ChannelSettings', {
-                      serverId: channel.server_id,
-                      channelId: channel.id,
-                    }),
-                  onCategoryPermissions: (category) =>
-                    navigation.navigate('ChannelPermissions', {
-                      serverId: category.server_id,
-                      channelId: category.id,
-                    }),
-                }}
-              />
+            return (
+              <>
+                <TaskRequests navigation={navigation} />
+                {noServer && !dmOpen ? (
+                  <NoServerHome
+                    onCreate={() => navigation.navigate('CreateServer')}
+                    onJoinByCode={() => navigation.navigate('JoinByCode')}
+                    onDirectMessages={dm}
+                    onFriends={friends}
+                  />
+                ) : (
+                  <HomeDrawers
+                    actions={{
+                      onAdd: () => navigation.navigate('CreateServer'),
+                      onOpenVoice: (channel) =>
+                        openVoice({
+                          serverId: channel.server_id,
+                          channelId: channel.id,
+                        }),
+                      onDirectMessages: dm,
+                      onFriends: friends,
+                      onInvite: openInviteSheet,
+                      menu: {
+                        invite: () => {
+                          const { selectedServerId } = homeStore.getState();
+                          if (selectedServerId)
+                            openInviteSheet(selectedServerId);
+                        },
+                        settings: (serverId) =>
+                          navigation.navigate('ServerSettings', { serverId }),
+                        report: () => {
+                          const { selectedServerId, servers } =
+                            homeStore.getState();
+                          const server = servers?.find(
+                            (s) => s.id === selectedServerId,
+                          );
+                          if (server) openReport({ type: 'server', server });
+                        },
+                        leave: () =>
+                          askToLeave(homeStore.getState().selectedServerId),
+                      },
+                      onChannelSettings: (channel) =>
+                        navigation.navigate('ChannelSettings', {
+                          serverId: channel.server_id,
+                          channelId: channel.id,
+                        }),
+                      onCategoryPermissions: (category) =>
+                        navigation.navigate('ChannelPermissions', {
+                          serverId: category.server_id,
+                          channelId: category.id,
+                        }),
+                    }}
+                  />
+                )}
+              </>
             );
           }}
+        </HomeStack.Screen>
+        <HomeStack.Screen name="TaskForm">
+          {({ navigation, route }) => (
+            <TaskFormScreen
+              {...route.params}
+              onBack={navigation.goBack}
+              onSaved={(task) => afterTaskSaved(navigation, task)}
+            />
+          )}
+        </HomeStack.Screen>
+        <HomeStack.Screen name="TaskDetail">
+          {({ navigation, route }) => (
+            <TaskDetailScreen
+              taskId={route.params.taskId}
+              onBack={navigation.goBack}
+              onEdit={(task) =>
+                navigation.navigate('TaskForm', {
+                  serverId: task.server_id,
+                  channelId: task.channel_id,
+                  taskId: task.id,
+                })
+              }
+              onHistory={() =>
+                navigation.navigate('TaskHistory', {
+                  taskId: route.params.taskId,
+                })
+              }
+              onOpenChannel={(task) => {
+                openChannel({
+                  serverId: task.server_id,
+                  channelId: task.channel_id,
+                });
+                navigation.popToTop();
+              }}
+              onTasks={() => {
+                navigation.popToTop();
+                navigation.getParent()?.navigate('Tasks');
+              }}
+            />
+          )}
+        </HomeStack.Screen>
+        <HomeStack.Screen name="TaskHistory">
+          {({ navigation, route }) => (
+            <TaskHistoryScreen
+              taskId={route.params.taskId}
+              onBack={navigation.goBack}
+            />
+          )}
         </HomeStack.Screen>
         <HomeStack.Screen name="CreateServer">
           {({ navigation, route }) => (
@@ -561,9 +762,6 @@ function HomeTab() {
               }
               onStudyRoom={() =>
                 navigation.navigate('StudyRoomSettings', route.params)
-              }
-              onRow={(title, ticket) =>
-                navigation.navigate('HomePlaceholder', { title, ticket })
               }
               onClose={() => navigation.popTo('HomeRoot')}
             />
@@ -978,6 +1176,7 @@ function MainTabs() {
   useMeSync();
   const solo = useSolo();
   const home = useUnreadTotals().home;
+  const tasksBadge = useMyTasksBadge();
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
   const tabs = {
@@ -987,7 +1186,8 @@ function MainTabs() {
       icon: Timer,
       badge: studying || sampleBadges ? ('dot' as const) : undefined,
     },
-    Tasks: { icon: ListChecks, badge: sampleBadges ? 12 : undefined },
+    // SRS 3.1: overdue + due today, not done.
+    Tasks: { icon: ListChecks, badge: sampleBadges ? 12 : tasksBadge },
     Inbox: { icon: Bell, badge: sampleBadges ? 120 : undefined },
     Me: { icon: CircleUser },
   };
@@ -1056,9 +1256,11 @@ function MainTabs() {
           component={StudyTab}
           options={{ title: t('tabs.study'), headerShown: false }}
         />
-        <Tab.Screen name="Tasks" options={{ title: t('tabs.tasks') }}>
-          {() => <Placeholder title={t('tabs.tasks')} />}
-        </Tab.Screen>
+        <Tab.Screen
+          name="Tasks"
+          component={TasksTab}
+          options={{ title: t('tabs.tasks'), headerShown: false }}
+        />
         <Tab.Screen name="Inbox" options={{ title: t('tabs.inbox') }}>
           {() => <Placeholder title={t('tabs.inbox')} />}
         </Tab.Screen>
@@ -1175,6 +1377,11 @@ export function RootNavigator() {
       <Stack.Screen
         name="DmLink"
         component={MessageLinkRoute}
+        options={{ headerShown: false }}
+      />
+      <Stack.Screen
+        name="TaskLink"
+        component={TaskLinkRoute}
         options={{ headerShown: false }}
       />
     </Stack.Navigator>

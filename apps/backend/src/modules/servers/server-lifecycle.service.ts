@@ -11,6 +11,7 @@ import {
   type ServerResponse,
   type TransferOwnerRequest,
 } from '@nezfocus/shared';
+import { EventEmitter2 } from '@nestjs/event-emitter';
 import { AppError } from '../../common/app-error.js';
 import { Clock } from '../../common/clock.js';
 import { AuthService } from '../auth/auth.service.js';
@@ -22,6 +23,7 @@ import { UsersRepository } from '../users/users.repository.js';
 import { VoiceService } from '../voice/voice.service.js';
 import { serverIconUrl } from '../attachments/media.js';
 import { toServerSummary } from './servers.dto.js';
+import { MEMBER_LEFT, type MemberLeft } from './member-events.js';
 import { ServersRepository } from './servers.repository.js';
 import { ServersService } from './servers.service.js';
 
@@ -49,6 +51,7 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
     private readonly notifications: NotificationService,
     private readonly audit: AuditLogService,
     private readonly clock: Clock,
+    private readonly emitter: EventEmitter2,
   ) {}
 
   onModuleInit() {
@@ -88,6 +91,10 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
     };
     await this.events.toUser(userId, 'SERVER_MEMBER_REMOVE', removed);
     await this.events.toServer(serverId, 'SERVER_MEMBER_REMOVE', removed);
+    await this.emitter.emitAsync(MEMBER_LEFT, {
+      serverId,
+      userId,
+    } satisfies MemberLeft);
   }
 
   // AC4: gone from every member's rail, its invites answer 40041 until a restore.

@@ -72,6 +72,9 @@ describe('buildServer (REQ-SRV-01)', () => {
       rows.channels.filter((c) => c.type === 2).map((c) => c.focusControl),
     ).toEqual(['everyone', 'everyone']);
     expect(rows.server.systemChannelId).toBe(rows.channels[1]!.id);
+    expect(
+      rows.channels.filter((c) => c.taskBoardEnabled).map((c) => c.name),
+    ).toEqual(['viec-nhom']); // REQ-STUDY-05 AC1
     const lead = rows.roles.find((r) => r.name === 'Trưởng nhóm')!;
     expect(lead.permissions).toBe(
       Permission.MANAGE_STUDY_ROOMS |

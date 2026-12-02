@@ -7,6 +7,7 @@ import {
 } from 'lucide-react-native';
 import { currentLanguage } from '../../../shared/i18n';
 import {
+  AlarmClock,
   ArrowRight,
   CloudOff,
   Pin,
@@ -16,6 +17,9 @@ import {
   Trash2,
 } from 'lucide-react-native';
 import { phaseIcon } from '../../../shared/ui/Focus';
+import { cutTitle, reminderPeople } from '../../../domain/tasks/reminderLine';
+import { requestTaskScreen } from '../../../domain/tasks/taskNav';
+import { useMembers } from '../../servers/hooks/useMembers';
 import {
   useCallback,
   useEffect,
@@ -191,6 +195,7 @@ export function ChatView({
   const [composerHeight, setComposerHeight] = useState(0);
   useToastAnchor(useIsFocused() ? composerHeight : 0);
   const images = useChatImages();
+  const reminderNames = useMembers(serverId ?? '', channelId).data;
   const viewer = {
     inDm: !serverId,
     canManage: abilities.canManage,
@@ -686,8 +691,8 @@ export function ChatView({
   ) => {
     const m = row.message;
     if (m.type === 'call') return callSystemLine(row, m, lifted);
-    // ponytail: the deadline reminder line is drawn by P4-A1.4 (#165); hidden until then.
-    if (m.type === 'default' || m.type === 'task_reminder') return null;
+    if (m.type === 'task_reminder') return reminderLine(row, m, lifted);
+    if (m.type === 'default') return null;
     const name =
       m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
     // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem" · S-HOME-08:
@@ -729,6 +734,63 @@ export function ChatView({
                 actions.open({
                   message: m,
                   lifted: { top, node: systemLine(row, true) },
+                })
+            : undefined
+        }
+      />
+    );
+  };
+
+  // Spec 02 `system-messages` (CR-20 #3, #4): "Còn 2 giờ tới hạn: **{việc}** · bạn, Bình ·
+  // **Xem việc**"; names are plain text (no mention, no badge), the viewer first as "bạn".
+  const reminderLine = (
+    row: Extract<ChatRow, { kind: 'system' }>,
+    m: Extract<ChatRow, { kind: 'system' }>['message'] & {
+      type: 'task_reminder';
+    },
+    lifted: boolean,
+  ) => {
+    const d = m.system_data;
+    const { ids, more } = reminderPeople(d.user_ids, myId || null);
+    // Nobody left who views the channel: the line names the creator, its author (#164).
+    const nameOf = (id: string) => {
+      if (id === myId) return t('tasks.you');
+      const who =
+        reminderNames?.find((x) => x.user.id === id)?.user ??
+        (m.author.id === id ? m.author : null);
+      return who?.display_name ?? who?.username ?? t('ui.deletedUser');
+    };
+    const people =
+      ids.map(nameOf).join(', ') +
+      (more ? t('tasks.othersMore', { count: more }) : '');
+    const lead = t(
+      d.window === '2h' ? 'tasks.reminder2h' : 'tasks.reminder24h',
+    );
+    const title = cutTitle(d.title);
+    const opens = !lifted && sheetOf(m) !== null;
+    return (
+      <SystemLine
+        icon={AlarmClock}
+        parts={[lead, title, ` · ${people}`]}
+        time={timeText(t, row.time)}
+        action={
+          lifted
+            ? undefined
+            : {
+                label: t('tasks.see'),
+                onPress: () =>
+                  requestTaskScreen({ screen: 'detail', taskId: d.task_id }),
+              }
+        }
+        accessibilityLabel={`${lead}${title} · ${people}, ${timeText(t, row.time, true)}`}
+        surface={lifted ? 'surface-2' : undefined}
+        deleteLabel={t('chat.deleteMessage')}
+        onLongPress={
+          opens
+            ? ({ top }) =>
+                actions.open({
+                  message: m,
+                  lifted: { top, node: reminderLine(row, m, true) },
                 })
             : undefined
         }

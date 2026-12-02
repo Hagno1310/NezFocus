@@ -7,6 +7,7 @@ import { seedFriends } from '../modules/friends/friends.seed.js';
 import { seedMessages } from '../modules/messaging/messaging.seed.js';
 import { seedServers } from '../modules/servers/servers.seed.js';
 import { seedStudy } from '../modules/study/study.seed.js';
+import { seedTasks } from '../modules/study/tasks/tasks.seed.js';
 import { seedUsers } from '../modules/users/users.seed.js';
 import type { Db } from './db.module.js';
 import * as schema from './schema.js';
@@ -18,6 +19,7 @@ const seeds: ((ctx: SeedContext) => Promise<void>)[] = [
   seedUsers,
   seedServers,
   seedStudy,
+  seedTasks,
   seedMessages,
   seedFriends,
   seedDms,

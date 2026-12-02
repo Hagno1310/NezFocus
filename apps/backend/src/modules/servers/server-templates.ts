@@ -20,6 +20,7 @@ type Plan = {
   name: string;
   focusControl?: FocusControl;
   everyoneDeny?: PermissionName[]; // its own @everyone overwrite, so not synced
+  taskBoard?: boolean;
   children?: Plan[];
 };
 
@@ -43,7 +44,6 @@ const TEMPLATES: Record<
     ],
   },
   study_server: {
-    // ponytail: #viec-nhom's Task Board flag arrives with REQ-STUDY-06, P4-A1 (#32).
     channels: [
       {
         type: 'category',
@@ -60,6 +60,7 @@ const TEMPLATES: Record<
           // SRS 8.5.3: only the managers post announcements.
           everyoneDeny:
             name === 'thong-bao' ? ['SEND_MESSAGES' as const] : undefined,
+          taskBoard: name === 'viec-nhom' || undefined, // REQ-STUDY-05
         })),
       },
       {
@@ -114,6 +115,7 @@ export function buildServer(
       position,
       focusControl: p.focusControl ?? 'off',
       permissionsSynced: !p.everyoneDeny,
+      taskBoardEnabled: p.taskBoard ?? false,
       createdAt: opts.now,
     });
     if (p.everyoneDeny)

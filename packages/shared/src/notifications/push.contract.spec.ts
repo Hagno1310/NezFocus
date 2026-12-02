@@ -37,11 +37,11 @@ describe('push types (REQ-NOTIF-02)', () => {
     expect(Object.keys(PUSH_CHANNEL)).toEqual(PushType.options);
     expect(PUSH_CHANNEL.dm).toBe('messages');
     expect(PUSH_CHANNEL.call).toBe('calls');
-    expect(PUSH_CHANNEL.deadline).toBe('study');
+    expect(PUSH_CHANNEL.deadline).toBe('study-alerts');
     expect(PushChannel.options).toEqual([
       'messages',
       'calls',
-      'study',
+      'study-alerts',
       'room-running',
     ]);
   });

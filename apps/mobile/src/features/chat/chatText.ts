@@ -1,4 +1,6 @@
+import { callDuration, type MessageResponse } from '@nezfocus/shared';
 import type { TFunction } from 'i18next';
+import { currentLanguage } from '../../shared/i18n';
 import type { LastActive } from '../../domain/account/sessions';
 import type { DayLabel } from '../../domain/messages/chatRows';
 
@@ -22,3 +24,21 @@ export const timeText = (t: TFunction, at: LastActive, spoken = false) =>
           time: at.time,
         })
       : t('chat.timeDate', { date: at.date, time: at.time });
+
+// S-HOME-08: what a Room Session's line says, from its system_data (CR-24): "25/5" and
+// "1 giờ 40 phút" (said like a call's length).
+export const sessionValues = (
+  m: Extract<
+    MessageResponse,
+    { type: 'focus_session_start' | 'focus_session_end' }
+  >,
+) => ({
+  cycle:
+    m.type === 'focus_session_start'
+      ? `${m.system_data.cycle_config.focus_min}/${m.system_data.cycle_config.short_break_min}`
+      : '',
+  duration:
+    m.type === 'focus_session_end'
+      ? callDuration(m.system_data.duration_minutes * 60, currentLanguage())
+      : '',
+});

@@ -118,4 +118,8 @@ export const unmarkOwnDelete = (channelId: string) =>
   ownDeletes.delete(channelId);
 export const isOwnDelete = (channelId: string) => ownDeletes.has(channelId);
 
+export const isVoiceChannel = (serverId: string, channelId: string) =>
+  homeStore.getState().channels[serverId]?.find((c) => c.id === channelId)
+    ?.type === 'voice';
+
 export const resetHome = () => homeStore.setState(emptyHome, true);

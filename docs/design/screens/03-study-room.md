@@ -192,7 +192,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 
 ### Tương tác
 - Chạm chip "+N" hoặc 👥 → drawer phải, tab Thành viên.
-- Chạm 💬 → chat của phòng (02 › S-HOME-08, chốt 18/10/2026, DEC-35); đang ở phòng thì đồng hồ chuyển xuống `MiniPlayer`. Tin mới chỉ tăng badge trên 💬 (số; `danger` khi có mention), ở mọi pha: không toast, không xem trước nội dung (frame mẫu: `short-break`, badge "2").
+- Chạm 💬 → chat của phòng (02 › S-HOME-08, chốt 18/10/2026, DEC-35); đang ở phòng thì đồng hồ chuyển xuống `MiniPlayer`. Tin mới chỉ tăng badge trên 💬 (`Badge · count` đỏ, số tin chưa đọc; chốt 02/12/2026, P3-B7 #31: luôn đỏ như frame, không đổi màu theo mention), ở mọi pha: không toast, không xem trước nội dung (frame mẫu: `short-break`, badge "2").
 - Chạm "Mời vào phòng" → bảng chia sẻ của Android (02 › S-HOME-07 `room`, REQ-STUDY-16).
 - Chạm avatar → `BottomSheet` hồ sơ rút gọn (tên, phút hôm nay, "Nhắn tin").
 - Khi chuyển pha: motion "Cả phòng thở ra" (DESIGN.md › Motion), rung một nhịp, âm báo nhẹ theo SRS 3.4.

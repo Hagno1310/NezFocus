@@ -93,7 +93,7 @@ describe('Messages (e2e)', () => {
         })),
       );
     const of = (type: string) => server.channels.find((c) => c.type === type)!;
-    return { id: server.id, text: of('text'), voice: of('voice') };
+    return { id: server.id, text: of('text') };
   };
 
   const send = (me: Me, channelId: string, content: string, n = nonce()) =>
@@ -214,14 +214,14 @@ describe('Messages (e2e)', () => {
       await send(binh, server.text.id, 'Giờ thì gửi được').expect(201);
     });
 
-    it('not a member, a voice channel or a DM is 40401', async () => {
+    // A voice channel's chat is open since DEC-35 (P3-B7 #160): room-chat.e2e-spec.ts.
+    it('not a member, or a DM is 40401', async () => {
       const [an, chi] = [await signedIn(), await signedIn()];
       const server = await serverOf(an);
       const dm = app.get(SnowflakeGenerator).next();
       await db.insert(channels).values({ id: dm, type: 3 });
       for (const res of [
         await send(chi, server.text.id, 'Xin chào'),
-        await send(an, server.voice.id, 'Xin chào'),
         await send(an, dm.toString(), 'Xin chào'),
         await send(an, '123', 'Xin chào'),
       ])

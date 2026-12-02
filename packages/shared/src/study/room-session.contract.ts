@@ -35,6 +35,24 @@ export const FocusSessionEndReason = z.enum([
 ]);
 export type FocusSessionEndReason = z.infer<typeof FocusSessionEndReason>;
 
+// REQ-MSG-11 / DEC-35: a Room Session's lines in its voice channel's chat (SRS 8.2.1 type 8, 9);
+// parameters only, the app words them (CR-24). Choices: spec 02 › S-HOME-08 › Chốt khi làm code.
+export const FocusSessionStartData = z.object({
+  session_id: SnowflakeId,
+  user_id: SnowflakeId, // who started it
+  cycle_config: CycleConfig,
+});
+export type FocusSessionStartData = z.infer<typeof FocusSessionStartData>;
+
+export const FocusSessionEndData = z.object({
+  session_id: SnowflakeId,
+  duration_minutes: z.number().int().nonnegative(), // started_at → ended_at, breaks and pauses in
+  participant_count: z.number().int().nonnegative(), // different people who took part
+  end_reason: FocusSessionEndReason,
+  ended_by: SnowflakeId.nullable(), // null: the room stayed empty
+});
+export type FocusSessionEndData = z.infer<typeof FocusSessionEndData>;
+
 // CR-28 #38: the receiver's own Participation, never someone else's seconds (REQ-STUDY-13).
 export const FocusSessionMe = z.object({
   focused_seconds: z.number().int(), // credited in this session, every stay added up

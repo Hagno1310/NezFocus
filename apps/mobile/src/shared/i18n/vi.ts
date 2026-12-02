@@ -1237,6 +1237,9 @@ export const vi = {
     rateLimited_other: 'Bạn gửi quá nhanh · tự gửi lại sau {{count}} giây',
     // REQ-MSG-11, C-10 › Tin hệ thống
     memberJoin: '{{name}} đã tham gia server',
+    // S-HOME-08: a Room Session's lines in its room's chat (DEC-35)
+    sessionStarted: '{{name}} đã bắt đầu phiên học · {{cycle}}',
+    sessionEnded: 'Phiên học đã kết thúc · {{duration}}',
     pin: 'Ghim tin nhắn',
     unpin: 'Bỏ ghim',
     maxPins: 'Kênh đã có 50 tin ghim. Bỏ ghim bớt để ghim tin mới.',
@@ -1698,6 +1701,20 @@ export const vi = {
       blockedBody:
         'Bật quyền Mic cho NezFocus trong Cài đặt của máy để {{name}} nghe thấy bạn.',
     },
+  },
+  // S-HOME-08 · Chat của phòng voice (DEC-35)
+  roomChat: {
+    subtitle: 'Chat của phòng',
+    placeholder: 'Nhắn {{name}}',
+    emptyTitle: 'Chat của {{name}}',
+    emptyBody:
+      'Tin nhắn ở đây dành cho người trong và ngoài phòng. Thông báo phiên học cũng hiện ở đây.',
+    open: 'Chat của phòng',
+    openUnread: 'Chat của phòng, {{count}} tin chưa đọc',
+    inRoom: 'TRONG PHÒNG — {{count}}',
+    more: '+{{count}} người',
+    micOn: 'Đang bật mic',
+    modMuted: 'Bị tắt tiếng',
   },
   voice: {
     join: 'Vào phòng',

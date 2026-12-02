@@ -231,7 +231,7 @@ Thứ tự xử lý nút / cử chỉ Back theo DESIGN.md › Platform & Touch. 
 ```
 Cao 56, kể cả khi có dòng phụ (tên `headline` 24 + dòng phụ `label` 20 vừa đủ; theo frame và DESIGN.md › Layout, 19/11/2026, thay "64 khi có dòng phụ"); cỡ chữ lớn thì cao tối thiểu 56 và giãn theo chữ. `IconButton` 48 hai bên. Bảng `C-04 · ChannelHeader` vẽ `text` thiếu dòng tên server là lỗi vẽ: màn nào cũng có dòng này.
 
-**Ô phải** (chốt 18/10/2026, area 02) — một chỗ, mỗi biến thể dùng một kiểu: kênh text **để trống ở MVP** (🔍 tìm kiếm tin nhắn là v1.x, REQ-SEARCH-01; không hiện nút vô hiệu); phòng voice / Study Room là **nút chat** `message-square` + `Badge` (số tin chưa đọc, `danger` khi có mention) mở S-HOME-08 (DEC-35). Từ v1.x, 🔍 vào ô phải của kênh text và của `room-chat` — không thêm vào header phòng.
+**Ô phải** (chốt 18/10/2026, area 02) — một chỗ, mỗi biến thể dùng một kiểu: kênh text **để trống ở MVP** (🔍 tìm kiếm tin nhắn là v1.x, REQ-SEARCH-01; không hiện nút vô hiệu); phòng voice / Study Room là **nút chat** `message-square` + `Badge` (`Badge · count` đỏ: số tin chưa đọc, có mention hay không — chốt 02/12/2026, P3-B7 #31) mở S-HOME-08 (DEC-35). Từ v1.x, 🔍 vào ô phải của kênh text và của `room-chat` — không thêm vào header phòng.
 
 | Biến thể | Icon kênh | Dòng phụ |
 |---|---|---|

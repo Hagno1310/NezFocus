@@ -49,7 +49,9 @@ import { voiceNotice } from '../../../domain/voice/voiceNotice';
 import {
   clearVoiceIntent,
   closeVoice,
+  openRoomChat,
   openVoice,
+  stayInRoom,
   voiceView,
 } from '../../../domain/voice/voiceView';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
@@ -102,7 +104,9 @@ import { homeStore } from '../../../domain/servers/homeStore';
 import { seatsIn } from '../../../domain/voice/voiceRooms';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { roomTimer } from '@nezfocus/shared';
+import { showMembersTab } from '../../servers/screens/RightDrawer';
 import { CameraPreviewSheet } from '../components/CameraPreviewSheet';
+import { RoomChatButton } from '../components/RoomChatButton';
 import { MediaSheet } from '../components/MediaSheet';
 import { useMediaFlow } from '../hooks/useMediaFlow';
 import { useVoiceRoom } from '../hooks/useVoiceRoom';
@@ -121,7 +125,8 @@ export function VoiceRoomScreen({
   serverId,
   channelId,
   onOpenLeft,
-}: VoiceTarget & { onOpenLeft: () => void }) {
+  onOpenRight,
+}: VoiceTarget & { onOpenLeft: () => void; onOpenRight: () => void }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { width } = useWindowDimensions();
@@ -315,6 +320,11 @@ export function VoiceRoomScreen({
   };
 
   const leaveNow = () => leaveRoom(target, channel.name);
+  // Spec 03 › Tương tác: "+N" or 👥 → the right drawer, tab Thành viên.
+  const openMembers = () => {
+    showMembersTab(channelId);
+    onOpenRight();
+  };
   const successorHere = () =>
     successorOf(room.seats, meId, channel.focus_control, (id) =>
       hasPermission(room.permsOf(id), Permission.MANAGE_STUDY_ROOMS),
@@ -474,6 +484,14 @@ export function VoiceRoomScreen({
         icon={channelIcon(channel)}
         title={channel.name}
         onMenu={onOpenLeft}
+        // S-ROOM-01/02 ô phải: 💬 → S-HOME-08 even before joining (DEC-35); 👥 → the drawer.
+        right={
+          <RoomChatButton
+            channelId={channelId}
+            onPress={() => openRoomChat(target)}
+          />
+        }
+        onMembers={openMembers}
       />
       {banner}
       <View style={styles.body}>
@@ -498,8 +516,7 @@ export function VoiceRoomScreen({
             tiles={room.tiles}
             nameOf={room.nameOf}
             onToastTop={(y) => setToastTop(space[2] + y)}
-            // ponytail: the right drawer's member tab opens from here with P3-B7.2 (#161).
-            onMore={() => {}}
+            onMore={openMembers}
             onInvite={() => void shareRoom()}
           />
         ) : (
@@ -772,12 +789,14 @@ export function VoiceRoomScreen({
           onPress: () => {
             act.reset();
             setConfirm(null);
+            stayInRoom();
           },
         }}
         onDismiss={() => {
           if (act.isPending) return;
           act.reset();
           setConfirm(null);
+          stayInRoom();
         }}
       />
       <RoomSummarySheet

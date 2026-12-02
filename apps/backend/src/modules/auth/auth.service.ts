@@ -27,15 +27,11 @@ import { toCurrentUser } from '../users/users.dto.js';
 import type { UserRow } from '../users/users.schema.js';
 import { AuthMailer } from './auth-mailer.js';
 import { EmailCodeService } from './email-code.service.js';
-import { PasswordHasher } from './password-hasher.js';
+import { LoginLimiter } from './login-limiter.js';
+import { PasswordHasher, verifyAccountPassword } from './password-hasher.js';
 import { SessionService, type ClientInfo } from './session.service.js';
 
 const USERNAME_CHECKS_PER_MINUTE = 30;
-const FAILS_PER_ACCOUNT_IP = 5;
-const ACCOUNT_IP_WINDOW = 10 * 60;
-const BLOCK_SECONDS = 10 * 60;
-const FAILS_PER_IP = 20;
-const IP_WINDOW = 60 * 60;
 // REQ-AUTH-14 AC3 (shared by every dialog that asks for the password again): the 5th wrong
 // try in 10 minutes is 40029.
 const CONFIRM_FAILS = 5;
@@ -66,12 +62,11 @@ export class AuthService {
     private readonly sessions: SessionService,
     private readonly hasher: PasswordHasher,
     private readonly kv: KeyValueStore,
+    private readonly limiter: LoginLimiter,
     private readonly ids: SnowflakeGenerator,
     private readonly clock: Clock,
     private readonly mailer: AuthMailer,
   ) {}
-
-  private dummyHash?: Promise<string>;
 
   // REQ-AUTH-01/13: right code → new account (email verified) or sign-in to the existing one.
   async verifyEmailCode(
@@ -99,61 +94,33 @@ export class AuthService {
     };
   }
 
-  // REQ-AUTH-02. No account lockout: limits are per (account, IP) and per IP, never per account alone.
+  // REQ-AUTH-02 (limits in LoginLimiter).
   async login(
     body: LoginRequest,
     client: ClientInfo,
   ): Promise<SessionResponse> {
-    const ip = client.ip ?? 'unknown';
-    const pairKey = `login:fail:${body.email}:${ip}`;
-    const blockKey = `login:block:${body.email}:${ip}`;
-    const ipKey = `login:fail-ip:${ip}`;
-
-    const block = await this.kv.peek(blockKey);
-    if (block.count > 0) throw rateLimited(block.resetIn);
-
-    // Each attempt takes its slot before the password is checked, so parallel requests
-    // cannot slip past the limits. A success gives the slots back.
-    const perIp = await this.kv.increment(ipKey, IP_WINDOW);
-    if (perIp.count > FAILS_PER_IP) throw rateLimited(perIp.resetIn);
-    const perPair = await this.kv.increment(pairKey, ACCOUNT_IP_WINDOW);
-    if (perPair.count > FAILS_PER_ACCOUNT_IP) {
-      await this.kv.decrement(ipKey);
-      throw rateLimited(await this.blockPair(blockKey));
-    }
-
+    const attempt = await this.limiter.begin(
+      'login',
+      body.email,
+      client.ip ?? 'unknown',
+    );
     const user = await this.users.findByEmail(body.email);
-    // Hash even when there is nothing to compare, so timing does not reveal registered emails.
-    const valid = user?.passwordHash
-      ? await this.hasher.verify(user.passwordHash, body.password)
-      : await this.hasher
-          .verify(
-            await (this.dummyHash ??= this.hasher.hash('no-such-account')),
-            body.password,
-          )
-          .then(() => false);
+    const valid = await verifyAccountPassword(
+      this.hasher,
+      user?.passwordHash,
+      body.password,
+    );
     if (!user || !valid) {
-      // AC3: the 5th wrong try starts a full 10-minute wait.
-      if (perPair.count === FAILS_PER_ACCOUNT_IP)
-        await this.blockPair(blockKey);
+      await attempt.failed();
       throw new AppError(
         ErrorCode.InvalidCredentials,
         'Wrong email or password',
       );
     }
 
-    await this.kv.delete(pairKey);
-    await this.kv.decrement(ipKey);
+    await attempt.succeeded();
     const session = await this.startWithAlert(user, body.device, client);
     return { ...session, user: toCurrentUser(user) };
-  }
-
-  // Returns the seconds left on the block (an earlier parallel request may have set it).
-  private async blockPair(blockKey: string) {
-    const existing = await this.kv.peek(blockKey);
-    if (existing.count > 0) return existing.resetIn;
-    await this.kv.set(blockKey, '1', BLOCK_SECONDS);
-    return BLOCK_SECONDS;
   }
 
   private async startWithAlert(

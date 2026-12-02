@@ -16,3 +16,4 @@ export * from '../modules/channels/dm.schema.js';
 export * from '../modules/safety/audit-log.schema.js';
 export * from '../modules/safety/reports.schema.js';
 export * from '../modules/calls/calls.schema.js';
+export * from '../modules/admin/admin.schema.js';

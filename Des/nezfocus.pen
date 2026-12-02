@@ -175707,7 +175707,7 @@
                       "name": "Group chevron",
                       "width": 14,
                       "height": 14,
-                      "icon": "chevron-down",
+                      "icon": "chevron-right",
                       "library": "lucide",
                       "fill": "$text-tertiary"
                     },
@@ -175729,7 +175729,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Tóm tắt chương 3 — đạo hàm riêng",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -175781,7 +175782,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Đặt phòng thư viện cho buổi ôn",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -175833,7 +175835,8 @@
                   "type": "ref",
                   "ref": "o0mDyL",
                   "name": "Task Thiết kế màn hình đăng nhập",
-                  "width": "fill_container",
+                  "width": "fill_container(390)",
+                  "enabled": false,
                   "descendants": {
                     "cTAe1": {
                       "icon": "circle-check",
@@ -178136,7 +178139,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -178265,7 +178268,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -178413,6 +178416,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "JMfbt",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "SggVP",
                       "type": "ref",
@@ -178789,7 +178807,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -178918,7 +178936,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -178960,11 +178978,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$surface-3"
+                      "fill": "$primary"
                     },
                     "m43cT/L56hqK": {
                       "content": "B",
-                      "fill": "$text-primary"
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -179015,11 +179033,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$primary"
+                      "fill": "$surface-3"
                     },
                     "m43cT/L56hqK": {
                       "content": "A",
-                      "fill": "$on-primary"
+                      "fill": "$text-primary"
                     },
                     "JGFag": {
                       "content": "An"
@@ -179044,8 +179062,12 @@
                   "name": "Member Bình",
                   "width": "fill_container",
                   "descendants": {
+                    "m43cT": {
+                      "fill": "$primary"
+                    },
                     "m43cT/L56hqK": {
-                      "content": "B"
+                      "content": "B",
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -179451,7 +179473,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -180022,7 +180044,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -180151,7 +180173,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -180508,7 +180530,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -181632,7 +181654,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -181761,7 +181783,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -181803,11 +181825,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$surface-3"
+                      "fill": "$primary"
                     },
                     "m43cT/L56hqK": {
                       "content": "B",
-                      "fill": "$text-primary"
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -181858,11 +181880,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$primary"
+                      "fill": "$surface-3"
                     },
                     "m43cT/L56hqK": {
                       "content": "A",
-                      "fill": "$on-primary"
+                      "fill": "$text-primary"
                     },
                     "JGFag": {
                       "content": "An"
@@ -181887,8 +181909,12 @@
                   "name": "Member Bình",
                   "width": "fill_container",
                   "descendants": {
+                    "m43cT": {
+                      "fill": "$primary"
+                    },
                     "m43cT/L56hqK": {
-                      "content": "B"
+                      "content": "B",
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -182392,7 +182418,7 @@
                   "textAlign": "center",
                   "fontFamily": "$font-text",
                   "fontSize": "$type-title-2",
-                  "fontWeight": "700"
+                  "fontWeight": "600"
                 },
                 {
                   "type": "text",
@@ -182690,7 +182716,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -182728,9 +182754,12 @@
                             0,
                             8
                           ],
+                          "fill": "$surface-1",
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Cần làm"
+                              "content": "Cần làm",
+                              "fill": "$text-primary",
+                              "fontWeight": "600"
                             }
                           }
                         },
@@ -182745,12 +182774,12 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "#00000000",
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang làm",
-                              "fill": "$text-primary",
-                              "fontWeight": "600"
+                              "fill": "$text-secondary",
+                              "fontWeight": "500"
                             }
                           }
                         },
@@ -182857,7 +182886,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -183005,6 +183034,22 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "VsRyu",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "opacity": 0.5,
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "z90U7y",
                       "type": "ref",
@@ -183371,7 +183416,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -183500,7 +183545,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -183648,6 +183693,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "QQVqE",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "MyQdW",
                       "type": "ref",
@@ -184013,7 +184073,7 @@
                       "lineHeight": 1.45,
                       "fontFamily": "$font-text",
                       "fontSize": "$type-title-2",
-                      "fontWeight": "700"
+                      "fontWeight": "600"
                     }
                   ]
                 },
@@ -184142,7 +184202,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải t…"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -184290,6 +184350,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "y9ecdC",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "V2WVhB",
                       "type": "ref",
@@ -185685,7 +185760,7 @@
                   "lineHeight": 1.45,
                   "fontFamily": "$font-text",
                   "fontSize": "$type-title-2",
-                  "fontWeight": "700"
+                  "fontWeight": "600"
                 },
                 {
                   "type": "frame",
@@ -186121,7 +186196,7 @@
                   "lineHeight": 1.45,
                   "fontFamily": "$font-text",
                   "fontSize": "$type-title-2",
-                  "fontWeight": "700"
+                  "fontWeight": "600"
                 },
                 {
                   "id": "wav5n",
@@ -186147,7 +186222,7 @@
                       "id": "zQLIG",
                       "name": "Pick An",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -186229,7 +186304,7 @@
                       "id": "kqCz4",
                       "name": "Pick Bình",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -186309,7 +186384,7 @@
                       "id": "X9jdAH",
                       "name": "Pick Chi",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -186381,7 +186456,7 @@
                       "id": "bdoPm",
                       "name": "Pick Dũng",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -186453,7 +186528,7 @@
                       "id": "sS1wX",
                       "name": "Pick Giang",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -186525,7 +186600,7 @@
                       "id": "NWNhw",
                       "name": "Pick Hà",
                       "width": "fill_container",
-                      "height": 52,
+                      "height": 56,
                       "gap": 12,
                       "alignItems": "center",
                       "children": [
@@ -190361,7 +190436,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -193930,6 +194005,11 @@
                       "fill": "$surface-3",
                       "stroke": "$primary",
                       "strokeWidth": 2,
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Tất cả",
@@ -193944,6 +194024,11 @@
                       "type": "ref",
                       "ref": "VcZBA",
                       "name": "FC Ôn thi Giải tích 2",
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Ôn thi Giải tích 2",
@@ -193956,6 +194041,11 @@
                       "type": "ref",
                       "ref": "VcZBA",
                       "name": "FC Nhóm đồ án Mobile",
+                      "height": "fit_content",
+                      "padding": [
+                        4,
+                        14
+                      ],
                       "descendants": {
                         "c5Z8b": {
                           "content": "Nhóm đồ án Mobile",
@@ -194779,13 +194869,13 @@
                           "fill": "$surface-1",
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Cần l…",
+                              "content": "Cần làm",
                               "fill": "$text-primary",
                               "fontWeight": "600",
-                              "fontSize": 28
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         },
@@ -194802,11 +194892,11 @@
                           ],
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Đang…",
-                              "fontSize": 28
+                              "content": "Đang làm",
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         },
@@ -194824,10 +194914,10 @@
                           "descendants": {
                             "jo8Bf": {
                               "content": "Xong",
-                              "fontSize": 28
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         }
@@ -194900,11 +194990,11 @@
                     },
                     "K6eJZ2": {
                       "enabled": true,
-                      "content": "#viec-nhom · Ôn thi GT2",
+                      "content": "#viec-nhom · Ôn thi Giải tích 2",
                       "fontSize": 26
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2",
+                      "content": "#viec-nhom · Ôn thi Giải tích 2",
                       "enabled": false,
                       "fontSize": 32
                     },
@@ -195075,6 +195165,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "BqALw",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "MaOg1",
                       "type": "ref",
@@ -305235,6 +305340,9 @@
                       "enabled": true,
                       "fill": "$primary",
                       "justifyContent": "end"
+                    },
+                    "V1S1u/gmu6v": {
+                      "fill": "$on-primary"
                     }
                   }
                 }
@@ -630827,6 +630935,461 @@
                 },
                 "VJ7c0/EmKi3": {
                   "enabled": true
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "Ebqyu",
+          "x": 17470,
+          "y": 7708,
+          "name": "S-HOME-03 · loading · Việc",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "rxAT4",
+              "type": "ref",
+              "ref": "TflF2",
+              "name": "Status bar",
+              "width": "fill_container",
+              "descendants": {
+                "vrS3t": {
+                  "content": "20:12"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "GJ7AH",
+              "name": "Body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "cSeyr",
+                  "name": "Peek",
+                  "clip": true,
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "fill": "$bg",
+                  "layout": "none",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "QgfmN",
+                      "x": 16,
+                      "y": 96,
+                      "name": "Peek avatar",
+                      "width": 40,
+                      "height": 40,
+                      "fill": "$surface-3",
+                      "cornerRadius": "$radius-full"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "aUKp9",
+                      "x": 16,
+                      "y": 220,
+                      "name": "Peek avatar 2",
+                      "width": 40,
+                      "height": 40,
+                      "fill": "$surface-3",
+                      "cornerRadius": "$radius-full"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NlXeX",
+                      "x": 0,
+                      "y": 0,
+                      "name": "Peek scrim",
+                      "width": 56,
+                      "height": 800,
+                      "fill": "$scrim"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ExA1X",
+                  "name": "Drawer",
+                  "clip": true,
+                  "width": 334,
+                  "height": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": [
+                    24,
+                    0,
+                    0,
+                    24
+                  ],
+                  "layout": "vertical",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "jVkyU",
+                      "name": "RD head",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 12,
+                      "padding": [
+                        16,
+                        16,
+                        8,
+                        16
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "VnMRW",
+                          "name": "RD title row",
+                          "gap": 6,
+                          "alignItems": "center",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "BNW4E",
+                              "name": "RD icon",
+                              "width": 18,
+                              "height": 18,
+                              "icon": "hash",
+                              "library": "lucide",
+                              "fill": "$text-secondary"
+                            },
+                            {
+                              "type": "text",
+                              "id": "CRdEs",
+                              "name": "RD title",
+                              "fill": "$text-primary",
+                              "content": "viec-nhom",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-headline",
+                              "fontWeight": "600"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "jKGzh",
+                          "name": "Segmented",
+                          "width": "fill_container",
+                          "fill": "$surface-2",
+                          "cornerRadius": "$radius-button",
+                          "gap": 2,
+                          "padding": 2,
+                          "children": [
+                            {
+                              "id": "ZntEC",
+                              "type": "ref",
+                              "ref": "ZqZlU",
+                              "name": "Seg Thành viên",
+                              "width": "fill_container",
+                              "height": 36,
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "descendants": {
+                                "jo8Bf": {
+                                  "content": "Thành viên"
+                                }
+                              }
+                            },
+                            {
+                              "id": "UcYYi",
+                              "type": "ref",
+                              "ref": "ZqZlU",
+                              "name": "Seg Task",
+                              "width": "fill_container",
+                              "height": 36,
+                              "fill": "$surface-1",
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "descendants": {
+                                "jo8Bf": {
+                                  "fill": "$text-primary",
+                                  "content": "Việc",
+                                  "fontWeight": "600"
+                                }
+                              }
+                            },
+                            {
+                              "id": "Ek06U",
+                              "type": "ref",
+                              "ref": "ZqZlU",
+                              "name": "Seg Ghim",
+                              "width": "fill_container",
+                              "height": 36,
+                              "padding": [
+                                0,
+                                8
+                              ],
+                              "descendants": {
+                                "jo8Bf": {
+                                  "content": "Ghim"
+                                },
+                                "D5qNEz": {
+                                  "enabled": true,
+                                  "content": "· 1"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "iusLe",
+                      "name": "RD list",
+                      "clip": true,
+                      "width": "fill_container",
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        0,
+                        0,
+                        8,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "JBvlw",
+                          "name": "Sk task",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "u5gnDt",
+                              "name": "Sk st",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$surface-2",
+                              "cornerRadius": "$radius-full"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "VzqVi",
+                              "name": "Sk c",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "VlJg9",
+                                  "name": "Sk t",
+                                  "width": 180,
+                                  "height": 12,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "I7Aaz",
+                                  "name": "Sk m",
+                                  "width": 110,
+                                  "height": 10,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "JUuKv",
+                          "name": "Sk task",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "oSaT1",
+                              "name": "Sk st",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$surface-2",
+                              "cornerRadius": "$radius-full"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "XF9Up",
+                              "name": "Sk c",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "JJRq3",
+                                  "name": "Sk t",
+                                  "width": 140,
+                                  "height": 12,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "YxQG2",
+                                  "name": "Sk m",
+                                  "width": 90,
+                                  "height": 10,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "IESFd",
+                          "name": "Sk task",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "zPTUs",
+                              "name": "Sk st",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$surface-2",
+                              "cornerRadius": "$radius-full"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "b39Zg",
+                              "name": "Sk c",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "U8gpVZ",
+                                  "name": "Sk t",
+                                  "width": 220,
+                                  "height": 12,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "jXtOJ",
+                                  "name": "Sk m",
+                                  "width": 130,
+                                  "height": 10,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "hCJ3d",
+                          "name": "Sk task",
+                          "width": "fill_container",
+                          "gap": 12,
+                          "padding": [
+                            12,
+                            16
+                          ],
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "cPDfr",
+                              "name": "Sk st",
+                              "width": 24,
+                              "height": 24,
+                              "fill": "$surface-2",
+                              "cornerRadius": "$radius-full"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "GL52b",
+                              "name": "Sk c",
+                              "width": "fill_container",
+                              "layout": "vertical",
+                              "gap": 8,
+                              "children": [
+                                {
+                                  "type": "frame",
+                                  "id": "BjFVN",
+                                  "name": "Sk t",
+                                  "width": 160,
+                                  "height": 12,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "xQFs7",
+                                  "name": "Sk m",
+                                  "width": 100,
+                                  "height": 10,
+                                  "fill": "$surface-2",
+                                  "cornerRadius": "$radius-badge"
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "UTN6F",
+              "type": "ref",
+              "ref": "LSkxx",
+              "name": "Tab bar",
+              "width": "fill_container",
+              "descendants": {
+                "VLvYr/F6Snt": {
+                  "fill": "$primary"
+                },
+                "VLvYr/jUeQU": {
+                  "enabled": true
+                },
+                "VLvYr/jUeQU/K4BCaY": {
+                  "content": "3"
+                },
+                "VLvYr/QaBZO": {
+                  "fill": "$primary",
+                  "fontWeight": "600"
                 }
               }
             }

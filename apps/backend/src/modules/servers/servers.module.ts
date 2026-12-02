@@ -53,6 +53,11 @@ import { ServersService } from './servers.service.js';
   ],
   // The Gateway lists the user's servers in READY; ServersRepository gives its fanout the
   // members (REQ-MSG-07). Reports act through ModerationService (REQ-SAFE-01).
-  exports: [ServersService, ServersRepository, ModerationService],
+  exports: [
+    ServersService,
+    ServersRepository,
+    ModerationService,
+    ChannelsService, // the Task Board switch (P4-A1.2 #163)
+  ],
 })
 export class ServersModule {}

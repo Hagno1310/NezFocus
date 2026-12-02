@@ -15,6 +15,7 @@ import { ServerLifecycleModule } from './modules/servers/server-lifecycle.module
 import { ServersModule } from './modules/servers/servers.module.js';
 import { StorageModule } from './modules/storage/storage.module.js';
 import { StudyModule } from './modules/study/study.module.js';
+import { TasksModule } from './modules/study/tasks/tasks.module.js';
 import { FriendsModule } from './modules/friends/friends.module.js';
 import { DmModule } from './modules/channels/dm.module.js';
 import { RedisModule } from './redis/redis.module.js';
@@ -36,6 +37,7 @@ import { ReportsModule } from './modules/safety/reports.module.js';
     HealthModule,
     AuthModule,
     StudyModule,
+    TasksModule,
     ServersModule,
     ServerLifecycleModule,
     AccountDeletionModule,

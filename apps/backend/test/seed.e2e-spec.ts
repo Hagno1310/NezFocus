@@ -1,12 +1,13 @@
 import { randomInt } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
-import { Permission } from '@nezfocus/shared';
-import { and, eq, inArray } from 'drizzle-orm';
+import { Permission, groupBoardTasks } from '@nezfocus/shared';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
 import { runSeeds } from '../src/db/seed.js';
 import { SAMPLE_SERVERS } from '../src/modules/servers/servers.seed.js';
 import { StudyStatsService } from '../src/modules/study/study-stats.service.js';
+import { TasksService } from '../src/modules/study/tasks/tasks.service.js';
 import { DmService } from '../src/modules/channels/dm.service.js';
 import { ReadStatesService } from '../src/modules/messaging/read-states.service.js';
 import {
@@ -235,6 +236,50 @@ describe('db:seed (e2e)', () => {
     expect(
       september.days.slice(0, 18).reduce((n, d) => n + d.focused_minutes, 0),
     ).toBe(550); // 9 giờ 10 phút
+  });
+
+  it('02 S-HOME-03 task-board: #viec-nhom of Ôn thi Giải tích 2 has its board on and the sample tasks', async () => {
+    await seed();
+    await seed();
+    const [an] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.username, 'an.nguyen'));
+    const [board] = await db
+      .select({ id: channels.id, on: channels.taskBoardEnabled })
+      .from(channels)
+      .innerJoin(servers, eq(servers.id, channels.serverId))
+      .where(
+        and(
+          eq(servers.ownerId, an!.id),
+          eq(servers.name, 'Ôn thi Giải tích 2'),
+          eq(channels.name, 'viec-nhom'),
+        ),
+      )
+      .orderBy(asc(servers.createdAt))
+      .limit(1);
+    expect(board!.on).toBe(true);
+    const list = await app.get(TasksService).list(an!.id, board!.id, {});
+    const g = groupBoardTasks([...list.open, ...list.done]);
+    // ⊇ in order: the dev database may hold tasks made by hand; the seed never touches them.
+    const titles = (ts: { title: string }[], sample: string[]) =>
+      ts.map((t) => t.title).filter((t) => sample.includes(t));
+    const doing = ['Giải đề giữa kỳ 2024'];
+    const todo = [
+      'Đọc tài liệu chương 5',
+      'Ôn chương 4 — tích phân bội',
+      'Nộp báo cáo giữa kỳ',
+      'Làm slide thuyết trình',
+    ];
+    const done = [
+      'Tóm tắt chương 3 — đạo hàm riêng',
+      'Đặt phòng thư viện cho buổi ôn',
+      'Lập lịch ôn tập',
+      'Tạo kênh tài liệu',
+    ];
+    expect(titles(g.doing, doing)).toEqual(doing);
+    expect(titles(g.todo, todo)).toEqual(todo);
+    expect(titles(g.done, done)).toEqual(done);
   });
 
   it("09 › An's DMs: Chi, Bình, Tuấn, Minh, newest first; only Chi's is unread", async () => {

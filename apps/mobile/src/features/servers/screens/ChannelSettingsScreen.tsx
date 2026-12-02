@@ -19,13 +19,7 @@ import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { channelIcon } from '../components/ChannelRow';
 import { useChannelAccess } from '../hooks/useChannelAccess';
-
-const TICKETS: Record<
-  Exclude<ChannelSettingsRow, 'overview' | 'permissions' | 'studyRoom'>,
-  string
-> = {
-  taskBoard: 'P4-A1 (#32)',
-};
+import { useTaskBoardSwitch } from '../../tasks/hooks/useTaskBoardSwitch';
 
 const ICONS = {
   overview: Info,
@@ -34,10 +28,8 @@ const ICONS = {
   taskBoard: SquareCheck,
 };
 
-// S-SET-06 `text`, `welcome-text`, `voice`, `voice · study-rooms-only`; Edge case
-// `long-name-hub` (the name line cuts at one line).
-// ponytail: the Task Board row is on a placeholder until its ticket — switch
-// (`taskboard-off`) P4-A1 #32.
+// S-SET-06 `text`, `taskboard-off`, `welcome-text`, `voice`, `voice · study-rooms-only`; Edge
+// case `long-name-hub` (the name line cuts at one line).
 export function ChannelSettingsScreen({
   serverId,
   channelId,
@@ -45,7 +37,6 @@ export function ChannelSettingsScreen({
   onOverview,
   onPermissions,
   onStudyRoom,
-  onRow,
   onClose,
 }: {
   serverId: string;
@@ -54,7 +45,6 @@ export function ChannelSettingsScreen({
   onOverview: () => void;
   onPermissions: () => void;
   onStudyRoom: () => void; // S-SET-07
-  onRow: (title: string, ticket: string) => void;
   onClose: () => void; // back to the drawer
 }) {
   const { t } = useTranslation();
@@ -62,6 +52,7 @@ export function ChannelSettingsScreen({
   const { bottom } = useSafeAreaInsets();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const access = useChannelAccess(serverId, channelId, 'any', onClose);
+  const board = useTaskBoardSwitch(serverId, channelId);
   if (!access) return null;
   const { channel, rows, isWelcome } = access;
 
@@ -82,11 +73,11 @@ export function ChannelSettingsScreen({
           }[channel.focus_control]
         : undefined;
   const studyRoomsOnly = rows.length === 1 && rows[0] === 'studyRoom';
-  const open: Record<ChannelSettingsRow, () => void> = {
+  const open: Record<ChannelSettingsRow, (() => void) | undefined> = {
     overview: onOverview,
     permissions: onPermissions,
     studyRoom: onStudyRoom,
-    taskBoard: () => onRow(label('taskBoard'), TICKETS.taskBoard),
+    taskBoard: undefined,
   };
 
   return (
@@ -124,10 +115,19 @@ export function ChannelSettingsScreen({
             label={label(row)}
             value={value(row)}
             description={
+              row !== 'taskBoard'
+                ? undefined
+                : board.hidden > 0
+                  ? t('tasks.boardOffLine', { count: board.hidden })
+                  : t('servers.channels.taskBoardHint')
+            }
+            // REQ-STUDY-06 AC6: saved at once; offline it waits for the network.
+            toggle={
               row === 'taskBoard'
-                ? t('servers.channels.taskBoardHint')
+                ? { value: board.enabled, onChange: board.set }
                 : undefined
             }
+            disabled={row === 'taskBoard' && offline}
             onPress={open[row]}
           />
         ))}

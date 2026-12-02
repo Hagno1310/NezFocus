@@ -25,7 +25,12 @@ import { PermissionCache } from '../permissions/permission-cache.js';
 import { PermissionService } from '../permissions/permission.service.js';
 import { AuditLogService } from '../safety/audit-log.service.js';
 import { VoiceService } from '../voice/voice.service.js';
-import { MEMBER_BANNED, type MemberBanned } from './member-events.js';
+import {
+  MEMBER_BANNED,
+  MEMBER_LEFT,
+  type MemberBanned,
+  type MemberLeft,
+} from './member-events.js';
 import { MembersRepository } from './members.repository.js';
 import { toServerMember } from './members.service.js';
 import { ModerationRepository, type BanRow } from './moderation.repository.js';
@@ -348,6 +353,10 @@ export class ModerationService {
       reason,
     });
     await this.events.toServer(serverId, 'SERVER_MEMBER_REMOVE', removed);
+    await this.emitter.emitAsync(MEMBER_LEFT, {
+      serverId,
+      userId: targetId,
+    } satisfies MemberLeft);
     await this.notify(targetId, {
       server_id: serverId.toString(),
       action,

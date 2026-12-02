@@ -21,6 +21,7 @@ import {
   type ServerMember,
   type ServerSummary,
 } from '@nezfocus/shared';
+import type { HomeState } from './drawer';
 import type { ServerRepository } from './ServerRepository';
 import { ranked } from './roles';
 import { toPermissionServer } from './serverAccess';
@@ -332,4 +333,26 @@ export async function saveOverwrite(
     deny: next.deny,
   });
   return 'saved';
+}
+
+// A channel of any server I am in, from what the Home tab holds (S-TASK-01 rows span servers);
+// 0n while that server's channels are not loaded.
+export function channelPermsIn(
+  home: Pick<HomeState, 'servers' | 'channels' | 'roles' | 'myRoleIds'>,
+  userId: string | null,
+  serverId: string,
+  channelId: string,
+): bigint {
+  const server = home.servers?.find((s) => s.id === serverId);
+  const channels = home.channels[serverId];
+  const channel = channels?.find((c) => c.id === channelId);
+  if (!server || !channel || !userId) return 0n;
+  return myChannelPermissions(
+    server,
+    home.roles[serverId] ?? [],
+    userId,
+    home.myRoleIds[serverId] ?? [],
+    channel,
+    channels ?? [],
+  );
 }

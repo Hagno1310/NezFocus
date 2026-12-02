@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { linkChipKind, messageLinkOf, parseNezfocusLink } from './links';
+import {
+  linkChipKind,
+  messageLinkOf,
+  parseNezfocusLink,
+  taskIdOfLink,
+} from './links';
 
 describe('message links (REQ-MSG-05 CR-19)', () => {
   it('builds the server and the DM form', () => {
@@ -74,5 +79,19 @@ describe('linkChipKind (S-HOME-01 `nezfocus-links`)', () => {
         { type: 'voice', focus_control: 'everyone' },
       ),
     ).toBe('message');
+  });
+});
+
+describe('taskIdOfLink (SRS 3.1 `/tasks/<id>` → S-TASK-02)', () => {
+  it('reads the task id', () => {
+    expect(taskIdOfLink('https://nezfocus.app/tasks/123')).toBe('123');
+    expect(taskIdOfLink('https://nezfocus.app/tasks/123/')).toBe('123');
+  });
+  it('anything else is not a task link', () => {
+    expect(taskIdOfLink('https://nezfocus.app/tasks/abc')).toBeNull();
+    expect(taskIdOfLink('https://nezfocus.app/tasks/1/2')).toBeNull();
+    expect(taskIdOfLink('https://example.com/tasks/1')).toBeNull();
+    expect(taskIdOfLink('http://nezfocus.app/tasks/1')).toBeNull();
+    expect(taskIdOfLink('not a url')).toBeNull();
   });
 });

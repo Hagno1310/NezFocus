@@ -95,6 +95,7 @@ export type HealthResponse = z.infer<typeof HealthResponse>;
 
 - `src/data/<mảng>/Remote<X>Repository.ts` và `Fake<X>Repository.ts` cùng implement interface trong `src/domain/<mảng>/`. `src/data/<mảng>/index.ts` chọn một bằng `pickRepository` (`src/data/fake.ts`); hook và use case chỉ import từ `index.ts`.
 - `EXPO_PUBLIC_FAKE` (trong `apps/mobile/.env`) là danh sách tên thư mục `src/data/<mảng>/`, phân cách bằng dấu phẩy, vd `EXPO_PUBLIC_FAKE=auth,servers`. Để trống = gọi backend thật. Đổi biến thì khởi động lại Metro (`expo start -c`) vì giá trị được đóng vào bundle.
+- Web quản trị dùng cùng cách với `VITE_FAKE` (trong `apps/admin/.env`, mẫu ở `apps/admin/.env.example`), vd `VITE_FAKE=admin-auth` để xem khung trang khi chưa có backend. Đổi biến thì khởi động lại `pnpm --filter admin dev`.
 
 ```ts
 // apps/mobile/src/data/health/index.ts

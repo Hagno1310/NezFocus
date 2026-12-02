@@ -1,0 +1,153 @@
+.root {
+  position: relative;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: var(--space-2) 12px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  background: var(--color-surface-2);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  font: var(--font-body-sm);
+  font-weight: 600;
+}
+
+.text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.buttonName {
+  overflow: hidden;
+  font: var(--font-body-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.buttonSub {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.chevron {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+/* C-42: 8 above the button; border plus the menu shadow in both themes (frame account-menu). */
+.menu {
+  position: absolute;
+  bottom: calc(100% + var(--space-2));
+  left: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 208px;
+  padding: 6px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: 0 4px 24px var(--color-shadow);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-2) 10px;
+}
+
+.name {
+  font: var(--font-body-sm);
+  font-weight: 600;
+}
+
+.email {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.hint {
+  padding-top: var(--space-1);
+  color: var(--color-text-tertiary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.separator {
+  height: 1px;
+  background: var(--color-border);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.groupLabel {
+  padding: 6px 10px 2px;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.item:hover {
+  background: var(--color-surface-2);
+}
+
+.itemLabel {
+  flex: 1;
+}
+
+.check {
+  color: var(--color-primary);
+}
+
+.logoutIcon {
+  color: var(--color-text-secondary);
+}

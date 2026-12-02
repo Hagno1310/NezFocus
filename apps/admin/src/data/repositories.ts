@@ -1,0 +1,34 @@
+import type { AdminAuthRepository } from '../domain/auth/AdminAuthRepository';
+import { createApiClient } from './api/client';
+import { FakeAdminAuthRepository } from './auth/FakeAdminAuthRepository';
+import { RemoteAdminAuthRepository } from './auth/RemoteAdminAuthRepository';
+import { pickRepository } from './fake';
+
+type SessionEndedListener = (reason: string | undefined) => void;
+const sessionEndedListeners = new Set<SessionEndedListener>();
+
+// The session state (features/session) listens; any 40100 from any call lands here.
+export function onSessionEnded(listener: SessionEndedListener) {
+  sessionEndedListeners.add(listener);
+  return () => {
+    sessionEndedListeners.delete(listener);
+  };
+}
+
+let serverOffsetMs = 0;
+// Server time minus local time, from the last response's Date header (spec W4 B2).
+export const serverClockOffset = () => serverOffsetMs;
+
+export const api = createApiClient({
+  onSessionEnded: (reason) => {
+    for (const listener of sessionEndedListeners) listener(reason);
+  },
+  onServerDate: (date) => {
+    serverOffsetMs = date.getTime() - Date.now();
+  },
+});
+
+export const adminAuth = pickRepository<AdminAuthRepository>('admin-auth', {
+  remote: () => new RemoteAdminAuthRepository(api),
+  fake: () => new FakeAdminAuthRepository(),
+});

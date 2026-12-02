@@ -50,7 +50,7 @@ import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useMembers } from '../../servers/hooks/useMembers';
 import { AssigneePicker } from '../components/AssigneePicker';
 import { DeadlineSheet } from '../components/DeadlineSheet';
-import { putBoardTask, taskKey } from '../hooks/useBoardTasks';
+import { putTask, taskKey } from '../hooks/useBoardTasks';
 import { namesText, whenText } from '../taskText';
 
 // DEC-42 (40017): a deadline must lie ahead of now.
@@ -235,7 +235,7 @@ export function TaskFormScreen({
         task = await taskRepository.assign(old.id, id);
       for (const id of before.filter((x) => !form.assignees.includes(x)))
         task = await taskRepository.unassign(old.id, id);
-      putBoardTask(client, task);
+      putTask(client, task);
       onSaved(task);
     } catch (err) {
       await fail(err);

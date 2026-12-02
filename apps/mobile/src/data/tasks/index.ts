@@ -5,6 +5,7 @@ import {
   TaskListResponse,
   TaskRoutes,
   type CreateTaskRequest,
+  type MyTasksQuery,
   type TaskHistoryQuery,
   type TaskListQuery,
   type UpdateTaskRequest,
@@ -34,6 +35,9 @@ export const taskRepository = {
     TaskListResponse.parse(
       await api.request(at(TaskRoutes.list, channelId) + query(q)),
     ),
+  // REQ-STUDY-08 Việc cần làm: mine from every server.
+  mine: async (q: MyTasksQuery) =>
+    TaskListResponse.parse(await api.request(TaskRoutes.mine + query(q))),
   get: async (taskId: string) =>
     Task.parse(await api.request(at(TaskRoutes.byId, taskId))),
   create: async (channelId: string, body: CreateTaskRequest) =>

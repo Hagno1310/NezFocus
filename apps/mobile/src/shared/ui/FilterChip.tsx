@@ -2,7 +2,8 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { radius, space, useTheme } from '../theme';
 import { Text } from './Text';
 
-// C-30 FilterChip: 36 high (48 to touch), padding 14, full radius. Selected: `surface-3`,
+// C-30 FilterChip: 36 high (48 to touch), taller with the text at a large font scale (chốt #32),
+// padding 14, full radius. Selected: `surface-3`,
 // 2 `primary` border, `text-primary` 600; otherwise a 1 `border` and `text-secondary`.
 export function FilterChip({
   label,
@@ -56,7 +57,8 @@ export function ChipGroup({ children }: { children: React.ReactNode }) {
 
 const styles = StyleSheet.create({
   chip: {
-    height: 36,
+    minHeight: 36,
+    paddingVertical: space[1],
     paddingHorizontal: 14,
     borderRadius: radius.full,
     justifyContent: 'center',

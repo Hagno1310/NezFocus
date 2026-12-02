@@ -1,12 +1,10 @@
 import {
-  taskLink,
   type MessageAuthor,
   type Task,
   type TaskAssignee,
   type TaskStatus,
 } from '@nezfocus/shared';
 import { useQueryClient } from '@tanstack/react-query';
-import * as Clipboard from 'expo-clipboard';
 import {
   Calendar,
   Circle,
@@ -14,10 +12,7 @@ import {
   EyeOff,
   Hand,
   Hash,
-  Link,
   LogOut,
-  Pencil,
-  Trash2,
   UserPlus,
   WifiOff,
   X,
@@ -40,7 +35,6 @@ import { Button, IconButton } from '../../../shared/ui/Button';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
 import { MemberRow } from '../../../shared/ui/MemberRow';
-import { ActionSheet, Dialog } from '../../../shared/ui/Overlay';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
@@ -53,12 +47,8 @@ import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
 import { AssigneePicker } from '../components/AssigneePicker';
 import { HistoryLines } from '../components/HistoryLines';
-import {
-  dropBoardTask,
-  putBoardTask,
-  taskKey,
-  withStatus,
-} from '../hooks/useBoardTasks';
+import { DeleteTaskDialog, TaskMenu } from '../components/TaskMenu';
+import { putTask, withStatus } from '../hooks/useBoardTasks';
 import {
   refreshHistory,
   useTaskDetail,
@@ -206,7 +196,7 @@ function Detail({
   const [busy, setBusy] = useState(false);
 
   const done = (saved: Task) => {
-    putBoardTask(client, saved);
+    putTask(client, saved);
     void refreshHistory(client, task.id);
   };
   // One change at a time; a refusal tells why (C-12 toasts) and puts the server's copy back.
@@ -217,7 +207,7 @@ function Detail({
       done(await work());
       after?.();
     } catch (err) {
-      putBoardTask(client, task);
+      putTask(client, task);
       failToast(t, err, false);
     } finally {
       setBusy(false);
@@ -226,12 +216,12 @@ function Detail({
 
   const setStatus = (next: TaskStatus) => {
     if (next === task.status || busy) return;
-    putBoardTask(client, withStatus(task, next));
+    putTask(client, withStatus(task, next));
     setBusy(true);
     taskRepository
       .update(task.id, { status: next })
       .then(done, (err: unknown) => {
-        putBoardTask(client, task);
+        putTask(client, task);
         failToast(t, err, task.status === 'done');
       })
       .finally(() => setBusy(false));
@@ -263,22 +253,6 @@ function Detail({
       for (const id of fresh) saved = await taskRepository.assign(task.id, id);
       return saved;
     });
-  };
-  const remove = () => {
-    setBusy(true);
-    taskRepository
-      .remove(task.id)
-      .then(() => {
-        setConfirming(false);
-        dropBoardTask(client, task);
-        client.removeQueries({ queryKey: taskKey(task.id) });
-        onBack();
-      })
-      .catch((err: unknown) => {
-        setConfirming(false);
-        failToast(t, err, false);
-      })
-      .finally(() => setBusy(false));
   };
 
   const due = task.due_at
@@ -439,70 +413,19 @@ function Detail({
           />
         </View>
       )}
-      <ActionSheet
-        visible={menu}
-        title={task.title}
-        cancel={false}
+      <TaskMenu
+        open={menu ? { task } : null}
+        can={{ ...can, status: false }}
+        offline={offline}
+        onStatus={() => {}}
+        onEdit={onEdit}
+        onDelete={() => setConfirming(true)}
         onDismiss={() => setMenu(false)}
-        groups={[
-          {
-            items: [
-              ...(can.edit
-                ? [
-                    {
-                      label: t('tasks.edit'),
-                      icon: Pencil,
-                      onPress: () => {
-                        setMenu(false);
-                        onEdit(task);
-                      },
-                    },
-                  ]
-                : []),
-              {
-                label: t('tasks.copyLink'),
-                icon: Link,
-                onPress: () => {
-                  setMenu(false);
-                  void Clipboard.setStringAsync(taskLink(task.id)).then(() =>
-                    showToast({ icon: Link, message: t('tasks.copied') }),
-                  );
-                },
-              },
-              ...(can.remove
-                ? [
-                    {
-                      label: t('tasks.delete'),
-                      icon: Trash2,
-                      destructive: true,
-                      disabled: offline,
-                      hint: offline ? t('chat.needsNetwork') : undefined,
-                      onPress: () => {
-                        setMenu(false);
-                        setConfirming(true);
-                      },
-                    },
-                  ]
-                : []),
-            ],
-          },
-        ]}
       />
-      <Dialog
-        visible={confirming}
-        title={t('tasks.deleteTitle')}
-        body={t('tasks.deleteBody')}
-        cancel={{
-          label: t('tasks.cancel'),
-          onPress: () => setConfirming(false),
-        }}
-        confirm={{
-          label: t('tasks.deleteConfirm'),
-          variant: 'danger',
-          loading: busy,
-          onPress: remove,
-        }}
+      <DeleteTaskDialog
+        task={confirming ? task : null}
         onDismiss={() => setConfirming(false)}
+        onDeleted={onBack}
       />
       <AssigneePicker
         visible={picking}

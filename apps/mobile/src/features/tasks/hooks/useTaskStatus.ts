@@ -15,7 +15,7 @@ import { taskRepository } from '../../../data/tasks';
 import { taskFailure } from '../../../domain/tasks/taskFailure';
 import { showToast } from '../../../shared/ui/Toast';
 import { toastDuration } from '../../../shared/ui/toastQueue';
-import { putBoardTask, withStatus } from './useBoardTasks';
+import { putTask, withStatus } from './useBoardTasks';
 
 // C-12: a changed row keeps its group while its toast shows (the toast with "Hoàn tác" lasts 6 s).
 const HOLD_MS = toastDuration({
@@ -95,13 +95,13 @@ export function useTaskStatus(hold: (task: Task) => void) {
   const client = useQueryClient();
   const send = useCallback(
     async (task: Task, next: TaskStatus) => {
-      putBoardTask(client, withStatus(task, next));
+      putTask(client, withStatus(task, next));
       try {
         const saved = await taskRepository.update(task.id, { status: next });
-        putBoardTask(client, saved);
+        putTask(client, saved);
         return saved;
       } catch (err) {
-        putBoardTask(client, task);
+        putTask(client, task);
         failToast(t, err, task.status === 'done');
         return null;
       }

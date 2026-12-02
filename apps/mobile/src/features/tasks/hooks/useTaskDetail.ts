@@ -16,7 +16,7 @@ import { sessionStore } from '../../../domain/session/sessionStore';
 import { taskFailure } from '../../../domain/tasks/taskFailure';
 import { removedBy } from '../../../domain/tasks/taskHistory';
 import { showToast } from '../../../shared/ui/Toast';
-import { putBoardTask, taskKey } from './useBoardTasks';
+import { putTask, taskKey } from './useBoardTasks';
 
 const HISTORY_PAGE = 50;
 const historyKey = (taskId: string) => ['tasks', 'history', taskId];
@@ -75,7 +75,7 @@ export function useTaskDetail(taskId: string): DetailState {
   // the history line the change wrote.
   const onUpdate = useEffectEvent((next: Task, updatedBy: string) => {
     const before = client.getQueryData<Task>(taskKey(taskId));
-    putBoardTask(client, next);
+    putTask(client, next);
     void refreshHistory(client, taskId);
     if (!before || !removedBy(before, next, meId, updatedBy)) return;
     void taskRepository

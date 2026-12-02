@@ -32,7 +32,6 @@ const tasksOf = (data: Pages | undefined): Task[] => {
 
 // S-HOME-03 `task-board` / `task-search`: open tasks and Xong 50 at a time (DEC-40), asked while
 // the Việc segment shows. TASK_CREATE / UPDATE / DELETE of the channel ask again (realtime).
-// Offline the search runs over what is saved for the whole board (spec 02 `offline`).
 export function useBoardTasks(
   channelId: string,
   q: string,
@@ -53,15 +52,36 @@ export function useBoardTasks(
       }),
     [client, channelId],
   );
+  return useTaskPages({
+    key: (asked) => boardKey(channelId, asked),
+    fetch: (asked, cursor) =>
+      taskRepository.list(channelId, { q: asked || undefined, cursor }),
+    q,
+    enabled,
+    offline,
+  });
+}
+
+// One list of tasks: open whole, done 50 at a time. Offline a search runs over what is saved
+// for the whole list (spec 02 `offline`, S-TASK-01 `search`).
+export function useTaskPages({
+  key,
+  fetch,
+  q,
+  enabled,
+  offline,
+}: {
+  key: (asked: string) => unknown[];
+  fetch: (asked: string, cursor?: string) => Promise<TaskListResponse>;
+  q: string;
+  enabled: boolean;
+  offline: boolean;
+}) {
   const local = offline && q !== '';
   const asked = local ? '' : q;
   const query = useInfiniteQuery({
-    queryKey: boardKey(channelId, asked),
-    queryFn: ({ pageParam }) =>
-      taskRepository.list(channelId, {
-        q: asked || undefined,
-        cursor: pageParam,
-      }),
+    queryKey: key(asked),
+    queryFn: ({ pageParam }) => fetch(asked, pageParam),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.next_cursor ?? undefined,
     enabled,
@@ -78,28 +98,34 @@ export function useBoardTasks(
     hasMore: !local && query.hasNextPage,
     loadingMore: query.isFetchingNextPage,
     loadMore: () => void query.fetchNextPage(),
+    refresh: () => query.refetch({ throwOnError: true }),
+    loadedAt: query.dataUpdatedAt,
     failed: query.isError && !query.data,
   };
 }
 
 export const taskKey = (taskId: string) => ['tasks', 'one', taskId];
 
-// C-12: the row changes at once; the answer (or a refusal) puts the server's copy in place.
-// S-TASK-02 open on the task follows too.
-export function putBoardTask(client: QueryClient, task: Task) {
+// S-TASK-01 Việc cần làm (P4-A1.6 #167): every query of the tab (server chip, search).
+export const mineRoot = ['tasks', 'mine'];
+
+// C-12: the row changes at once; the answer (or a refusal) puts the server's copy in place —
+// on the Task Board, in Việc cần làm and on S-TASK-02 open on it.
+export function putTask(client: QueryClient, task: Task) {
   client.setQueryData(taskKey(task.id), task);
-  client.setQueriesData<Pages>(
-    { queryKey: boardRoot(task.channel_id) },
-    (data) =>
-      data && {
-        ...data,
-        pages: data.pages.map((p) => ({
-          ...p,
-          open: p.open.map((t) => (t.id === task.id ? task : t)),
-          done: p.done.map((t) => (t.id === task.id ? task : t)),
-        })),
-      },
-  );
+  for (const queryKey of [boardRoot(task.channel_id), mineRoot])
+    client.setQueriesData<Pages>(
+      { queryKey },
+      (data) =>
+        data && {
+          ...data,
+          pages: data.pages.map((p) => ({
+            ...p,
+            open: p.open.map((t) => (t.id === task.id ? task : t)),
+            done: p.done.map((t) => (t.id === task.id ? task : t)),
+          })),
+        },
+    );
 }
 
 export const withStatus = (task: Task, status: TaskStatus): Task => ({
@@ -114,16 +140,19 @@ export const withStatus = (task: Task, status: TaskStatus): Task => ({
       : null,
 });
 
-export const dropBoardTask = (client: QueryClient, task: Task) =>
-  client.setQueriesData<Pages>(
-    { queryKey: boardRoot(task.channel_id) },
-    (data) =>
-      data && {
-        ...data,
-        pages: data.pages.map((p) => ({
-          ...p,
-          open: p.open.filter((t) => t.id !== task.id),
-          done: p.done.filter((t) => t.id !== task.id),
-        })),
-      },
-  );
+export function dropTask(client: QueryClient, task: Task) {
+  client.removeQueries({ queryKey: taskKey(task.id) });
+  for (const queryKey of [boardRoot(task.channel_id), mineRoot])
+    client.setQueriesData<Pages>(
+      { queryKey },
+      (data) =>
+        data && {
+          ...data,
+          pages: data.pages.map((p) => ({
+            ...p,
+            open: p.open.filter((t) => t.id !== task.id),
+            done: p.done.filter((t) => t.id !== task.id),
+          })),
+        },
+    );
+}

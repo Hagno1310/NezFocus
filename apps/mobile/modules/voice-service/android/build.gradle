@@ -18,5 +18,4 @@ dependencies {
   implementation 'androidx.core:core:1.13.1'
   implementation project(':livekit_react-native')
   implementation project(':livekit_react-native-webrtc')
-  implementation project(':expo-notifications')
 }

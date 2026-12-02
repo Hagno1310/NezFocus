@@ -13,7 +13,7 @@ import {
   sql,
   type SQL,
 } from 'drizzle-orm';
-import type { Locale } from '@nezfocus/shared';
+import { Locale } from '@nezfocus/shared';
 import { DB, type Db } from '../../db/db.module.js';
 import { messages, readStates } from '../messaging/messages.schema.js';
 import { userServerSettings } from '../users/user-server-settings.schema.js';
@@ -121,16 +121,16 @@ export class ServersRepository {
     return row && { ...row.server, memberCount: row.memberCount };
   }
 
-  // A soft-deleted server has no members as far as any caller is concerned (SRV-05 AC4).
   // NFR-I18N-04: template names follow the creator's UI language.
   async localeOf(userId: bigint): Promise<Locale> {
     const [row] = await this.db
       .select({ locale: userSettings.locale })
       .from(userSettings)
       .where(eq(userSettings.userId, userId));
-    return row?.locale === 'en' ? 'en' : 'vi';
+    return Locale.catch('vi').parse(row?.locale);
   }
 
+  // A soft-deleted server has no members as far as any caller is concerned (SRV-05 AC4).
   async isMember(serverId: bigint, userId: bigint) {
     const [row] = await this.db
       .select({ userId: serverMembers.userId })

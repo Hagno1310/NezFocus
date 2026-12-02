@@ -7,6 +7,10 @@ import {
 import { AvatarUrls } from '../auth/auth.contract.js';
 import { ClientRequestId } from '../idempotency.js';
 import { SnowflakeId } from '../snowflake.js';
+import {
+  FocusSessionEndData,
+  FocusSessionStartData,
+} from '../study/room-session.contract.js';
 
 // Paths are relative to /api/v1 (SRS 5.3 Message). A channel the caller cannot view (no
 // VIEW_CHANNEL, not a member, a DM until P2-B3.1) is 40401, never 40302 (REQ-ROLE-03 AC3).
@@ -155,6 +159,17 @@ export const MessageResponse = z.discriminatedUnion('type', [
     type: z.literal('call'), // REQ-DMVC-03: author = the caller, worded by callLine
     system_data: CallSystemData,
   }),
+  z.object({
+    ...messageFields,
+    type: z.literal('focus_session_start'), // DEC-35: in the room's voice channel, author = the starter
+    system_data: FocusSessionStartData,
+  }),
+  z.object({
+    ...messageFields,
+    // Author = who stopped / turned the Phòng học off; the room left empty: who started it.
+    type: z.literal('focus_session_end'),
+    system_data: FocusSessionEndData,
+  }),
 ]);
 export type MessageResponse = z.infer<typeof MessageResponse>;
 
@@ -282,7 +297,8 @@ export const ReadState = z.object({
   last_read_message_id: SnowflakeId.nullable(),
   last_message_id: SnowflakeId.nullable(),
   mention_count: z.number().int().min(0),
-  // C-32 DMRow badge: a DM's unread messages (not mine, not deleted); 0 in a server channel.
+  // Unread messages (not mine, not deleted) of a DM (C-32 DMRow) or a voice channel's chat (the
+  // room's chat button, S-HOME-08 › Chốt khi làm code #2); 0 in a text channel.
   unread_count: z.number().int().min(0),
 });
 export type ReadState = z.infer<typeof ReadState>;

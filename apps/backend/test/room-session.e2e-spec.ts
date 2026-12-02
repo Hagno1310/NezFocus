@@ -4,11 +4,13 @@ import {
   ChannelRoutes,
   ErrorCode,
   FocusSessionRoutes,
+  MessageRoutes,
   Permission as P,
   ServerRoutes,
   SoloRoutes,
   type FocusSessionEnd,
   type FocusSessionResponse,
+  type MessageCreateEvent,
   type ServerResponse,
   type VoiceLeaveReason,
 } from '@nezfocus/shared';
@@ -17,6 +19,8 @@ import { Clock, fixedClock } from '../src/common/clock.js';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
 import { EventPublisher } from '../src/modules/gateway/event-publisher.js';
+import { readStates } from '../src/modules/messaging/messages.schema.js';
+import { notifications } from '../src/modules/notifications/notifications.schema.js';
 import { PermissionCache } from '../src/modules/permissions/permission-cache.js';
 import {
   channels,
@@ -909,6 +913,128 @@ describe('Room Session (e2e)', () => {
         beforeMidnight,
         20 * MIN - beforeMidnight,
       ]);
+    });
+  });
+
+  // REQ-MSG-11 / DEC-35 (P3-B7.1 #160): the session's lines in its voice channel's chat. The
+  // choices: spec 02 › S-HOME-08 › Chốt khi làm code #3–#6.
+  describe('Lines in the room chat (REQ-MSG-11, DEC-35)', () => {
+    const lines = (type: string) =>
+      sent
+        .filter(
+          (s) =>
+            s.to === 'channel' &&
+            s.t === 'MESSAGE_CREATE' &&
+            (s.d as MessageCreateEvent).type === type,
+        )
+        .map((s) => ({ channel: s.id, m: s.d as MessageCreateEvent }));
+
+    it('start → FOCUS_SESSION_START in the voice channel, by the starter, with the cycle; no mention, no inbox item', async () => {
+      const room = await studyRoom(2);
+      const [an, binh] = room.people;
+      for (const p of room.people) await sit(p, room);
+      const res = await an!.post(start(room.voice.id)).send(P25).expect(201);
+      const id = (res.body as FocusSessionResponse).focus_session.id;
+      const [line, ...more] = lines('focus_session_start');
+      expect(more).toEqual([]);
+      expect(line!.channel).toBe(room.channelId);
+      expect(line!.m).toMatchObject({
+        channel_id: room.voice.id,
+        server_id: room.server.id,
+        author: { id: an!.id },
+        system_data: {
+          session_id: id,
+          user_id: an!.id,
+          cycle_config: P25.cycle_config,
+        },
+      });
+      const [mine] = await db
+        .select()
+        .from(readStates)
+        .where(
+          and(
+            eq(readStates.userId, binh!.userId),
+            eq(readStates.channelId, room.channelId),
+          ),
+        );
+      expect(mine?.mentionCount ?? 0).toBe(0);
+      const items = await db
+        .select()
+        .from(notifications)
+        .where(eq(notifications.userId, binh!.userId));
+      expect(items).toEqual([]);
+    });
+
+    it('Stop → FOCUS_SESSION_END: minutes start → end, people who took part, reason, by who stopped', async () => {
+      const room = await running(3);
+      const [an, , chi] = room.people;
+      await leave(chi!); // took part, then left: still counted
+      // Under the access token's life on this fixed clock.
+      clock.advance(12 * MIN + 30);
+      await an!.patch(byId(room.id)).send({ action: 'stop' }).expect(204);
+      const [line, ...more] = lines('focus_session_end');
+      expect(more).toEqual([]);
+      expect(line!.m).toMatchObject({
+        channel_id: room.voice.id,
+        author: { id: an!.id },
+        system_data: {
+          session_id: room.id,
+          duration_minutes: 12, // whole minutes, rounded down
+          participant_count: 3,
+          end_reason: 'stopped',
+          ended_by: an!.id,
+        },
+      });
+    });
+
+    it('empty room → by who started it, ended_by null; Phòng học off → by who turned it off', async () => {
+      const room = await running(1);
+      const [an] = room.people;
+      await leave(an!);
+      const since = clock.now();
+      clock.advance(5 * MIN);
+      await rooms.emptyCheck(room.sessionId, since);
+      expect(lines('focus_session_end')[0]!.m).toMatchObject({
+        author: { id: an!.id },
+        system_data: {
+          end_reason: 'empty_channel',
+          ended_by: null,
+          participant_count: 1,
+        },
+      });
+
+      sent.length = 0;
+      const other = await running(2);
+      await other.people[0]!.patch(
+        ChannelRoutes.byId.replace(':id', other.voice.id),
+      )
+        .send({ focus_control: 'off' })
+        .expect(200);
+      expect(lines('focus_session_end')[0]!.m).toMatchObject({
+        author: { id: other.people[0]!.id },
+        system_data: { end_reason: 'focus_disabled' },
+      });
+    });
+
+    it('a deleted channel → no FOCUS_SESSION_END line', async () => {
+      const room = await running(2);
+      await room.people[0]!.del(
+        ChannelRoutes.byId.replace(':id', room.voice.id),
+      ).expect(204);
+      expect(lines('focus_session_end')).toEqual([]);
+    });
+
+    it('MANAGE_MESSAGES deletes a session line; a member without it gets 40302', async () => {
+      const room = await studyRoom(2);
+      const [an, binh] = room.people;
+      for (const p of room.people) await sit(p, room);
+      await an!.post(start(room.voice.id)).send(P25).expect(201);
+      const line = lines('focus_session_start')[0]!.m;
+      const path = MessageRoutes.message
+        .replace(':id', room.voice.id)
+        .replace(':messageId', line.id);
+      expect((await binh!.del(path)).body.code).toBe(ErrorCode.Forbidden);
+      await an!.del(path).expect(204);
     });
   });
 

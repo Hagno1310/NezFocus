@@ -137,6 +137,41 @@ describe('MessageResponse', () => {
     ).toBe(true);
   });
 
+  it('carries a Room Session start and end in its voice channel (DEC-35, 8.2.1 type 8 / 9)', () => {
+    const start = {
+      ...base,
+      type: 'focus_session_start',
+      system_data: {
+        session_id: '1400000000000000001',
+        user_id: '1100000000000000001',
+        cycle_config: { focus_min: 25, short_break_min: 5 },
+      },
+    };
+    expect(MessageResponse.safeParse(start).success).toBe(true);
+    const end = {
+      ...base,
+      type: 'focus_session_end',
+      system_data: {
+        session_id: '1400000000000000001',
+        duration_minutes: 100,
+        participant_count: 9,
+        end_reason: 'stopped',
+        ended_by: '1100000000000000001',
+      },
+    };
+    expect(MessageResponse.safeParse(end).success).toBe(true);
+    // Parameters only (CR-24): an unknown reason or wording is refused.
+    expect(
+      MessageResponse.safeParse({
+        ...end,
+        system_data: { ...end.system_data, end_reason: 'Phiên đã kết thúc' },
+      }).success,
+    ).toBe(false);
+    expect(
+      MessageResponse.safeParse({ ...start, system_data: null }).success,
+    ).toBe(false);
+  });
+
   it('maps each type to its SRS 8.2.1 number', () => {
     expect(messageTypeCode.default).toBe(0);
     expect(messageTypeCode.member_join).toBe(1);

@@ -1,3 +1,5 @@
+import { capChars } from '../../format/text';
+
 // C-50 DecisionPanel: what the admin has chosen so far. The page owns the actions (by subject
 // type, SRS REQ-ADMIN-03) and the API call; this keeps the rules every page shares.
 
@@ -74,9 +76,9 @@ export const decide = {
   ): DecisionState {
     const capped =
       field === 'message'
-        ? (value as string).slice(0, MESSAGE_MAX)
+        ? capChars(value as string, MESSAGE_MAX)
         : field === 'note'
-          ? (value as string).slice(0, NOTE_MAX)
+          ? capChars(value as string, NOTE_MAX)
           : value;
     return {
       ...state,

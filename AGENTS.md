@@ -4,6 +4,7 @@ NezFocus: app mobile học nhóm cho sinh viên (đồ án môn App). pnpm monor
 
 - `apps/mobile` — React Native + Expo dev build, **chỉ Android** (DEC-30, SRS v1.3). Bỏ qua phần iOS-only của SRS (APNs, CallKit/PushKit, Sign in with Apple) trừ khi người dùng yêu cầu. Quy tắc riêng: `apps/mobile/AGENTS.md`.
 - `apps/backend` — NestJS modular monolith, Drizzle + PostgreSQL.
+- `apps/admin` — web quản trị (React + Vite), chỉ cho máy tính; phiên bằng cookie HttpOnly. Component dùng chung ở `src/shared/ui/`, xem ở `/dev/ui`.
 - `packages/shared` — code dùng chung app ↔ backend (zod schema, permission calculator, mã lỗi).
 - `packages/mascot` — mascot Runtime (Rive CLI). Quy tắc riêng: `packages/mascot/AGENTS.md`.
 - `docs/SRS_NezFocus.md` — **SRS, nguồn sự thật duy nhất** về chức năng (**v1.11**, CR-28, 05/11/2026). Nội dung từng CR: `docs/SRS_v1.2_change_notes.md`. Còn mở: các REQ đề xuất hoãn (label `de-xuat-hoan` trên GitHub Issues).

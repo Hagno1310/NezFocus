@@ -180,6 +180,20 @@ describe('DecisionPanel (C-50)', () => {
     expect(note.value).toHaveLength(500);
   });
 
+  it('counts an emoji as one character and never cuts one in half', () => {
+    show(
+      <Harness
+        start={{ ...initialDecision({ reason: 'scam' }), action: 'suspend' }}
+      />,
+    );
+    const message = screen.getByLabelText(TEXT.message) as HTMLTextAreaElement;
+    fireEvent.change(message, { target: { value: 'Ok 👍' } });
+    expect(screen.getByText('4/200')).toBeTruthy();
+    fireEvent.change(message, { target: { value: '👍'.repeat(201) } });
+    expect([...message.value]).toHaveLength(200);
+    expect(message.value).toBe('👍'.repeat(200));
+  });
+
   it('sends the trimmed text of the chosen action only', () => {
     const onConfirm = vi.fn();
     show(

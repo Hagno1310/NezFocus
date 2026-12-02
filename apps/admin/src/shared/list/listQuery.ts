@@ -117,10 +117,16 @@ export function useListQuery(table: string, defaults: ListDefaults) {
     setSearchText(state.q);
   }
 
+  // A new search is one history step (Back returns to the list before it); refining or
+  // clearing it replaces that step instead of adding one per pause in typing.
   useEffect(() => {
     if (search === state.q) return;
     const timer = setTimeout(
-      () => go({ ...state, q: search.trim() ? search : '', page: 1 }, true),
+      () =>
+        go(
+          { ...state, q: search.trim() ? search : '', page: 1 },
+          state.q !== '',
+        ),
       SEARCH_DELAY_MS,
     );
     return () => clearTimeout(timer);

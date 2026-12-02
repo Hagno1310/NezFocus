@@ -259,6 +259,20 @@ describe('Session ends (spec W4 › Phiên đăng nhập kết thúc)', () => {
     expect(takeDraft('report:52', '1')).toEqual(draft);
   });
 
+  it('keeps no draft when the admin signs out themselves', async () => {
+    await fake.login({ email: HIEU, password: PASSWORD });
+    open('/reports');
+    expect(await heading('Báo cáo')).toBeTruthy();
+    const unregister = registerDraft('report:52', () => ({ action: 'ban' }));
+
+    fireEvent.click(screen.getByRole('button', { name: /Hiếu/ }));
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Đăng xuất' }));
+    expect(await screen.findByText('Bạn đã đăng xuất.')).toBeTruthy();
+    unregister();
+
+    expect(takeDraft('report:52', '1')).toBeNull();
+  });
+
   it('signing out here: "Bạn đã đăng xuất.", no email, other tabs told', async () => {
     const otherTab = new BroadcastChannel('nezfocus-admin-session');
     const heard = vi.fn();
@@ -329,6 +343,22 @@ describe('S-ADM-APP-01 frame', () => {
       screen.getByText('Không kết nối được máy chủ quản trị.'),
     ).toBeTruthy();
     vi.useRealTimers();
+  });
+
+  it('the sign-in page also gives up after 10 s with "Thử lại" (B4)', async () => {
+    vi.useFakeTimers();
+    fake.failWith('hang');
+    open('/login');
+    await act(() => vi.advanceTimersByTimeAsync(10_000));
+    expect(
+      screen.getByText('Không kết nối được máy chủ quản trị.'),
+    ).toBeTruthy();
+
+    fake.failWith(null);
+    fireEvent.click(screen.getByRole('button', { name: 'Thử lại' }));
+    await act(() => vi.advanceTimersByTimeAsync(100));
+    vi.useRealTimers();
+    expect(await screen.findByLabelText('Email')).toBeTruthy();
   });
 
   it('an unknown URL is not-found inside the frame, no sidebar item lit', async () => {

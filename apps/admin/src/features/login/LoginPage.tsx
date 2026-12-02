@@ -23,7 +23,7 @@ import { Brand } from '../../shared/ui/Brand';
 import { Button } from '../../shared/ui/Button';
 import { FormMessage } from '../../shared/ui/FormMessage';
 import { TextField } from '../../shared/ui/TextField';
-import { BootScreen, useBootPhase } from '../session/boot';
+import { BootErrorScreen, BootScreen, useBootPhase } from '../session/boot';
 import { discardDraftsNotOf } from '../session/drafts';
 import { clearLoginNotice, readLoginNotice } from '../session/loginNotice';
 import { safeNext } from '../session/next';
@@ -71,7 +71,8 @@ export function LoginPage() {
   const next = safeNext(params.get('next'));
   const queryClient = useQueryClient();
   const session = useSessionQuery();
-  const boot = useBootPhase(session.isFetching && !session.data);
+  const [attempt, setAttempt] = useState(0);
+  const boot = useBootPhase(session.isFetching && !session.data, attempt);
 
   // B6: another tab signed in; the cookie is there, so this one moves on too.
   useEffect(
@@ -84,8 +85,19 @@ export function LoginPage() {
 
   // Replace, not push: Back does not return to /login.
   if (session.data) return <Navigate to={next} replace />;
-  if (session.isFetching && !session.isError)
+  // Spec W4 B4: still waiting after 10 s → `boot-error` with "Thử lại", as inside the frame.
+  if (session.isFetching && !session.isError) {
+    if (boot === 'slow')
+      return (
+        <BootErrorScreen
+          onRetry={() => {
+            setAttempt((n) => n + 1);
+            void refetchSession(queryClient);
+          }}
+        />
+      );
     return boot === 'quiet' ? null : <BootScreen />;
+  }
   return <LoginForm />;
 }
 

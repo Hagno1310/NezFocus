@@ -57,9 +57,12 @@ export const useSessionQuery = () =>
     staleTime: Infinity,
   });
 
-// Asking again after a failed boot or another tab's sign-in.
-export const refetchSession = (queryClient: QueryClient) =>
-  queryClient.refetchQueries({ queryKey: SESSION_KEY });
+// Asking again after a failed boot or another tab's sign-in. TanStack joins a request still in
+// flight when the query has no data yet, so a hung boot request is cancelled first.
+export async function refetchSession(queryClient: QueryClient) {
+  await queryClient.cancelQueries({ queryKey: SESSION_KEY });
+  return queryClient.refetchQueries({ queryKey: SESSION_KEY });
+}
 
 // Pages inside the frame need a live admin session (REQ-ADMIN-01). However it ends — expiry,
 // a 40100 from any call, signing out here or in another tab — the tab goes to sign-in with the
@@ -82,7 +85,9 @@ export function RequireSession({ children }: { children: ReactNode }) {
       setGone(true);
       const admin =
         queryClient.getQueryData<AdminSessionResponse>(SESSION_KEY)?.admin;
-      if (admin) keepDrafts(admin.id);
+      // SRS REQ-ADMIN-01: drafts are kept only when the admin is sent back, not when they
+      // signed out themselves (here or in another tab; the computer may be shared).
+      if (admin && reason !== 'signed_out') keepDrafts(admin.id);
       setLoginNotice(reason, admin?.email);
       navigate(loginPath(here), { replace: true });
       // Nothing of the old session stays to be drawn again (spec W4 › Sau khi đăng nhập).
@@ -118,6 +123,12 @@ export function RequireSession({ children }: { children: ReactNode }) {
     endSession('signed_out');
   }, [endSession]);
 
+  // Set before the sign-in page mounts and reads it (the redirect below renders first).
+  const bootError = query.error;
+  useEffect(() => {
+    if (isSessionEnded(bootError)) setLoginNotice(bootError.body?.reason);
+  }, [bootError]);
+
   if (gone) return null;
   if (query.data)
     return (
@@ -125,10 +136,8 @@ export function RequireSession({ children }: { children: ReactNode }) {
         {children}
       </SessionContext.Provider>
     );
-  if (isSessionEnded(query.error)) {
-    setLoginNotice(query.error.body?.reason);
+  if (isSessionEnded(query.error))
     return <Navigate to={loginPath(here)} replace />;
-  }
   if ((query.isError && !query.isFetching) || boot === 'slow')
     return (
       <BootErrorScreen

@@ -1,7 +1,7 @@
 import type { AdminProfile } from '@nezfocus/shared';
 import { Link, useLocation } from 'react-router';
 import type { ThemePreference } from '../../shared/theme/theme';
-import { Logo } from '../../shared/ui/Logo';
+import { Brand } from '../../shared/ui/Brand';
 import { AccountMenu } from './AccountMenu';
 import { activeNav, badgeText, NAV } from './nav';
 import styles from './AdminSidebar.module.css';
@@ -31,15 +31,7 @@ export function AdminSidebar({
 
   return (
     <aside className={styles.sidebar}>
-      <div className={styles.brand}>
-        <span className={styles.logo}>
-          <Logo size={20} />
-        </span>
-        <span className={styles.brandText}>
-          <span className={styles.brandName}>NezFocus</span>
-          <span className={styles.brandSub}>Quản trị</span>
-        </span>
-      </div>
+      <Brand logoSize={20} className={styles.brand} />
       <nav className={styles.nav} aria-label="Điều hướng quản trị">
         {NAV.map((item) => {
           const selected = item === active;

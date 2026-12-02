@@ -1,0 +1,27 @@
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mark {
+  display: flex;
+  color: var(--color-primary);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font: var(--font-headline);
+  font-weight: 700;
+}
+
+.sub {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}

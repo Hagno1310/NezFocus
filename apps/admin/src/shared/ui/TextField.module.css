@@ -1,0 +1,90 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.box {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 48px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+}
+
+.box:focus-within {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.box.boxError {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+}
+
+/* The box shows focus; the ring would sit outside it. */
+.input:focus-visible {
+  outline: none;
+}
+
+.input:read-only {
+  cursor: default;
+}
+
+.trailing {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-right: -6px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+
+.trailing:hover {
+  background: var(--color-surface-2);
+}
+
+.line {
+  display: flex;
+  gap: 6px;
+  font: var(--font-label);
+  font-weight: 500;
+}
+
+.lineIcon {
+  flex: none;
+  margin-top: 2px;
+}
+
+.neutral {
+  color: var(--color-text-secondary);
+}
+
+.danger {
+  color: var(--color-danger);
+}

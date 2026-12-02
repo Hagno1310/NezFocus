@@ -1,0 +1,6 @@
+/* In the middle of the content area (the content has 24 above and below). */
+.centre {
+  display: grid;
+  place-items: center;
+  min-height: calc(100vh - 2 * var(--space-4));
+}

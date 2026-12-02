@@ -237,7 +237,7 @@ Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành
 - Empty state `inline`: tiêu đề `headline`, nội dung `body-sm` (theo frame; C-14 đã ghi).
 - Chip lọc cao theo chữ ở cỡ chữ lớn (frame `large-text-list` giữ 36 là lỗi vẽ). `SegmentedControl` ở `large-text-detail` phóng tối đa ×1,3 như C-20 (frame ×2 là lỗi vẽ). Tiêu đề `title-2` đậm 600 theo token (frame 700 là lỗi vẽ).
 
-**Frame còn nợ** (sửa qua pen.dev khi làm màn, P4-A1.4–A1.6 #165–#167): `S-TASK-01 · all-done` thu gọn nhóm Đã xong; `S-TASK-02 · offline` segmented về "Cần làm"; 7 frame S-TASK-02 có "Ôn thi GT2" → "Ôn thi Giải tích 2"; `S-TASK-02 · creator` / `delete-confirm` avatar An không `primary`; `S-TASK-03 · assignee-picker` hàng 56; `S-TASK-EDGE · large-text-detail` segmented ×1,3; `S-TASK-EDGE · large-text-list` chip cao theo chữ; tiêu đề `title-2` 600 ở S-TASK-02 / 03; `S-HOME-03 · loading` thêm 4 hàng task; `S-SET-06 · text` núm công tắc `on-primary`.
+**Frame còn nợ** (sửa qua pen.dev khi làm màn, P4-A1.5–A1.6 #166–#167): `S-TASK-01 · all-done` thu gọn nhóm Đã xong; `S-TASK-02 · offline` segmented về "Cần làm"; 7 frame S-TASK-02 có "Ôn thi GT2" → "Ôn thi Giải tích 2"; `S-TASK-02 · creator` / `delete-confirm` avatar An không `primary`; `S-TASK-EDGE · large-text-detail` segmented ×1,3; `S-TASK-EDGE · large-text-list` chip cao theo chữ. Đã sửa ở P4-A1.4 (#165): `S-TASK-03 · assignee-picker` hàng 56; tiêu đề `title-2` 600 ở S-TASK-02 / 03; frame mới `S-HOME-03 · loading · Việc` (4 hàng task); `S-SET-06 · text` núm công tắc `on-primary`.
 
 ---
 

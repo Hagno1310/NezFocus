@@ -279,29 +279,43 @@ export class TasksRepository {
     });
   }
 
-  // Open tasks of the channel (todo, doing), title matching `q` when given.
-  async openIds(channelId: bigint, q?: string): Promise<bigint[]> {
+  // REQ-STUDY-08: channels (board on, alive) holding tasks of mine — assigned to me, or created
+  // by me and given to nobody. Who may still view them is the service's call.
+  async mineChannels(userId: bigint, serverId?: bigint): Promise<bigint[]> {
     const rows = await this.db
-      .select({ id: tasks.id })
+      .selectDistinct({ id: tasks.channelId })
       .from(tasks)
+      .innerJoin(channels, eq(channels.id, tasks.channelId))
+      .innerJoin(servers, eq(servers.id, tasks.serverId))
       .where(
         and(
-          eq(tasks.channelId, channelId),
           isNull(tasks.deletedAt),
-          open,
-          matching(q),
+          isNull(channels.deletedAt),
+          isNull(servers.deletedAt),
+          eq(channels.taskBoardEnabled, true),
+          serverId === undefined ? undefined : eq(tasks.serverId, serverId),
+          mineOf(userId),
         ),
       );
     return rows.map((r) => r.id);
   }
 
-  async countDone(channelId: bigint, q?: string) {
+  // Open tasks of the scope (todo, doing), title matching `q` when given.
+  async openIds(scope: TaskScope, q?: string): Promise<bigint[]> {
+    const rows = await this.db
+      .select({ id: tasks.id })
+      .from(tasks)
+      .where(and(scopeOf(scope), isNull(tasks.deletedAt), open, matching(q)));
+    return rows.map((r) => r.id);
+  }
+
+  async countDone(scope: TaskScope, q?: string) {
     const [row] = await this.db
       .select({ n: sql<number>`count(*)::int` })
       .from(tasks)
       .where(
         and(
-          eq(tasks.channelId, channelId),
+          scopeOf(scope),
           isNull(tasks.deletedAt),
           eq(tasks.status, TaskStatusCode.done),
           matching(q),
@@ -312,7 +326,7 @@ export class TasksRepository {
 
   // DEC-40: done ones newest first; after = the last (completed_at, id) of the page before.
   async doneIds(
-    channelId: bigint,
+    scope: TaskScope,
     q: string | undefined,
     after: { at: Date; id: bigint } | undefined,
     limit: number,
@@ -322,7 +336,7 @@ export class TasksRepository {
       .from(tasks)
       .where(
         and(
-          eq(tasks.channelId, channelId),
+          scopeOf(scope),
           isNull(tasks.deletedAt),
           eq(tasks.status, TaskStatusCode.done),
           matching(q),
@@ -433,6 +447,18 @@ export class TasksRepository {
     return rows.length > 0;
   }
 }
+
+// One channel's Task Board, or my tasks (REQ-STUDY-08) among channels I may view.
+export type TaskScope =
+  { channelId: bigint } | { mine: bigint; channelIds: bigint[] };
+
+const mineOf = (userId: bigint) =>
+  sql`(EXISTS (SELECT 1 FROM ${taskAssignees} WHERE ${taskAssignees.taskId} = ${tasks.id} AND ${taskAssignees.userId} = ${userId}) OR (${tasks.createdBy} = ${userId} AND NOT EXISTS (SELECT 1 FROM ${taskAssignees} WHERE ${taskAssignees.taskId} = ${tasks.id})))`;
+
+const scopeOf = (scope: TaskScope) =>
+  'channelId' in scope
+    ? eq(tasks.channelId, scope.channelId)
+    : and(inArray(tasks.channelId, scope.channelIds), mineOf(scope.mine));
 
 const matching = (q?: string) =>
   q

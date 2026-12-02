@@ -887,4 +887,127 @@ describe('Task Board (e2e)', () => {
       expect(await remind(tonight, 2)).toBe('2h');
     });
   });
+
+  // REQ-STUDY-08 (P4-A1.6 #167): Việc cần làm, my tasks from every server.
+  describe('my tasks (GET /users/@me/tasks)', () => {
+    const mine = async (me: Me, query: object = {}) =>
+      (await me.get(TaskRoutes.mine).query(query).expect(200))
+        .body as TaskListResponse;
+    const titles = (r: TaskListResponse) =>
+      [...r.open, ...r.done].map((t) => t.title).sort();
+
+    it('AC1 + AC4: assigned to me or mine unassigned, from every server, one list', async () => {
+      const [an, binh] = [await signedIn(), await signedIn('Bình')];
+      const one = await serverOf(an, binh);
+      const two = await serverOf(binh, an);
+      const three = await serverOf(an);
+      for (const [owner, s] of [
+        [an, one],
+        [binh, two],
+        [an, three],
+      ] as const)
+        await boardOn(owner, s.channel);
+      await created(binh, one.channel, {
+        title: 'Nộp báo cáo giữa kỳ',
+        assignee_ids: [an.id, binh.id],
+      });
+      const took = await created(binh, two.channel, {
+        title: 'Sửa lỗi đăng nhập',
+      });
+      await an.put(path(TaskRoutes.assignee, took.id, '@me')).expect(200);
+      await created(an, three.channel, { title: 'Làm slide thuyết trình' });
+      const done = await created(an, three.channel, {
+        title: 'Đọc chương 5',
+        assignee_ids: [an.id],
+      });
+      await an
+        .patch(path(TaskRoutes.byId, done.id))
+        .send({ status: 'done' })
+        .expect(200);
+      // Not mine: Bình's alone, and one An created but gave to Bình.
+      await created(binh, one.channel, { title: 'Việc của Bình' });
+      await created(an, one.channel, {
+        title: 'Giao cho Bình',
+        assignee_ids: [binh.id],
+      });
+
+      const r = await mine(an);
+      expect(titles(r)).toEqual([
+        'Làm slide thuyết trình',
+        'Nộp báo cáo giữa kỳ',
+        'Sửa lỗi đăng nhập',
+        'Đọc chương 5',
+      ]);
+      expect(r.done.map((t) => t.title)).toEqual(['Đọc chương 5']);
+      expect(r.done_count).toBe(1);
+      expect(
+        r.open.find((t) => t.title === 'Làm slide thuyết trình'),
+      ).toMatchObject({ assignees: [], server_name: 'Ôn thi Giải tích 2' });
+      expect(titles(await mine(an, { server_id: two.id }))).toEqual([
+        'Sửa lỗi đăng nhập',
+      ]);
+    });
+
+    it('AC2: a channel I no longer view, or a board turned off, takes its tasks away', async () => {
+      const [an, binh] = [await signedIn(), await signedIn('Bình')];
+      const s = await serverOf(binh, an);
+      await boardOn(binh, s.channel);
+      await created(binh, s.channel, {
+        title: 'Viết tài liệu API',
+        assignee_ids: [an.id],
+      });
+      expect(titles(await mine(an))).toEqual(['Viết tài liệu API']);
+      await denyView(binh, s.channel, an.id);
+      expect(await mine(an)).toEqual({
+        open: [],
+        done: [],
+        done_count: 0,
+        next_cursor: null,
+      });
+
+      const own = await serverOf(an);
+      await boardOn(an, own.channel);
+      await created(an, own.channel, { title: 'Làm slide' });
+      expect(titles(await mine(an))).toEqual(['Làm slide']);
+      await an
+        .patch(path(TaskRoutes.board, own.channel))
+        .send({ enabled: false })
+        .expect(200);
+      expect(titles(await mine(an))).toEqual([]);
+    });
+
+    it('AC5 + AC6: "de cuong" finds "Tổng hợp đề cương"; done ones 50 at a time', async () => {
+      const an = await signedIn();
+      const s = await serverOf(an);
+      await boardOn(an, s.channel);
+      await created(an, s.channel, { title: 'Tổng hợp đề cương' });
+      await created(an, s.channel, { title: 'Làm slide' });
+      expect(titles(await mine(an, { q: 'de cuong' }))).toEqual([
+        'Tổng hợp đề cương',
+      ]);
+
+      const ids = app.get(SnowflakeGenerator);
+      const base = Date.now() - 1000 * 60 * 60;
+      await db.insert(tasks).values(
+        Array.from({ length: 120 }, (_, i) => ({
+          id: ids.next(),
+          channelId: BigInt(s.channel),
+          serverId: BigInt(s.id),
+          title: `Xong ${i}`,
+          titleSearch: `xong ${i}`,
+          status: 2,
+          completedAt: new Date(base + i * 1000),
+          createdBy: an.userId,
+        })),
+      );
+      const first = await mine(an);
+      expect(first.done).toHaveLength(50);
+      expect(first.done[0]!.title).toBe('Xong 119');
+      expect(first.done_count).toBe(120);
+      const second = await mine(an, { cursor: first.next_cursor });
+      expect(second.open).toEqual([]);
+      expect(second.done[0]!.title).toBe('Xong 69');
+      expect(second.next_cursor).not.toBeNull();
+    });
+  });
 });

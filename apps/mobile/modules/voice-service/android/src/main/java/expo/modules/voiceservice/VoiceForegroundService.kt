@@ -11,10 +11,10 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.ResultReceiver
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
-import expo.modules.notifications.service.NotificationsService
 
 // SRS 7.3.5: type microphone / camera while those permissions are granted; listening only
 // (no mic permission yet) runs as mediaPlayback, since Android 14 refuses a microphone type
@@ -66,7 +66,20 @@ class VoiceForegroundService : Service() {
     val ids = getSharedPreferences(EXPO_STORE, Context.MODE_PRIVATE).all.keys
       .filter { it.startsWith(EXPO_KEY + "room:") }
       .map { it.removePrefix(EXPO_KEY) }
-    if (ids.isNotEmpty()) NotificationsService.removeScheduledNotifications(this, ids)
+    if (ids.isEmpty()) return
+    // expo-notifications ships as a prebuilt AAR, not a gradle project this module can depend on.
+    runCatching {
+      val service = Class.forName(EXPO_SERVICE)
+      val companion = service.getField("Companion").get(null)
+      companion.javaClass
+        .getMethod(
+          "removeScheduledNotifications",
+          Context::class.java,
+          Collection::class.java,
+          ResultReceiver::class.java,
+        )
+        .invoke(companion, this, ids, null)
+    }
   }
 
   private fun granted(permission: String) =
@@ -94,6 +107,7 @@ class VoiceForegroundService : Service() {
     // expo-notifications' store of scheduled requests (SharedPreferencesNotificationsStore).
     private const val EXPO_STORE = "expo.modules.notifications.SharedPreferencesNotificationsStore"
     private const val EXPO_KEY = "notification_request-"
+    private const val EXPO_SERVICE = "expo.modules.notifications.service.NotificationsService"
     const val NOTIFICATION_ID = 4210
   }
 }

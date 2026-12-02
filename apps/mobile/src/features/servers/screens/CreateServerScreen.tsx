@@ -40,8 +40,6 @@ import {
 } from '../../media/PhotoSourceSheet';
 import { useCreateServer } from '../hooks/useCreateServer';
 
-// ponytail: the Study Server template opens in P4-A2 (#168); until then its card stays hidden.
-const STUDY_SERVER_TEMPLATE = false;
 const PICKER = 96; // S-HOME-06 name-server: round icon slot 96
 
 type Props = {
@@ -68,9 +66,8 @@ export function CreateServerScreen({
   const { bottom } = useSafeAreaInsets();
   const online = useStore(gatewayStore, (s) => s.online);
   const [step, setStep] = useState<'choose' | 'name'>('choose');
-  const [template, setTemplate] = useState<ServerTemplate>(
-    STUDY_SERVER_TEMPLATE ? 'study_server' : 'general',
-  );
+  // S-HOME-06 choose-template: Study Server is picked to begin with.
+  const [template, setTemplate] = useState<ServerTemplate>('study_server');
   const [name, setName] = useState('');
   // Leave only after a render without the Back guard below, or it would block the way out.
   const [created, setCreated] = useState(false);
@@ -139,16 +136,14 @@ export function CreateServerScreen({
             <Text variant="title-2" accessibilityRole="header">
               {t('servers.create.section')}
             </Text>
-            {STUDY_SERVER_TEMPLATE && (
-              <TemplateCard
-                icon={LampDesk}
-                title={t('servers.create.studyTitle')}
-                chip={t('servers.create.studyChip')}
-                body={t('servers.create.studyBody')}
-                selected={template === 'study_server'}
-                onPress={() => setTemplate('study_server')}
-              />
-            )}
+            <TemplateCard
+              icon={LampDesk}
+              title={t('servers.create.studyTitle')}
+              chip={t('servers.create.studyChip')}
+              body={t('servers.create.studyBody')}
+              selected={template === 'study_server'}
+              onPress={() => setTemplate('study_server')}
+            />
             <TemplateCard
               icon={Hash}
               title={t('servers.create.generalTitle')}

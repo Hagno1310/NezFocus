@@ -825,14 +825,17 @@ export function createFakeServerRepository(
         throw new TypeError('Network request failed');
       if (body.name === FAKE_FULL_NAME)
         throw fail(403, ErrorCode.MaxServersReached);
-      if (
-        !ServerName.safeParse(body.name).success ||
-        body.template !== 'general'
-      )
+      if (!ServerName.safeParse(body.name).success)
         throw fail(400, ErrorCode.ValidationError);
       const server = buildServer(
         {
-          ...sample(id(), body.name.trim(), 'general', 1, now().toISOString()),
+          ...sample(
+            id(),
+            body.name.trim(),
+            body.template,
+            1,
+            now().toISOString(),
+          ),
         },
         id,
       );

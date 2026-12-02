@@ -1,29 +1,9 @@
-import {
-  Permission,
-  hasPermission,
-  taskLink,
-  type Task,
-  type TaskStatus,
-} from '@nezfocus/shared';
-import { useQueryClient } from '@tanstack/react-query';
-import * as Clipboard from 'expo-clipboard';
-import {
-  ChevronDown,
-  ChevronRight,
-  Circle,
-  CircleCheck,
-  CircleDot,
-  Link,
-  Pencil,
-  Plus,
-  Trash2,
-  WifiOff,
-} from 'lucide-react-native';
+import { Permission, hasPermission, type Task } from '@nezfocus/shared';
+import { ChevronDown, ChevronRight, Plus, WifiOff } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, Pressable, StyleSheet, Vibration, View } from 'react-native';
 import { useStore } from 'zustand';
-import { taskRepository } from '../../../data/tasks';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import { boardRows, type BoardGroup } from '../../../domain/tasks/boardRows';
@@ -34,15 +14,14 @@ import { size, space } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { Skeleton } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
-import { ActionSheet, Dialog, type Lifted } from '../../../shared/ui/Overlay';
 import { Text } from '../../../shared/ui/Text';
 import { SearchField } from '../../../shared/ui/TextField';
 import { TaskRow } from '../../../shared/ui/TaskRow';
-import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
-import { dropBoardTask, useBoardTasks } from '../hooks/useBoardTasks';
-import { failToast, useHeldTasks, useTaskStatus } from '../hooks/useTaskStatus';
+import { useBoardTasks } from '../hooks/useBoardTasks';
+import { useHeldTasks, useTaskStatus } from '../hooks/useTaskStatus';
+import { DeleteTaskDialog, TaskMenu, type TaskMenuOpen } from './TaskMenu';
 import { metaText } from '../taskText';
 
 const SEARCH_WAIT_MS = 300; // CR-20 #8: search once typing stops for 300 ms
@@ -53,8 +32,6 @@ const GROUP_LABEL = {
   todo: 'tasks.groupTodo',
   done: 'tasks.groupDone',
 } as const;
-
-const STATUS_ICON = { todo: Circle, doing: CircleDot, done: CircleCheck };
 
 // S-HOME-03 mục Việc: `task-board`, `task-search`, `task-row-menu`, `task-empty`,
 // `task-board-off`, `loading`, `offline` (REQ-STUDY-06, CR-20).
@@ -130,7 +107,6 @@ function Board({
   offline: boolean;
 }) {
   const { t } = useTranslation();
-  const client = useQueryClient();
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
   const { now, timeZone } = useChatClock();
   const [text, setText] = useState('');
@@ -143,9 +119,8 @@ function Board({
   const { held, hold } = useHeldTasks();
   const change = useTaskStatus(hold);
   const [doneOpen, setDoneOpen] = useState(false);
-  const [menu, setMenu] = useState<{ task: Task; lifted: Lifted } | null>(null);
+  const [menu, setMenu] = useState<TaskMenuOpen | null>(null);
   const [removing, setRemoving] = useState<Task | null>(null);
-  const [busy, setBusy] = useState(false);
   const canCreate = hasPermission(perms, Permission.CREATE_TASKS);
   const searching = q !== '';
   const add = () => requestTaskScreen({ screen: 'form', serverId, channelId });
@@ -245,12 +220,6 @@ function Board({
   };
 
   const menuTask = menu?.task;
-  const can = menuTask ? taskAbilities(menuTask, meId, perms) : null;
-  const pick = (next: TaskStatus) => () => {
-    setMenu(null);
-    if (menuTask) change(menuTask, next, 'menu');
-  };
-  const needsNetwork = offline ? t('chat.needsNetwork') : undefined;
 
   return (
     <>
@@ -339,110 +308,23 @@ function Board({
           }
         />
       )}
-      <ActionSheet
-        visible={menu !== null}
-        title={menuTask?.title}
-        cancel={false}
-        lifted={menu?.lifted}
+      <TaskMenu
+        open={menu}
+        can={menuTask ? taskAbilities(menuTask, meId, perms) : null}
+        offline={offline}
+        onStatus={(task, next) => change(task, next, 'menu')}
+        onEdit={(task) =>
+          requestTaskScreen({
+            screen: 'form',
+            serverId,
+            channelId,
+            taskId: task.id,
+          })
+        }
+        onDelete={setRemoving}
         onDismiss={() => setMenu(null)}
-        groups={[
-          ...(can?.status
-            ? [
-                {
-                  title: t('tasks.statusGroup'),
-                  items: (['todo', 'doing', 'done'] as const).map((s) => ({
-                    label: t(
-                      s === 'todo'
-                        ? 'tasks.statusTodo'
-                        : s === 'doing'
-                          ? 'tasks.statusDoing'
-                          : 'tasks.statusDone',
-                    ),
-                    icon: STATUS_ICON[s],
-                    selected: menuTask?.status === s,
-                    disabled: offline,
-                    hint: needsNetwork,
-                    onPress: pick(s),
-                  })),
-                },
-              ]
-            : []),
-          {
-            items: [
-              ...(can?.edit
-                ? [
-                    {
-                      label: t('tasks.edit'),
-                      icon: Pencil,
-                      onPress: () => {
-                        setMenu(null);
-                        if (menuTask)
-                          requestTaskScreen({
-                            screen: 'form',
-                            serverId,
-                            channelId,
-                            taskId: menuTask.id,
-                          });
-                      },
-                    },
-                  ]
-                : []),
-              {
-                label: t('tasks.copyLink'),
-                icon: Link,
-                onPress: () => {
-                  setMenu(null);
-                  if (menuTask)
-                    void Clipboard.setStringAsync(taskLink(menuTask.id)).then(
-                      () =>
-                        showToast({ icon: Link, message: t('tasks.copied') }),
-                    );
-                },
-              },
-              ...(can?.remove
-                ? [
-                    {
-                      label: t('tasks.delete'),
-                      icon: Trash2,
-                      destructive: true,
-                      disabled: offline,
-                      hint: needsNetwork,
-                      onPress: () => {
-                        setMenu(null);
-                        setRemoving(menuTask ?? null);
-                      },
-                    },
-                  ]
-                : []),
-            ],
-          },
-        ]}
       />
-      <Dialog
-        visible={removing !== null}
-        title={t('tasks.deleteTitle')}
-        body={t('tasks.deleteBody')}
-        cancel={{ label: t('tasks.cancel'), onPress: () => setRemoving(null) }}
-        confirm={{
-          label: t('tasks.deleteConfirm'),
-          variant: 'danger',
-          loading: busy,
-          onPress: () => {
-            const target = removing;
-            if (!target) return;
-            setBusy(true);
-            void taskRepository
-              .remove(target.id)
-              .then(() => dropBoardTask(client, target))
-              .catch((err: unknown) => failToast(t, err, false))
-              .finally(() => {
-                setBusy(false);
-                setRemoving(null);
-              });
-          },
-        }}
-        onDismiss={() => setRemoving(null)}
-      />
+      <DeleteTaskDialog task={removing} onDismiss={() => setRemoving(null)} />
     </>
   );
 }

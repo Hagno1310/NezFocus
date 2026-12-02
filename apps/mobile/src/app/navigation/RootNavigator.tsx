@@ -126,6 +126,8 @@ import { InviteRoute } from './InviteRoute';
 import { MessageLinkRoute } from './MessageLinkRoute';
 import { Placeholder } from './Placeholder';
 import { taskNav, type TaskNavRequest } from '../../domain/tasks/taskNav';
+import { useMyTasksBadge } from '../../features/tasks/hooks/useMyTasks';
+import { MyTasksScreen } from '../../features/tasks/screens/MyTasksScreen';
 import { TaskDetailScreen } from '../../features/tasks/screens/TaskDetailScreen';
 import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
 import { TaskHistoryScreen } from '../../features/tasks/screens/TaskHistoryScreen';
@@ -216,10 +218,18 @@ type HomeParamList = {
   PasswordCode: undefined;
 };
 
+// Spec 05: S-TASK-01 is the tab root; its task screens keep the TabBar on Việc.
+type TasksParamList = {
+  TasksRoot: undefined; // S-TASK-01
+  TaskDetail: { taskId: string }; // S-TASK-02
+  TaskHistory: { taskId: string }; // S-TASK-02 `history`
+  TaskForm: { serverId: string; channelId: string; taskId?: string }; // S-TASK-03 `edit`
+};
+
 type TabParamList = {
   Home: NavigatorScreenParams<HomeParamList> | undefined;
   Study: NavigatorScreenParams<StudyParamList> | undefined;
-  Tasks: undefined;
+  Tasks: NavigatorScreenParams<TasksParamList> | undefined;
   Inbox: undefined;
   Me: NavigatorScreenParams<MeParamList> | undefined;
 };
@@ -243,6 +253,96 @@ const Tab = createBottomTabNavigator<TabParamList>();
 const StudyStack = createNativeStackNavigator<StudyParamList>();
 const MeStack = createNativeStackNavigator<MeParamList>();
 const HomeStack = createNativeStackNavigator<HomeParamList>();
+const TasksStack = createNativeStackNavigator<TasksParamList>();
+
+type TaskStackNav = {
+  getState: () => { routes: readonly { name: string; params?: object }[] };
+  goBack: () => void;
+  replace: (name: 'TaskDetail', params: { taskId: string }) => void;
+};
+
+// Spec 05 S-TASK-03 › Đi tới: the task just saved; Back from it to where it began. Edited from
+// its own S-TASK-02: back to that one rather than a second copy.
+function afterTaskSaved(navigation: TaskStackNav, task: { id: string }) {
+  const routes = navigation.getState().routes;
+  const before = routes[routes.length - 2];
+  if (
+    before?.name === 'TaskDetail' &&
+    (before.params as { taskId: string }).taskId === task.id
+  )
+    navigation.goBack();
+  else navigation.replace('TaskDetail', { taskId: task.id });
+}
+
+// The Việc tab (P4-A1.6 #167): S-TASK-01 and the task screens opened from it.
+function TasksTab() {
+  return (
+    <TasksStack.Navigator screenOptions={{ headerShown: false }}>
+      <TasksStack.Screen name="TasksRoot">
+        {({ navigation }) => (
+          <MyTasksScreen
+            onOpen={(task) =>
+              navigation.navigate('TaskDetail', { taskId: task.id })
+            }
+            onEdit={(task) =>
+              navigation.navigate('TaskForm', {
+                serverId: task.server_id,
+                channelId: task.channel_id,
+                taskId: task.id,
+              })
+            }
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskDetail">
+        {({ navigation, route }) => (
+          <TaskDetailScreen
+            taskId={route.params.taskId}
+            onBack={navigation.goBack}
+            onEdit={(task) =>
+              navigation.navigate('TaskForm', {
+                serverId: task.server_id,
+                channelId: task.channel_id,
+                taskId: task.id,
+              })
+            }
+            onHistory={() =>
+              navigation.navigate('TaskHistory', {
+                taskId: route.params.taskId,
+              })
+            }
+            // STUDY-08 AC1: from the task to its channel, on the Home tab.
+            onOpenChannel={(task) => {
+              openChannel({
+                serverId: task.server_id,
+                channelId: task.channel_id,
+              });
+              navigation.getParent()?.navigate('Home', { screen: 'HomeRoot' });
+            }}
+            onTasks={() => navigation.popToTop()}
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskHistory">
+        {({ navigation, route }) => (
+          <TaskHistoryScreen
+            taskId={route.params.taskId}
+            onBack={navigation.goBack}
+          />
+        )}
+      </TasksStack.Screen>
+      <TasksStack.Screen name="TaskForm">
+        {({ navigation, route }) => (
+          <TaskFormScreen
+            {...route.params}
+            onBack={navigation.goBack}
+            onSaved={(task) => afterTaskSaved(navigation, task)}
+          />
+        )}
+      </TasksStack.Screen>
+    </TasksStack.Navigator>
+  );
+}
 
 // Task screens asked from the drawer or the chat ("Xem việc", CR-20 #4) open in the Home stack.
 function TaskRequests({
@@ -353,18 +453,7 @@ function HomeTab() {
             <TaskFormScreen
               {...route.params}
               onBack={navigation.goBack}
-              // Spec 05 S-TASK-03 › Đi tới: the task just saved; Back from it to where it began.
-              // Edited from its own S-TASK-02: back to that one rather than a second copy.
-              onSaved={(task) => {
-                const routes = navigation.getState().routes;
-                const before = routes[routes.length - 2];
-                if (
-                  before?.name === 'TaskDetail' &&
-                  (before.params as { taskId: string }).taskId === task.id
-                )
-                  navigation.goBack();
-                else navigation.replace('TaskDetail', { taskId: task.id });
-              }}
+              onSaved={(task) => afterTaskSaved(navigation, task)}
             />
           )}
         </HomeStack.Screen>
@@ -1087,6 +1176,7 @@ function MainTabs() {
   useMeSync();
   const solo = useSolo();
   const home = useUnreadTotals().home;
+  const tasksBadge = useMyTasksBadge();
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
   const tabs = {
@@ -1096,7 +1186,8 @@ function MainTabs() {
       icon: Timer,
       badge: studying || sampleBadges ? ('dot' as const) : undefined,
     },
-    Tasks: { icon: ListChecks, badge: sampleBadges ? 12 : undefined },
+    // SRS 3.1: overdue + due today, not done.
+    Tasks: { icon: ListChecks, badge: sampleBadges ? 12 : tasksBadge },
     Inbox: { icon: Bell, badge: sampleBadges ? 120 : undefined },
     Me: { icon: CircleUser },
   };
@@ -1165,9 +1256,11 @@ function MainTabs() {
           component={StudyTab}
           options={{ title: t('tabs.study'), headerShown: false }}
         />
-        <Tab.Screen name="Tasks" options={{ title: t('tabs.tasks') }}>
-          {() => <Placeholder title={t('tabs.tasks')} />}
-        </Tab.Screen>
+        <Tab.Screen
+          name="Tasks"
+          component={TasksTab}
+          options={{ title: t('tabs.tasks'), headerShown: false }}
+        />
         <Tab.Screen name="Inbox" options={{ title: t('tabs.inbox') }}>
           {() => <Placeholder title={t('tabs.inbox')} />}
         </Tab.Screen>

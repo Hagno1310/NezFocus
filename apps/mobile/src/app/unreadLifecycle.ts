@@ -2,7 +2,7 @@ import * as Notifications from 'expo-notifications';
 import { onGatewayEvent } from '../domain/gateway/gatewayStore';
 import { concernsMe } from '../domain/messages/mentions';
 import { reduceUnread, totals, unreadStore } from '../domain/messages/unread';
-import { homeStore } from '../domain/servers/homeStore';
+import { homeStore, isVoiceChannel } from '../domain/servers/homeStore';
 import { sessionStore } from '../domain/session/sessionStore';
 
 // REQ-NOTIF-01: unread / mention state from READY, MESSAGE_CREATE and MESSAGE_ACK, and the
@@ -36,11 +36,7 @@ export function startUnreadLifecycle() {
               ),
             // DEC-35: the room's chat button shows a count (S-HOME-08 › Chốt khi làm code #2).
             counted: (m) =>
-              m.server_id !== null &&
-              homeStore
-                .getState()
-                .channels[m.server_id]?.find((c) => c.id === m.channel_id)
-                ?.type === 'voice',
+              m.server_id !== null && isVoiceChannel(m.server_id, m.channel_id),
           },
         ),
       true,

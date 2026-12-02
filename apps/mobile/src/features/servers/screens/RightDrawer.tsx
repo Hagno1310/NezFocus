@@ -61,9 +61,9 @@ export function RightDrawer({
 }) {
   const { colors } = useTheme();
   const { top } = useSafeAreaInsets();
-  const text = useStore(homeStore, (s) => s.open);
   const room = useStore(voiceView, (s) => s.open);
-  const current = room ?? text;
+  const homeOpen = useStore(homeStore, (s) => s.open);
+  const current = room ?? homeOpen;
   const channel = useStore(homeStore, (s) =>
     current
       ? s.channels[current.serverId]?.find((c) => c.id === current.channelId)

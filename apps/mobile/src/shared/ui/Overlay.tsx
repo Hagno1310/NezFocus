@@ -64,7 +64,13 @@ const DISMISS_DISTANCE = 80;
 const DISMISS_VELOCITY = 800;
 
 // `top`: window y of the row (measureInWindow); the Modal draws under the status bar too.
-export type Lifted = { top: number; node: ReactNode };
+// `left` / `width`: a row narrower than the screen, e.g. in the right drawer (S-HOME-03).
+export type Lifted = {
+  top: number;
+  node: ReactNode;
+  left?: number;
+  width?: number;
+};
 
 // The sheet reports where it sits, so the lifted row can stay clear of it.
 const SheetLayout = createContext<((e: LayoutChangeEvent) => void) | undefined>(
@@ -155,6 +161,11 @@ function Overlay({
                 styles.lifted,
                 {
                   top: liftedTop ?? lifted.top,
+                  ...(lifted.width !== undefined && {
+                    left: lifted.left ?? 0,
+                    right: undefined,
+                    width: lifted.width,
+                  }),
                   opacity: liftedTop === null ? 0 : 1,
                 },
               ]}

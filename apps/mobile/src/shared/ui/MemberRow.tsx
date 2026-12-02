@@ -15,6 +15,7 @@ export function MemberRow({
   username,
   avatar,
   self,
+  avatarName,
   deleted,
   presence,
   label,
@@ -29,6 +30,7 @@ export function MemberRow({
   username: string | null;
   avatar?: string | null;
   self?: boolean; // my own row: the `primary` avatar
+  avatarName?: string; // the initial when `name` is a label such as "Tôi (An)"
   deleted?: boolean; // "Tài khoản đã bị xóa": the `deleted` avatar
   presence?: Presence;
   label?: string | null; // "Owner" / highest role / "Tạm khóa tới 21:12"
@@ -87,7 +89,7 @@ export function MemberRow({
       ]}
     >
       <Avatar
-        name={name}
+        name={avatarName ?? name}
         uri={avatar}
         size={32}
         self={self}

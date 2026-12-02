@@ -210,9 +210,12 @@ function Board({
         onLongPress={
           lifted
             ? undefined
-            : ({ top }) => {
+            : ({ top, left, width }) => {
                 Vibration.vibrate(10); // C-09: a light buzz as the menu opens
-                setMenu({ task, lifted: { top, node: row(task, true) } });
+                setMenu({
+                  task,
+                  lifted: { top, left, width, node: row(task, true) },
+                });
               }
         }
       />

@@ -270,7 +270,7 @@ Frame nằm trong nhóm "W4 · Đăng nhập & khung — Edge case", tên `W4-ED
 | C1 · Enter hai lần | Lần hai bị bỏ qua khi nút đang `loading`; một lần gửi |
 | C2 · Mật khẩu vừa bị đặt lại khi đang gõ mật khẩu cũ | `40102` như mọi lần sai — không nói "mật khẩu vừa đổi" (người lạ cũng đọc được) |
 | D1 · `Retry-After` < 90 giây | "Thử lại sau 45 giây.", đếm từng giây; ≥ 90 giây đếm theo phút ("38 phút"); dài nhất 60 phút (giới hạn 20 lần / giờ) |
-| D2 · Lần sai thứ 4 / 5 | (Q16) Lần 4: khối lỗi `40102` như thường; lần 5 trong 10 phút với cùng email: `rate-limited` "Thử lại sau 10 phút." (đếm từ lần sai thứ 5); sửa sang email khác thì nút bật lại. v1.x: lần 5 thành `captcha` (REQ-AUTH-02) |
+| D2 · Lần sai thứ 5 / 6 | (Q16; P4-A3 03/12/2026 theo REQ-AUTH-02 AC3) Lần 4 và 5: khối lỗi `40102` như thường; lần sai thứ 5 bắt đầu thời gian chờ 10 phút, nên lần thử kế tiếp với cùng email (lần 6): `rate-limited` "Thử lại sau 10 phút." (đếm từ lần sai thứ 5); sửa sang email khác thì nút bật lại. v1.x: lần 5 thành `captcha` (REQ-AUTH-02) |
 | D3 · `next` tới trang không còn | Đăng nhập xong mở `not-found` của trang đó (W1 "Không có việc #…", W2 "Không có người dùng này" / "Không có server này"), không âm thầm về Tổng quan |
 | D4 · Email admin rất dài | Ô email cuộn ngang bên trong ô (như mọi ô nhập); khối báo không chứa email nên không vỡ |
 | D5 · Trình quản lý mật khẩu tự điền | Nền ô do trình duyệt tô (bước do trình duyệt vẽ); ô giữ viền, nhãn, focus của C-02 |

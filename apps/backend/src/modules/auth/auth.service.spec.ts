@@ -15,6 +15,7 @@ import type { UserRow } from '../users/users.schema.js';
 import type { AuthMailer } from './auth-mailer.js';
 import { AuthService } from './auth.service.js';
 import type { EmailCodeService } from './email-code.service.js';
+import { LoginLimiter } from './login-limiter.js';
 import type { PasswordHasher } from './password-hasher.js';
 import type { SessionService } from './session.service.js';
 
@@ -110,12 +111,14 @@ const setup = () => {
       alerts.push(email);
     },
   } as unknown as AuthMailer;
+  const kv = new MemoryKeyValueStore(clock);
   const service = new AuthService(
     codes,
     users.repo,
     sessions,
     hasher,
-    new MemoryKeyValueStore(clock),
+    kv,
+    new LoginLimiter(kv),
     new SnowflakeGenerator(0, () => clock.now().getTime()),
     clock,
     mailer,

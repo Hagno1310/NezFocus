@@ -23,6 +23,7 @@ import { VoiceModule } from './modules/voice/voice.module.js';
 import { CallsModule } from './modules/calls/calls.module.js';
 import { SafetyModule } from './modules/safety/safety.module.js';
 import { ReportsModule } from './modules/safety/reports.module.js';
+import { AdminModule } from './modules/admin/admin.module.js';
 
 @Module({
   imports: [
@@ -49,6 +50,7 @@ import { ReportsModule } from './modules/safety/reports.module.js';
     CallsModule,
     SafetyModule,
     ReportsModule,
+    AdminModule,
   ],
 })
 export class AppModule {}

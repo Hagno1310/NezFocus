@@ -211,6 +211,20 @@
       "when": 1796212697621,
       "tag": "0029_yellow_tattoo",
       "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796234803618,
+      "tag": "0030_eager_shiver_man",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796234807686,
+      "tag": "0031_platform_audit_append_only",
+      "breakpoints": true
     }
   ]
 }

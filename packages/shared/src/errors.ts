@@ -66,7 +66,7 @@ export const ApiErrorBody = z.object({
   request_id: z.string().optional(),
   retry_after: z.number().nullable().optional(),
   attempts_left: z.number().int().optional(), // 40003
-  // 40100 / 40103: why the session ended (SessionEndReason; admin web has its own values)
+  // 40100 / 40103: why the session ended (SessionEndReason; /admin/* uses AdminSessionEndReason)
   reason: z.string().optional(),
   timeout_until: z.iso.datetime().optional(), // 40307 (REQ-ROLE-05 AC2)
   owned_servers: z.array(OwnedServer).optional(), // 40010 (REQ-AUTH-10 AC2, CR-28 #41)

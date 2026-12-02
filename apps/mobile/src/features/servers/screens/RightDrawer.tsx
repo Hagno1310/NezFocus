@@ -1,16 +1,26 @@
-import { Hash, UserPlus } from 'lucide-react-native';
+import { Hash, Mic, MicOff, UserPlus } from 'lucide-react-native';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { FlatList, StyleSheet, View } from 'react-native';
+import { FlatList, Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
-import { Permission, hasPermission } from '@nezfocus/shared';
+import {
+  Permission,
+  hasPermission,
+  type ServerMember,
+  type VoiceRoomMember,
+} from '@nezfocus/shared';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { openInviteSheet } from '../../../domain/invites/inviteSheetStore';
 import { presenceStore } from '../../../domain/presence/presence';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { drawerGroups } from '../../../domain/servers/members';
 import { sessionStore } from '../../../domain/session/sessionStore';
+import { seatsIn } from '../../../domain/voice/voiceRooms';
+import { voiceStore } from '../../../domain/voice/voiceSession';
+import { voiceView } from '../../../domain/voice/voiceView';
+import type { IconComponent } from '../../../shared/ui/Icon';
+import { channelIcon } from '../components/ChannelRow';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
@@ -33,7 +43,15 @@ type Tab = 'members' | 'tasks' | 'pins';
 // The segment picked, per channel, for this run of the app (spec 02 S-HOME-03).
 const tabs = new Map<string, Tab>();
 
-// S-HOME-03 drawer phải: `members`, `loading`, `offline`; Edge case `alone-in-server`.
+// Spec 03 › Tương tác: the "+N" chip on the room's ring opens the drawer at Thành viên.
+export const showMembersTab = (channelId: string) =>
+  void tabs.set(channelId, 'members');
+
+// S-HOME-08 `members-drawer` (Chốt khi làm code #7): the first rows of TRONG PHÒNG, then "+N người".
+const IN_ROOM_ROWS = 6;
+
+// S-HOME-03 drawer phải: `members`, `loading`, `offline`; Edge case `alone-in-server`. A room
+// on screen (S-ROOM-01/02 or its chat S-HOME-08): the voice channel's variant.
 export function RightDrawer({
   open,
   onClose,
@@ -43,7 +61,9 @@ export function RightDrawer({
 }) {
   const { colors } = useTheme();
   const { top } = useSafeAreaInsets();
-  const current = useStore(homeStore, (s) => s.open);
+  const room = useStore(voiceView, (s) => s.open);
+  const homeOpen = useStore(homeStore, (s) => s.open);
+  const current = room ?? homeOpen;
   const channel = useStore(homeStore, (s) =>
     current
       ? s.channels[current.serverId]?.find((c) => c.id === current.channelId)
@@ -63,6 +83,8 @@ export function RightDrawer({
           serverId={current.serverId}
           channelId={current.channelId}
           name={channel.name}
+          icon={room ? channelIcon(channel) : Hash}
+          voice={!!room}
           open={open}
           onClose={onClose}
           tab={tabs.get(current.channelId) ?? 'members'}
@@ -80,6 +102,8 @@ function ChannelMembers({
   serverId,
   channelId,
   name,
+  icon,
+  voice,
   open,
   onClose,
   tab,
@@ -88,6 +112,8 @@ function ChannelMembers({
   serverId: string;
   channelId: string;
   name: string;
+  icon: IconComponent;
+  voice: boolean;
   open: boolean;
   onClose: () => void;
   tab: Tab;
@@ -101,6 +127,8 @@ function ChannelMembers({
   const meId = useStore(sessionStore, (s) => s.user?.id);
   const pins = usePins(channelId, open);
   const abilities = useChannelAbilities(serverId, channelId);
+  const seats = useStore(voiceStore, (s) => s.seats);
+  const [allInRoom, setAllInRoom] = useState(false);
   // Groups as they were when the drawer opened: no re-sort while it is open (S-HOME-03).
   const snapshot = () => {
     const { others, mine } = presenceStore.getState();
@@ -115,6 +143,7 @@ function ChannelMembers({
   if (open !== wasOpen) {
     setWasOpen(open);
     if (open) setFrozen(snapshot());
+    else setAllInRoom(false);
   }
   // Opening asks again: a role given meanwhile changes who sees the channel.
   const { refetch } = members;
@@ -124,13 +153,32 @@ function ChannelMembers({
 
   if (!access) return null;
   const list = members.data;
-  const groups = drawerGroups(list ?? [], (id) => frozen[id] ?? 'offline');
+  // S-HOME-08: who sits in the room first (no activity line), then the rest as in S-HOME-03.
+  const seated = new Map(
+    voice ? seatsIn(seats, channelId).map((m) => [m.user_id, m]) : [],
+  );
+  const inRoom = drawerGroups(
+    (list ?? []).filter((m) => seated.has(m.user.id)),
+    () => 'online',
+  ).online;
+  const groups = drawerGroups(
+    (list ?? []).filter((m) => !seated.has(m.user.id)),
+    (id) => frozen[id] ?? 'offline',
+  );
+  const shownInRoom = allInRoom ? inRoom : inRoom.slice(0, IN_ROOM_ROWS);
   const alone =
     access.server.member_count === 1 &&
     list?.length === 1 &&
     list[0]!.user.id === meId;
   const canInvite = hasPermission(access.perms, Permission.CREATE_INVITE);
-  const rows = [
+  const rows: Row[] = [
+    ...(inRoom.length
+      ? [{ head: t('roomChat.inRoom', { count: inRoom.length }) }]
+      : []),
+    ...shownInRoom.map((m) => ({ member: m, seat: seated.get(m.user.id) })),
+    ...(shownInRoom.length < inRoom.length
+      ? [{ more: inRoom.length - shownInRoom.length }]
+      : []),
     ...(groups.online.length
       ? [{ head: t('servers.members.online', { count: groups.online.length }) }]
       : []),
@@ -151,7 +199,7 @@ function ChannelMembers({
     <>
       <View style={styles.head}>
         <View style={styles.title}>
-          <Icon as={Hash} size="base" color="text-tertiary" />
+          <Icon as={icon} size="base" color="text-tertiary" />
           <Text variant="headline" numberOfLines={1} style={styles.flex}>
             {name}
           </Text>
@@ -159,7 +207,15 @@ function ChannelMembers({
         <SegmentedControl<Tab>
           segments={[
             { key: 'members', label: t('servers.members.tabMembers') },
-            { key: 'tasks', label: t('servers.members.tabTasks') },
+            // S-HOME-08: a voice channel has no Task Board, so Thành viên · Ghim.
+            ...(voice
+              ? []
+              : [
+                  {
+                    key: 'tasks' as const,
+                    label: t('servers.members.tabTasks'),
+                  },
+                ]),
             // "Ghim · 3" once there are pins (S-HOME-03 › Nội dung chữ).
             {
               key: 'pins',
@@ -202,7 +258,13 @@ function ChannelMembers({
       ) : (
         <FlatList
           data={rows}
-          keyExtractor={(r) => ('head' in r ? r.head : r.member.user.id)}
+          keyExtractor={(r) =>
+            'head' in r
+              ? r.head
+              : 'more' in r
+                ? 'more'
+                : `${r.seat ? 'in' : 'out'}:${r.member.user.id}`
+          }
           ListFooterComponent={
             alone ? (
               <View style={styles.alone}>
@@ -227,6 +289,16 @@ function ChannelMembers({
           renderItem={({ item }) =>
             'head' in item ? (
               <SectionLabel style={styles.group}>{item.head}</SectionLabel>
+            ) : 'more' in item ? (
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setAllInRoom(true)}
+                style={styles.more}
+              >
+                <Text variant="body-sm" color="text-secondary">
+                  {t('roomChat.more', { count: item.more })}
+                </Text>
+              </Pressable>
             ) : (
               <MemberItem
                 member={item.member}
@@ -234,7 +306,10 @@ function ChannelMembers({
                 roles={access.roles ?? []}
                 now={now}
                 timeZone={timeZone}
-                activity
+                // C-28 `in-room`: the mic in place of the role, no activity line.
+                label={item.seat ? null : undefined}
+                right={item.seat && <SeatMic seat={item.seat} />}
+                activity={!item.seat}
                 onPress={() =>
                   openMemberProfile(item.member.user.id, {
                     serverId: access.server.id,
@@ -249,7 +324,38 @@ function ChannelMembers({
   );
 }
 
+type Row =
+  | { head: string }
+  | { more: number }
+  | { member: ServerMember; seat?: VoiceRoomMember };
+
+// C-28 `in-room` by C-07's mic rule: `mic` when on, `mic-off` when a moderator muted them,
+// nothing when they muted themselves (CR-13).
+function SeatMic({ seat }: { seat: VoiceRoomMember }) {
+  const { t } = useTranslation();
+  if (!seat.mod_muted && seat.self_mute) return null;
+  return (
+    <View
+      accessible
+      accessibilityLabel={t(
+        seat.mod_muted ? 'roomChat.modMuted' : 'roomChat.micOn',
+      )}
+    >
+      <Icon
+        as={seat.mod_muted ? MicOff : Mic}
+        size="sm"
+        color="text-tertiary"
+      />
+    </View>
+  );
+}
+
 const styles = StyleSheet.create({
+  more: {
+    minHeight: size.touch,
+    justifyContent: 'center',
+    paddingHorizontal: space[3],
+  },
   panel: {
     flex: 1,
     borderTopLeftRadius: radius.sheet,

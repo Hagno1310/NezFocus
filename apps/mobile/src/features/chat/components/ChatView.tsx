@@ -12,8 +12,10 @@ import {
   Pin,
   RotateCw,
   SendHorizontal,
+  Square,
   Trash2,
 } from 'lucide-react-native';
+import { phaseIcon } from '../../../shared/ui/Focus';
 import {
   useCallback,
   useEffect,
@@ -115,8 +117,9 @@ import { useChannelReading } from '../hooks/useChannelReading';
 import { useChatMentions } from '../hooks/useChatMentions';
 import { useChatClock } from '../hooks/useChatClock';
 import { useSendMessage } from '../hooks/useSendMessage';
-import { dayText, timeText } from '../chatText';
+import { dayText, sessionValues, timeText } from '../chatText';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
+import { openVoice } from '../../../domain/voice/voiceView';
 
 const RATE_LIMITED = String(ErrorCode.RateLimited);
 const CANNOT_MESSAGE = String(ErrorCode.CannotMessageUser);
@@ -683,19 +686,22 @@ export function ChatView({
   ) => {
     const m = row.message;
     if (m.type === 'call') return callSystemLine(row, m, lifted);
-    if (m.type !== 'member_join' && m.type !== 'channel_pinned') return null;
+    if (m.type === 'default') return null;
     const name =
       m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
-    // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem".
-    const sentence =
-      m.type === 'member_join' ? 'chat.memberJoin' : 'chat.pinned';
-    const parts = t(sentence, { name: '\u0000' }).split('\u0000');
+    // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem" · S-HOME-08:
+    // "Bình đã bắt đầu phiên học · 25/5", "Phiên học đã kết thúc · 1 giờ 40 phút" (no name).
+    const { sentence, values, icon, iconColor } = systemWording(m);
+    const parts = t(sentence, { ...values, name: '\u0000' }).split('\u0000');
     // S-HOME-04 `system-message`: "Xóa tin nhắn" with MANAGE_MESSAGES, else no sheet (MSG-11).
     const opens = !lifted && sheetOf(m) !== null;
     return (
       <SystemLine
-        icon={m.type === 'member_join' ? ArrowRight : Pin}
-        parts={[parts[0] ?? '', name, parts[1] ?? '']}
+        icon={icon}
+        iconColor={iconColor}
+        parts={
+          parts.length > 1 ? [parts[0] ?? '', name, parts[1] ?? ''] : parts
+        }
         time={timeText(t, row.time)}
         action={
           m.type === 'channel_pinned' && !lifted
@@ -705,7 +711,15 @@ export function ChatView({
               }
             : undefined
         }
-        accessibilityLabel={`${t(sentence, { name })}, ${timeText(t, row.time, true)}`}
+        onPress={
+          (m.type === 'focus_session_start' ||
+            m.type === 'focus_session_end') &&
+          serverId &&
+          !lifted
+            ? () => openVoice({ serverId, channelId })
+            : undefined
+        }
+        accessibilityLabel={`${t(sentence, { ...values, name })}, ${timeText(t, row.time, true)}`}
         surface={lifted ? 'surface-2' : undefined}
         deleteLabel={t('chat.deleteMessage')}
         onLongPress={
@@ -719,6 +733,41 @@ export function ChatView({
         }
       />
     );
+  };
+
+  type Worded = Exclude<MessageResponse, { type: 'default' | 'call' }>;
+  const systemWording = (
+    m: Worded,
+  ): {
+    sentence:
+      | 'chat.memberJoin'
+      | 'chat.pinned'
+      | 'chat.sessionStarted'
+      | 'chat.sessionEnded';
+    values: Record<string, string>;
+    icon: typeof Pin;
+    iconColor?: 'phase-focus';
+  } => {
+    switch (m.type) {
+      case 'member_join':
+        return { sentence: 'chat.memberJoin', values: {}, icon: ArrowRight };
+      case 'channel_pinned':
+        return { sentence: 'chat.pinned', values: {}, icon: Pin };
+      case 'focus_session_start':
+        // The phase icon in its colour, never over the chat's background (S-HOME-08).
+        return {
+          sentence: 'chat.sessionStarted',
+          values: sessionValues(m),
+          icon: phaseIcon.focus,
+          iconColor: 'phase-focus',
+        };
+      case 'focus_session_end':
+        return {
+          sentence: 'chat.sessionEnded',
+          values: sessionValues(m),
+          icon: Square,
+        };
+    }
   };
 
   // C-10 › Tin hệ thống cuộc gọi: worded for the viewer (REQ-MSG-11, CR-25 #1).

@@ -3,6 +3,7 @@ import {
   ArrowUp,
   CircleAlert,
   Clock3,
+  ChevronLeft,
   Hash,
   Menu,
   Users,
@@ -50,6 +51,7 @@ export function ChannelHeader({
   subline,
   onPressTitle,
   onMenu,
+  onBack,
   onMembers,
   right,
   topInset = true,
@@ -63,6 +65,7 @@ export function ChannelHeader({
   subline?: ReactNode; // C-04 `dm`: the full ActivityLine in place of the text
   onPressTitle?: () => void; // S-DM-02: avatar / name → S-HOME-10
   onMenu?: () => void;
+  onBack?: () => void; // C-04 `room-chat`: ‹ in place of ≡
   onMembers?: () => void;
   right?: ReactNode;
   topInset?: boolean;
@@ -88,6 +91,9 @@ export function ChannelHeader({
           label={t('chat.openChannels')}
           onPress={onMenu}
         />
+      )}
+      {onBack && (
+        <IconButton icon={ChevronLeft} label={t('ui.back')} onPress={onBack} />
       )}
       <Pressable
         accessible
@@ -422,6 +428,7 @@ export function SystemLine({
   onLongPress,
   deleteLabel,
   action,
+  onPress,
 }: {
   icon: IconComponent;
   iconColor?: ColorToken; // C-10: a missed call's `phone-missed` is `danger`
@@ -434,6 +441,7 @@ export function SystemLine({
   deleteLabel?: string; // the same, for a screen reader
   // C-10 › Tin hệ thống: "· **Xem**" (`primary`, 600) after the sentence (a pin → the message).
   action?: { label: string; onPress: () => void };
+  onPress?: () => void; // S-HOME-08: a session line → the room (S-ROOM-01/02 `not-joined`)
 }) {
   const { colors } = useTheme();
   const row = useRef<ComponentRef<typeof View>>(null);
@@ -454,7 +462,8 @@ export function SystemLine({
           ? action?.onPress()
           : row.current?.measureInWindow((_x, top) => onLongPress?.({ top }))
       }
-      disabled={!onLongPress}
+      disabled={!onLongPress && !onPress}
+      onPress={onPress}
       onLongPress={
         onLongPress &&
         (() => row.current?.measureInWindow((_x, top) => onLongPress({ top })))
@@ -593,8 +602,18 @@ export function JumpPill({
 }
 const PILL = 36;
 
-// S-HOME-01 `empty` and the top of every history: the channel start block, at the bottom.
-export function ChannelStart({ name }: { name: string }) {
+// S-HOME-01 `empty` and the top of every history; S-HOME-08 `empty` with the room's own words.
+export function ChannelStart({
+  name,
+  icon = Hash,
+  title,
+  body,
+}: {
+  name: string;
+  icon?: IconComponent;
+  title?: string;
+  body?: string;
+}) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
@@ -602,12 +621,12 @@ export function ChannelStart({ name }: { name: string }) {
       <View
         style={[styles.startIcon, { backgroundColor: colors['surface-2'] }]}
       >
-        <Icon as={Hash} size="xxl" color="text-primary" />
+        <Icon as={icon} size="xxl" color="text-primary" />
       </View>
       <Text variant="title-2" accessibilityRole="header">
-        {t('chat.channelStartTitle', { name })}
+        {title ?? t('chat.channelStartTitle', { name })}
       </Text>
-      <Text color="text-secondary">{t('chat.channelStartBody')}</Text>
+      <Text color="text-secondary">{body ?? t('chat.channelStartBody')}</Text>
     </View>
   );
 }

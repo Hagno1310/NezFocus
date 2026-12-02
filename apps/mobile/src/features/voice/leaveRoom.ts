@@ -7,7 +7,7 @@ import {
 } from '../../domain/study/roomSessions';
 import { leftToast } from '../../domain/study/roomView';
 import type { VoiceTarget } from '../../domain/voice/voiceSession';
-import { closeVoice, openVoice } from '../../domain/voice/voiceView';
+import { leftRoom, openVoice } from '../../domain/voice/voiceView';
 import { i18n } from '../../shared/i18n';
 import { showToast } from '../../shared/ui/Toast';
 
@@ -37,7 +37,7 @@ export function leaveRoom(
   const left = leftToast(seconds);
   const short = shortName(name);
   void voiceSession.leave();
-  closeVoice();
+  leftRoom();
   dropSummary(target.channelId);
   if (opts.quiet) return;
   // Frames S-ROOM-EDGE `left-room-toast`, `left-voice-toast`: icon `log-out`.

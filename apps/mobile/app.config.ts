@@ -103,7 +103,12 @@ const config: ExpoConfig = {
     ],
     [
       'expo-notifications',
-      { icon: './assets/android-icon-monochrome.png', color: '#547FE4' },
+      {
+        icon: './assets/android-icon-monochrome.png',
+        color: '#547FE4',
+        // DESIGN.md › Âm thanh: res/raw/phase_alert, the "Nhắc học tập" channel's sound.
+        sounds: ['./assets/sounds/phase_alert.wav'],
+      },
     ],
     ['expo-font', { android: { fonts } }],
     // REQ-VC-01 (SRS 7.3.5): LiveKit's native setup; its manifest brings RECORD_AUDIO / CAMERA.

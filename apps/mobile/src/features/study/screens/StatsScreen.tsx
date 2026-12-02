@@ -76,12 +76,10 @@ export function StatsScreen({
   initialDate,
   onBack,
   onOpenSolo,
-  onAskNotifications,
 }: {
   initialDate?: string;
   onBack: () => void;
   onOpenSolo: () => void;
-  onAskNotifications: () => void;
 }) {
   const { t } = useTranslation();
   const online = useOnline();
@@ -92,7 +90,7 @@ export function StatsScreen({
   if (!date && current) setDate(current.today);
   const period = useStudyStats(view, date);
   const history = useSessionHistory(view, date);
-  const { begin } = useBeginSolo({ onOpenSolo, onAskNotifications });
+  const { begin } = useBeginSolo({ onOpenSolo });
 
   // A period never loaded while offline shows the previous one as placeholder: not this period.
   const p = period.isPlaceholderData && !online ? undefined : period.data;

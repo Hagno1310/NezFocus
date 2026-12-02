@@ -11,9 +11,13 @@ import {
   createServer,
   type CreateServerError,
 } from '../../../domain/servers/createServer';
-import { openInviteSheet } from '../../../domain/invites/inviteSheetStore';
+import {
+  inviteSheetStore,
+  openInviteSheet,
+} from '../../../domain/invites/inviteSheetStore';
 import { addServer, openChannel } from '../../../domain/servers/homeStore';
 import { useGuardedMutation } from '../../../shared/hooks/useGuardedMutation';
+import { requestNotificationPermission } from '../../study/notificationPermission';
 
 // S-HOME-06 name-server → creating → created / create-error. A second tap while creating is
 // ignored, so "Tạo server" twice never makes two servers.
@@ -57,6 +61,12 @@ export function useCreateServer(onCreated: () => void) {
     onCreated();
     // S-HOME-06 `created`: the new server's first channel with S-HOME-07 already open.
     openInviteSheet(server.id);
+    // REQ-NOTIF-02 (v1.5): S-ROOM-09 `first-server` once that sheet is closed.
+    const stop = inviteSheetStore.subscribe((s) => {
+      if (s.open) return;
+      stop();
+      void requestNotificationPermission('first-server');
+    });
   };
   return {
     submit,

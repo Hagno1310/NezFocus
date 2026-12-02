@@ -206,15 +206,20 @@ export const en: Strings = {
       toBreak: 'Focus is over — {{minutes}} min short break',
       toLongBreak: 'Focus is over — {{minutes}} min long break',
       waiting: 'Break is over, tap to keep going',
+      toFocus: 'Break is over — {{minutes}} min focus',
       exactAlarmOff: 'Phase alerts may be a few minutes late',
       exactAlarmAllow: 'Allow on-time alerts',
       denied: 'Notifications are off · you will not know when the break ends',
       enable: 'Turn on notifications',
+      roomDenied: 'You will not be told when the phase changes',
       askTitle: 'Know when study time is up',
       askBody:
         'NezFocus reminds you when a break starts and when it ends, even with the screen locked.',
       askAllow: 'Allow notifications',
       askLater: 'Not now',
+      askServerTitle: 'Know when you are mentioned',
+      askServerBody:
+        'Get notified when someone mentions you or replies to you.',
     },
     waitingLeft: '{{time}} left to keep going',
     sheet: {

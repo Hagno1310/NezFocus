@@ -2,6 +2,7 @@ import { roomTimer } from '@nezfocus/shared';
 import { LampDesk, TimerOff, WifiOff } from 'lucide-react-native';
 import { AccessibilityInfo, AppState } from 'react-native';
 import { gatewayClient } from '../data/gateway';
+import { studyNotifications } from '../data/notifications';
 import { playPhaseAlert } from '../data/phaseAlert';
 import { gatewayStore, onGatewayEvent } from '../domain/gateway/gatewayStore';
 import {
@@ -10,10 +11,12 @@ import {
   soloEndExpected,
   roomSessionsStore,
 } from '../domain/study/roomSessions';
+import { roomAlerts } from '../domain/study/roomAlerts';
 import { serverRepository } from '../data/servers';
 import { homeStore, setServerDetail } from '../domain/servers/homeStore';
 import { voiceView } from '../domain/voice/voiceView';
 import { voiceStore } from '../domain/voice/voiceSession';
+import { alertBody } from '../features/study/alertText';
 import { i18n } from '../shared/i18n';
 import { showToast } from '../shared/ui/Toast';
 
@@ -43,7 +46,43 @@ function announcePhase() {
   );
 }
 
+// S-ROOM-07 (SRS 7.3.6 steps 2–3): none once I am out of the session, so leaving clears them.
+function roomAlarms() {
+  const f = mine();
+  if (!f) return [];
+  const name =
+    homeStore
+      .getState()
+      .channels[f.server_id]?.find((c) => c.id === f.channel_id)?.name ?? '';
+  const { offsetMs } = roomSessionsStore.getState();
+  return roomAlerts(f, offsetMs, Date.now()).map((a) => ({
+    at: a.at,
+    title: name,
+    body: alertBody(i18n.t, a),
+    data: {
+      type: 'room_phase',
+      server_id: f.server_id,
+      channel_id: f.channel_id,
+    },
+  }));
+}
+
 export function startRoomSessionLifecycle() {
+  let scheduled: string | null = null;
+  const schedule = (redo = false) => {
+    const items = roomAlarms();
+    const key = JSON.stringify(items);
+    if (key === scheduled && !redo) return;
+    scheduled = key;
+    void studyNotifications.replace('room', items, redo);
+  };
+  // Back in the app: the exact-alarm permission may have changed meanwhile (7.3.6 step 4).
+  const appState = AppState.addEventListener('change', (state) => {
+    if (state === 'active') schedule(true);
+  });
+  const relabel = () => schedule(true);
+  i18n.on('languageChanged', relabel);
+
   const stopEvents = onGatewayEvent((event) => {
     roomSessionsStore.setState((s) => reduceRoomSessions(s, event, Date.now()));
     // S-ROOM-EDGE `solo-stopped-by-room-start` (STUDY-10 AC9): someone else started where I sit.
@@ -129,6 +168,8 @@ export function startRoomSessionLifecycle() {
   let alarm: ReturnType<typeof setTimeout> | undefined;
   const arm = () => {
     clearTimeout(alarm);
+    // Also each phase end: the 2-hour window moves on while the screen is locked.
+    schedule();
     const f = mine();
     if (!f || f.status !== 'running') return;
     const { offsetMs } = roomSessionsStore.getState();
@@ -155,6 +196,8 @@ export function startRoomSessionLifecycle() {
   });
 
   return () => {
+    appState.remove();
+    i18n.off('languageChanged', relabel);
     stopEvents();
     stopServers();
     clearInterval(beat);

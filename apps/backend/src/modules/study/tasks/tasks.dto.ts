@@ -1,16 +1,17 @@
-import type {
-  MessageAuthor,
-  Task,
-  TaskHistoryEntry,
+import {
   TaskStatus,
+  type MessageAuthor,
+  type Task,
+  type TaskHistoryEntry,
 } from '@nezfocus/shared';
 import { avatarUrls } from '../../attachments/media.js';
 import type { HistoryView, Person, TaskView } from './tasks.repository.js';
-import { TASK_STATUSES, type TaskHistoryValue } from './tasks.schema.js';
+import type { TaskHistoryValue } from './tasks.schema.js';
 
 const iso = (d: Date | null) => d?.toISOString() ?? null;
 
-export const statusName = (code: number): TaskStatus => TASK_STATUSES[code]!;
+export const statusName = (code: number): TaskStatus =>
+  TaskStatus.options[code]!;
 
 const author = (p: Person): MessageAuthor => ({
   id: p.id.toString(),

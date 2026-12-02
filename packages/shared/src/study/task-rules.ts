@@ -1,4 +1,5 @@
-// REQ-STUDY-06 › Quyền, SRS 8.4.4: what someone who can view the task may do to it.
+// REQ-STUDY-06 › Quyền, SRS 8.4.4: what someone who can view the task may do to it. The backend
+// enforces it, the app shows only what passes (S-TASK-02 › Checklist).
 export type TaskActor = {
   isCreator: boolean;
   isAssignee: boolean;

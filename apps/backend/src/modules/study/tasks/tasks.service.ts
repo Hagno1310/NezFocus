@@ -10,6 +10,7 @@ import {
   type TaskBoardResponse,
   type TaskHistoryEntry,
   type TaskHistoryQuery,
+  type MyTasksQuery,
   type TaskListQuery,
   type TaskListResponse,
   type UpdateTaskRequest,
@@ -35,6 +36,7 @@ import { toHistoryEntry, toTask } from './tasks.dto.js';
 import {
   TasksRepository,
   type BoardChannel,
+  type TaskScope,
   type TaskView,
 } from './tasks.repository.js';
 import {
@@ -112,6 +114,17 @@ export class TasksService {
     };
   }
 
+  // REQ-STUDY-08 Việc cần làm: assigned to me or mine unassigned, in every server, only where I
+  // still view the channel (AC2) and its Task Board is on (CR-17).
+  async mine(userId: bigint, query: MyTasksQuery): Promise<TaskListResponse> {
+    const serverId =
+      query.server_id === undefined ? undefined : BigInt(query.server_id);
+    const channelIds: bigint[] = [];
+    for (const id of await this.repo.mineChannels(userId, serverId))
+      if (await this.canView(userId, id)) channelIds.push(id);
+    return this.page({ mine: userId, channelIds }, query);
+  }
+
   async setBoard(
     userId: bigint,
     channelId: bigint,
@@ -132,17 +145,22 @@ export class TasksService {
   ): Promise<TaskListResponse> {
     const channel = await this.repo.channel(channelId);
     if (!(await this.visible(userId, channel))) throw notFound();
+    return this.page({ channelId }, query);
+  }
+
+  // Open ones whole, done ones 50 at a time newest first (DEC-40), title search (CR-20 #8).
+  private async page(
+    scope: TaskScope,
+    query: TaskListQuery,
+  ): Promise<TaskListResponse> {
     const q = query.q === undefined ? undefined : normalizeTaskSearch(query.q);
     const after = decodeCursor(query.cursor);
-    const open = after ? [] : await this.repo.openIds(channelId, q);
-    const done = await this.repo.doneIds(
-      channelId,
-      q,
-      after,
-      TASK_DONE_PAGE + 1,
-    );
+    if ('channelIds' in scope && !scope.channelIds.length)
+      return { open: [], done: [], done_count: 0, next_cursor: null };
+    const open = after ? [] : await this.repo.openIds(scope, q);
+    const done = await this.repo.doneIds(scope, q, after, TASK_DONE_PAGE + 1);
     const page = done.slice(0, TASK_DONE_PAGE);
-    const doneCount = await this.repo.countDone(channelId, q);
+    const doneCount = await this.repo.countDone(scope, q);
     const last = page.at(-1);
     const all = await this.toTasks(
       await this.repo.views([...open, ...page.map((d) => d.id)]),

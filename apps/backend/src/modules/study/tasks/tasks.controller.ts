@@ -12,6 +12,7 @@ import {
 } from '@nestjs/common';
 import {
   CreateTaskRequest,
+  MyTasksQuery,
   SetTaskBoardRequest,
   SnowflakeId,
   TaskHistoryQuery,
@@ -62,6 +63,14 @@ export class TasksController {
     @Query(new ZodValidationPipe(TaskListQuery)) query: TaskListQuery,
   ): Promise<TaskListResponse> {
     return this.tasks.list(user.userId, BigInt(channelId), query);
+  }
+
+  @Get(TaskRoutes.mine)
+  mine(
+    @CurrentUser() user: AuthUser,
+    @Query(new ZodValidationPipe(MyTasksQuery)) query: MyTasksQuery,
+  ): Promise<TaskListResponse> {
+    return this.tasks.mine(user.userId, query);
   }
 
   @Post(TaskRoutes.list)

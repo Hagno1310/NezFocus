@@ -28,6 +28,8 @@ export type PushSubject =
       note: string | null;
     }
   | { type: 'owner_transferred'; actor: string; server: string }
+  // REQ-STUDY-06 AC15; due: dueText of the deadline when assigned, null = none.
+  | { type: 'task_assigned'; actor: string; task: string; due: string | null }
   | { type: 'call'; actor: string; video: boolean; room?: string }
   | { type: 'call_cancel' };
 
@@ -47,6 +49,9 @@ const TEXT = {
     call: (a: string, video: boolean) =>
       `${a} · Cuộc gọi ${video ? 'video' : 'thoại'} đến`,
     leaveRoom: (r: string) => `Nghe máy sẽ rời ${r}`,
+    taskAssigned: (a: string, task: string) => `${a} giao cho bạn: ${task}`,
+    due: (d: string) => `Hạn ${d}`,
+    noDue: 'Không hạn',
   },
   en: {
     mentionYou: (a: string, c: string) => `${a} mentioned you in #${c}`,
@@ -61,6 +66,9 @@ const TEXT = {
     call: (a: string, video: boolean) =>
       `${a} · Incoming ${video ? 'video' : 'voice'} call`,
     leaveRoom: (r: string) => `Answering will leave ${r}`,
+    taskAssigned: (a: string, task: string) => `${a} assigned you: ${task}`,
+    due: (d: string) => `Due ${d}`,
+    noDue: 'No deadline',
   },
 } as const;
 
@@ -102,9 +110,36 @@ export function pushText(subject: PushSubject, locale: Locale) {
         title: t.call(subject.actor, subject.video),
         body: subject.room ? t.leaveRoom(subject.room) : '',
       };
+    case 'task_assigned':
+      return {
+        title: t.taskAssigned(subject.actor, subject.task),
+        body: subject.due === null ? t.noDue : t.due(subject.due),
+      };
     case 'call_cancel': // data only: stops the ringing, never shown
       return { title: '', body: '' };
   }
+}
+
+// Spec 06 / REQ-NOTIF-05: an absolute deadline "18/10 · 21:00", the year only when it is
+// not this year ("05/01/2027 · 09:00"), in the recipient's time zone.
+export function dueText(iso: string, now: Date, timeZone: string) {
+  const parts = (d: Date) =>
+    Object.fromEntries(
+      new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+        hour: '2-digit',
+        minute: '2-digit',
+        hourCycle: 'h23',
+      })
+        .formatToParts(d)
+        .map((p) => [p.type, p.value]),
+    );
+  const at = parts(new Date(iso));
+  const year = at.year === parts(now).year ? '' : `/${at.year}`;
+  return `${at.day}/${at.month}${year} · ${at.hour}:${at.minute}`;
 }
 
 const TOKEN = /<@(\d{1,20})>|<@&(\d{1,20})>|<#(\d{1,20})>/g;

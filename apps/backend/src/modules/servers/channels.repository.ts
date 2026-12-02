@@ -108,6 +108,7 @@ export class LockedChannels {
       permissionsSynced?: boolean;
       focusControl?: FocusControl;
       defaultCycleConfig?: CycleConfig;
+      taskBoardEnabled?: boolean;
     },
   ): Promise<void> {
     await this.tx.update(channels).set(set).where(eq(channels.id, channelId));

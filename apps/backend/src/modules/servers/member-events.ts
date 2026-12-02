@@ -14,3 +14,9 @@ export type MemberBanned = {
   since: Date;
   actorId: bigint; // who banned: closes reports on the deleted messages (REQ-SAFE-01)
 };
+
+// REQ-STUDY-06 AC5 (CR-28 #50): a member is gone (leave, kick, ban). Tasks drops them as an
+// assignee; emitted with emitAsync after the row is removed.
+export const MEMBER_LEFT = 'server.member.left';
+
+export type MemberLeft = { serverId: bigint; userId: bigint };

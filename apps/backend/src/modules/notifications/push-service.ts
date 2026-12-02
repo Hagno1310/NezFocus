@@ -14,7 +14,12 @@ import { BlockQuery } from '../friends/block-query.js';
 import { ForegroundReader } from '../gateway/foreground.js';
 import { SettingsService } from '../users/settings.service.js';
 import { PushContentRepository } from './push-content.repository.js';
-import { messageBody, pushText, type PushSubject } from './push-text.js';
+import {
+  dueText,
+  messageBody,
+  pushText,
+  type PushSubject,
+} from './push-text.js';
 import { PushTokensRepository } from './push-tokens.repository.js';
 import { PushQueue } from './push.queue.js';
 
@@ -24,13 +29,13 @@ export abstract class PushService {
   abstract send(userId: bigint, request: PushRequest): Promise<void>;
 }
 
-// Inbox types that push. ponytail: task_assigned (P4-A1.2 #163) and task_reminder → deadline
-// (P4-A1.3 #164) add their text here with their item.
+// Inbox types that push. ponytail: task_reminder → deadline comes with P4-A1.3 (#164).
 const ITEM_PUSH: Partial<Record<NotificationType, PushType>> = {
   mention: 'mention',
   reply: 'reply',
   friend_request: 'friend_request',
   owner_transferred: 'owner_transferred',
+  task_assigned: 'task_assigned', // REQ-STUDY-06 AC15
 };
 
 // What a push is about, before its text is written in the recipient's language.
@@ -103,7 +108,27 @@ export class PushDispatcher extends PushService {
     if (!pushType) return;
     const actorId = BigInt((data as { actor_id: string }).actor_id);
     const id = String(itemId);
-    await this.deliver(userId, pushType, async (locale) => {
+    await this.deliver(userId, pushType, async (locale, timeZone) => {
+      if (pushType === 'task_assigned') {
+        const task = data as NotificationData<'task_assigned'>;
+        return {
+          type: 'task_assigned',
+          id,
+          server_id: task.server_id,
+          channel_id: task.channel_id,
+          task_id: task.task_id,
+          actorId,
+          subject: {
+            type: 'task_assigned',
+            actor: await this.name(actorId),
+            task: task.title,
+            due:
+              task.due_at === null
+                ? null
+                : dueText(task.due_at, new Date(), timeZone),
+          },
+        };
+      }
       if (pushType === 'friend_request') {
         const actor = (await this.content.people([actorId])).get(
           String(actorId),
@@ -179,14 +204,14 @@ export class PushDispatcher extends PushService {
   private async deliver(
     userId: bigint,
     type: PushType,
-    draft: (locale: Locale) => Promise<Draft | null>,
+    draft: (locale: Locale, timeZone: string) => Promise<Draft | null>,
   ) {
     try {
       if (!isDataPush(type) && this.foreground.inForeground(userId)) return;
       const tokens = await this.tokens.fcmTokens(userId);
       if (!tokens.length) return;
       const settings = await this.settings.get(userId);
-      const drafted = await draft(settings.locale);
+      const drafted = await draft(settings.locale, settings.timezone);
       if (!drafted) return;
       const { actorId, subject, ...ids } = drafted;
       // REQ-NOTIF-02 AC4, REQ-FRIEND-03 (CR-28 #36: either way).

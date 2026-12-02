@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   BODY_MAX,
+  dueText,
   messageBody,
   pushText,
   type PushNames,
@@ -84,6 +85,34 @@ describe('push text (REQ-NOTIF-02, SRS 5.6 CR-28 #36)', () => {
     expect(pushText(subject, 'vi')).toEqual({
       title: 'An đã chuyển quyền Owner của Ôn thi Giải tích 2 cho bạn',
       body: 'Ôn thi Giải tích 2',
+    });
+  });
+});
+
+describe('task pushes (REQ-STUDY-06 AC15, spec 06 task_assigned)', () => {
+  const TZ = 'Asia/Ho_Chi_Minh';
+  const now = new Date('2026-10-18T13:12:00Z'); // 20:12 in Hà Nội
+
+  it('writes a deadline as "dd/MM · HH:mm" in my time zone, the year only when another', () => {
+    expect(dueText('2026-10-20T16:59:00Z', now, TZ)).toBe('20/10 · 23:59');
+    expect(dueText('2027-01-05T02:00:00Z', now, TZ)).toBe('05/01/2027 · 09:00');
+  });
+
+  it('task_assigned: "{Tên} giao cho bạn: {việc}" · "Hạn …" or "Không hạn"', () => {
+    const subject = {
+      type: 'task_assigned' as const,
+      actor: 'Bình',
+      task: 'Nộp báo cáo giữa kỳ',
+      due: '20/10 · 23:59',
+    };
+    expect(pushText(subject, 'vi')).toEqual({
+      title: 'Bình giao cho bạn: Nộp báo cáo giữa kỳ',
+      body: 'Hạn 20/10 · 23:59',
+    });
+    expect(pushText({ ...subject, due: null }, 'vi').body).toBe('Không hạn');
+    expect(pushText(subject, 'en')).toEqual({
+      title: 'Bình assigned you: Nộp báo cáo giữa kỳ',
+      body: 'Due 20/10 · 23:59',
     });
   });
 });

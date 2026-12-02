@@ -125,7 +125,7 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 │ (A) An (bạn)                             │  MemberRow · username (C-28, 22/10/2026)
 │     an.nguyen                            │
 │ (B) Bình                                 │
-│ [ Rút khỏi việc này ]                    │  Button · text
+│ [ Thêm người ] [ Rút khỏi việc này ]     │  Button · text
 │ MÔ TẢ                                    │
 │ Mỗi người viết 2 chương, gộp file trước  │  body, xuống dòng
 │ 20:00 thứ 5 để kịp đọc lại.              │
@@ -148,7 +148,7 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 ### Trạng thái
 | State | Khác gì | Chữ / hành động riêng |
 |---|---|---|
-| `assignee` | Như bố cục: đổi được trạng thái; "Rút khỏi việc này"; Người tạo "Bình" | |
+| `assignee` | Như bố cục: đổi được trạng thái; "Thêm người" (Assignee được thêm người — REQ-STUDY-06 › Quyền) + "Rút khỏi việc này"; không có nút gỡ `x` (AC9); Người tạo "Bình" | |
 | `creator` | Người tạo (Bình xem, Bình cũng là Assignee): Người tạo "Bình (bạn)"; ⋯ có Sửa, Xóa; nút gỡ `x` chỉ trên Assignee **khác** (An), hàng của chính mình không có; "Thêm người" + "Rút khỏi việc này". Lịch sử gọi Bình là "Bạn": "Bạn đã đổi hạn 20/10 → 23/10", "Bạn đã thêm An", "Bạn đã sửa mô tả" (`delete-confirm` cũng là màn của Bình nên ghi như vậy) | |
 | `viewer` | Xem được kênh nhưng không phải Assignee/người tạo, không có `MANAGE_TASKS`: trạng thái là hàng "Trạng thái · Cần làm" (không segmented); nút chính "Tôi làm" (`Button · primary · L` ở đáy). Mẫu: An mở "Viết tài liệu API" (Nhóm đồ án Mobile · `#viec-nhom`, Thứ 4 21/10 · 23:59, **Người tạo Chi** (16/10); Assignee **Chi + Dũng**: Chi tự nhận 16/10, Dũng tự nhận hôm qua) từ Task Board — việc An không làm nên không có trong danh sách của An. Cùng một việc với `lost-access-assignee` (sửa 22/10/2026 để hai frame là một câu chuyện) | "Tôi làm" → thành Assignee, Lịch sử ghi "Bạn đã tự nhận việc" trên máy An, "An đã tự nhận việc" với người khác (AC10); tự nhận không tạo mục `task_assigned` |
 | `unassigned` | "Làm slide thuyết trình": Người tạo "An (bạn)"; nhóm Người được giao ghi "Chưa giao"; "Tôi làm" | |
@@ -223,6 +223,9 @@ Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành
 - "Thêm người" mở cùng sheet chọn người của S-TASK-03 `assignee-picker`, chỉ liệt kê người chưa được giao; "Xong" lưu ngay, không Toast.
 - Gỡ người (`x`) và "Rút khỏi việc này": không hỏi lại, không Hoàn tác; `Toast` "Đã gỡ {Tên} khỏi việc" / "Đã rút khỏi việc". "Tôi làm" khi offline: `disabled` kèm dòng lý do như "Nhận việc".
 - Hàng Kênh ghi tên server đầy đủ, thiếu chỗ thì cắt "…" (frame viết tắt "Ôn thi GT2" là lỗi vẽ).
+- (P4-A1.5 #166) "Thêm người" hiện với mọi Assignee, không chỉ người tạo / `MANAGE_TASKS` (SRS REQ-STUDY-06 › Quyền: "Thêm Assignee: người tạo, `MANAGE_TASKS` hoặc Assignee hiện tại"; frame `assignee` thiếu nút là lỗi vẽ, đã sửa). Nút gỡ `x` vẫn chỉ người tạo / `MANAGE_TASKS`.
+- (P4-A1.5 #166) Đổi trạng thái bằng segmented ở chi tiết không có Toast (segmented đã cho thấy kết quả); lỗi thì Toast như C-12. Hàng Hạn: việc đã qua hạn ghi ngày kiểu đã qua ("16/10 · 23:59"), không thêm chữ "Quá hạn", không `danger`.
+- (P4-A1.5 #166) "Bạn" ở hàng Người tạo / Người được giao: avatar `primary` như mọi hàng của chính mình (C-28), nên `creator` / `delete-confirm` vẽ "Bình (bạn)" `primary` còn An `surface-3`.
 - Câu Lịch sử ("Bạn" / "bạn" cho người đang xem, theo Quy ước chung): "{X} đã tạo việc" · "{X} đã đổi tiêu đề thành “{mới}”" · "{X} đã sửa mô tả" · "{X} đã đặt hạn {d}" · "{X} đã đổi hạn {cũ} → {mới}" · "{X} đã bỏ hạn" · "{X} đã thêm {Y}" · "{X} đã tự nhận việc" · "{X} đã gỡ {Y}" · "{X} đã rút khỏi việc" · "{Y} đã rời server" (CR-28 #50) · "{X} đã đổi trạng thái {cũ} → {mới}". Hạn trong Lịch sử: "dd/MM" khi giờ là 23:59, ngược lại "dd/MM · HH:mm" (cả khi chỉ đổi giờ). Ngày ở năm khác ghi năm ("05/01/2025"), ở dòng ngắn lẫn tiêu đề nhóm của màn `history`.
 
 **Thêm / sửa việc (S-TASK-03)**
@@ -237,7 +240,7 @@ Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành
 - Empty state `inline`: tiêu đề `headline`, nội dung `body-sm` (theo frame; C-14 đã ghi).
 - Chip lọc cao theo chữ ở cỡ chữ lớn (frame `large-text-list` giữ 36 là lỗi vẽ). `SegmentedControl` ở `large-text-detail` phóng tối đa ×1,3 như C-20 (frame ×2 là lỗi vẽ). Tiêu đề `title-2` đậm 600 theo token (frame 700 là lỗi vẽ).
 
-**Frame còn nợ** (sửa qua pen.dev khi làm màn, P4-A1.5–A1.6 #166–#167): `S-TASK-01 · all-done` thu gọn nhóm Đã xong; `S-TASK-02 · offline` segmented về "Cần làm"; 7 frame S-TASK-02 có "Ôn thi GT2" → "Ôn thi Giải tích 2"; `S-TASK-02 · creator` / `delete-confirm` avatar An không `primary`; `S-TASK-EDGE · large-text-detail` segmented ×1,3; `S-TASK-EDGE · large-text-list` chip cao theo chữ. Đã sửa ở P4-A1.4 (#165): `S-TASK-03 · assignee-picker` hàng 56; tiêu đề `title-2` 600 ở S-TASK-02 / 03; frame mới `S-HOME-03 · loading · Việc` (4 hàng task); `S-SET-06 · text` núm công tắc `on-primary`.
+**Frame còn nợ** (sửa qua pen.dev khi làm màn, P4-A1.6 #167): `S-TASK-01 · all-done` thu gọn nhóm Đã xong; `S-TASK-EDGE · large-text-list` chip cao theo chữ. Đã sửa ở P4-A1.5 (#166): `S-TASK-02 · offline` segmented về "Cần làm"; 7 frame S-TASK-02 và 3 frame Edge "Ôn thi GT2" → "Ôn thi Giải tích 2" (khung 360 vẽ cắt "…"); `creator` / `delete-confirm` avatar An `surface-3`, "Bình (bạn)" `primary`; `S-TASK-EDGE · large-text-detail` segmented ×1,3 (nhãn đủ chữ); "Thêm người" ở `assignee`, `assignee · light`, `assignee · 360`, `offline` (mờ), `large-text-detail`. Đã sửa ở P4-A1.4 (#165): `S-TASK-03 · assignee-picker` hàng 56; tiêu đề `title-2` 600 ở S-TASK-02 / 03; frame mới `S-HOME-03 · loading · Việc` (4 hàng task); `S-SET-06 · text` núm công tắc `on-primary`.
 
 ---
 

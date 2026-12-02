@@ -178265,7 +178265,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -178413,6 +178413,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "JMfbt",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "SggVP",
                       "type": "ref",
@@ -178918,7 +178933,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -178960,11 +178975,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$surface-3"
+                      "fill": "$primary"
                     },
                     "m43cT/L56hqK": {
                       "content": "B",
-                      "fill": "$text-primary"
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -179015,11 +179030,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$primary"
+                      "fill": "$surface-3"
                     },
                     "m43cT/L56hqK": {
                       "content": "A",
-                      "fill": "$on-primary"
+                      "fill": "$text-primary"
                     },
                     "JGFag": {
                       "content": "An"
@@ -179044,8 +179059,12 @@
                   "name": "Member Bình",
                   "width": "fill_container",
                   "descendants": {
+                    "m43cT": {
+                      "fill": "$primary"
+                    },
                     "m43cT/L56hqK": {
-                      "content": "B"
+                      "content": "B",
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -180151,7 +180170,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -181761,7 +181780,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -181803,11 +181822,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$surface-3"
+                      "fill": "$primary"
                     },
                     "m43cT/L56hqK": {
                       "content": "B",
-                      "fill": "$text-primary"
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -181858,11 +181877,11 @@
                   "width": "fill_container",
                   "descendants": {
                     "m43cT": {
-                      "fill": "$primary"
+                      "fill": "$surface-3"
                     },
                     "m43cT/L56hqK": {
                       "content": "A",
-                      "fill": "$on-primary"
+                      "fill": "$text-primary"
                     },
                     "JGFag": {
                       "content": "An"
@@ -181887,8 +181906,12 @@
                   "name": "Member Bình",
                   "width": "fill_container",
                   "descendants": {
+                    "m43cT": {
+                      "fill": "$primary"
+                    },
                     "m43cT/L56hqK": {
-                      "content": "B"
+                      "content": "B",
+                      "fill": "$on-primary"
                     },
                     "JGFag": {
                       "content": "Bình (bạn)"
@@ -182728,9 +182751,12 @@
                             0,
                             8
                           ],
+                          "fill": "$surface-1",
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Cần làm"
+                              "content": "Cần làm",
+                              "fill": "$text-primary",
+                              "fontWeight": "600"
                             }
                           }
                         },
@@ -182745,12 +182771,12 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "#00000000",
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang làm",
-                              "fill": "$text-primary",
-                              "fontWeight": "600"
+                              "fill": "$text-secondary",
+                              "fontWeight": "500"
                             }
                           }
                         },
@@ -182857,7 +182883,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -183005,6 +183031,22 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "VsRyu",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "opacity": 0.5,
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "z90U7y",
                       "type": "ref",
@@ -183500,7 +183542,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -183648,6 +183690,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "QQVqE",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "MyQdW",
                       "type": "ref",
@@ -184142,7 +184199,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải t…"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -184290,6 +184347,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "y9ecdC",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "V2WVhB",
                       "type": "ref",
@@ -190361,7 +190433,7 @@
                       "content": "Kênh"
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2"
+                      "content": "#viec-nhom · Ôn thi Giải tích 2"
                     },
                     "r1lw7E": {
                       "enabled": true
@@ -194779,13 +194851,13 @@
                           "fill": "$surface-1",
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Cần l…",
+                              "content": "Cần làm",
                               "fill": "$text-primary",
                               "fontWeight": "600",
-                              "fontSize": 28
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         },
@@ -194802,11 +194874,11 @@
                           ],
                           "descendants": {
                             "jo8Bf": {
-                              "content": "Đang…",
-                              "fontSize": 28
+                              "content": "Đang làm",
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         },
@@ -194824,10 +194896,10 @@
                           "descendants": {
                             "jo8Bf": {
                               "content": "Xong",
-                              "fontSize": 28
+                              "fontSize": 18
                             },
                             "D5qNEz": {
-                              "fontSize": 28
+                              "fontSize": 18
                             }
                           }
                         }
@@ -194900,11 +194972,11 @@
                     },
                     "K6eJZ2": {
                       "enabled": true,
-                      "content": "#viec-nhom · Ôn thi GT2",
+                      "content": "#viec-nhom · Ôn thi Giải tích 2",
                       "fontSize": 26
                     },
                     "Mk28S": {
-                      "content": "#viec-nhom · Ôn thi GT2",
+                      "content": "#viec-nhom · Ôn thi Giải tích 2",
                       "enabled": false,
                       "fontSize": 32
                     },
@@ -195075,6 +195147,21 @@
                     8
                   ],
                   "children": [
+                    {
+                      "id": "BqALw",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Thêm người",
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Thêm người"
+                        }
+                      }
+                    },
                     {
                       "id": "MaOg1",
                       "type": "ref",

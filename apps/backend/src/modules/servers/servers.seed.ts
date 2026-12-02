@@ -31,7 +31,7 @@ export const SAMPLE_SERVERS: {
 }[] = [
   {
     name: 'Ôn thi Giải tích 2',
-    template: 'study_server', // inserted directly: the API opens this template in P4-A2 (#168)
+    template: 'study_server',
     createdAt: '2026-10-01T01:00:00.000Z', // An: "Thành viên từ 01/10/2026"
     members: SAMPLE_USERS.map((u) => u.username).filter(
       (u) => u !== 'an.nguyen',

@@ -3,6 +3,7 @@ import {
   permissionBits,
   type ChannelType,
   type FocusControl,
+  type Locale,
   type PermissionName,
   type ServerTemplate,
 } from '@nezfocus/shared';
@@ -24,49 +25,73 @@ type Plan = {
   children?: Plan[];
 };
 
-// REQ-SRV-01 (general) and REQ-STUDY-05 (study_server). The first text channel welcomes.
-// ponytail: names follow the creator's UI language (NFR-I18N-04) once the Study Server
-// template ships through the API, P4-A2 (#168); P1 creates Vietnamese names only.
-const TEMPLATES: Record<
-  ServerTemplate,
-  { channels: Plan[]; ownerRole?: { name: string; permissions: bigint } }
+type Template = {
+  channels: Plan[];
+  ownerRole?: { name: string; permissions: bigint };
+};
+
+// REQ-STUDY-05 / NFR-I18N-04: names follow the creator's UI language at creation, then stay as data.
+const STUDY_NAMES: Record<
+  Locale,
+  {
+    info: string;
+    text: [string, string, string, string, string]; // chao-mung, thong-bao, tai-lieu, hoi-dap, viec-nhom
+    rooms: string;
+    voice: [string, string];
+    lead: string;
+  }
 > = {
-  general: {
-    channels: [
-      {
-        type: 'category',
-        name: 'Kênh chung',
-        children: [
-          { type: 'text', name: 'general' },
-          { type: 'voice', name: 'Phòng thoại chung', focusControl: 'off' },
-        ],
-      },
-    ],
+  vi: {
+    info: 'THÔNG TIN',
+    text: ['chao-mung', 'thong-bao', 'tai-lieu', 'hoi-dap', 'viec-nhom'],
+    rooms: 'PHÒNG HỌC',
+    voice: ['Phòng học im lặng', 'Phòng thảo luận nhóm'],
+    lead: 'Trưởng nhóm',
   },
-  study_server: {
+  en: {
+    info: 'INFO',
+    text: ['welcome', 'announcements', 'resources', 'q-and-a', 'group-tasks'],
+    rooms: 'STUDY ROOMS',
+    voice: ['Quiet study room', 'Group discussion room'],
+    lead: 'Group Lead',
+  },
+};
+
+// REQ-SRV-01 names the general template in Vietnamese only, whatever the creator's language.
+const general = (): Template => ({
+  channels: [
+    {
+      type: 'category',
+      name: 'Kênh chung',
+      children: [
+        { type: 'text', name: 'general' },
+        { type: 'voice', name: 'Phòng thoại chung', focusControl: 'off' },
+      ],
+    },
+  ],
+});
+
+// REQ-STUDY-05. The first text channel welcomes.
+const studyServer = (locale: Locale): Template => {
+  const n = STUDY_NAMES[locale];
+  const [, news, , , tasks] = n.text;
+  return {
     channels: [
       {
         type: 'category',
-        name: 'THÔNG TIN',
-        children: [
-          'chao-mung',
-          'thong-bao',
-          'tai-lieu',
-          'hoi-dap',
-          'viec-nhom',
-        ].map((name) => ({
+        name: n.info,
+        children: n.text.map((name) => ({
           type: 'text',
           name,
           // SRS 8.5.3: only the managers post announcements.
-          everyoneDeny:
-            name === 'thong-bao' ? ['SEND_MESSAGES' as const] : undefined,
-          taskBoard: name === 'viec-nhom' || undefined, // REQ-STUDY-05
+          everyoneDeny: name === news ? ['SEND_MESSAGES' as const] : undefined,
+          taskBoard: name === tasks || undefined,
         })),
       },
       {
         type: 'category',
-        name: 'PHÒNG HỌC',
-        children: ['Phòng học im lặng', 'Phòng thảo luận nhóm'].map((name) => ({
+        name: n.rooms,
+        children: n.voice.map((name) => ({
           type: 'voice',
           name,
           focusControl: 'everyone',
@@ -74,7 +99,7 @@ const TEMPLATES: Record<
       },
     ],
     ownerRole: {
-      name: 'Trưởng nhóm', // SRS 8.5.3
+      name: n.lead, // SRS 8.5.3
       permissions: permissionBits(
         'MANAGE_STUDY_ROOMS',
         'MANAGE_TASKS',
@@ -84,7 +109,12 @@ const TEMPLATES: Record<
         'KICK_MEMBERS',
       ),
     },
-  },
+  };
+};
+
+const TEMPLATES: Record<ServerTemplate, (locale: Locale) => Template> = {
+  general,
+  study_server: studyServer,
 };
 
 export type ServerRows = {
@@ -98,10 +128,16 @@ export type ServerRows = {
 // Every row a new server starts with; the repository writes them in one transaction.
 export function buildServer(
   template: ServerTemplate,
-  opts: { name: string; ownerId: bigint; now: Date; nextId: () => bigint },
+  opts: {
+    name: string;
+    ownerId: bigint;
+    now: Date;
+    nextId: () => bigint;
+    locale?: Locale;
+  },
 ): ServerRows {
   const serverId = opts.nextId();
-  const plan = TEMPLATES[template];
+  const plan = TEMPLATES[template](opts.locale ?? 'vi');
   const rows: ServerRows['channels'] = [];
   const overwrites: OverwriteRow[] = [];
   const add = (p: Plan, position: number, parentId: bigint | null) => {

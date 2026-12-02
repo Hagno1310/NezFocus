@@ -42,6 +42,20 @@ export function parseNezfocusLink(url: string): NezfocusLink | null {
   return null;
 }
 
+// SRS 3.1 Deep link `/tasks/<id>`: S-TASK-02, opened in the app (CR-19); a plain link in chat
+// (C-10 › Link NezFocus).
+export function taskIdOfLink(url: string): string | null {
+  let u: URL;
+  try {
+    u = new URL(url);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' || u.host !== 'nezfocus.app') return null;
+  const [kind, id, ...rest] = u.pathname.split('/').filter(Boolean);
+  return kind === 'tasks' && id && ID.test(id) && !rest.length ? id : null;
+}
+
 // S-HOME-01 `nezfocus-links`: a message link shows `message-square`, a channel link its C-05
 // icon (a Study Room `lamp-desk`); channels of that server not loaded yet: `hash`.
 export const linkChipKind = (

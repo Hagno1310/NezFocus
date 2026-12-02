@@ -58,43 +58,52 @@ describe('pickableMembers', () => {
 });
 
 // REQ-STUDY-06 AC4 / AC9, C-12 "Nhấn giữ hàng": only what the viewer may do.
-describe('taskAbilities', () => {
+describe('taskAbilities (REQ-STUDY-06 › Quyền)', () => {
   const task = {
     creator: { id: '2' },
     assignees: [{ id: '3' }],
   };
   const none = 0n;
   const manage = Permission.MANAGE_TASKS;
+  const all = {
+    status: true,
+    edit: true,
+    remove: true,
+    addPeople: true,
+    removePeople: true,
+    take: false,
+    leave: false,
+  };
 
-  it('creator: status, edit, delete', () => {
-    expect(taskAbilities(task, '2', none)).toEqual({
-      status: true,
-      edit: true,
-      remove: true,
-    });
+  it('creator: everything but leaving a task they are not on', () => {
+    expect(taskAbilities(task, '2', none)).toEqual({ ...all, take: true });
   });
 
-  it('assignee: status only', () => {
+  it('assignee: status, adding people and leaving; never removing others (AC9)', () => {
     expect(taskAbilities(task, '3', none)).toEqual({
       status: true,
       edit: false,
       remove: false,
+      addPeople: true,
+      removePeople: false,
+      take: false,
+      leave: true,
     });
   });
 
   it('MANAGE_TASKS: everything', () => {
-    expect(taskAbilities(task, '9', manage)).toEqual({
-      status: true,
-      edit: true,
-      remove: true,
-    });
+    expect(taskAbilities(task, '9', manage)).toEqual({ ...all, take: true });
   });
 
-  it('anyone else: nothing but copying the link', () => {
+  it('anyone else who views the channel: only "Tôi làm" (AC10)', () => {
     expect(taskAbilities(task, '9', none)).toEqual({
       status: false,
       edit: false,
       remove: false,
+      addPeople: false,
+      removePeople: false,
+      take: true,
+      leave: false,
     });
   });
 });

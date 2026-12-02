@@ -1,9 +1,11 @@
 import {
   Task,
   TaskBoardResponse,
+  TaskHistoryResponse,
   TaskListResponse,
   TaskRoutes,
   type CreateTaskRequest,
+  type TaskHistoryQuery,
   type TaskListQuery,
   type UpdateTaskRequest,
 } from '@nezfocus/shared';
@@ -52,6 +54,14 @@ export const taskRepository = {
       await api.request(
         at(TaskRoutes.assignee, taskId).replace(':userId', userId),
         { method: 'PUT' },
+      ),
+    ),
+  // Newest first; `before` = the oldest id already shown.
+  history: async (taskId: string, q: Partial<TaskHistoryQuery>) =>
+    TaskHistoryResponse.parse(
+      await api.request(
+        at(TaskRoutes.history, taskId) +
+          query({ before: q.before, limit: q.limit?.toString() }),
       ),
     ),
   unassign: async (taskId: string, userId: string) =>

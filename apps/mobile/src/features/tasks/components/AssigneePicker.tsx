@@ -20,6 +20,7 @@ export function AssigneePicker({
   members,
   meId,
   chosen,
+  exclude = [],
   onDone,
   onDismiss,
 }: {
@@ -27,6 +28,8 @@ export function AssigneePicker({
   members: readonly ServerMember[];
   meId: string | null;
   chosen: readonly string[];
+  // S-TASK-02 "Thêm người": only who is not on the task yet (chốt #32).
+  exclude?: readonly string[];
   onDone: (ids: string[]) => void;
   onDismiss: () => void;
 }) {
@@ -42,7 +45,9 @@ export function AssigneePicker({
       setQuery('');
     }
   }
-  const rows = pickableMembers(members, meId, query);
+  const rows = pickableMembers(members, meId, query).filter(
+    (m) => !exclude.includes(m.user.id),
+  );
   const toggle = (id: string) =>
     setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id]));
   return (

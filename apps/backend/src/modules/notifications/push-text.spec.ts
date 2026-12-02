@@ -115,6 +115,30 @@ describe('task pushes (REQ-STUDY-06 AC15, spec 06 task_assigned)', () => {
       body: 'Due 20/10 · 23:59',
     });
   });
+
+  it('deadline: "Còn 24 giờ / 2 giờ tới hạn: {việc}" · "Hạn …"; to the creator "Chưa có ai làm · Hạn …"', () => {
+    const subject = {
+      type: 'deadline' as const,
+      window: '24h' as const,
+      task: 'Đọc tài liệu chương 5',
+      due: '18/10 · 21:00',
+      unassigned: false,
+    };
+    expect(pushText(subject, 'vi')).toEqual({
+      title: 'Còn 24 giờ tới hạn: Đọc tài liệu chương 5',
+      body: 'Hạn 18/10 · 21:00',
+    });
+    expect(
+      pushText({ ...subject, window: '2h', unassigned: true }, 'vi'),
+    ).toEqual({
+      title: 'Còn 2 giờ tới hạn: Đọc tài liệu chương 5',
+      body: 'Chưa có ai làm · Hạn 18/10 · 21:00',
+    });
+    expect(pushText({ ...subject, unassigned: true }, 'en')).toEqual({
+      title: '24 hours left: Đọc tài liệu chương 5',
+      body: 'Nobody is on it · Due 18/10 · 21:00',
+    });
+  });
 });
 
 describe('messageBody', () => {

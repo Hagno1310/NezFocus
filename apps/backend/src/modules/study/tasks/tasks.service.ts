@@ -30,6 +30,7 @@ import {
   canRemoveAssignee,
   type TaskActor,
 } from './task-rules.js';
+import { passedReminders } from './task-reminders.js';
 import { toHistoryEntry, toTask } from './tasks.dto.js';
 import {
   TasksRepository,
@@ -179,6 +180,7 @@ export class TasksService {
     );
     const now = this.clock.now();
     if (isPast(body.due_at, now)) throw pastDue();
+    const due = body.due_at === null ? null : new Date(body.due_at);
     const assigneeIds = body.assignee_ids.map(BigInt);
     await this.checkAssignees(channelId, assigneeIds);
     const id = this.ids.next();
@@ -194,7 +196,8 @@ export class TasksService {
         title: body.title,
         titleSearch: normalizeTaskSearch(body.title),
         description: body.description,
-        dueAt: body.due_at === null ? null : new Date(body.due_at),
+        dueAt: due,
+        ...passedReminders(due, now),
         createdBy: userId,
         createdAt: now,
         updatedAt: now,
@@ -262,12 +265,8 @@ export class TasksService {
         oldValue: t.dueAt?.toISOString() ?? null,
         newValue: due?.toISOString() ?? null,
       });
-      // A new deadline gets its reminders again (P4-A1.3 #164).
-      Object.assign(set, {
-        dueAt: due,
-        reminded24hAt: null,
-        reminded2hAt: null,
-      });
+      // A new deadline gets the reminders still ahead of it again.
+      Object.assign(set, { dueAt: due, ...passedReminders(due, now) });
     }
     const status = body.status && TaskStatusCode[body.status];
     if (status !== undefined && status !== t.status) {

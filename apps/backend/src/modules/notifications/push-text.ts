@@ -1,4 +1,4 @@
-import type { Locale } from '@nezfocus/shared';
+import type { Locale, TaskReminderWindow } from '@nezfocus/shared';
 
 // Characters of the message a push shows: Android shows a few lines, and 300 accented
 // characters stay far under the 4KB of SRS 5.6.
@@ -30,6 +30,14 @@ export type PushSubject =
   | { type: 'owner_transferred'; actor: string; server: string }
   // REQ-STUDY-06 AC15; due: dueText of the deadline when assigned, null = none.
   | { type: 'task_assigned'; actor: string; task: string; due: string | null }
+  // REQ-STUDY-06 nhắc hạn; unassigned: to the creator, nobody left on it.
+  | {
+      type: 'deadline';
+      window: TaskReminderWindow;
+      task: string;
+      due: string;
+      unassigned: boolean;
+    }
   | { type: 'call'; actor: string; video: boolean; room?: string }
   | { type: 'call_cancel' };
 
@@ -52,6 +60,9 @@ const TEXT = {
     taskAssigned: (a: string, task: string) => `${a} giao cho bạn: ${task}`,
     due: (d: string) => `Hạn ${d}`,
     noDue: 'Không hạn',
+    left: (w: TaskReminderWindow, task: string) =>
+      `Còn ${w === '24h' ? 24 : 2} giờ tới hạn: ${task}`,
+    nobody: 'Chưa có ai làm',
   },
   en: {
     mentionYou: (a: string, c: string) => `${a} mentioned you in #${c}`,
@@ -69,6 +80,9 @@ const TEXT = {
     taskAssigned: (a: string, task: string) => `${a} assigned you: ${task}`,
     due: (d: string) => `Due ${d}`,
     noDue: 'No deadline',
+    left: (w: TaskReminderWindow, task: string) =>
+      `${w === '24h' ? 24 : 2} hours left: ${task}`,
+    nobody: 'Nobody is on it',
   },
 } as const;
 
@@ -115,6 +129,13 @@ export function pushText(subject: PushSubject, locale: Locale) {
         title: t.taskAssigned(subject.actor, subject.task),
         body: subject.due === null ? t.noDue : t.due(subject.due),
       };
+    case 'deadline': {
+      const due = t.due(subject.due);
+      return {
+        title: t.left(subject.window, subject.task),
+        body: subject.unassigned ? `${t.nobody} · ${due}` : due,
+      };
+    }
     case 'call_cancel': // data only: stops the ringing, never shown
       return { title: '', body: '' };
   }

@@ -1,5 +1,17 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, asc, desc, eq, inArray, isNull, lt, or, sql } from 'drizzle-orm';
+import {
+  and,
+  asc,
+  desc,
+  eq,
+  gt,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  or,
+  sql,
+} from 'drizzle-orm';
 import { DB, type Db, type Tx } from '../../../db/db.module.js';
 import {
   channels,
@@ -357,6 +369,53 @@ export class TasksRepository {
         ),
       );
     return new Set(rows.map((r) => r.id));
+  }
+
+  // REQ-STUDY-06 nhắc hạn: open tasks on a board that is on, a mark passed and not sent.
+  async reminderCandidates(now: Date, limit = 500): Promise<bigint[]> {
+    const within = (hours: number) =>
+      new Date(now.getTime() + hours * 3_600_000);
+    const rows = await this.db
+      .select({ id: tasks.id })
+      .from(tasks)
+      .innerJoin(channels, eq(channels.id, tasks.channelId))
+      .innerJoin(servers, eq(servers.id, tasks.serverId))
+      .where(
+        and(
+          isNull(tasks.deletedAt),
+          open,
+          gt(tasks.dueAt, now),
+          or(
+            and(isNull(tasks.reminded24hAt), lte(tasks.dueAt, within(24))),
+            and(isNull(tasks.reminded2hAt), lte(tasks.dueAt, within(2))),
+          ),
+          eq(channels.taskBoardEnabled, true),
+          isNull(channels.deletedAt),
+          isNull(servers.deletedAt),
+        ),
+      )
+      .orderBy(asc(tasks.dueAt))
+      .limit(limit);
+    return rows.map((r) => r.id);
+  }
+
+  // Only one sweep (one backend instance) sends a given reminder.
+  async claimReminder(
+    id: bigint,
+    mark: { reminded24hAt?: Date; reminded2hAt?: Date },
+  ): Promise<boolean> {
+    const rows = await this.db
+      .update(tasks)
+      .set(mark)
+      .where(
+        and(
+          eq(tasks.id, id),
+          mark.reminded24hAt ? isNull(tasks.reminded24hAt) : undefined,
+          mark.reminded2hAt ? isNull(tasks.reminded2hAt) : undefined,
+        ),
+      )
+      .returning({ id: tasks.id });
+    return rows.length > 0;
   }
 }
 

@@ -51,6 +51,8 @@ async function schedule(group: AlarmGroup, items: Alarm[], redo: boolean) {
         type: Notifications.SchedulableTriggerInputTypes.DATE,
         date: at,
         channelId: STUDY_CHANNEL,
+        // ColorOS deferred plain exact alarms by up to 4 min (Realme, 02/12/2026); alarm clocks it leaves alone.
+        delivery: 'alarmClock',
       },
     });
 }

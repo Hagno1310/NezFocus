@@ -3,13 +3,16 @@ import {
   type OnApplicationShutdown,
   type OnModuleInit,
 } from '@nestjs/common';
-import { Locale } from '@nezfocus/shared';
+import { DEFAULT_USER_SETTINGS, Locale } from '@nezfocus/shared';
 import { Worker, type JobsOptions } from 'bullmq';
-import { AuthMailer, type ServerRemovedNotice } from './auth-mailer.js';
+import {
+  AuthMailer,
+  type ServerRemovedNotice,
+  type SignInDevice,
+} from './auth-mailer.js';
 import { mailText, type Mail } from './mail-text.js';
 
 export const MAIL_QUEUE = 'mail';
-const DEFAULT_TIME_ZONE = 'Asia/Ho_Chi_Minh';
 
 export type MailJob = {
   to: string;
@@ -40,8 +43,7 @@ export interface MailAccounts {
   ): Promise<{ locale: string; timezone: string } | undefined>;
 }
 
-// SRS 5.7 Email provider: the request only queues the job; MailWorker talks to SMTP.
-// Spec 01 › Email: the account's locale, else the request's, else vi.
+// SRS 5.7: the request only queues; spec 01 › Email: account locale, else request's, else vi.
 export class QueueAuthMailer
   extends AuthMailer
   implements OnApplicationShutdown
@@ -67,10 +69,7 @@ export class QueueAuthMailer
     await this.enqueue(email, { kind: 'password_reset_code', code });
   }
 
-  async sendNewDeviceAlert(
-    email: string,
-    device: { name?: string; platform: string },
-  ) {
+  async sendNewDeviceAlert(email: string, device: SignInDevice) {
     await this.echo?.sendNewDeviceAlert(email, device);
     await this.enqueue(email, {
       kind: 'new_device',
@@ -108,7 +107,7 @@ export class QueueAuthMailer
       {
         to,
         locale,
-        timeZone: account?.timezone ?? DEFAULT_TIME_ZONE,
+        timeZone: account?.timezone ?? DEFAULT_USER_SETTINGS.timezone,
         mail,
       },
       {

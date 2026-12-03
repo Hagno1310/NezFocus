@@ -14,8 +14,7 @@ import {
 import { UsersRepository } from '../src/modules/users/users.repository.js';
 import { createTestApp, device, http, uniqueEmail } from './helpers.js';
 
-// P1-A6 (SRS 5.7): the request queues the email on the real Redis; a worker with a fake
-// transport sends it, so CI needs no Mailpit. A queue of its own keeps other apps' workers away.
+// SRS 5.7 on the real Redis with a fake transport (CI has no Mailpit), on a queue of its own.
 describe('Email through the BullMQ queue (e2e)', () => {
   let app: INestApplication;
   let queue: Queue<MailJob>;
@@ -61,7 +60,7 @@ describe('Email through the BullMQ queue (e2e)', () => {
     await app.close();
   });
 
-  it('AC1: the request answers before SMTP does; the email arrives in the request language', async () => {
+  it('SRS 5.7, REQ-AUTH-01 AC1: the request answers before SMTP does; the email arrives in the request language', async () => {
     let release!: () => void;
     const gate = new Promise<void>((r) => (release = r));
     smtp = async (m) => {
@@ -88,7 +87,7 @@ describe('Email through the BullMQ queue (e2e)', () => {
     expect(mail.text).not.toMatch(/:\/\/|www\./);
   });
 
-  it('AC1: a send failing three times is logged as an error; the request still succeeded', async () => {
+  it('SRS 5.7: a send failing three times is logged as an error; the request still succeeded', async () => {
     smtp = async () => {
       throw new Error('421 mailbox busy');
     };

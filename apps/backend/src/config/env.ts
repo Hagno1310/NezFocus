@@ -10,6 +10,7 @@ const publicUrl = (url: string | undefined, protocol: string) => {
   return u.protocol === protocol && !LOCAL_HOSTS.has(u.hostname);
 };
 
+// docker compose passes an unset variable as "": that counts as unset.
 const emptyIsUnset = z
   .string()
   .optional()
@@ -56,9 +57,7 @@ export const Env = z
     FCM_PROJECT_ID: z.string().min(1).optional(),
     FCM_CLIENT_EMAIL: z.string().email().optional(),
     FCM_PRIVATE_KEY: z.string().min(1).optional(),
-    // SRS 5.7 Email provider over SMTP (dev: Mailpit). Unset outside production: emails and
-    // codes are only logged (LogAuthMailer).
-    // docker compose passes an unset variable as "": that counts as unset.
+    // SRS 5.7 email over SMTP (dev: Mailpit); unset outside production = only logged.
     SMTP_HOST: emptyIsUnset,
     SMTP_PORT: z.coerce.number().int().default(587),
     SMTP_USER: emptyIsUnset,

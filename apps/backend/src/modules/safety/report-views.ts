@@ -1,5 +1,4 @@
 import {
-  reportFilePath,
   type MessageResponse,
   type ReportEvidence,
   type ReportReason,
@@ -23,11 +22,16 @@ export const toStoredMessage = (m: MessageResponse) => ({
   edited_at: m.edited_at,
 });
 
-// Image URLs go through the report (CR-28 #43e), so the evidence outlives the message.
+export type EvidenceFilePath = (
+  attachmentId: string,
+  variant: 'original' | 'thumbnail',
+) => string;
+
+// Image URLs go through the report (CR-28 #43e), so the evidence outlives the message. The
+// server's Báo cáo tab and the admin web each have their own route.
 export const toEvidence = (
   stored: StoredEvidence,
-  serverId: string,
-  targetId: string,
+  pathOf: EvidenceFilePath,
 ): ReportEvidence => {
   if (stored.kind !== 'message') return stored;
   const { message_id, messages, ...rest } = stored;
@@ -37,8 +41,8 @@ export const toEvidence = (
       ...m,
       attachments: m.attachments.map((a) => ({
         ...a,
-        url: reportFilePath(serverId, targetId, a.id, 'original'),
-        thumbnail_url: reportFilePath(serverId, targetId, a.id, 'thumbnail'),
+        url: pathOf(a.id, 'original'),
+        thumbnail_url: pathOf(a.id, 'thumbnail'),
       })),
       reported: m.id === message_id,
     })),

@@ -1,3 +1,4 @@
+import { ReportReason } from '@nezfocus/shared';
 import { sql } from 'drizzle-orm';
 import {
   bigint,
@@ -28,6 +29,12 @@ export const users = pgTable(
     termsAcceptedAt: timestamp({ withTimezone: true }),
     accountCompletedAt: timestamp({ withTimezone: true }), // NULL → every sign-in lands on Complete account
     deletionRequestedAt: timestamp({ withTimezone: true }), // REQ-AUTH-10: purged 14 days later
+    // REQ-SAFE-02, CR-29: a lock lives beside account_status, so a pending deletion still runs.
+    // suspended_at set and suspended_until NULL = permanent.
+    suspendedAt: timestamp({ withTimezone: true }),
+    suspendedUntil: timestamp({ withTimezone: true }),
+    suspensionReason: varchar({ length: 20 }).$type<ReportReason>(), // shown to them
+    suspensionMessage: varchar({ length: 200 }), // the admin's message, optional
     createdAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp({ withTimezone: true }).notNull().defaultNow(),
   },
@@ -36,6 +43,10 @@ export const users = pgTable(
       .on(sql`lower(${t.email})`)
       .where(sql`${t.email} IS NOT NULL`),
     check('users_username_format', sql`${t.username} ~ '^[a-z0-9_.]{2,32}$'`),
+    check(
+      'users_suspension_reason',
+      sql`${t.suspensionReason} IN (${sql.raw(ReportReason.options.map((r) => `'${r}'`).join(', '))})`,
+    ),
   ],
 );
 

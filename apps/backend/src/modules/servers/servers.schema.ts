@@ -39,6 +39,8 @@ export const servers = pgTable('servers', {
   // REQ-SRV-05: soft-delete, restorable for 30 days; every read of live servers filters on it.
   // The purge keeps the row (and its channels) so study history stays (CR-28 #42).
   deletedAt: tz(),
+  // REQ-ADMIN-05, CR-29: removed by an admin; never restorable, even inside the 30 days.
+  removedAt: tz(),
 });
 
 export const ChannelTypeCode = {

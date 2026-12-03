@@ -1,4 +1,4 @@
-import type { AdminSessionEndReason } from '@nezfocus/shared';
+import type { AdminAuditAction, AdminSessionEndReason } from '@nezfocus/shared';
 import {
   bigint,
   customType,
@@ -45,12 +45,7 @@ export const adminSessions = pgTable(
   (t) => [index('idx_admin_sessions_admin').on(t.adminId)],
 );
 
-export type PlatformAuditAction =
-  | 'ADMIN_CREATE'
-  | 'ADMIN_PASSWORD_SET'
-  | 'ADMIN_RENAME'
-  | 'ADMIN_DISABLE'
-  | 'ADMIN_ENABLE';
+export type PlatformAuditAction = AdminAuditAction;
 
 // SRS 8.2 (REQ-ADMIN-06): append-only. A trigger in the migration refuses UPDATE / DELETE /
 // TRUNCATE (the app's database role is the owner, so REVOKE alone would not hold).

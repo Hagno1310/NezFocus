@@ -225,6 +225,13 @@
       "when": 1796234807686,
       "tag": "0031_platform_audit_append_only",
       "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796280792631,
+      "tag": "0032_demonic_franklin_richards",
+      "breakpoints": true
     }
   ]
 }

@@ -6,6 +6,7 @@ import {
   type ReportActionRequest,
   REPORT_CONTEXT_MESSAGES,
   REPORTS_PER_DAY,
+  reportFilePath,
   TIMEOUT_LEVELS,
   type AttachmentVariant,
   type ReportHandledVia,
@@ -723,7 +724,14 @@ export class ReportsService {
     }
     return {
       ...summary!,
-      evidence: toEvidence(first, serverId.toString(), target.id.toString()),
+      evidence: toEvidence(first, (attachmentId, variant) =>
+        reportFilePath(
+          serverId.toString(),
+          target.id.toString(),
+          attachmentId,
+          variant,
+        ),
+      ),
       reports: rows.map((r) => ({
         reason: r.reason,
         description: r.description,

@@ -69,7 +69,13 @@ export const AUDIT_COLUMNS: Column<AdminAuditItem>[] = [
     header: 'Người làm',
     width: 176,
     // edge `long-names`: two lines, then "…"; the whole name is in the "Người làm" menu.
-    cell: (i) => <TextCell wrap>{actorText(i.actor)}</TextCell>,
+    cell: (i) =>
+      i.actor.kind === 'admin' ? (
+        <TextCell wrap>{actorText(i.actor)}</TextCell>
+      ) : (
+        // Spec W3: "Người vận hành (CLI)" is never cut; it measures 144.2 in a 144 cell.
+        <span className={styles.oneLine}>{actorText(i.actor)}</span>
+      ),
   },
   {
     key: 'action',

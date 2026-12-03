@@ -64,6 +64,7 @@ import { registerDraft, takeDraft } from '../../session/drafts';
 import { useSession } from '../../session/session';
 import type { CaseLinkState } from '../ReportsQueuePage';
 import { reportKeys } from '../reportQueries';
+import { fillToWindowBottom } from './fillToWindowBottom';
 import styles from './CasePage.module.css';
 import { caseStrip, reportersNote } from './caseStrip';
 import { evidenceNote, EvidenceFrame } from './EvidenceFrame';
@@ -383,7 +384,7 @@ export function CaseView({
           </section>
         </div>
 
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           <DecisionPanel
             actions={actions}
             state={state}

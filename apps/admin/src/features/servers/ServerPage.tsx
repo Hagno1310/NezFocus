@@ -6,6 +6,7 @@ import { ApiError } from '../../data/api/client';
 import { adminServers } from '../../data/repositories';
 import { PageMessage } from '../../shared/ui/PageMessage';
 import { BackLink } from '../../shared/ui/page/PageHeader';
+import { fillToWindowBottom } from '../reports/case/fillToWindowBottom';
 import styles from '../reports/case/CasePage.module.css';
 import { usePageTitle } from '../shell/usePageTitle';
 import type { UserLinkState } from '../users/userQueries';
@@ -91,7 +92,7 @@ function ServerSkeleton({ back }: { back: string }) {
           {bar(160, 24)}
           {bar('100%', 160)}
         </div>
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           {bar(80, 12)}
           {bar('70%')}
           {bar('70%')}

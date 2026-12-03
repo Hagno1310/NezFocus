@@ -11,11 +11,12 @@ import {
   type AdminReportActionRequest,
   type AdminUserSeen,
 } from '@nezfocus/shared';
-import { eq } from 'drizzle-orm';
+import { eq, max } from 'drizzle-orm';
 import request from 'supertest';
 import { Clock } from '../src/common/clock.js';
 import { DB, type Db } from '../src/db/db.module.js';
 import { AdminAccountsService } from '../src/modules/admin/admin-accounts.service.js';
+import { platformAuditLogs } from '../src/modules/admin/admin.schema.js';
 import { users } from '../src/modules/users/users.schema.js';
 import {
   MINUTE,
@@ -61,8 +62,12 @@ describe('Admin audit log (e2e)', () => {
     now = null;
   });
 
-  const ownDay = async (hour = 21) => {
-    const today = addDays('2040-01-01', randomInt(0, 20_000));
+  // `last`: a day after every row already written, for the open-ended ranges ("Hôm nay" runs on
+  // to the end of time, so later rows of earlier runs would land in it).
+  const ownDay = async (hour = 21, last = false) => {
+    const today = last
+      ? addDays(await lastDay(), 2)
+      : addDays('2040-01-01', randomInt(0, 20_000));
     now = vn(today, hour);
     const signed = await signInAdmin(app);
     const get = (query: string) =>
@@ -78,6 +83,13 @@ describe('Admin audit log (e2e)', () => {
         .send(body)
         .expect(200);
     return { today, ...signed, get, list, post };
+  };
+
+  const lastDay = async () => {
+    const [row] = await db
+      .select({ at: max(platformAuditLogs.createdAt) })
+      .from(platformAuditLogs);
+    return (row?.at ?? new Date()).toISOString().slice(0, 10);
   };
 
   const newAdmin = () =>
@@ -273,7 +285,7 @@ describe('Admin audit log (e2e)', () => {
   });
 
   it('"7 ngày qua" counts today in; from / to take whole Vietnam days; a bad range is 40001', async () => {
-    const d = await ownDay(10);
+    const d = await ownDay(10, true);
     const ops = await newAdmin();
     const rename = async (at: Date) => {
       now = at;

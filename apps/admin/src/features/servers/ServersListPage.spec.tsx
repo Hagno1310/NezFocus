@@ -152,6 +152,22 @@ describe('S-ADM-SRV-01 · Danh sách server (REQ-ADMIN-05)', () => {
     expect(again.state.location.search).toBe('');
   });
 
+  it('a search the API refuses (over 100 characters) goes back to the whole list, not a stuck skeleton', async () => {
+    repo.list.mockImplementation((p) =>
+      p.q
+        ? Promise.reject(
+            new ApiError(400, {
+              code: ErrorCode.ValidationError,
+              message: 'x',
+            } as never),
+          )
+        : Promise.resolve(page(SERVERS, 186)),
+    );
+    const router = open(`/servers?q=${'a'.repeat(101)}`);
+    await screen.findByText('Ôn thi Toán rời rạc');
+    expect(router.state.location.search).toBe('');
+  });
+
   it('a row opens the server page with the way back', async () => {
     open('/servers?q=on');
     await screen.findByText('Ôn thi Giải tích 2');

@@ -47,7 +47,8 @@ export function ServersListPage() {
     retry: (count, e) => !badQuery(e) && count < 2,
   });
 
-  // A sort the API does not know goes back to the default order, quietly (as the user list).
+  // A link the API refuses (unknown sort, a search over 100) goes back to the default list,
+  // quietly (as the user list).
   const bad = badQuery(page.error);
   useEffect(() => {
     if (!bad) return;
@@ -56,6 +57,7 @@ export function ServersListPage() {
         const next = new URLSearchParams(current);
         next.delete('sort');
         next.delete('dir');
+        next.delete('q'); // longer than the API takes (100)
         return next;
       },
       { replace: true },

@@ -186,7 +186,7 @@ export class AdminUsersService {
 
   // REQ-SAFE-02 from the user page; an account pending deletion can be locked too (E0, AC4).
   suspend(adminId: bigint, id: bigint, body: AdminUserSuspendBody) {
-    return this.acting(adminId, id, body.seen, async (u) => {
+    return this.acting(adminId, id, body.seen, async () => {
       const told = { reason: body.reason, message: body.message ?? null };
       const lock = await this.suspensions.suspend(id, {
         duration: body.duration,
@@ -203,7 +203,6 @@ export class AdminUsersService {
         note: body.note ?? null,
         details: {
           user_id: id.toString(),
-          username: u.username,
           ...told,
           duration: body.duration,
           until,
@@ -223,6 +222,7 @@ export class AdminUsersService {
   // and leaves no history (D1).
   unsuspend(adminId: bigint, id: bigint, body: AdminUserUnsuspendBody) {
     return this.acting(adminId, id, body.seen, async (u) => {
+      if (!isSuspended(u, this.clock.now())) throw changed();
       await this.suspensions.unsuspend(id);
       return this.audit.record({
         adminId,
@@ -233,7 +233,6 @@ export class AdminUsersService {
         note: body.note ?? null,
         details: {
           user_id: id.toString(),
-          username: u.username,
           // REQ-ADMIN-06 "Mở trước hạn {…}": the end the lock had; null = permanent.
           previous_until: u.suspendedUntil?.toISOString() ?? null,
         },
@@ -265,7 +264,7 @@ export class AdminUsersService {
         targetId: id,
         reportTargetId: null,
         note: body.note ?? null,
-        details: { user_id: id.toString(), username: u.username, ...told },
+        details: { user_id: id.toString(), ...told },
       });
     });
   }

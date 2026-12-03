@@ -96,3 +96,10 @@
 .success {
   color: var(--color-success);
 }
+
+.statusGrid {
+  display: grid;
+  grid-template-columns: repeat(4, max-content);
+  gap: var(--space-3) var(--space-5);
+  align-items: center;
+}

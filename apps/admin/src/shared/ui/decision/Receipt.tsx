@@ -24,12 +24,14 @@ export function Receipt({
   line,
   logHref,
   next,
-}: ReceiptProps) {
+  takeFocus = true,
+}: ReceiptProps & { takeFocus?: boolean }) {
   const after = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    after.current?.querySelector<HTMLElement>('a, button')?.focus();
-  }, []);
+    if (takeFocus)
+      after.current?.querySelector<HTMLElement>('a, button')?.focus();
+  }, [takeFocus]);
 
   return (
     <div className={styles.receipt}>

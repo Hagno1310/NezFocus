@@ -13,11 +13,25 @@ export type KeyValueItem = {
   hideNarrow?: boolean;
 };
 
+// From 6 cells the strip spreads; at 1024 a page hides cells down to 5 at most (C-47), and
+// those 5 share the width again.
+const stripClass = (items: KeyValueItem[]) => {
+  const spread = items.length >= 6;
+  const narrowSpread = items.filter((i) => !i.hideNarrow).length >= 6;
+  return [
+    styles.strip,
+    spread && styles.spread,
+    spread && !narrowSpread && styles.shareNarrow,
+  ]
+    .filter(Boolean)
+    .join(' ');
+};
+
 // C-47 KeyValueStrip: one fact per cell, label above, value below, ruled above and below. Up to
 // 5 cells share the width equally; from 6 cells each is as wide as its text, spread evenly.
 export function KeyValueStrip({ items }: { items: KeyValueItem[] }) {
   return (
-    <dl className={`${styles.strip} ${items.length >= 6 ? styles.spread : ''}`}>
+    <dl className={stripClass(items)}>
       {items.map((item) => (
         <div
           key={item.label}

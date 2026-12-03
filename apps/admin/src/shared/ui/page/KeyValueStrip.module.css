@@ -55,6 +55,7 @@
   font-weight: 600;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
+  overflow-wrap: anywhere;
 }
 
 .number {
@@ -73,5 +74,14 @@
 @media (max-width: 1279px) {
   .hideNarrow {
     display: none;
+  }
+
+  .shareNarrow {
+    display: grid;
+    gap: 20px;
+  }
+
+  .shareNarrow .value {
+    white-space: normal;
   }
 }

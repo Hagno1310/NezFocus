@@ -1,4 +1,14 @@
-import type { LucideIcon } from 'lucide-react';
+import {
+  Ban,
+  CircleCheck,
+  CircleDashed,
+  Clock,
+  ClockAlert,
+  Lock,
+  Shield,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
 import type { ReactNode } from 'react';
 import { formatCount } from '../../format/number';
 import styles from './DataTable.module.css';
@@ -61,17 +71,31 @@ export function NumberCell({ value }: { value: number }) {
   );
 }
 
-// `Cell · status`: a coloured icon 16 + `text-secondary`; the normal state is plain text.
+type Tone = 'secondary' | 'tertiary' | 'warning' | 'danger' | 'success';
+
+// C-43 `Cell/status` as drawn on the board: one icon and colour per state, so pages agree.
+export const STATUS = {
+  suspended: { icon: Lock, tone: 'warning' }, // "Bị khóa tới 25/10/2026"
+  banned: { icon: Ban, tone: 'danger' }, // "Bị khóa vĩnh viễn"
+  pendingDeletion: { icon: Clock, tone: 'tertiary' }, // "Chờ xóa tới 30/10/2026"
+  waiting: { icon: CircleDashed, tone: 'secondary' }, // "Đang chờ"
+  overdue: { icon: ClockAlert, tone: 'warning' }, // "Quá 24 giờ"
+  handled: { icon: CircleCheck, tone: 'success' }, // "Đã xử lý"
+  adminOnly: { icon: Shield, tone: 'secondary' }, // "Chỉ admin"
+  moderated: { icon: Users, tone: 'secondary' }, // "Có người quản lý server"
+} as const satisfies Record<string, { icon: LucideIcon; tone: Tone }>;
+
+// `Cell · status`: a coloured icon 16 + `text-secondary`; the normal state ("Hoạt động") is the
+// same text without an icon.
 export function StatusCell({
-  icon: Icon,
-  tone = 'secondary',
+  kind,
   children,
 }: {
-  icon?: LucideIcon;
-  tone?: 'secondary' | 'tertiary' | 'warning' | 'danger' | 'success';
+  kind?: keyof typeof STATUS;
   children: ReactNode;
 }) {
-  if (!Icon) return <span>{children}</span>;
+  if (!kind) return <span className={styles.secondary}>{children}</span>;
+  const { icon: Icon, tone } = STATUS[kind];
   return (
     <span className={styles.status}>
       <Icon size={16} aria-hidden className={styles[`tone-${tone}`]} />

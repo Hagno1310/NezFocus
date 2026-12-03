@@ -1,5 +1,11 @@
 import { Circle, CircleDot, OctagonX, type LucideIcon } from 'lucide-react';
-import { useId, useRef, type KeyboardEvent, type ReactNode } from 'react';
+import {
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { Button } from '../Button';
 import { FormMessage } from '../FormMessage';
 import { Checkbox } from '../inputs/Checkbox';
@@ -68,6 +74,9 @@ export function DecisionPanel({
   children?: ReactNode;
 }) {
   const reasonField = useRef<HTMLButtonElement>(null);
+  // C-50 Luật: focus moves to "Sang việc" after confirming here, not when the page opens on a
+  // case already handled.
+  const [openedHandled] = useState(() => !!receipt);
   const chosen = actions.find((a) => a.id === state.action);
   const has = (field: DecisionAction['fields'][number]) =>
     chosen?.fields.includes(field) ?? false;
@@ -97,7 +106,7 @@ export function DecisionPanel({
         {live}
         <div className={styles.scroll}>
           {subject}
-          <Receipt {...receipt} />
+          <Receipt {...receipt} takeFocus={!openedHandled} />
         </div>
       </section>
     );

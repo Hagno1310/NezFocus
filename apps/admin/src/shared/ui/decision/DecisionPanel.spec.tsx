@@ -252,27 +252,40 @@ describe('DecisionPanel (C-50)', () => {
     expect(option('Khóa tài khoản').getAttribute('aria-checked')).toBe('true');
   });
 
-  it('receipt: replaces the choices in place, reads the sentence, focuses the next button', () => {
-    show(
-      <Harness
-        receipt={{
-          sentence: 'Hiếu đã khóa khanh.le 7 ngày và xóa tin',
-          facts: [
-            { label: 'Lúc', value: '18/10/2026 20:12', mono: true },
-            { label: 'Lý do', value: 'Lừa đảo' },
-            { label: 'Lời nhắn' },
-            { label: 'Ghi chú' },
-          ],
-          logHref: '/nhat-ky',
-          next: <button type="button">Sang việc #58</button>,
-        }}
-      />,
+  const RECEIPT: ReceiptProps = {
+    sentence: 'Hiếu đã khóa khanh.le 7 ngày và xóa tin',
+    facts: [
+      { label: 'Lúc', value: '18/10/2026 20:12', mono: true },
+      { label: 'Lý do', value: 'Lừa đảo' },
+      { label: 'Lời nhắn' },
+      { label: 'Ghi chú' },
+    ],
+    logHref: '/nhat-ky',
+    next: <button type="button">Sang việc #58</button>,
+  };
+
+  function HandledHere() {
+    const [done, setDone] = useState(false);
+    return (
+      <>
+        <button type="button" onClick={() => setDone(true)}>
+          Server trả lời
+        </button>
+        <Harness receipt={done ? RECEIPT : undefined} />
+      </>
     );
+  }
+
+  it('receipt: replaces the choices in place, reads the sentence, focuses the next button', () => {
+    show(<HandledHere />);
+    const live = document.querySelector('[aria-live="polite"]');
+    expect(live?.textContent).toBe('');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Server trả lời' }));
     expect(screen.queryByRole('radiogroup')).toBeNull();
     expect(
       screen.queryByRole('button', { name: 'Chọn một hành động' }),
     ).toBeNull();
-    const live = document.querySelector('[aria-live="polite"]');
     expect(live?.textContent).toBe('Hiếu đã khóa khanh.le 7 ngày và xóa tin');
     expect(screen.getAllByText('–')).toHaveLength(2);
     expect(
@@ -283,5 +296,11 @@ describe('DecisionPanel (C-50)', () => {
     expect(document.activeElement).toBe(
       screen.getByRole('button', { name: 'Sang việc #58' }),
     );
+  });
+
+  it('a case already handled when the page opens keeps the focus where it is', () => {
+    show(<Harness receipt={RECEIPT} />);
+    expect(screen.getByRole('button', { name: 'Sang việc #58' })).toBeTruthy();
+    expect(document.activeElement).toBe(document.body);
   });
 });

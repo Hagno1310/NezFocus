@@ -336,6 +336,15 @@ export const vi = {
       expired: 'Phiên đăng nhập đã hết hạn · hãy đăng nhập lại',
       account_deleted:
         'Tài khoản đang chờ xóa · đăng nhập trước hạn để khôi phục',
+      suspended: 'Tài khoản đang bị khóa · đăng nhập để xem chi tiết',
+    },
+    // 01 S-AUTH-04 `suspended` (REQ-SAFE-02, 40308)
+    suspended: {
+      title: 'Tài khoản đang bị khóa',
+      until: 'Tài khoản của bạn bị khóa đến {{date}}.',
+      forever: 'Tài khoản của bạn bị khóa vĩnh viễn.',
+      reason: 'Lý do: {{reason}}',
+      ok: 'Đã hiểu',
     },
     // 01 S-AUTH-04 `pending-deletion`, S-AUTH-01 `pending-deletion-notice` (AUTH-10)
     pendingDeletion: {
@@ -649,6 +658,7 @@ export const vi = {
       confirm: 'Chuyển quyền',
       done: '{{name}} đã là Owner',
       gone: '{{name}} không còn trong server',
+      unavailable: 'Không chuyển được cho {{name}}. Chọn người khác.',
     },
     // 08 S-SET-08 `delete-confirm` / `deleted`, 10 S-MOD-03 `type-name`
     deleteServer: {
@@ -1843,6 +1853,12 @@ export const vi = {
       kickNamed: 'mời {{name}} ra khỏi server',
       ban: 'cấm khỏi server',
       banNamed: 'cấm {{name}}',
+      // v1.10 (CR-27): the NezFocus team's own actions
+      suspend_one: 'khóa tài khoản {{count}} ngày',
+      suspend_other: 'khóa tài khoản {{count}} ngày',
+      suspendForever: 'khóa tài khoản vĩnh viễn',
+      resetProfile: 'đặt lại hồ sơ',
+      removeServer: 'gỡ server',
     },
     toast: {
       timeout: 'Đã tạm khóa {{name}} {{level}}',

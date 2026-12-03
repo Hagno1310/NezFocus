@@ -104,6 +104,7 @@ export const SessionEndReason = z.enum([
   'revoked',
   'reuse_detected',
   'account_deleted', // REQ-AUTH-10, CR-28 #41: deletion asked on another device
+  'suspended', // REQ-SAFE-02 AC1, CR-29: an admin locked the account
 ]);
 export type SessionEndReason = z.infer<typeof SessionEndReason>;
 

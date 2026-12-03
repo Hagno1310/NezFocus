@@ -8,6 +8,7 @@ import {
   countdownText,
   secondsLeft,
   type CodeErrorState,
+  type Suspension,
 } from '../../../domain/auth/authFlow';
 import { space } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
@@ -26,6 +27,7 @@ import {
 } from '../hooks/useAuthActions';
 import { useNow, useOnline } from '../hooks/useAuthForm';
 import { PendingDeletionDialog } from '../components/PendingDeletionDialog';
+import { SuspendedDialog } from '../components/SuspendedDialog';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'EnterCode'>;
 
@@ -44,6 +46,7 @@ export function EnterCodeScreen({ navigation, route }: Props) {
   const [error, setError] = useState<CodeErrorState | null>(null);
   // rate-limited: 10 codes today; the code already sent can still be entered (AUTH-13 AC6).
   const [resendBlocked, setResendBlocked] = useState(false);
+  const [suspension, setSuspension] = useState<Suspension | null>(null);
 
   const verifier = useVerifyCode(email, from);
   const verify = {
@@ -51,6 +54,12 @@ export function EnterCodeScreen({ navigation, route }: Props) {
     run: async (value: string) => {
       const result = await verifier.run(value);
       if (!result || result.ok) return;
+      // 01 S-AUTH-03 `suspended`: the dialog of S-AUTH-04; the boxes are cleared.
+      if (result.error.kind === 'suspended') {
+        setSuspension(result.error.suspension);
+        setCode('');
+        return;
+      }
       if (result.error.kind === 'other') {
         showErrorToast('other');
         setCode('');
@@ -193,6 +202,10 @@ export function EnterCodeScreen({ navigation, route }: Props) {
       {/* AUTH-10 AC4 by OTP: the dialog over S-AUTH-03; "Để sau" → S-AUTH-04 OTP mode. */}
       <PendingDeletionDialog
         onLater={(mode, email) => navigation.popTo('SignIn', { mode, email })}
+      />
+      <SuspendedDialog
+        suspension={suspension}
+        onClose={() => setSuspension(null)}
       />
     </AuthScreen>
   );

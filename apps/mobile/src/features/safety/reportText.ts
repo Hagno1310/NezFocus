@@ -81,8 +81,21 @@ const actionText = (
       return name === undefined
         ? t('serverReports.result.ban')
         : t('serverReports.result.banNamed', { name });
+    case 'suspend':
+      return a.duration === 'permanent'
+        ? t('serverReports.result.suspendForever')
+        : t('serverReports.result.suspend', {
+            count: SUSPEND_DAYS[a.duration],
+          });
+    case 'reset_profile':
+      return t('serverReports.result.resetProfile');
+    case 'remove_server':
+    case 'server_removed':
+      return t('serverReports.result.removeServer');
   }
 };
+
+const SUSPEND_DAYS = { '1d': 1, '7d': 7, '30d': 30 } as const;
 
 // "Bình đã xóa tin và tạm khóa 1 ngày · 16/10 16:30": every action of the decision (CR-10
 // mục 12). `name`: the detail's sentence names the person ("tạm khóa Nam 1 giờ").

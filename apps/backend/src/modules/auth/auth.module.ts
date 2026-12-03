@@ -38,6 +38,7 @@ import { TokenService } from './token.service.js';
     SessionService,
     PasswordHasher,
     LoginLimiter,
+    AuthMailer, // REQ-ADMIN-05: the server-removed email
   ],
 })
 export class AuthModule {}

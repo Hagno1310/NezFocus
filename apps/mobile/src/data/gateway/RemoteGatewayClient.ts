@@ -235,10 +235,6 @@ export function createGatewayClient(deps: GatewayClientDeps): GatewayClient {
       case GatewayCloseCode.UNSUPPORTED_VERSION:
         stop();
         return deps.onUpgradeRequired();
-      case GatewayCloseCode.ACCOUNT_UNAVAILABLE:
-        stop();
-        // ponytail: no lock / delete reason in the contract yet; add one with the account-lock REQ.
-        return deps.onSessionEnded('expired');
       case GatewayCloseCode.NOT_AUTHENTICATED:
       case GatewayCloseCode.INVALID_SEQ:
       case GatewayCloseCode.SESSION_TIMED_OUT:

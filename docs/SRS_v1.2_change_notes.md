@@ -658,3 +658,32 @@ Bối cảnh: khi viết ticket cho toàn bộ dự án (`docs/task-breakdown.md
 | 6 | Sửa lỗi: bảng REQ-ADMIN-02 vỡ do dấu `|` chưa escape; DoD 9.6 mục 4 bỏ yêu cầu iOS (DEC-30) | SRS 4.11, 9.6 |
 
 Kéo theo ngoài SRS: màn chưa có ticket được thêm ticket: S-ME-04/05/06, công tắc "Cho phép tin nhắn từ thành viên server" (DM-02), luật đổi múi giờ (STUDY-03) — P1, Hiếu; S-HOME-08 chat trong phòng voice — P3, Hoàng.
+
+## 34. CR-29 — bảng hỏi bước 3 của web quản trị W1–W3 (chốt 03/12/2026, **đã áp vào SRS v1.12 ngày 03/12/2026**)
+
+Bối cảnh: bước 2 (WORKFLOW mục 5) của issue cha #34 (web quản trị Báo cáo, Người dùng, Server, Tổng quan, Nhật ký) đối chiếu ticket #174…#183, #175 với SRS, spec W1–W3 và code; gom mọi chỗ thiếu hoặc lệch vào một bảng hỏi. Người làm chốt "theo khuyến nghị" ngày 03/12/2026. Phần chỉ đổi spec (frame ↔ spec, câu chữ) ghi trong `docs/design/screens/w1-bao-cao.md`, `w2-nguoi-dung-server.md`, `w3-tong-quan-nhat-ky.md`, `00-components.md`, `01-auth-onboarding.md`, `08-server-channel-settings.md`.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | **API việc báo cáo của admin nhận mã việc** (`case_no`, URL web `/reports/57`): `GET /admin/reports/{case_no}`, `POST /admin/reports/{case_no}/actions` thay `{target_id}` | SRS 5.3, REQ-SAFE-02 |
+| 2 | **Khóa tài khoản lưu riêng:** `users.suspended_at` (NULL = không khóa) + `suspended_until` (NULL khi `suspended_at` có giá trị = vĩnh viễn), lý do / lời nhắn như cũ; **không đổi `account_status`** — tài khoản chờ xóa vẫn khóa được và job xóa vẫn chạy đúng hạn. Danh sách Người dùng ghi "Bị khóa tới …" cho tài khoản vừa chờ xóa vừa bị khóa, bộ lọc Bị khóa và Chờ xóa đều có tài khoản đó | SRS 8.2 `users`, 8.4.6, REQ-ADMIN-04; spec W2 |
+| 3 | Thêm `servers.removed_at` (admin gỡ, không khôi phục; gỡ server chưa xóa thì đặt cả `deleted_at`) | SRS 8.2 `servers`, REQ-ADMIN-05 |
+| 4 | Thêm `GET /admin/accounts` chỉ đọc (gồm admin đã vô hiệu hóa) cho bộ lọc Người xử lý (W1) và Người làm (W3) | SRS 5.3 |
+| 5 | `q` của hàng đợi Báo cáo: mã việc ("#57" / "57") hoặc username người bị báo cáo | SRS 5.3, REQ-ADMIN-03; spec W1 |
+| 6 | "Chỉ admin" có lý do thứ 5: không người quản lý nào xem được kênh | spec W1 |
+| 7 | Phiên bị thu hồi khi khóa: close `4004` + `revoke_reason: suspended` (như code; refresh → `40100` + `reason: suspended`); `4011` ngừng dùng. App: thêm dòng banner phiên kết thúc; dialog `suspended` cả ở S-AUTH-03 (đăng nhập bằng mã) | SRS 11.1 (`40100`), 11.2, 8.2 `auth_sessions`; spec 01 |
+| 8 | **Chuyển Owner tự động khi khóa vĩnh viễn:** bỏ qua thành viên đang chờ xóa / đang bị khóa; Nhật ký quản trị có dòng người làm "Tự động"; người nhận có mục `owner_transferred` mang cờ tự động | SRS REQ-SAFE-02 |
+| 9 | Request xử lý việc gửi `seen: {report_count, message_exists}`; lệch → `40909` | SRS REQ-ADMIN-03, 11.1 (`40909`) |
+| 10 | Sau `40901` web gọi lại chi tiết việc để hiện biên nhận; response lỗi không kèm biên nhận | SRS REQ-ADMIN-03; ticket #176 AC1 |
+| 11 | "Bị admin xử lý n lần" chỉ đếm Xóa tin, Khóa, Đặt lại hồ sơ, Gỡ server; không tính Bỏ qua, Mở khóa | SRS REQ-ADMIN-03; spec W1 |
+| 12 | #176 không chờ #187: tự định nghĩa `ProfileResetData`, `ServerRemovedData` trong `packages/shared` (tiền lệ #134, #162), báo qua Nguồn của #187 | ticket #176, #187 |
+| 13 | Thêm `servers.name_search` (tên bỏ dấu, chữ thường, như `tasks.title_search`) cho ô tìm server | SRS 8.2 `servers`, REQ-ADMIN-05 |
+| 14 | Server đã gỡ rồi bị xóa hẳn: trang "Đã gỡ" vẫn mở, chỉ đọc; số thành viên lấy từ dòng nhật ký của lần gỡ | SRS REQ-ADMIN-05, REQ-ADMIN-06 |
+| 15 | Gỡ server mà Owner đã tự xóa: dialog thay câu "{n} thành viên mất server này ngay…" bằng "Server đang chờ xóa. Gỡ thì Owner không khôi phục được nữa." | SRS REQ-ADMIN-05; spec W1, W2 |
+| 16 | Câu chữ theo spec: lý do + lời nhắn + ghi chú của Gỡ server ở panel, dialog chỉ gõ tên; "Hồ sơ đã đổi sau khi báo cáo"; "Xóa luôn tin bị báo cáo" | SRS REQ-ADMIN-03 (mô tả, AC4), REQ-ADMIN-05 |
+| 17 | `user_daily_activity` ghi ở IDENTIFY và RESUME (một chỗ trong bước xác thực của Gateway) | SRS 8.2 |
+| 18 | **Chỉ số Tổng quan:** Người dùng mới = tài khoản đã Hoàn tất, tài khoản đã xóa hẳn vẫn đếm (B1); phút học theo `daily_study_stats.local_date` của user (B2); Activation cộng phút phiên Solo / lượt Room bắt đầu trong 24 giờ đầu, mẫu số bỏ người chưa đủ 24 giờ (B3); "Phút học mỗi tuần" và "Phút học nhóm / tổng" tính 7 ngày gần nhất cả hôm nay, mẫu số là người trong nhóm có hoạt động trong 7 ngày đó (B4); Streak ≥ 3 = chuỗi đang có, mẫu số cả nhóm (B5); Task completion = việc có hạn do người trong nhóm tạo, đã xong hoặc đã quá hạn, tử số xong trước hạn (B6) | SRS REQ-ADMIN-02 |
+| 19 | Nhật ký: `range=7d` / `30d` = 7 / 30 ngày giờ Việt Nam tính cả hôm nay; gửi cả `range` và `from` / `to` → `40001` | SRS 5.3, REQ-ADMIN-06 |
+| 20 | Endpoint đếm cho badge sidebar (`GET /admin/reports/counts`), route ảnh bằng chứng của admin (`GET /admin/reports/{case_no}/attachments/{attachment_id}/original` · `/thumbnail`), bộ lọc `subject` (id người bị báo cáo) cho link "Xem {n} việc đã xử lý về {username}" | SRS 5.3, REQ-ADMIN-04 |
+
+Kéo theo ngoài SRS: biểu đồ Tổng quan tự vẽ SVG, không thêm thư viện (B8); các chỗ frame ↔ spec (C1–C18, mục D) ghi ở spec từng area; frame còn nợ sửa (giữ spinner ở `S-ADM-RPT-02 · submitting`, icon `refresh-cw` ở màn lỗi, số KPI Activation của thế giới A / K / P, các lỗi vẽ ở mục D) — người cầm `.pen`. Ticket sửa / bàn giao: #174, #176, #179, #180, #181, #182, #183, #175, #187, #196.

@@ -28,7 +28,8 @@ export const GatewayOp = {
 } as const;
 export type GatewayOp = (typeof GatewayOp)[keyof typeof GatewayOp];
 
-// SRS 11.2. 4006 was never assigned; 4012 is retired and must not be reused.
+// SRS 11.2. 4006 was never assigned; 4011 (CR-29: a lock closes with 4004 `suspended`) and 4012
+// are retired and must not be reused.
 export const GatewayCloseCode = {
   UNKNOWN_ERROR: 4000,
   UNKNOWN_OPCODE: 4001,
@@ -41,7 +42,6 @@ export const GatewayCloseCode = {
   RATE_LIMITED: 4008,
   SESSION_TIMED_OUT: 4009,
   UNSUPPORTED_VERSION: 4010,
-  ACCOUNT_UNAVAILABLE: 4011,
 } as const;
 export type GatewayCloseCode =
   (typeof GatewayCloseCode)[keyof typeof GatewayCloseCode];

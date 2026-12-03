@@ -18,7 +18,10 @@ import WebSocket from 'ws';
 import { AppModule } from '../src/app.module.js';
 import { Idempotent } from '../src/common/idempotency.js';
 import { configureApp } from '../src/configure-app.js';
-import { AuthMailer } from '../src/modules/auth/auth-mailer.js';
+import {
+  AuthMailer,
+  type ServerRemovedNotice,
+} from '../src/modules/auth/auth-mailer.js';
 import {
   MemoryObjectStorage,
   ObjectStorage,
@@ -49,6 +52,8 @@ export class CapturingMailer extends AuthMailer {
   readonly resetCodes = new Map<string, string>();
   readonly alerts: string[] = [];
   readonly passwordChanged: string[] = [];
+  readonly serversRemoved: { email: string; notice: ServerRemovedNotice }[] =
+    [];
 
   async sendSignInCode(email: string, code: string) {
     this.codes.set(email, code);
@@ -64,6 +69,10 @@ export class CapturingMailer extends AuthMailer {
 
   async sendNewDeviceAlert(email: string) {
     this.alerts.push(email);
+  }
+
+  async sendServerRemoved(email: string, notice: ServerRemovedNotice) {
+    this.serversRemoved.push({ email, notice });
   }
 }
 

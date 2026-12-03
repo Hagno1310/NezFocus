@@ -6,6 +6,7 @@ import {
   type ReportActionRequest,
   REPORT_CONTEXT_MESSAGES,
   REPORTS_PER_DAY,
+  reportFilePath,
   TIMEOUT_LEVELS,
   type AttachmentVariant,
   type ReportHandledVia,
@@ -541,7 +542,38 @@ export class ReportsService {
     return { type: 'ban', delete_message_days: body.delete_message_days };
   }
 
-  // P4-A4.2 (#176) closes with via = 'admin'; undefined when closed already or being handled now.
+  // REQ-ADMIN-03: an admin's decision under the moderators' lock (CR-28 #47d). undefined when the
+  // case is closed already or being handled now (40901); `work` throwing leaves it open.
+  decide(
+    targetId: bigint,
+    holderId: bigint,
+    work: (target: ReportTargetRow) => Promise<ReportDecision>,
+  ): Promise<ReportTargetRow | undefined> {
+    return this.whileActing(targetId, holderId, async () => {
+      const target = await this.repo.target(targetId);
+      if (target?.status !== 'open') return undefined;
+      return this.closeHeld(targetId, await work(target));
+    });
+  }
+
+  // REQ-ADMIN-05 AC3: "Server đã bị gỡ" for every other open case of the server.
+  async closeRemovedServer(serverId: bigint, adminId: bigint) {
+    let closed = 0;
+    for (const target of await this.repo.openAboutServer(serverId)) {
+      const done = await this.close(target.id, {
+        status: 'actioned',
+        handledBy: adminId,
+        via: 'admin',
+        actions: [{ type: 'server_removed' }],
+      });
+      if (done) closed++;
+      // ponytail: a moderator acting on it this minute keeps it; their own decision closes it.
+      else this.logger.warn(`case ${target.caseNo} busy while removing`);
+    }
+    return closed;
+  }
+
+  // Undefined when closed already or being handled now.
   close(
     targetId: bigint,
     decision: ReportDecision,
@@ -723,7 +755,14 @@ export class ReportsService {
     }
     return {
       ...summary!,
-      evidence: toEvidence(first, serverId.toString(), target.id.toString()),
+      evidence: toEvidence(first, (attachmentId, variant) =>
+        reportFilePath(
+          serverId.toString(),
+          target.id.toString(),
+          attachmentId,
+          variant,
+        ),
+      ),
       reports: rows.map((r) => ({
         reason: r.reason,
         description: r.description,

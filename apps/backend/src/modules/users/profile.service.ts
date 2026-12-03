@@ -118,4 +118,20 @@ export class ProfileService {
     await this.events.toUser(userId, 'USER_UPDATE', user);
     return user;
   }
+
+  // REQ-ADMIN-03 "Đặt lại hồ sơ": no avatar, no bio, the username as display name (no banner
+  // column at MVP, REQ-AUTH-06). The caller tells them why (`profile_reset`).
+  async reset(userId: bigint): Promise<CurrentUser | undefined> {
+    const user = await this.users.findById(userId);
+    if (!user?.username) return undefined;
+    const row = await this.users.updateProfile(
+      userId,
+      { displayName: user.username, bio: null, avatarKey: null },
+      this.clock.now(),
+    );
+    if (!row) return undefined;
+    const current = toCurrentUser(row);
+    await this.events.toUser(userId, 'USER_UPDATE', current);
+    return current;
+  }
 }

@@ -6,6 +6,7 @@ import { seedAdmins } from '../modules/admin/admin.seed.js';
 import { seedDms } from '../modules/channels/dm.seed.js';
 import { seedFriends } from '../modules/friends/friends.seed.js';
 import { seedMessages } from '../modules/messaging/messaging.seed.js';
+import { seedReports } from '../modules/safety/reports.seed.js';
 import { seedServers } from '../modules/servers/servers.seed.js';
 import { seedStudy } from '../modules/study/study.seed.js';
 import { seedTasks } from '../modules/study/tasks/tasks.seed.js';
@@ -25,6 +26,7 @@ const seeds: ((ctx: SeedContext) => Promise<void>)[] = [
   seedFriends,
   seedDms,
   seedAdmins,
+  seedReports,
 ];
 
 export function assertNotProduction(nodeEnv: string | undefined) {

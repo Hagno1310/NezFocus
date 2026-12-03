@@ -25,9 +25,32 @@ import { DecisionInfo } from '../../shared/ui/decision/Receipt';
 import type { ReceiptProps } from '../../shared/ui/decision/Receipt';
 import { AdminDialog } from '../../shared/ui/dialog/AdminDialog';
 import { FilterBar } from '../../shared/ui/inputs/FilterBar';
+import { dayField } from '../../shared/ui/inputs/dateRange';
+import {
+  DateRangeMenu,
+  type DateRangeValue,
+} from '../../shared/ui/inputs/DateRangeMenu';
 import { FilterSelect } from '../../shared/ui/inputs/FilterSelect';
 import { SearchInput } from '../../shared/ui/inputs/SearchInput';
 import { SegmentFilter } from '../../shared/ui/inputs/SegmentFilter';
+import { Chart } from '../../shared/ui/chart/Chart';
+import {
+  ChartBlock,
+  Legend,
+  MiniTitle,
+  PlotSkeleton,
+} from '../../shared/ui/chart/ChartBlock';
+import { ChartTable } from '../../shared/ui/chart/ChartTable';
+import { KpiTable } from '../../shared/ui/chart/KpiTable';
+import { StatStrip } from '../../shared/ui/stats/StatStrip';
+import {
+  axisTicks,
+  kpiView,
+  labelledColumns,
+  pointTitle,
+  rowDate,
+} from '../../domain/overview/overviewText';
+import { WORLD_A } from '../../domain/overview/overviewFixture';
 import { KeyValueStrip } from '../../shared/ui/page/KeyValueStrip';
 import {
   CasePager,
@@ -53,19 +76,21 @@ import { usePageTitle } from '../shell/usePageTitle';
 import styles from './UiGallery.module.css';
 
 // Dev only (P4-A3.5 #173): every shared component of the admin web with its states, to set
-// beside the boards C-43…C-47, C-50, C-53. Theme follows the account menu.
+// beside the boards C-43…C-47, C-50…C-53. Theme follows the account menu.
 export function UiGallery() {
   usePageTitle('UI Gallery');
   return (
     <div className={styles.page}>
       <h1 className={styles.title}>UI Gallery</h1>
       <p className={styles.note}>
-        Đặt cạnh board C-43…C-47, C-50, C-53. Đổi theme ở menu tài khoản. Dữ
-        liệu là giả.
+        Đặt cạnh board C-43…C-47, C-50…C-53. Đổi theme ở menu tài khoản. Dữ liệu
+        là giả.
       </p>
       <TableSection />
       <HeaderSection />
       <StripSection />
+      <StatSection />
+      <ChartSection />
       <DecisionSection />
       <DialogSection />
     </div>
@@ -212,6 +237,20 @@ const ACTORS = [
   { value: 'hoang', label: 'Hoàng', group: 'Admin' },
   { value: 'binh.tran', label: 'binh.tran', group: 'Người quản lý server' },
   { value: 'giang.do', label: 'giang.do', group: 'Người quản lý server' },
+  {
+    value: 'triet',
+    label: 'Triết',
+    group: 'Người quản lý server',
+    suffix: '(đã vô hiệu hóa)',
+  },
+  { value: 'cli', label: 'Người vận hành (CLI)' },
+];
+
+const TIME_PRESETS = [
+  { value: 'all', label: 'Mọi lúc' },
+  { value: 'today', label: 'Hôm nay' },
+  { value: '7d', label: '7 ngày qua' },
+  { value: '30d', label: '30 ngày qua' },
 ];
 
 const fold = (s: string) =>
@@ -224,10 +263,13 @@ function TableSection() {
   const list = useListQuery('dev-users', {
     sort: 'joined',
     dir: 'desc',
-    filters: { status: 'all', reason: [], actor: 'all' },
+    filters: { status: 'all', reason: [], actor: 'all', time: 'all' },
   });
   const [state, setState] = useState<TableState>('ready');
   const status = list.filters.status as string;
+  const [from, to] = String(list.filters.time).split('~');
+  const time: DateRangeValue =
+    from && to ? { days: { from, to } } : { preset: from ?? 'all' };
 
   const matching = USERS.filter(
     (u) =>
@@ -300,6 +342,23 @@ function TableSection() {
           search={{ placeholder: 'Tìm người làm', noun: 'người làm' }}
           onChange={(v) => list.setFilter('actor', v)}
         />
+        <DateRangeMenu
+          label="Thời gian"
+          presets={TIME_PRESETS}
+          value={time}
+          defaultPreset="all"
+          text={
+            'days' in time
+              ? `${dayField(time.days.from)} – ${dayField(time.days.to)}`
+              : (TIME_PRESETS.find((p) => p.value === time.preset)?.label ?? '')
+          }
+          onChange={(v) =>
+            list.setFilter(
+              'time',
+              'days' in v ? `${v.days.from}~${v.days.to}` : v.preset,
+            )
+          }
+        />
       </FilterBar>
       <DataTable
         caption="Danh sách người dùng mẫu"
@@ -317,7 +376,11 @@ function TableSection() {
           text: list.q
             ? `Không có người dùng nào khớp “${list.q}”`
             : 'Không có người dùng nào',
-          onClearFilters: list.filtered ? list.clearFilters : undefined,
+          action: list.q
+            ? { label: 'Xóa tìm kiếm', onClick: () => list.setSearch('') }
+            : list.filtered
+              ? { label: 'Xóa bộ lọc', onClick: list.clearFilters }
+              : undefined,
         }}
         onRetry={() => setState('ready')}
       />
@@ -931,6 +994,180 @@ function DialogSection() {
         Esc, “Hủy”, bấm nền hoặc Back của trình duyệt đóng dialog; Tab chỉ chạy
         trong dialog.
       </p>
+    </Section>
+  );
+}
+
+// ——— C-51 StatStrip, C-52 biểu đồ và KpiTable (W3) ———
+
+function StatSection() {
+  return (
+    <Section id="stats" title="C-51 StatStrip">
+      <Cell label="default · link · zero">
+        <StatStrip
+          items={[
+            {
+              label: 'Người dùng mới',
+              value: 3,
+              unit: 'hôm nay',
+              sub: '13 trong 7 ngày',
+              to: '/users',
+              action: 'Mở danh sách người dùng',
+            },
+            { label: 'Người hoạt động', value: 214, sub: 'trong 7 ngày' },
+            {
+              label: 'Phút học',
+              value: 456,
+              unit: 'giờ',
+              sub: '27.390 phút trong 7 ngày',
+            },
+            { label: 'Cần admin xử lý', value: 0, sub: '0 đang chờ tất cả' },
+          ]}
+        />
+      </Cell>
+      <Cell label="loading">
+        <StatStrip
+          items={['Người dùng mới', 'Người hoạt động', 'Phút học'].map(
+            (label) => ({ label, value: null }),
+          )}
+        />
+      </Cell>
+    </Section>
+  );
+}
+
+function ChartSection() {
+  const o = WORLD_A;
+  const [table, setTable] = useState(false);
+  const tip = (name: string, pick: (i: number) => number) => (i: number) => ({
+    title: pointTitle(o.points[i]!, o),
+    rows: [{ name, value: pick(i), unit: 'người' }],
+  });
+  const active = o.points.map((p) => p.active_users);
+  const fresh = o.points.map((p) => p.new_users);
+  return (
+    <Section id="charts" title="C-52 Biểu đồ, KpiTable">
+      <Cell label="ChartBlock · LineChart · ColumnChart · table">
+        <ChartBlock
+          title="Người dùng"
+          range="20/09 – 19/10/2026"
+          table={table}
+          onToggle={() => setTable(!table)}
+        >
+          {table ? (
+            <ChartTable
+              caption="Người dùng mỗi ngày"
+              columns={['Ngày', 'Người hoạt động', 'Người dùng mới']}
+              rows={[...o.points]
+                .reverse()
+                .map((p) => [rowDate(p, o), p.active_users, p.new_users])}
+              height={308}
+            />
+          ) : (
+            <>
+              <MiniTitle>Người hoạt động mỗi ngày</MiniTitle>
+              <Chart
+                kind="line"
+                series={[active]}
+                ticks={axisTicks(Math.max(...active))}
+                height={112}
+                endLabel
+                label="Người hoạt động mỗi ngày"
+                tooltip={tip('Người hoạt động', (i) => active[i]!)}
+              />
+              <MiniTitle>Người dùng mới mỗi ngày</MiniTitle>
+              <Chart
+                kind="column"
+                series={[fresh]}
+                ticks={axisTicks(Math.max(...fresh), 2)}
+                height={48}
+                xLabels={labelledColumns(o)}
+                endLabel
+                label="Người dùng mới mỗi ngày"
+                tooltip={tip('Người dùng mới', (i) => fresh[i]!)}
+              />
+            </>
+          )}
+        </ChartBlock>
+      </Cell>
+      <Cell label="StackedColumnChart (rê chuột: ChartTooltip)">
+        <ChartBlock
+          title="Phút học"
+          range="20/09 – 19/10/2026"
+          onToggle={() => {}}
+        >
+          <div>
+            <Legend
+              unit="giờ"
+              items={[
+                { label: 'Học nhóm', swatch: 'solid' },
+                { label: 'Học một mình', swatch: 'hollow' },
+              ]}
+            />
+            <Chart
+              kind="stacked"
+              series={[
+                o.points.map((p) => p.room_minutes),
+                o.points.map((p) => p.solo_minutes),
+              ]}
+              ticks={[0, 25, 50, 75]}
+              perTick={60}
+              height={150}
+              xLabels={labelledColumns(o)}
+              label="Phút học mỗi ngày"
+              tooltip={(i) => ({
+                title: pointTitle(o.points[i]!, o),
+                rows: [
+                  {
+                    name: 'Học nhóm',
+                    value: o.points[i]!.room_minutes,
+                    unit: 'phút',
+                    swatch: 'solid',
+                  },
+                  {
+                    name: 'Học một mình',
+                    value: o.points[i]!.solo_minutes,
+                    unit: 'phút',
+                    swatch: 'hollow',
+                  },
+                ],
+              })}
+            />
+          </div>
+        </ChartBlock>
+      </Cell>
+      <Cell label="loading">
+        <ChartBlock title="Phút học" range="20/09 – 19/10/2026">
+          <PlotSkeleton height={221} />
+        </ChartBlock>
+      </Cell>
+      <div className={styles.row}>
+        <Cell label="KpiTable · Đạt · Chưa đạt · Theo dõi · Chưa đủ dữ liệu">
+          <div style={{ width: 360 }}>
+            <KpiTable
+              scope="Tính trên 16 người dùng tạo từ 20/09/2026 đến 19/10/2026."
+              items={o.kpi.items.map((k) =>
+                kpiView(
+                  k.key === 'd7_retention'
+                    ? {
+                        ...k,
+                        numerator: 0,
+                        denominator: 0,
+                        value: null,
+                        insufficient: true,
+                      }
+                    : k,
+                ),
+              )}
+            />
+          </div>
+        </Cell>
+        <Cell label="KpiTable · loading">
+          <div style={{ width: 360 }}>
+            <KpiTable scope={null} items={null} />
+          </div>
+        </Cell>
+      </div>
     </Section>
   );
 }

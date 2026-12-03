@@ -15,12 +15,12 @@ Area đầu tiên của web quản trị (CR-27, SRS v1.10). Hai màn: **hàng �
 | Khung | **1440 × 900** (chính) và **1024 × 768** cho trạng thái có bố cục đổi theo độ rộng (mỗi màn `default`, trạng thái cuộn của panel Quyết định). Dưới 1024: màn chặn của W4. Trạng thái còn lại chỉ vẽ ở 1440 |
 | Theme khi duyệt | Vertical slice: các frame ghi "+ dark" ở bảng trạng thái có bản tối; còn lại chỉ sáng (theme dẫn dắt của web quản trị) |
 | Vị trí trong điều hướng | `AdminSidebar` (C-42), mục **Báo cáo** đang chọn, badge = số việc "Cần admin". Không có thanh trên toàn cục |
-| URL | Hàng đợi `/reports` (mặc định tab Đang chờ, phạm vi Cần admin); trạng thái nằm trong query: `tab`, `scope`, `type`, `reason`, `handled_by`, `q`, `page`, `size` không lưu URL (nhớ trong trình duyệt theo bảng, REQ-ADMIN-01). Chi tiết `/reports/57`. Back của trình duyệt và "‹ Hàng đợi" trả về đúng URL hàng đợi lúc mở việc |
+| URL | Hàng đợi `/reports` (mặc định tab Đang chờ, phạm vi Cần admin); trạng thái nằm trong query: `tab`, `scope`, `type`, `reason`, `handled_by`, `subject` (chốt 03/12/2026, C16: id người bị báo cáo — chỉ có khi mở từ link "Xem {n} việc đã xử lý về {username} ›" của W2), `q`, `page`, `size` không lưu URL (nhớ trong trình duyệt theo bảng, REQ-ADMIN-01). Chi tiết `/reports/57`. Back của trình duyệt và "‹ Hàng đợi" trả về đúng URL hàng đợi lúc mở việc |
 | Ngày giờ | Giờ Việt Nam. Luôn có năm. Cột bảng: mono "18/10/2026 20:07". Trong câu và ô nhãn–giá trị: Be Vietnam Pro "18/10/2026 lúc 20:07" (SRS 4.11, Q3). Thời điểm từng báo cáo trong khối "Báo cáo" của trang chi tiết: luôn đầy đủ "18/10/2026 20:07" (không rút gọn còn giờ — dòng trên cũ hơn sẽ trông như mới hơn) |
 | Số | Số đếm `numeric-inline` (Unbounded, `tabular-nums`), 0 hiện "–"; nghìn có dấu chấm ("1.284") |
 | Mã việc | "#57", mono `text-tertiary` ở tiêu đề, mono `text-secondary` trong cột bảng; luôn có "#" |
 | Người | Chỉ **username** ở mọi chỗ gọi tên một người dùng (SRS 4.11 "Gọi tên người dùng", `00-components.md` › Quy ước chung): "Tin nhắn của khanh.le", "Khóa khanh.le 7 ngày". Bong bóng tin trong ảnh chụp giữ tên hiển thị. Người xử lý là admin: chỉ tên (admin không có username, tên không trùng) |
-| Mascot | Đúng một chỗ: `S-ADM-RPT-01 · empty` (hàng đợi Cần admin trống), Runtime `neutral` 96, ảnh tĩnh. Không ở đâu khác trong area (`DESIGN.md` › Web quản trị › Mascot) |
+| Mascot | Đúng một chỗ: `S-ADM-RPT-01 · empty` (hàng đợi Cần admin trống), Runtime `neutral` 96, ảnh tĩnh `Des/assets/runtime-neutral.webp` (đã tách nền — chốt 03/12/2026, C12). Không ở đâu khác trong area (`DESIGN.md` › Web quản trị › Mascot) |
 | Màu | Restrained: `primary` chỉ cho hành động chính, mục đang chọn, link, focus. `danger` cho nút hành động phá hủy. `warning` chỉ ở icon "Quá 24 giờ" và icon tạm khóa. Không màu pha |
 | Lớp phủ | Dialog C-53 `AdminDialog` (Khóa vĩnh viễn, Gỡ server) có scrim, không có URL riêng; Esc đóng, trả focus về nút xác nhận. Không có toast trong area (kết quả xử lý là biên nhận) |
 
@@ -69,10 +69,10 @@ Cần admin = 12 hàng (bỏ #63, #66, #69). #57 là việc **3 / 12**; việc k
 |---|---|---|---|---|
 | #56 | Tin nhắn của vu.dang, #hoi-dap, Nhóm đồ án Mobile | Xóa tin | Hiếu | 18/10/2026 20:05 (khớp mục `report_reviewed` 20:05 của An ở 06) |
 | #54 | Tin nhắn của phong.vu, Tin nhắn riêng | Khóa 1 ngày | Trâm | 17/10/2026 10:20 |
-| #49 | Hồ sơ của mai.tran, Ôn thi Giải tích 2 | Bỏ qua | an.nguyen (người quản lý server) | 16/10/2026 21:05 |
 | #53 | Hồ sơ của quan.ng, Ngoài server | Bỏ qua | Hiếu | 17/10/2026 09:12 |
 | #51 | Server CLB Guitar PTIT | Bỏ qua | Trâm | 16/10/2026 22:40 |
 | #50 | Tin nhắn của giang.vo, Tin nhắn riêng | Bỏ qua | Hiếu | 16/10/2026 21:30 |
+| #49 | Hồ sơ của mai.tran, Ôn thi Giải tích 2 | Bỏ qua | an.nguyen (người quản lý server) | 16/10/2026 21:05 |
 | #48 | Tin nhắn của phong.vu, #tai-lieu, Ôn thi Giải tích 2 | Xóa tin, tạm khóa 1 ngày | binh.tran (người quản lý server) | 16/10/2026 16:30 |
 | #47 | Tin nhắn của phuc.le, #tai-lieu, Ôn thi Giải tích 2 | Xóa tin trong kênh | tuan.hoang (người quản lý server) | 16/10/2026 16:00 |
 | #46 | Tin nhắn của vu.dang, #thong-bao, Nhóm đồ án Mobile | Xóa tin | Trâm | 16/10/2026 11:15 |
@@ -83,7 +83,7 @@ Cần admin = 12 hàng (bỏ #63, #66, #69). #57 là việc **3 / 12**; việc k
 | #41 | Tin nhắn của quan.ng, #hoi-dap, Ôn thi Giải tích 2 | Xóa tin | binh.tran (người quản lý server) | 15/10/2026 09:40 |
 | #40 | Tin nhắn của vu.dang, #hoi-dap, Ôn thi Giải tích 2 | Xóa tin trong kênh | an.nguyen (người quản lý server) | 15/10/2026 08:30 (cùng sáng An cấm Vũ, 08 › Dữ liệu mẫu) |
 
-(#47–#49 khớp đợt Đã xử lý 16/10 của 08 › S-SET-05 `handled`.) Hàng 16–25: #39 … #30 (12–14/10/2026); hàng 41–50: #14 … #5 (03–07/10/2026); trang 2 (50 / trang): #4 … #1 — tất cả do Hiếu / Trâm, phần lớn Bỏ qua; không có Phong, Vũ, Phúc, Nam, Khánh (giữ đúng số lần dưới đây). Lần admin xử lý từng người (dòng "Bị admin xử lý n lần"): Phong 1 (#54), Khánh 1 (#23), Phúc 1 (#45), Vũ 2 (#56, #46), Nam 0.
+(#47–#49 khớp đợt Đã xử lý 16/10 của 08 › S-SET-05 `handled`. Sửa 03/12/2026, C8: #49 xếp sau #50 theo giờ xử lý, như frame. Hai bảng mẫu viết nơi gọn "#kênh, server"; ô Nơi của bảng ghi server dòng trên, #kênh dòng dưới.) Hàng 16–25: #39 … #30 (12–14/10/2026); hàng 41–50: #14 … #5 (03–07/10/2026); trang 2 (50 / trang): #4 … #1 — tất cả do Hiếu / Trâm, phần lớn Bỏ qua; không có Phong, Vũ, Phúc, Nam, Khánh (giữ đúng số lần dưới đây). Lần admin xử lý từng người (dòng "Bị admin xử lý n lần"): Phong 1 (#54), Khánh 1 (#23), Phúc 1 (#45), Vũ 2 (#56, #46), Nam 0.
 
 **Bằng chứng #52** (tin nhắn riêng Phong – An, đoạn ngắn vì sau tin bị báo cáo chỉ có 1 tin tới lúc báo cáo): An 22:00 "Phần slide của bạn mình ghép vào rồi nhé" · Phong 22:02 "Sao hôm nay mày báo cô là tao không làm phần của tao?" · An 22:06 "Mình chỉ báo đúng phần đã nộp thôi" · Phong 22:10 "Mày thích làm màu à" · An 22:11 "Bạn nói chuyện bình thường được không?" · **Phong 22:13 "Mày nghĩ mày giỏi lắm à? Mai lên lớp biết tay"** · An 22:14 "Mình không trả lời nữa.". Báo cáo: "Quấy rối hoặc bắt nạt" An (`an.nguyen`) 22:15 “Phong dọa đánh mình vì chuyện bài nhóm”.
 
@@ -116,7 +116,7 @@ Cần admin = 12 hàng (bỏ #63, #66, #69). #57 là việc **3 / 12**; việc k
 │              │ Hiện [50 ▾] trong số 12 việc                                                  ‹ 1 ›         │ Pagination
 └──────────────┴──────────────────────────────────────────────────────────────────────────┘
 ```
-Cột ở 1440 (vùng nội dung 1144): Mã 72 · Đối tượng 248 · Lý do 220 · Báo cáo 72 (số, căn phải) · Nơi 200 · Phạm vi 168 · Báo cáo đầu 164. **1024** (744): ẩn Nơi và Báo cáo đầu. Không cuộn ngang.
+Cột ở 1440 (vùng nội dung 1144; chốt 03/12/2026, C4: theo frame): Mã 72 · Đối tượng ~220 · Lý do ~224 · Báo cáo 72 (số, căn phải) · Nơi ~184 · Phạm vi ~220 · Báo cáo đầu ~152. **1024** (744): ẩn Nơi và Báo cáo đầu; tab Đã xử lý ẩn Nơi và Xử lý lúc (C5). Ô tìm rộng 320 ở 1440, ~240 ở 1024 (C4). Không cuộn ngang.
 
 ### Component
 `AdminSidebar` (C-42), `PageHeader · list` (C-46), `PageTabs` (C-46), `SearchInput`, `FilterSelect`, `FilterSelect · single` (Phạm vi, Người xử lý), `ClearFilters` (C-45), `DataTable` với `Cell · mono` / `Cell · text` (+ icon loại) / `Cell · number` / `Cell · status` (C-43), `Pagination` (C-44), `EmptyState` bản web (C-14 + mascot), `Button` secondary S (C-01).
@@ -127,14 +127,15 @@ Cột ở 1440 (vùng nội dung 1144): Mã 72 · Đối tượng 248 · Lý do 
 | Tiêu đề | "Báo cáo" |
 | Nút | "Làm mới" (icon `refresh-cw`) |
 | Tab | "Đang chờ" · "Đã xử lý" |
-| Ô tìm (placeholder) | "Tìm mã việc hoặc tên người" — nhãn ẩn "Tìm báo cáo" |
+| Ô tìm (placeholder) | "Tìm mã việc hoặc tên người" — nhãn ẩn "Tìm báo cáo". "57" / "#57" là mã việc; chữ khác tìm theo username người bị báo cáo (chốt 03/12/2026, A5) |
 | Bộ lọc | "Phạm vi: Cần admin" (một lựa chọn: "Cần admin" · "Chỉ admin" · "Có người quản lý server" · "Tất cả") · "Loại" (nhiều: "Tin nhắn" · "Hồ sơ" · "Server") · "Lý do" (nhiều: 8 lý do của REQ-SAFE-02) · tab Đã xử lý: "Người xử lý: Tất cả" (một: "Tất cả" · "Hiếu" · "Trâm" · "Người quản lý server") đứng trước, rồi "Phạm vi: Tất cả" (một: "Tất cả" · "Chỉ admin" · "Có người quản lý server" — không có "Cần admin"), "Loại", "Lý do". Mỗi tab giữ bộ lọc riêng trong URL: từ Đang chờ (Cần admin) sang Đã xử lý thấy "Phạm vi: Tất cả", quay lại vẫn Cần admin |
 | Đầu cột Đang chờ | "Mã" · "Đối tượng" · "Lý do" · "Báo cáo" · "Nơi" · "Phạm vi" · "Báo cáo đầu" |
 | Đầu cột Đã xử lý | "Mã" · "Đối tượng" · "Kết quả" · "Người xử lý" · "Nơi" · "Xử lý lúc" |
 | Ô đối tượng | "Tin nhắn của {tên}" (`message-square`) · "Hồ sơ của {tên}" (`user`) · "Server {tên}" (`server`) |
 | Ô phạm vi | "Chỉ admin" (`shield`) · "Quá 24 giờ" (`clock-alert` `warning`) · "Có người quản lý server" (`users`) |
+| Ô nơi | `Cell · two-line`: tên server dòng trên, "#kênh" dòng dưới (chốt 03/12/2026, C8); "Tin nhắn riêng", "Ngoài server", tên server (việc về server) một dòng |
 | Ô người xử lý | admin: "Hiếu"; người quản lý: "binh.tran" + dòng 2 "người quản lý server" `text-secondary` |
-| Ô kết quả | các hành động nối bằng ", ": "Xóa tin, khóa 7 ngày" · "Bỏ qua" · "Đặt lại hồ sơ" · "Gỡ server" · "Xóa tin trong kênh" · "Server đã bị gỡ" |
+| Ô kết quả | các hành động nối bằng ", ": "Xóa tin, khóa 7 ngày" · "Bỏ qua" · "Đặt lại hồ sơ" · "Gỡ server" · "Xóa tin trong kênh" · "Server đã bị gỡ" · người quản lý tạm khóa: "Tạm khóa {n} ngày" ("Xóa tin, tạm khóa 1 ngày" — chữ có trên frame, bổ sung 03/12/2026) |
 | Dòng gợi ý (phạm vi Cần admin, có việc bị ẩn) | "Còn {n} việc có người quản lý server, chưa quá 24 giờ." + link "Xem tất cả": **chỉ** đổi phạm vi sang Tất cả, giữ ô tìm, Loại, Lý do; về trang 1, thêm mục lịch sử (Back quay lại Cần admin). {n} đếm trong bộ lọc hiện tại, nên bấm xong bảng có thêm đúng {n} hàng (vd `filtered`: 4 + 1 = 5). Nút "Xem tất cả" của `empty` làm cùng việc |
 | Phân trang | "Hiện [50] trong số 12 việc" |
 
@@ -142,17 +143,17 @@ Cột ở 1440 (vùng nội dung 1144): Mã 72 · Đối tượng 248 · Lý do 
 | State | Khác gì so với default | Chữ / hành động riêng |
 |---|---|---|
 | `default` (1440 + dark, 1024 + dark) | Như bố cục: phạm vi Cần admin, 12 hàng | — |
-| `all` | Phạm vi Tất cả: 15 hàng, thêm #63, #66, #69 (phạm vi "Có người quản lý server"); không có dòng gợi ý | "Phạm vi: Tất cả" · "trong số 15 việc" |
-| `filter-open` | Menu "Lý do" mở, tick "Lừa đảo" và "Gian lận học tập"; bảng phía sau đã lọc | Nút thành "Lý do (2)" |
+| `all` | Phạm vi Tất cả: 15 hàng, thêm #63, #66, #69 (phạm vi "Có người quản lý server"); không có dòng gợi ý; `ClearFilters` (khác mặc định của tab — C7) | "Phạm vi: Tất cả" · "trong số 15 việc" · "Xóa bộ lọc" |
+| `filter-open` | Menu "Lý do" mở, tick "Lừa đảo" và "Gian lận học tập"; bảng phía sau đã lọc; `ClearFilters` (C7) | Nút thành "Lý do (2)" · "Xóa bộ lọc" |
 | `scope-open` | Menu "Phạm vi" mở dưới nút (một lựa chọn): "Cần admin" · "Chỉ admin" · "Có người quản lý server" · "Tất cả", dấu `check` ở "Cần admin"; bảng phía sau như `default` | — |
 | `type-open` | Menu "Loại" mở dưới nút (nhiều lựa chọn, ô tick): "Tin nhắn" · "Hồ sơ" · "Server", chưa tick ô nào (không lọc = mọi loại); bảng phía sau như `default` | — |
 | `handler-open` | Tab Đã xử lý, menu "Người xử lý" mở (một lựa chọn): "Tất cả" · "Hiếu" · "Trâm" · "Người quản lý server", dấu `check` ở "Tất cả" | — |
 | `filtered` | Đã lọc Lý do (2) trong phạm vi Cần admin: 4 hàng #57, #58, #60, #64 (#66 cũng khớp lý do nhưng chưa quá 24 giờ) | "trong số 4 việc" · `ClearFilters` "Xóa bộ lọc" cuối thanh lọc |
-| `search-empty` | Gõ "thảo": không khớp → `Table · empty` | "Không có việc nào khớp “thảo”" · "Xóa tìm kiếm" |
-| `case-not-found` | Gõ "#999" + Enter: mã không tồn tại → `Table · empty` | "Không có việc #999" |
+| `search-empty` | Gõ "thảo": không khớp → `Table · empty` (icon `search-x`) | "Không có việc nào khớp “thảo”" · "Xóa tìm kiếm" |
+| `case-not-found` | Gõ "#999" + Enter: mã không tồn tại → `Table · empty` (icon `search-x`), ở lại hàng đợi | "Không có việc #999" · "Xóa tìm kiếm" (chốt 03/12/2026, C7: theo frame) |
 | `empty` | Phạm vi Cần admin trống (sau khi Hiếu xử lý hết 12 việc), còn 3 việc của người quản lý: `EmptyState` với mascot `neutral` 96; badge sidebar ẩn (0); không phân trang | "Không còn việc nào cần admin" · "Còn 3 việc có người quản lý server, chưa quá 24 giờ." · nút `secondary` "Xem tất cả" (hết sạch mọi phạm vi: câu thứ hai "Báo cáo mới sẽ hiện ở đây." và không có nút) |
 | `loading` | `Table · loading` 8 hàng skeleton; bộ lọc và tab vẫn bấm được; không có phân trang | — |
-| `error` | `Table · error` | "Không tải được danh sách." · "Thử lại" |
+| `error` | `Table · error` | "Không tải được danh sách." · "Thử lại" (icon `refresh-cw` theo board C-43 — chốt 03/12/2026, C2) |
 | `handled` (+ dark) | Tab Đã xử lý, 54 việc (50 / trang ⇒ 2 trang): bảng chạy quá khung nhìn (#56 … #40), thanh phân trang ở đáy trang, ngoài khung | Đầu cột Đã xử lý; "trong số 54 việc" |
 | `page-size-open` | Tab Đã xử lý, **cuộn tới đáy trang 1** (hàng 41–50: #14 … #5, rồi thanh phân trang "‹ 1 2 ›"); menu "Hiện" mở **lên trên** ô chọn (sát đáy khung nhìn): 25 · 50 · 100, dấu chọn ở 50, rê chuột trên 25 | — |
 | `page-size-25` | Đã chọn 25 → về trang 1, cuộn tới đáy (hàng 16–25: #39 … #30); số mục mỗi trang nhớ trong trình duyệt cho bảng Báo cáo | "Hiện [25] trong số 54 việc" · "‹ 1 2 3 ›" (‹ vô hiệu) |
@@ -210,7 +211,7 @@ Không áp dụng: `offline` (web quản trị không có chế độ offline; m
 │         │ Không có mô tả                                             │ (nút vô hiệu, đáy khung nhìn)│
 └─────────┴─────────────────────────────────────────────────────────┴──────────────────────────────┘
 ```
-Cột trái cuộn theo trang; cột Quyết định 360 (320 ở 1024) ghim, phần lựa chọn cuộn bên trong, nút xác nhận luôn ở đáy khung nhìn (C-50). Ô "Ai xử lý được" chỉ có ở việc phạm vi Có người quản lý server; việc Chỉ admin ghi "Chỉ admin" + dòng phụ theo lý do ("Báo cáo trong tin nhắn riêng" / "Người bị báo cáo là người quản lý server" / "Báo cáo về server" / "Hồ sơ mở ngoài server"). Ở 1024 bỏ dòng phụ của ô "Ai xử lý được".
+Cột trái cuộn theo trang; cột Quyết định 360 (320 ở 1024) ghim, phần lựa chọn cuộn bên trong, nút xác nhận luôn ở đáy khung nhìn (C-50). Ô "Ai xử lý được" chỉ có ở việc phạm vi Có người quản lý server; việc Chỉ admin ghi "Chỉ admin" (icon `shield`) + dòng phụ theo lý do ("Báo cáo trong tin nhắn riêng" / "Người bị báo cáo là người quản lý server" / "Báo cáo về server" / "Hồ sơ mở ngoài server" / **(chốt 03/12/2026, A6)** "Không người quản lý nào xem được kênh" — không còn ai trong server đủ điều kiện xem lúc gửi báo cáo, `admin_only` của SRS 8.2); việc Có người quản lý server: icon `users` + "Admin và người quản lý server" + dòng phụ "Ai xử lý trước thì việc đóng ở cả hai" (chữ có trên frame, bổ sung 03/12/2026). Ở 1024 bỏ dòng phụ của ô "Ai xử lý được".
 
 ### Component
 `AdminSidebar`, `PageHeader · detail` + `BackLink` + `CasePager` (C-46), `ChipStatus` (C-21), `KeyValueStrip` (C-47), `EvidenceFrame` (C-48) chứa `MessageBubble` (C-10), `DataTable · compact` (C-43), `DecisionPanel` (C-50) chứa `SubjectCard` (C-49), `ActionOption`, `SegmentFilter`, `SelectField`, `Checkbox` (C-23), `TextArea`, `Receipt`, `Button` danger / primary M; `AdminDialog` (C-53 — đặc tả trong lần chạy này).
@@ -225,12 +226,12 @@ Cột trái cuộn theo trang; cột Quyết định 360 (320 ở 1024) ghim, ph
 | Dải nhãn–giá trị (tin) | "Nơi" · "Báo cáo đầu tiên" · "Số báo cáo" · "Ai xử lý được"; tin riêng: Nơi = "Tin nhắn riêng" + dòng phụ "Giữa phong.vu và an.nguyen" |
 | Dải (hồ sơ) | "Nơi" ("Ôn thi Giải tích 2" / "Ngoài server") · "Báo cáo đầu tiên" · "Số báo cáo" · "Ai xử lý được" |
 | Dải (server) | "Server" ("Chợ tài liệu K22") · "Báo cáo đầu tiên" · "Số báo cáo" · "Ai xử lý được" ("Chỉ admin") |
-| Khối bằng chứng | "Bằng chứng" + ghi chú "5 tin trước và 5 tin sau tin bị báo cáo, không đổi dù tin bị sửa hay xóa sau đó. Cuộn trong khung để xem cả đoạn." (tin); "Ảnh chụp hồ sơ lúc báo cáo, không đổi dù hồ sơ được sửa sau đó." (hồ sơ); "Ảnh chụp server lúc báo cáo." (server) |
-| Chú thích ảnh chụp | "Ảnh chụp lúc báo cáo, 18/10/2026 lúc 20:07" |
-| Khối báo cáo | "Báo cáo" + "Tên người báo cáo chỉ admin thấy. {Tên} và người quản lý server không thấy." (việc Chỉ admin: "Tên người báo cáo chỉ admin thấy. {Tên} không thấy.") ; danh sách `ReportItem` không đầu cột (lý do + giờ, mô tả, người báo cáo); mô tả trống "Không có mô tả" |
-| Panel | theo C-50; nhãn nhóm "Hành động" · "Thời hạn khóa" · "Lý do {tên} sẽ thấy" · "Lời nhắn cho {tên} (không bắt buộc)" · "Ghi chú nội bộ (chỉ admin thấy)"; checkbox "Xóa luôn tin bị báo cáo" |
+| Khối bằng chứng | "Bằng chứng" + ghi chú "5 tin trước và 5 tin sau tin bị báo cáo, không đổi dù tin bị sửa hay xóa sau đó. Cuộn trong khung để xem cả đoạn." (tin); đoạn ngắn không cuộn (`short`): "Đoạn chat lúc báo cáo, không đổi dù tin bị sửa hay xóa sau đó." (chốt 03/12/2026, C10); "Ảnh chụp hồ sơ lúc báo cáo, không đổi dù hồ sơ được sửa sau đó." (hồ sơ); "Ảnh chụp server lúc báo cáo, không đổi dù server được sửa sau đó." (server — theo frame, 03/12/2026) |
+| Chú thích ảnh chụp | icon `camera`: "Ảnh chụp lúc báo cáo, 18/10/2026 lúc 20:07" (tin) · "Ảnh chụp hồ sơ lúc báo cáo, 18/10/2026 lúc 19:40" (hồ sơ) · "Ảnh chụp server lúc báo cáo, 18/10/2026 lúc 22:30" (server) — hai câu sau có trên frame, bổ sung 03/12/2026; đang xem "Hiện tại": icon `eye` "Bản hiện tại"; tin đã bị xóa: dòng `trash-2` "Tin đã bị xóa khỏi kênh" **dưới** khung (C6) |
+| Khối báo cáo | "Báo cáo" + "Tên người báo cáo chỉ admin thấy. {Tên} và người quản lý server không thấy." (việc Chỉ admin: "Tên người báo cáo chỉ admin thấy. {Tên} không thấy."; người bị báo cáo đã xóa tài khoản: "Tên người báo cáo chỉ admin thấy. Người quản lý server không thấy.") ; danh sách `ReportItem` không đầu cột (lý do + giờ, mô tả, người báo cáo); mô tả trống "Không có mô tả" |
+| Panel | theo C-50; nhãn nhóm "Hành động" · "Thời hạn khóa" · "Lý do {tên} sẽ thấy" · "Lời nhắn cho {tên} (không bắt buộc)" · "Ghi chú nội bộ (chỉ admin thấy)"; checkbox "Xóa luôn tin bị báo cáo"; placeholder Ghi chú nội bộ "Không bắt buộc" |
 | Nút xác nhận | "Chọn một hành động" (vô hiệu) · "Bỏ qua 2 báo cáo" · "Xóa tin của khanh.le" · "Khóa khanh.le 7 ngày và xóa tin" · "Khóa khanh.le 7 ngày" (bỏ tick) · "Khóa vĩnh viễn khanh.le và xóa tin" · "Đặt lại hồ sơ của nam.ho" · "Gỡ server Chợ tài liệu K22" |
-| Biên nhận | câu "Hiếu đã khóa khanh.le 7 ngày và xóa tin" (chủ ngữ là tên admin — C-50) · dấu vết mono "19/10/2026 21:46" + "Lý do: Gian lận học tập" · "Xem trong Nhật ký ›" · nút "Sang việc #58" / "Về hàng đợi" |
+| Biên nhận | câu "Hiếu đã khóa khanh.le 7 ngày và xóa tin" (chủ ngữ là tên admin — C-50) · dấu vết mono "19/10/2026 21:46" + "Lý do: Gian lận học tập" · "Xem trong Nhật ký ›" · nút `primary` icon `arrow-right` "Sang việc #58" / `secondary` "Về hàng đợi" (không icon) |
 | Biên nhận người khác | "Người quản lý server binh.tran đã bỏ qua" · "Trâm đã xóa tin" + dấu vết |
 
 ### Trạng thái — đối tượng tin (#57)
@@ -241,36 +242,36 @@ Cột trái cuộn theo trang; cột Quyết định 360 (320 ở 1024) ghim, ph
 | `delete-message` | Chọn Xóa tin: + Ghi chú nội bộ; nút `danger` | "Xóa tin của khanh.le" |
 | `suspend` (+ dark) | Chọn Khóa tài khoản, 7 ngày, lý do chọn sẵn "Gian lận học tập", tick "Xóa luôn tin bị báo cáo" | "Khóa khanh.le 7 ngày và xóa tin" |
 | `suspend-scrolled · 1024` (+ dark) | Như `suspend`, panel cuộn tới Lời nhắn + Ghi chú (đã gõ lời nhắn 83/200) | Lời nhắn mẫu "Bán đề thi trong nhóm học là vi phạm quy tắc. Lần sau tài khoản sẽ bị khóa lâu hơn." |
-| `scrolled · 1440` | Trang cuộn tới đáy: cột trái thấy trọn khối Báo cáo (2 hàng + mô tả), đầu trang và dải nhãn–giá trị trôi lên khỏi khung; cột Quyết định có đáy ghim ở đáy khung nhìn, đỉnh đi theo nội dung cho tới khi chạm lề trên. Phần lựa chọn của panel cũng cuộn tới đáy: thấy "Xóa luôn tin bị báo cáo", Lời nhắn đã gõ (3 dòng, 83/200) và Ghi chú nội bộ | — |
+| `scrolled · 1440` | Trang cuộn tới đáy: cột trái thấy trọn khối Báo cáo (2 hàng + mô tả); đầu trang trôi lên khỏi khung, dải nhãn–giá trị vẫn thấy vì với thế giới B trang chỉ dài hơn khung nhìn khoảng 130 (chốt 03/12/2026, theo frame; trang dài hơn thì dải trôi nốt); cột Quyết định có đáy ghim ở đáy khung nhìn, đỉnh đi theo nội dung cho tới khi chạm lề trên. Phần lựa chọn của panel cũng cuộn tới đáy: thấy "Xóa luôn tin bị báo cáo", Lời nhắn đã gõ (2 dòng ở 1440, 3 dòng ở 1024; 83/200) và Ghi chú nội bộ | — |
 | `reason-open` | Ô "Lý do khanh.le sẽ thấy" mở menu 8 lý do, dấu chọn ở "Gian lận học tập" | — |
 | `permanent-confirm` | Chọn Vĩnh viễn → bấm nút → `AdminDialog` | Xem [Dialog](#dialog-c-53-trong-area) |
-| `submitting` | Nút `loading`, mọi ô khóa; CasePager và J / K khóa tới khi có kết quả | — |
-| `receipt` (+ dark) | Panel thu lại: SubjectCard giữ ở đầu và cập nhật ("Tin đã bị xóa", "Đang bị khóa tới 26/10/2026 21:46", "Bị admin xử lý 2 lần"), dưới là `Receipt` (Lúc, Lý do, Lời nhắn, Ghi chú — bộ dòng cố định của C-50 từ W2; "#23", "#64" là link) rồi nút "Sang việc #58"; chip đầu trang "Đã xử lý"; badge sidebar 12 → 11; khung bằng chứng thêm "Tin đã bị xóa khỏi kênh"; focus vào "Sang việc #58" | Biên nhận như bảng chữ |
+| `submitting` | Nút `loading` (giữ spinner của `Button` — chốt 03/12/2026, C1; frame vẽ chữ không spinner còn nợ sửa), mọi ô khóa; CasePager và J / K khóa tới khi có kết quả | — |
+| `receipt` (+ dark) | Panel thu lại: SubjectCard giữ ở đầu và cập nhật ("Tin đã bị xóa", "Đang bị khóa tới 26/10/2026 21:46", "Bị admin xử lý 2 lần"), dưới là `Receipt` (Lúc, Lý do, Lời nhắn, Ghi chú — bộ dòng cố định của C-50 từ W2; "#23", "#64" là link) rồi nút "Sang việc #58"; chip đầu trang "Đã xử lý"; badge sidebar 12 → 11; dưới khung bằng chứng thêm "Tin đã bị xóa khỏi kênh" (C6); focus vào "Sang việc #58" | Biên nhận như bảng chữ |
 | `receipt-last` | Việc cuối của danh sách: #57 mở từ hàng đợi lọc Loại "Tin nhắn" + Lý do "Gian lận học tập" (chỉ còn #57) ⇒ "Việc 1 / 1", hai nút ‹ › vô hiệu; nút `secondary` "Về hàng đợi" thay "Sang việc …" | "Về hàng đợi" |
 | `conflict` | **Thế giới D.** binh.tran (người quản lý server) bỏ qua lúc 21:44 trong khi Hiếu đang chọn; Hiếu bấm xác nhận → `40901` → `Receipt · by-other` | "Việc đã được xử lý trước khi bạn xác nhận." · "Người quản lý server binh.tran đã bỏ qua" · "19/10/2026 21:44" |
 | `error` | `FormMessage` lỗi trên nút; lựa chọn giữ nguyên | "Chưa xử lý được. Thử lại." |
 | `message-deleted` | Khánh đã tự xóa tin: `EvidenceFrame · deleted-now`; SubjectCard "Tin đã bị xóa"; ActionOption "Xóa tin" vô hiệu kèm "Tin đã bị xóa"; không có ô "Xóa luôn tin bị báo cáo" | "Tin đã bị xóa khỏi kênh" |
 | `subject-suspended` | **Thế giới B.** Khánh đang bị khóa (khóa từ trang Người dùng không đóng báo cáo): SubjectCard "Đang bị khóa tới 20/10/2026 09:00" (icon `lock` `warning`); chọn Khóa tài khoản 7 ngày → dòng `already-suspended` dưới nhóm Thời hạn | "khanh.le đang bị khóa tới 20/10/2026 09:00. Khóa mới thay thời hạn này." · nút "Khóa khanh.le 7 ngày và xóa tin" |
-| `history-open` | **Thế giới B**, như `subject-suspended`; bấm "Xem ›" ở dòng "Bị admin xử lý 2 lần" → `HistoryPopover` (C-56) neo dưới dòng đó: (1) "Khóa tài khoản 1 ngày" — Lý do "Lừa đảo", Admin "Trâm", Lúc "19/10/2026 09:00", Ghi chú "Nhiều người nhắn riêng báo bị lừa mua tài liệu." (làm từ trang Người dùng: Việc "Từ trang người dùng", Lời nhắn "–"); (2) "Đặt lại hồ sơ" — Lý do "Spam hoặc quảng cáo", Admin "Hiếu", Lúc "10/10/2026 14:20", Việc "#23", Lời nhắn "–", Ghi chú "–" (mỗi mục đủ 6 dòng theo thứ tự Lúc · Admin · Việc · Lý do · Lời nhắn · Ghi chú — C-56, duyệt W2 02/11/2026); panel giữ nguyên lựa chọn | "Lịch sử xử lý của khanh.le" · "Chỉ tính các lần admin xử lý." · "Mở trang người dùng ›" |
+| `history-open` | **Thế giới B**, như `subject-suspended`; bấm "Xem ›" ở dòng "Bị admin xử lý 2 lần" → `HistoryPopover` (C-56) neo dưới dòng đó: (1) "Khóa tài khoản 1 ngày" — Lý do "Lừa đảo", Admin "Trâm", Lúc "19/10/2026 09:00", Ghi chú "Nhiều người nhắn riêng báo bị lừa mua tài liệu." (làm từ trang Người dùng: Việc "Từ trang người dùng", Lời nhắn "–"); (2) "Đặt lại hồ sơ" — Lý do "Spam hoặc quảng cáo", Admin "Hiếu", Lúc "10/10/2026 14:20", Việc "#23", Lời nhắn "–", Ghi chú "–" (mỗi mục đủ 6 dòng theo thứ tự Lúc · Admin · Việc · Lý do · Lời nhắn · Ghi chú — C-56, duyệt W2 02/11/2026); popover cao 420 (tối đa của C-56) nên danh sách cắt ngang ở dòng "Việc" của mục 2, cuộn trong mới thấy hết; panel giữ nguyên lựa chọn | "Lịch sử xử lý của khanh.le" · "Chỉ tính các lần admin xử lý." · "Mở trang người dùng ›" |
 | `subject-pending-deletion` | **Thế giới C.** Khánh đang chờ xóa: SubjectCard "Tài khoản chờ xóa"; "Khóa tài khoản" vô hiệu kèm "Tài khoản đang chờ xóa"; chọn Xóa tin | "Xóa tin của khanh.le" |
-| `handled` | Lúc 21:55 Hiếu mở lại #57 từ tab Đã xử lý: như `receipt` nhưng không có CasePager và không có "Sang việc" | "Hiếu đã khóa khanh.le 7 ngày và xóa tin" · "19/10/2026 21:46" |
+| `handled` | Lúc 21:55 Hiếu mở lại #57 từ tab Đã xử lý: như `receipt` nhưng không có CasePager và không có "Sang việc"; badge sidebar 9 (đã xử lý #57, #58, #55) | "Hiếu đã khóa khanh.le 7 ngày và xóa tin" · "19/10/2026 21:46" |
 | `loading` | Skeleton cột trái (dải, khung bằng chứng, bảng) + panel skeleton; tiêu đề chưa có | — |
 | `load-error` | Lỗi mạng khi tải việc: vùng nội dung giữa trang, icon `octagon-x` `danger` | "Không tải được việc này." · "Thử lại" |
 | `discard-confirm` | Đã gõ lời nhắn, bấm J → dialog `discard` | Xem Dialog |
-| `not-found` | `/reports/999` hoặc id không có: vùng nội dung báo lỗi; không có "‹ Hàng đợi" (nút "Về hàng đợi" đã làm việc đó) | "Không có việc #999" · nút `secondary` "Về hàng đợi" |
+| `not-found` | `/reports/999` hoặc id không có: vùng nội dung báo lỗi, icon `search-x`; không có "‹ Hàng đợi" (nút "Về hàng đợi" đã làm việc đó) | "Không có việc #999" · nút `secondary` "Về hàng đợi" |
 
 ### Trạng thái — đối tượng khác
 | State | Khác gì | Chữ |
 |---|---|---|
-| `dm-message` | #52 tin của Phong trong tin nhắn riêng với An: dải "Nơi: Tin nhắn riêng" (+ "Giữa phong.vu và an.nguyen"), "Ai xử lý được: Chỉ admin"; bằng chứng là đoạn DM; SubjectCard không có dòng Server | Phong 22:13 "Mày nghĩ mày giỏi lắm à? Mai lên lớp biết tay" |
+| `dm-message` | #52 tin của Phong trong tin nhắn riêng với An: dải "Nơi: Tin nhắn riêng" (+ "Giữa phong.vu và an.nguyen"), "Ai xử lý được: Chỉ admin"; bằng chứng là đoạn DM; SubjectCard ghi "Tin vẫn còn trong tin nhắn riêng" (chữ có trên frame, bổ sung 03/12/2026), không có dòng Server; ghi chú bằng chứng là câu `short` (C10) | Phong 22:13 "Mày nghĩ mày giỏi lắm à? Mai lên lớp biết tay" |
 | `profile` | #55 hồ sơ của Nam: `EvidenceFrame · profile` (giới thiệu "Nhận làm hộ bài tập lớn, đồ án môn học, giá sinh viên. Inbox mình nhé!"); Hành động: Bỏ qua · Đặt lại hồ sơ · Khóa tài khoản; chọn Đặt lại hồ sơ, lý do sẵn "Spam hoặc quảng cáo" | "Đặt lại hồ sơ của nam.ho" |
 | `profile-changed` | **Thế giới E** (sửa sau khi báo cáo): Nam sửa giới thiệu lúc 19/10/2026 10:30 thành "Sinh viên K22, thích học nhóm."; khung bằng chứng có nút chuyển, đang ở "Lúc báo cáo", dòng "Đã đổi sau khi báo cáo: giới thiệu"; SubjectCard thêm "Hồ sơ đã đổi sau khi báo cáo" | — |
 | `profile-changed-current` | Như trên, đang ở "Hiện tại": chú thích "Bản hiện tại", thẻ hồ sơ với giới thiệu mới | — |
 | `message-edited` | **Thế giới E**: khanh.le sửa tin #57 lúc 19/10/2026 08:12 thành "Ai cần tài liệu ôn thi thì inbox mình nhé"; nút chuyển ở "Lúc báo cáo", dòng "Tin đã được sửa lúc 19/10/2026 08:12"; SubjectCard "Tin đã được sửa sau khi báo cáo" thay "Tin vẫn còn trong kênh" | — |
 | `message-edited-current` | Như trên, đang ở "Hiện tại": chỉ bong bóng của Khánh đổi sang nội dung mới, các tin khác giữ ảnh chụp | "Bản hiện tại" |
-| `server-changed` | **Thế giới E**: Owner đổi tên server lúc 19/10/2026 10:05 thành "Thư viện K22" (giờ 43 thành viên); tiêu đề việc giữ "Server Chợ tài liệu K22" (theo ảnh chụp); SubjectCard hiện tên hiện tại + "Server đã đổi sau khi báo cáo"; dòng "Đã đổi sau khi báo cáo: tên"; nút xác nhận và dialog Gỡ server dùng tên **hiện tại** ("Gỡ server Thư viện K22") vì hành động áp lên server bây giờ | — |
+| `server-changed` | **Thế giới E**: Owner đổi tên server lúc 19/10/2026 10:05 thành "Thư viện K22" (giờ 43 thành viên); tiêu đề việc giữ "Server Chợ tài liệu K22" (theo ảnh chụp); SubjectCard hiện tên hiện tại + "Server đã đổi sau khi báo cáo" ở **dòng đầu** (chốt 03/12/2026, C9 — frame vẽ dòng cuối, còn nợ sửa); dòng "Đã đổi sau khi báo cáo: tên"; nút xác nhận và dialog Gỡ server dùng tên **hiện tại** ("Gỡ server Thư viện K22") vì hành động áp lên server bây giờ | — |
 | `server-changed-current` | Như trên, đang ở "Hiện tại": thẻ "Thư viện K22", "43 thành viên" | "Bản hiện tại" |
-| `server` | #58 server Chợ tài liệu K22: `EvidenceFrame · server` (icon, tên, "41 thành viên"); `SubjectCard · server` ("41 thành viên", "Owner: khanh.le", "Chưa từng bị gỡ"); Hành động: Bỏ qua · Gỡ server (khóa Owner làm từ trang Người dùng); chọn Gỡ server, lý do sẵn "Gian lận học tập" | "Gỡ server Chợ tài liệu K22" |
+| `server` | #58 server Chợ tài liệu K22: `EvidenceFrame · server` (icon, tên, "41 thành viên"); `SubjectCard · server` (dòng phụ "Server" dưới tên; "41 thành viên", "Owner: khanh.le" icon `crown`, "Chưa từng bị gỡ"); Hành động: Bỏ qua · Gỡ server (khóa Owner làm từ trang Người dùng); chọn Gỡ server, lý do sẵn "Gian lận học tập" | "Gỡ server Chợ tài liệu K22" |
 | `remove-server-confirm` | Bấm nút → `AdminDialog · type-name` | Xem Dialog |
 
 ### Dialog (C-53) trong area
@@ -278,7 +279,7 @@ Cột trái cuộn theo trang; cột Quyết định 360 (320 ở 1024) ghim, ph
 |---|---|
 | Khóa vĩnh viễn | Tiêu đề "Khóa vĩnh viễn khanh.le?" · "khanh.le không đăng nhập được nữa cho tới khi admin mở khóa." · "khanh.le là Owner của Chợ tài liệu K22. Quyền Owner tự chuyển cho thành viên có vai trò cao nhất, và không trả lại khi mở khóa." (chỉ khi là Owner) · "Tin bị báo cáo cũng bị xóa." (khi tick) · "Hủy" / "Khóa vĩnh viễn" (`danger`) |
 | Bỏ lời nhắn (`discard`) | Tiêu đề "Bỏ lời nhắn đang viết?" · "Lời nhắn và ghi chú bạn đã gõ cho #57 sẽ mất." · "Ở lại" / "Bỏ và sang việc" (`primary`) |
-| Gỡ server | Tiêu đề "Gỡ server Chợ tài liệu K22?" · "41 thành viên mất server này ngay. Phòng học và cuộc gọi đang diễn ra trong server kết thúc. Không khôi phục được." · "khanh.le (Owner) nhận thông báo và email kèm lý do." · ô "Gõ tên server để xác nhận" · "Hủy" / "Gỡ server" (`danger`, vô hiệu tới khi gõ đúng tên — REQ-ADMIN-05 AC2) |
+| Gỡ server | Tiêu đề "Gỡ server Chợ tài liệu K22?" · "41 thành viên mất server này ngay. Phòng học và cuộc gọi đang diễn ra trong server kết thúc. Không khôi phục được." (Owner đã tự xóa server — `server-deleted-by-owner`: thay bằng "Server đang chờ xóa. Gỡ thì Owner không khôi phục được nữa.", chốt 03/12/2026, A15) · "khanh.le (Owner) nhận thông báo và email kèm lý do." · lý do, lời nhắn, ghi chú đã chọn ở panel, dialog không hỏi lại (A16) · ô "Gõ tên server để xác nhận" · "Hủy" / "Gỡ server" (`danger`, vô hiệu tới khi gõ đúng tên — REQ-ADMIN-05 AC2) |
 
 Frame: Khóa vĩnh viễn `confirm` (+ dark), Gỡ server `type-name` trống và `typed`, `discard`; focus vào nút "Hủy" khi mở (Khóa vĩnh viễn) / vào ô nhập (Gỡ server); Enter trong ô nhập = bấm "Gỡ server" khi đã đúng tên.
 
@@ -366,6 +367,30 @@ Frame vẽ trong lần chạy này, đặt cạnh nhóm frame của màn tương
 
 Không còn. (#1 `server-deleted-by-owner` chốt 02/11/2026: vẫn cho Gỡ server — SRS REQ-ADMIN-05.)
 
+## Chốt 03/12/2026 (bảng hỏi bước 3 của #34, theo khuyến nghị)
+
+Hành vi đổi SRS ghi ở CR-29 (`docs/SRS_v1.2_change_notes.md` mục 34). Phần của area này đã sửa tại chỗ trong file (ghi "chốt 03/12/2026" kèm mã câu):
+
+| # | Chốt | Ở đâu |
+|---|---|---|
+| A5 | Ô tìm: mã việc hoặc username người bị báo cáo | S-ADM-RPT-01 › Nội dung chữ |
+| A6 | "Chỉ admin" thêm lý do thứ 5 "Không người quản lý nào xem được kênh" | S-ADM-RPT-02 › Bố cục |
+| A15, A16 | Dialog Gỡ server khi Owner đã tự xóa; lý do / lời nhắn / ghi chú chọn ở panel | Dialog; Edge case |
+| C1 | Nút đang gửi giữ spinner | `submitting` |
+| C2 | "Thử lại" có icon `refresh-cw` (board C-43) | `error` |
+| C4, C5 | Độ rộng cột theo frame; ô tìm 320 / ~240; tab Đã xử lý ở 1024 ẩn Nơi, Xử lý lúc | S-ADM-RPT-01 › Bố cục |
+| C6 | "Tin đã bị xóa khỏi kênh" dưới khung bằng chứng | Nội dung chữ; C-48 |
+| C7 | `case-not-found` có "Xóa tìm kiếm"; `all`, `filter-open` có "Xóa bộ lọc" | Trạng thái |
+| C8 | Ô Nơi: server dòng trên, #kênh dòng dưới; bảng mẫu Đã xử lý xếp lại theo giờ | Nội dung chữ; Thế giới mẫu |
+| C9 | Dòng "đã đổi sau khi báo cáo" của SubjectCard luôn ở dòng đầu | `server-changed`; C-49 |
+| C10 | Ghi chú bằng chứng của đoạn ngắn | Nội dung chữ |
+| C11 | Giờ mở khóa dự kiến tính theo giờ hiện tại, cập nhật mỗi phút | `replace-permanent` |
+| C12 | Mascot `Des/assets/runtime-neutral.webp` | Quy ước; `DESIGN.md` |
+| C16 | Bộ lọc `subject` cho link "Xem {n} việc đã xử lý về {username} ›" | Quy ước › URL |
+| D | Chữ chỉ có trên frame đưa vào spec (code theo frame); spec tự lệch (`stale-open-handled`, `long-username`) sửa theo C-50 / frame | Nội dung chữ, Trạng thái, Edge case |
+
+**Frame còn nợ sửa** (người cầm `.pen`; code theo spec): `S-ADM-RPT-02 · submitting` (spinner, C1); màn lỗi "Thử lại" có icon (C2); `server-changed` (dòng "đã đổi" lên đầu, C9); edge `long-names`: "#64", "#66", "#70", "#72" trong ghi chú biên nhận là link. **Đã sửa 03/12/2026 (#34):** "#23" / "#64" trong biên nhận là link; ‹ › của `receipt-last` vô hiệu; badge của `handled` = 9; icon "Tài khoản chờ xóa" (frame dùng `clock-3` vì pen.dev không vẽ `clock`; code dùng `clock`); `history-open` cao 420, kẻ trên link chân (C-56); "Mạo danh người khác"; mép trống `page-size-25`; `scrolled` (sửa spec theo frame); thẻ tài khoản đã xóa không lặp "Tài khoản đã bị xóa"; board C-48: `short` vẽ đủ 3 tin, `profile · changed` có nút chuyển.
+
 ## Edge case (rà ngày 02/11/2026)
 
 Frame nằm trong nhóm "W1 · Báo cáo — Edge case", tên `W1-EDGE · <trường hợp>`. Mỗi frame là một thế giới nhánh, ghi trên tên frame; nền là #57 / #58 của thế giới A trừ khi ghi khác. Tên dài (D3) là ngoại lệ dữ liệu mẫu của README.
@@ -375,14 +400,14 @@ Frame nằm trong nhóm "W1 · Báo cáo — Edge case", tên `W1-EDGE · <trư�
 |---|---|---|
 | `subject-deleted` — khanh.le đã xóa hẳn tài khoản khi #57 còn chờ | Tiêu đề "Tin nhắn của tài khoản đã bị xóa"; thẻ: avatar `deleted` + "Tài khoản đã bị xóa", không có dòng lịch sử; "Khóa tài khoản" vô hiệu kèm "Tài khoản đã bị xóa"; "Bỏ qua", "Xóa tin" (tin còn) vẫn chọn được; bong bóng trong ảnh chụp giữ "Khánh" | DEC-28, REQ-ADMIN-03 |
 | `reporter-deleted` — mai.tran (người báo cáo) đã xóa tài khoản | Dòng người báo cáo: avatar `deleted` + "Tài khoản đã bị xóa"; báo cáo vẫn tính ("Bỏ qua 2 báo cáo"); không tạo `report_reviewed` cho người đó | DEC-28, REQ-SAFE-01 |
-| `server-deleted-by-owner` — khanh.le tự xóa Chợ tài liệu K22 lúc 19/10/2026 11:20 khi #58 còn chờ | Thẻ server thêm "Owner đã xóa server lúc 19/10/2026 11:20" (`trash-2`); "Gỡ server" **vẫn chọn được** (chốt 02/11/2026 — xóa mềm còn khôi phục được 30 ngày) kèm dòng dưới lựa chọn "Server đang chờ xóa; gỡ thì Owner không khôi phục được nữa."; đang chọn Gỡ server → "Gỡ server Chợ tài liệu K22" | REQ-SRV-05, REQ-ADMIN-05 |
-| `stale-open-handled` — hàng đợi để lâu; Trâm đã xóa tin #57 lúc 21:20, Hiếu bấm hàng #57 lúc 21:40 | Mở ra là biên nhận "Trâm đã xóa tin" (không có dòng Lý do vì Xóa tin không cần lý do; Lúc "19/10/2026 21:20"), chip "Đã xử lý", **không** có câu xung đột, vẫn có "Sang việc #58"; badge cập nhật 11 khi mở trang | REQ-ADMIN-03 |
+| `server-deleted-by-owner` — khanh.le tự xóa Chợ tài liệu K22 lúc 19/10/2026 11:20 khi #58 còn chờ | Thẻ server thêm "Owner đã xóa server lúc 19/10/2026 11:20" (`trash-2`); "Gỡ server" **vẫn chọn được** (chốt 02/11/2026 — xóa mềm còn khôi phục được 30 ngày) kèm dòng dưới lựa chọn "Server đang chờ xóa; gỡ thì Owner không khôi phục được nữa."; đang chọn Gỡ server → "Gỡ server Chợ tài liệu K22"; dialog dùng câu "Server đang chờ xóa. Gỡ thì Owner không khôi phục được nữa." thay câu số thành viên (A15) | REQ-SRV-05, REQ-ADMIN-05 |
+| `stale-open-handled` — hàng đợi để lâu; Trâm đã xóa tin #57 lúc 21:20, Hiếu bấm hàng #57 lúc 21:40 | Mở ra là biên nhận "Trâm đã xóa tin" (đủ 4 dòng của C-50: Lúc "19/10/2026 21:20", Lý do "–" vì Xóa tin không cần lý do — sửa 03/12/2026 theo C-50), chip "Đã xử lý", **không** có câu xung đột, vẫn có "Sang việc #58"; badge cập nhật 11 khi mở trang | REQ-ADMIN-03 |
 | `message-deleted-before-confirm` — Hiếu chọn "Xóa tin", khanh.le tự xóa tin, Hiếu bấm xác nhận | `40909`: thẻ đổi "Tin đã bị xóa"; "Xóa tin" vô hiệu; lựa chọn bị bỏ (panel về chưa chọn); khối thông báo trung tính trên nút | "Tin vừa bị xóa trước khi bạn xác nhận. Chọn lại hành động." — REQ-ADMIN-03 (`40909`) |
 | `new-report-while-open` — Hiếu mở #57 lúc 21:40, lan.vu báo cáo thêm lúc 21:42 ("Spam hoặc quảng cáo"), Hiếu bấm "Bỏ qua 2 báo cáo" | `40909`: khối Báo cáo tải lại, báo cáo mới nằm cuối, nền `surface-2` kèm nhãn "Mới"; "Số báo cáo" 3; lựa chọn Bỏ qua giữ, nút thành "Bỏ qua 3 báo cáo"; khối thông báo trên nút | "Có 1 báo cáo mới về việc này. Xem lại trước khi xác nhận." — REQ-ADMIN-03 (`40909`) |
 | `many-reports` — #58 có 37 báo cáo | Hiện 5 báo cáo đầu (cũ nhất), dưới cùng nút `text` "Xem thêm 32 báo cáo" (bấm → hiện hết tại chỗ); "Số báo cáo" 37 | REQ-ADMIN-03 |
-| `long-username` — người bị báo cáo `tranthithanhhuonggiang2005` (32 ký tự) | Tiêu đề vừa một dòng ở 1440 (đo trên canvas; luật C-46 vẫn là tối đa 2 dòng, không cắt); thẻ: username xuống dòng giữa ký tự vì không có khoảng trắng để ngắt (CSS `overflow-wrap: anywhere`), không cắt; nhãn ô "Lý do tranthithanhhuonggiang2005 sẽ thấy" xuống dòng; nút xác nhận xuống 2 dòng (nút tự cao), không cắt | C-46, C-50 |
+| `long-username` — người bị báo cáo `tranthithanhhuonggiang2005` (26 ký tự; sửa 03/12/2026) | Tiêu đề vừa một dòng ở 1440 (đo trên canvas; luật C-46 vẫn là tối đa 2 dòng, không cắt); thẻ: username xuống dòng giữa ký tự vì không có khoảng trắng để ngắt (CSS `overflow-wrap: anywhere`), không cắt; nhãn ô "Lý do tranthithanhhuonggiang2005 sẽ thấy" vừa một dòng ở 360 (nhãn dài hơn thì xuống dòng); nút xác nhận xuống 2 dòng (nút tự cao), không cắt | C-46, C-50 |
 | `queue-crowded` — 1.986 việc cần admin | Hàng đợi cuộn tới đáy trang 1: badge sidebar "99+"; "Hiện 50 trong số 1.986 việc"; "‹ 1 2 3 4 5 … 40 ›" | C-42, C-44 |
-| `replace-permanent` — khanh.le đang bị khóa vĩnh viễn (Trâm khóa lúc 19/10/2026 09:00), Hiếu chọn khóa 7 ngày | Thẻ "Bị khóa vĩnh viễn" (`ban` `danger`); dưới nhóm Thời hạn dòng cảnh báo `triangle-alert` `warning` | "khanh.le đang bị khóa vĩnh viễn. Khóa 7 ngày sẽ thay thế và mở khóa vào 26/10/2026 21:46." — REQ-ADMIN-03 AC9 |
+| `replace-permanent` — khanh.le đang bị khóa vĩnh viễn (Trâm khóa lúc 19/10/2026 09:00), Hiếu chọn khóa 7 ngày | Thẻ "Bị khóa vĩnh viễn" (`ban` `danger`); dưới nhóm Thời hạn dòng cảnh báo `triangle-alert` `warning` | "khanh.le đang bị khóa vĩnh viễn. Khóa 7 ngày sẽ thay thế và mở khóa vào 26/10/2026 21:46." — REQ-ADMIN-03 AC9. Giờ mở khóa dự kiến = giờ hiện tại + thời hạn, cập nhật mỗi phút (chốt 03/12/2026, C11) |
 
 ### Chỉ ghi luật (giao diện không đổi)
 | Tình huống | Luật |

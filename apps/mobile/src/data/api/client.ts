@@ -44,6 +44,7 @@ export class ApiError extends Error {
   readonly request_id: string | undefined;
   readonly min_version: string | undefined;
   readonly owned_servers: ApiErrorBody['owned_servers'];
+  readonly suspension: ApiErrorBody['suspension'];
 
   constructor(
     readonly status: number,
@@ -59,6 +60,7 @@ export class ApiError extends Error {
     this.request_id = body.request_id;
     this.min_version = body.min_version;
     this.owned_servers = body.owned_servers;
+    this.suspension = body.suspension;
   }
 }
 

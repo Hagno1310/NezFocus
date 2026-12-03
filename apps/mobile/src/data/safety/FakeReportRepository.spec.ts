@@ -85,7 +85,15 @@ describe('FakeReportRepository queue (08 S-SET-05)', () => {
     await r.act('s', 'r-khanh', { action: 'dismiss' });
     expect(
       (await r.list('s', { status: 'handled' })).targets.map((x) => x.id),
-    ).toEqual(['r-khanh', 'r-nam', 'r-mai', 'r-phong', 'r-phuc']);
+    ).toEqual([
+      'r-khanh',
+      'r-nam',
+      'r-nam-admin',
+      'r-khanh-admin',
+      'r-mai',
+      'r-phong',
+      'r-phuc',
+    ]);
   });
 
   it('?message_id= lists the targets of one message', async () => {

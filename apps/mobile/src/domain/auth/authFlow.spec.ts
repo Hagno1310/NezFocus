@@ -9,6 +9,8 @@ import {
   secondsLeft,
   sendCodeErrorState,
   signInModeAfterEnd,
+  suspendedState,
+  suspendedUntilDay,
 } from './authFlow';
 
 const apiError = (code: number, extra = {}) => ({
@@ -130,6 +132,41 @@ describe('loginErrorState (S-AUTH-04, AUTH-02)', () => {
     expect(loginErrorState(apiError(ErrorCode.ValidationError), NOW)).toEqual({
       kind: 'invalid-email',
     });
+  });
+
+  it('SAFE-02 AC5: 40308 is the `suspended` dialog with what the backend sent', () => {
+    const suspension = {
+      until: '2026-10-26T14:46:00.000Z',
+      reason: 'cheating',
+      message: 'Lần sau tài khoản sẽ bị khóa lâu hơn.',
+    };
+    expect(
+      loginErrorState(
+        apiError(ErrorCode.AccountSuspended, { suspension }),
+        NOW,
+      ),
+    ).toEqual({ kind: 'suspended', suspension });
+    expect(suspendedState(apiError(ErrorCode.InvalidCredentials))).toBeNull();
+  });
+});
+
+describe('suspendedUntilDay (S-AUTH-04 `suspended`)', () => {
+  it('"26/10/2026" in the time zone of the phone; null when permanent', () => {
+    const s = {
+      until: '2026-10-26T14:46:00.000Z',
+      reason: null,
+      message: null,
+    };
+    expect(suspendedUntilDay(s, 'Asia/Ho_Chi_Minh')).toBe('26/10/2026');
+    expect(
+      suspendedUntilDay(
+        { ...s, until: '2026-10-25T18:00:00.000Z' },
+        'Asia/Ho_Chi_Minh',
+      ),
+    ).toBe('26/10/2026');
+    expect(
+      suspendedUntilDay({ ...s, until: null }, 'Asia/Ho_Chi_Minh'),
+    ).toBeNull();
   });
 });
 

@@ -1,0 +1,171 @@
+.evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.captionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.caption {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+/* C-48: surface-2, 330 high (300 at 1024), scrolls inside. */
+.frame {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 330px;
+  padding: var(--space-3);
+  overflow-y: auto;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+}
+
+.frame.short {
+  height: auto;
+}
+
+@media (max-width: 1279px) {
+  .frame {
+    height: 300px;
+  }
+}
+
+.bubble {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-input);
+}
+
+.reported {
+  background: var(--color-surface-3);
+}
+
+.flag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: -4px;
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.row {
+  display: flex;
+  gap: 12px;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.name {
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  font-weight: 600;
+}
+
+.time {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+.text {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.images {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: 4px;
+}
+
+.image img {
+  display: block;
+  width: auto;
+  max-width: 240px;
+  height: auto;
+  max-height: 180px;
+  border-radius: var(--radius-input);
+}
+
+/* `profile` / `server` cards (C-48). */
+.card {
+  overflow: hidden;
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+}
+
+.banner {
+  height: 72px;
+  background: var(--color-surface-3);
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--space-3) var(--space-3);
+}
+
+.profileAvatar {
+  display: block;
+  margin-top: -28px;
+  margin-bottom: 6px;
+}
+
+.displayName,
+.serverName {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-headline);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.serverName {
+  font: var(--font-body);
+  font-weight: 600;
+}
+
+.username {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.serverCard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: var(--space-3);
+}

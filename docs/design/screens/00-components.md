@@ -1571,8 +1571,8 @@ Nền `surface-1` (component `data-table`), không bọc thẻ, không kẻ dọ
 | `Row · selected` | nền `surface-3`; chữ phụ trong hàng lên `text-secondary` (luật bậc bề mặt) — dùng cho hàng đang mở ở danh sách có panel; **(W3)** dòng Nhật ký mở từ "Xem trong Nhật ký" (`Log/detail` bên dưới giữ `surface-2`) |
 | `Row · expanded` (W3) | chevron xoay xuống, `Log/detail` hiện dưới hàng, kẻ dưới chuyển xuống dưới khối chi tiết; nền hàng không đổi |
 | `Table · loading` | 8 hàng skeleton: thanh `surface-2` đứng yên theo độ rộng từng cột, đầu cột vẫn hiện |
-| `Table · empty` | một vùng cao 240 căn giữa vùng bảng: icon 24 `text-tertiary` + câu `body-sm` theo trang (vd "Không có người dùng nào khớp “khanh”") + nút `text` "Xóa bộ lọc" khi đang lọc |
-| `Table · error` | như `empty`, icon `octagon-x` `danger` + "Không tải được danh sách." + nút `secondary` "Thử lại" |
+| `Table · empty` | một vùng cao 240 căn giữa vùng bảng: icon 24 `text-tertiary` + câu `body-sm` theo trang (vd "Không có người dùng nào khớp “khanh”") + nút `text` "Xóa bộ lọc" khi đang lọc; **(chốt 03/12/2026, #34 C7)** trống vì ô tìm (kể cả mã việc không có — W1 `case-not-found`): icon `search-x` + nút `text` "Xóa tìm kiếm" |
+| `Table · error` | như `empty`, icon `octagon-x` `danger` + "Không tải được danh sách." + nút `secondary` "Thử lại" (icon `refresh-cw` như board — chốt 03/12/2026, #34 C2) |
 | `Head · sortable` (W2) | đầu cột sắp xếp được: nhãn + icon `chevrons-up-down` 14 `text-tertiary` sau nhãn (cột số căn phải: icon vẫn sau nhãn); hover: nhãn và icon `text-primary`, con trỏ tay; `focus-visible`: `focus-ring` quanh ô đầu cột |
 | `Head · sorted` (W2) | cột đang xếp: nhãn `text-primary` 600 + icon `arrow-down` (giảm dần) / `arrow-up` (tăng dần) 14 `text-primary` |
 | `Table · narrow` (1024–1279) | ẩn các cột trang đó đánh dấu "ẩn ở 1024" (Người dùng: Email, Ngày tạo); không cuộn ngang |
@@ -1650,9 +1650,9 @@ Thanh là `nav` "Phân trang"; nút số đọc "Trang 2"; trang hiện tại đ
 | `SearchInput` | icon `search` 16 + ô nhập `body-sm`; nút ✕ khi có chữ | `type="search"`, nhãn ẩn theo trang |
 | `SegmentFilter` | 2–5 lựa chọn liền nhau; lựa chọn đang chọn nền `text-primary` chữ `bg` 600; cao 36 trong thanh lọc, **40 khi đứng cùng hàng với nút S** (W3: bộ chọn khoảng cạnh tiêu đề Tổng quan) | Trạng thái tài khoản, phạm vi báo cáo, khoảng thời gian Tổng quan |
 | `FilterSelect` | nút "{Tên bộ lọc}: {giá trị}" + `chevron-down`; menu nhiều lựa chọn có ô tick | Lý do, Loại đối tượng, Người làm, Khoảng ngày |
-| `FilterSelect · single` (W1) | nút luôn ghi giá trị đang chọn ("Phạm vi: Cần admin"); menu một lựa chọn, dấu `check` ở giá trị hiện tại (như menu của `SelectField`) | Phạm vi báo cáo, Người xử lý; Người làm của Nhật ký (W3) |
-| `FilterSelect · grouped` (W3) | menu nhiều lựa chọn có nhãn nhóm (`label` 600 `text-secondary`, không bấm được) và kẻ mảnh giữa nhóm | Hành động của Nhật ký ("Xử lý vi phạm", "Tài khoản admin") |
-| `FilterSelect · searchable` (W3) | menu **luôn** có ô tìm 36 ở đầu (icon `search` 14, placeholder theo bộ lọc; không dùng ngưỡng số lựa chọn — một bộ lọc một hình dạng); nhóm có nhãn và kẻ mảnh; cao tối đa 320, phần danh sách cuộn, ô tìm đứng yên; không khớp: dòng `body-sm` `text-secondary` "Không có {đối tượng} nào khớp “…”"; mũi tên lên / xuống đi qua kết quả, Enter chọn | Người làm của Nhật ký |
+| `FilterSelect · single` (W1) | nút luôn ghi giá trị đang chọn ("Phạm vi: Cần admin"); menu một lựa chọn, dấu `check` ở giá trị hiện tại (như menu của `SelectField`). **(Chốt 03/12/2026, #34 C3 — theo frame)** Mục đang chọn của mọi menu một lựa chọn (`FilterSelect · single`, `SelectField`, menu "Hiện" của C-44): chữ 600 + `check`, **không nền**; nền `surface-2` chỉ khi rê chuột / focus | Phạm vi báo cáo, Người xử lý; Người làm của Nhật ký (W3) |
+| `FilterSelect · grouped` (W3) | menu nhiều lựa chọn có nhãn nhóm (`label` 600 `text-secondary`, không bấm được) và kẻ mảnh giữa nhóm; **(chốt 03/12/2026, #34 C18 — theo frame)** nhóm có nhãn đứng ngay sau "Tất cả" không có kẻ (nhãn đã tách nhóm); nhóm không nhãn ("Người vận hành (CLI)", "Tự động") có kẻ mảnh trước | Hành động của Nhật ký ("Xử lý vi phạm", "Tài khoản admin") |
+| `FilterSelect · searchable` (W3) | menu **luôn** có ô tìm 36 ở đầu (icon `search` 14, placeholder theo bộ lọc; không dùng ngưỡng số lựa chọn — một bộ lọc một hình dạng; **chốt 03/12/2026, #34 C18:** có chữ thì hiện nút ✕ xóa trong ô tìm); nhóm có nhãn và kẻ mảnh (kẻ như `grouped`, C18); hậu tố "(đã vô hiệu hóa)" chữ mờ `text-tertiary` (C18); tên sắp theo thứ tự chữ cái tiếng Việt (Trang, Trâm, Trí); cao tối đa 320, phần danh sách cuộn, ô tìm đứng yên; không khớp: dòng `body-sm` `text-secondary` "Không có {đối tượng} nào khớp “…”"; mũi tên lên / xuống đi qua kết quả, Enter chọn | Người làm của Nhật ký |
 | `DateRangeMenu` (W3) | menu của `FilterSelect · single` "Thời gian": các mục có sẵn ("Mọi lúc" · "Hôm nay" · "7 ngày qua" · "30 ngày qua") + "Chọn khoảng ngày…" mở ngay trong menu hai ô 40 "Từ ngày" / "Đến ngày" (gõ dd/mm/yyyy, viền `border-input`) và nút `primary` S "Áp dụng"; đã áp thì nút lọc ghi "Thời gian: 01/09 – 30/09/2026" | Nhật ký |
 
 ### Trạng thái
@@ -1668,7 +1668,7 @@ Thanh là `nav` "Phân trang"; nút số đọc "Trang 2"; trang hiện tại đ
 
 ### Luật
 - **Cách tìm (chốt 01/11/2026):** tìm khi đang gõ (chờ 300ms sau phím cuối), không phân biệt hoa thường và dấu; ô tìm, bộ lọc và trang hiện tại nằm trong URL (Back của trình duyệt quay lại đúng bộ lọc, gửi link được cho admin khác). Đổi tìm / lọc về trang 1. Bắt đầu tìm (ô đang trống) là một bước của lịch sử; gõ tiếp hay xóa chữ thay bước đó, không thêm bước mỗi lần ngừng gõ (P4-A3 #33, 03/12/2026).
-- **Trang Báo cáo:** ô tìm nhận "57" / "#57" → mở thẳng chi tiết việc đó (SRS REQ-ADMIN-03); chữ khác tìm trong tóm tắt và tên người bị báo cáo.
+- **Trang Báo cáo:** ô tìm nhận "57" / "#57" → mở thẳng chi tiết việc đó (SRS REQ-ADMIN-03); chữ khác tìm theo username người bị báo cáo (SRS CR-29, 03/12/2026).
 
 ### Accessibility
 `SegmentFilter` là `radiogroup` có nhãn ("Lọc theo trạng thái"). Kết quả tìm đổi số đọc qua vùng `aria-live` lịch sự: "Tìm thấy 3 người dùng".
@@ -1760,17 +1760,17 @@ Nơi                Báo cáo đầu tiên     Số báo cáo     Ai xử lý đ
 | Biến thể | Nội dung | Ghi chú |
 |---|---|---|
 | `message` | 5 tin trước + tin bị báo cáo + 5 tin sau, mỗi tin là instance `MessageBubble` (C-10) cỡ `body` | Cao 330 (300 ở 1024), tự cuộn để tin bị báo cáo ở giữa khi mở |
-| `profile` | Ảnh chụp hồ sơ: banner, avatar 56, tên `headline`, username, giới thiệu | Cao theo nội dung, không cuộn |
+| `profile` | Ảnh chụp hồ sơ: banner, avatar 56, tên `headline`, username, giới thiệu; chú thích "Ảnh chụp hồ sơ lúc báo cáo, {ngày} lúc {giờ}" (theo frame, 03/12/2026) | Cao theo nội dung, không cuộn |
 | `ProfileCard/compact` (W2, master riêng) | Hồ sơ **hiện tại** ở trang người dùng: một hàng nền `surface-2` bo `input` đệm 16 — avatar 48 + cột chữ (tên hiển thị `headline` 600, giới thiệu `body-sm`; trống "Chưa viết giới thiệu" `text-tertiary`); dải banner 64 tắt sẵn, chỉ bật khi người dùng có banner | Không chú thích ảnh chụp; "Sửa lần cuối …" nằm ở dòng phụ của tiêu đề khối |
-| `server` | Ảnh chụp server: icon 56, tên `headline`, số thành viên | Cao theo nội dung |
+| `server` | Ảnh chụp server: icon 56, tên `headline`, số thành viên; chú thích "Ảnh chụp server lúc báo cáo, {ngày} lúc {giờ}" (theo frame, 03/12/2026) | Cao theo nội dung |
 
 ### Trạng thái
 | Trạng thái | Khác gì so với default |
 |---|---|
 | `message · short` | đoạn ít hơn 11 tin (đầu kênh): khung co theo nội dung, không cuộn |
-| `message · deleted-now` | chú thích thêm dòng "Tin đã bị xóa khỏi kênh" (icon `trash-2` `text-tertiary`); ảnh chụp giữ nguyên |
+| `message · deleted-now` | dòng "Tin đã bị xóa khỏi kênh" (icon `trash-2` `text-tertiary`) **dưới** khung (chốt 03/12/2026, #34 C6 — theo frame; trước ghi "chú thích thêm dòng"); ảnh chụp giữ nguyên |
 | `changed` (W1, 02/11/2026 — mọi biến thể) | đối tượng đã đổi sau khi báo cáo: hàng chú thích thêm nút chuyển `SegmentFilter` cao 28 "Lúc báo cáo" · "Hiện tại" sát phải (mặc định "Lúc báo cáo"), và dòng `pencil` `label` `text-secondary` ngay dưới: tin "Tin đã được sửa lúc {dd/MM/yyyy HH:mm}", hồ sơ / server "Đã đổi sau khi báo cáo: {trường}" (trường: tên, ảnh, giới thiệu; số thành viên không tính — server không có mô tả ở MVP, W2 Q1) |
-| `changed · current` | đang xem "Hiện tại": chú thích thành "Bản hiện tại" (tin: chỉ bong bóng bị báo cáo đổi sang nội dung hiện tại, các tin xung quanh vẫn là ảnh chụp, cờ "Tin bị báo cáo" giữ nguyên); hồ sơ / server: thẻ hiện tại. Chuyển tức thì, không lớp phủ, không đổi gì ở panel Quyết định |
+| `changed · current` | đang xem "Hiện tại": chú thích thành "Bản hiện tại" (icon `eye` thay `camera`, theo frame; tin: chỉ bong bóng bị báo cáo đổi sang nội dung hiện tại, các tin xung quanh vẫn là ảnh chụp, cờ "Tin bị báo cáo" giữ nguyên); hồ sơ / server: thẻ hiện tại. Chuyển tức thì, không lớp phủ, không đổi gì ở panel Quyết định |
 | `message · attachment` | tin có tệp hiện thẻ tệp của `MessageBubble`; ảnh trong ảnh chụp mở `MediaViewer` (C-36) bản web |
 
 ### Luật
@@ -1805,16 +1805,17 @@ Khung là vùng cuộn có nhãn "Ảnh chụp đoạn chat lúc báo cáo"; tin
 ### Biến thể / câu tình trạng
 | Dòng | Các câu (thể khẳng định) |
 |---|---|
-| Tin (đối tượng tin) | "Tin vẫn còn trong kênh" (`message-square`) · "Tin đã được sửa sau khi báo cáo" (`pencil`, W1) · "Tin đã bị xóa" (`trash-2`) |
-| Hồ sơ (đối tượng hồ sơ, W1) | không có dòng khi chưa đổi · "Hồ sơ đã đổi sau khi báo cáo" (`pencil`) |
+| Tin (đối tượng tin) | "Tin vẫn còn trong kênh" (`message-square`) · "Tin vẫn còn trong tin nhắn riêng" (`message-square`, tin trong DM — theo frame, 03/12/2026) · "Tin đã được sửa sau khi báo cáo" (`pencil`, W1) · "Tin đã bị xóa" (`trash-2`) |
+| Hồ sơ (đối tượng hồ sơ, W1) | không có dòng khi chưa đổi · "Hồ sơ đã đổi sau khi báo cáo" (`pencil`, **dòng đầu** — #34 C9) |
 | Tài khoản | "Tài khoản đang hoạt động" (`circle-check`) · "Đang bị khóa tới {dd/MM/yyyy HH:mm}" (`lock`, icon `warning`) · "Bị khóa vĩnh viễn" (`ban`, icon `danger`) · "Tài khoản chờ xóa" (`clock`) |
 | Server (việc trong server) | "Vẫn ở {Server}" (`users`) · "Đã rời {Server}" (`log-out`) · "Đã bị cấm khỏi {Server}" (`ban`) |
-| Lịch sử | "Chưa từng bị admin xử lý" (không link) · "Bị admin xử lý {n} lần" + "Xem ›" (mở `HistoryPopover` C-56 tại chỗ; W1) |
-| `server` (đối tượng server) | icon server 40 + tên; dòng: "{N} thành viên", "Owner: {username}", "Chưa từng bị gỡ"; thẻ luôn hiện tên **hiện tại** (khác tiêu đề việc khi server đã đổi tên, W1); thêm "Server đã đổi sau khi báo cáo" (`pencil`) khi đã đổi |
+| Lịch sử | "Chưa từng bị admin xử lý" (không link) · "Bị admin xử lý {n} lần" + "Xem ›" (mở `HistoryPopover` C-56 tại chỗ; W1). **(CR-29, 03/12/2026)** {n} chỉ đếm Xóa tin, Khóa, Đặt lại hồ sơ, Gỡ server; không tính Bỏ qua, Mở khóa |
+| `server` (đối tượng server) | icon server 40 + tên + dòng phụ "Server" `text-secondary` (theo frame, 03/12/2026); dòng: "{N} thành viên" (`users`), "Owner: {username}" (`crown`), "Chưa từng bị gỡ" (`history`); thẻ luôn hiện tên **hiện tại** (khác tiêu đề việc khi server đã đổi tên, W1); thêm "Server đã đổi sau khi báo cáo" (`pencil`) ở **dòng đầu** khi đã đổi (#34 C9) |
 
 ### Luật
 - Câu "Đã rời / Đã bị cấm khỏi {Server}" kéo theo: hành động mời ra / cấm không tồn tại ở web quản trị (SRS), nên chỉ ảnh hưởng tới chữ, không ẩn nút nào; khóa tài khoản vẫn được.
 - Đối tượng hồ sơ / tin trong DM: không có dòng Server.
+- Tài khoản đã xóa (W1 `subject-deleted`): dòng đầu đã ghi "Tài khoản đã bị xóa" nên không lặp câu đó ở dòng tình trạng (frame vẽ lặp là lỗi vẽ, 03/12/2026).
 - **Link (W2 Q14, 02/11/2026):** cả dòng đầu thẻ (avatar + username; ở `SubjectCard/server`: icon + tên) là link sang trang người dùng / server: chữ giữ `text-primary` 600, icon `chevron-right` 16 `text-secondary` ở mép phải dòng đầu (như dấu bấm của một hàng), hover gạch chân tên, `focus-ring`; tài khoản đã xóa tắt icon và không phải link (W1 `subject-deleted`).
 
 ### Accessibility
@@ -1858,7 +1859,7 @@ Khối là một vùng có tiêu đề ẩn "Người bị báo cáo"; các câu
 | `ActionOption` | icon radio 18 + nhãn `body-sm`; vô hiệu: chữ `text-tertiary` + dòng lý do `label` dưới nhãn ("Tin đã bị xóa") |
 | `SelectField` | ô 40 viền `border-input`, giá trị + `chevron-down`; menu như `FilterSelect` một lựa chọn |
 | `TextArea` | ô viền `border-input`, placeholder `text-tertiary`; bộ đếm "{n}/{max}" `label` `text-tertiary` sát phải dưới ô, hiện khi đã gõ. **(W1)** Ô tự cao theo nội dung (đệm 10 / 12), tối đa 6 dòng rồi cuộn trong ô — chữ không bao giờ tràn khỏi viền |
-| `Receipt` | thay cả panel sau khi xử lý (xem Luật): icon `circle-check` `success` + câu biên nhận `body-sm` (chủ ngữ là tên admin, kể cả khi người xem là chính admin đó — cùng câu với Nhật ký: "Hiếu đã khóa khanh.le 7 ngày và xóa tin"; W1 Q8) + dòng dấu vết mono `label` + "Xem trong Nhật ký ›" + nút `primary` "Sang việc #58" |
+| `Receipt` | thay cả panel sau khi xử lý (xem Luật): icon `circle-check` `success` + câu biên nhận `body-sm` (chủ ngữ là tên admin, kể cả khi người xem là chính admin đó — cùng câu với Nhật ký: "Hiếu đã khóa khanh.le 7 ngày và xóa tin"; W1 Q8) + dòng dấu vết mono `label` + "Xem trong Nhật ký ›" + nút `primary` "Sang việc #58" (icon `arrow-right` — theo frame, 03/12/2026) |
 | `Receipt · by-other` | câu của người xử lý khác ("Người quản lý server binh.tran đã bỏ qua"), không có nút xác nhận; nút "Sang việc #58" giữ nguyên |
 | Dòng của `Receipt` (W1; **bộ dòng cố định — duyệt W2, 02/11/2026**) | mỗi thông tin một dòng nhãn 80 + giá trị (giá trị xuống dòng, không cắt), **luôn đủ bốn dòng, cùng thứ tự với `HistoryItem` (C-56):** "Lúc" (mono) · "Lý do" · "Lời nhắn" (nguyên văn trong ngoặc kép) · "Ghi chú" (ghi chú nội bộ, "#mã" thành link); dòng không có giá trị ghi "–" `text-tertiary` (Bỏ qua / Xóa tin không có lý do). Không có dòng Admin (câu biên nhận đã có tên) và Việc (là chính trang đang mở). Người quản lý server không có lý do / lời nhắn / ghi chú nên `Receipt · by-other` của họ chỉ có "Lúc" |
 | Biên nhận trong panel (W1) | `SubjectCard` giữ ở đầu panel và cập nhật tình trạng mới; các nhóm lựa chọn ẩn; `Receipt` ngay dưới; rồi nút "Sang việc #58" (hoặc `secondary` "Về hàng đợi"). Dòng "Người làm" của `Receipt` bỏ (câu biên nhận đã có tên admin) |
@@ -1875,9 +1876,9 @@ Khối là một vùng có tiêu đề ẩn "Người bị báo cáo"; các câu
 | `reset-profile` (đối tượng hồ sơ) | ẩn Thời hạn và ô xóa tin; nút `danger` "Đặt lại hồ sơ của {tên}" |
 | `remove-server` (đối tượng server) | nút `danger` "Gỡ server {tên}" luôn mở dialog gõ tên (SRS) |
 | `missing-reason` | bấm xác nhận khi chưa chọn lý do: viền 2 `danger` trên `SelectField` + dòng "Chọn lý do khanh.le sẽ thấy" (icon `octagon-x`). Chỉ xảy ra khi không có lý do chọn sẵn (khóa / đặt lại hồ sơ từ trang Người dùng, W2); mở từ báo cáo thì luôn có lý do sẵn và ô chọn không có giá trị trống (W1 Q11) |
-| `DP info` (W2) | ô `info` dùng chung, tắt sẵn, ngay dưới nhóm Hành động: icon 16 + câu `label` `text-secondary` (việc chờ không đóng, "đăng nhập được ngay sau khi mở khóa", việc sẽ đóng khi gỡ server, giải thích tài khoản chờ xóa / đã xóa khi panel không có lựa chọn; **(W4)** icon `history` + "Đã khôi phục lựa chọn bạn đang làm dở trước khi phiên đăng nhập kết thúc." khi nháp được khôi phục sau đăng nhập lại — mất khi admin đổi lựa chọn hoặc rời trang) |
+| `DP info` (W2) | ô `info` dùng chung, tắt sẵn, ngay dưới nhóm Hành động: icon 16 + câu `label` `text-secondary` (việc chờ không đóng, "đăng nhập được ngay sau khi mở khóa", việc sẽ đóng khi gỡ server, giải thích tài khoản chờ xóa / đã xóa khi panel không có lựa chọn; **icon theo nội dung (W2, ghi 03/12/2026):** `info` mặc định, `clock` cho tài khoản chờ xóa, `trash-2` cho tài khoản đã xóa / server đã gỡ, `triangle-alert` màu `warning` khi trạng thái vừa đổi (W2 `locked-by-other`, W1 `replace-permanent`); **(W4)** icon `history` + "Đã khôi phục lựa chọn bạn đang làm dở trước khi phiên đăng nhập kết thúc." khi nháp được khôi phục sau đăng nhập lại — mất khi admin đổi lựa chọn hoặc rời trang) |
 | `already-suspended` (W1) | người bị báo cáo đang bị khóa: dưới nhóm Thời hạn thêm dòng `label` `text-secondary` icon `info` "{Tên} đang bị khóa tới {dd/MM/yyyy HH:mm}. Khóa mới thay thời hạn này." (SRS REQ-ADMIN-03 AC9) |
-| `pending-deletion` (W1) | tài khoản chờ xóa: `ActionOption` "Khóa tài khoản" và "Đặt lại hồ sơ" vô hiệu kèm dòng "Tài khoản đang chờ xóa"; "Bỏ qua", "Xóa tin" vẫn chọn được |
+| `pending-deletion` (W1) | tài khoản chờ xóa: `ActionOption` "Khóa tài khoản" và "Đặt lại hồ sơ" vô hiệu kèm dòng "Tài khoản đang chờ xóa"; "Bỏ qua", "Xóa tin" vẫn chọn được. Trang người dùng (W2 E0) khác: "Khóa tài khoản" vẫn chọn được, chỉ "Đặt lại hồ sơ" vô hiệu kèm "Hồ sơ bị xóa cùng tài khoản.", dòng `DP info` icon `clock` luôn hiện |
 | `submitting` | nút `loading`, mọi ô khóa |
 | `conflict` (`40901`) | panel thành `Receipt · by-other` kèm dòng "Việc đã được xử lý trước khi bạn xác nhận." |
 | `error` | khối lỗi `FormMessage` (C-15/C-22 nhóm form) trên nút: "Chưa xử lý được. Thử lại." |
@@ -1890,7 +1891,7 @@ Khối là một vùng có tiêu đề ẩn "Người bị báo cáo"; các câu
 - **Giới hạn:** Lời nhắn ≤ 200, Ghi chú ≤ 500 ký tự (SRS v1.10); vượt thì không gõ thêm được và bộ đếm `danger`.
 - **Cuộn:** phần lựa chọn cuộn bên trong; nút xác nhận luôn trong khung nhìn.
 - **Hành động theo loại đối tượng (SRS REQ-ADMIN-03, W1):** tin — Bỏ qua · Xóa tin · Khóa tài khoản; hồ sơ — Bỏ qua · Đặt lại hồ sơ · Khóa tài khoản; server — Bỏ qua · Gỡ server (khóa Owner làm từ trang Người dùng).
-- **Trang người dùng / server (W2 Q4, 02/11/2026):** cùng panel, **không** `SubjectCard`; lý do không chọn sẵn (bấm khi chưa chọn → `missing-reason`). Lựa chọn theo trạng thái tài khoản: Hoạt động — Khóa tài khoản · Đặt lại hồ sơ; Bị khóa — Mở khóa · Khóa tài khoản · Đặt lại hồ sơ; Chờ xóa — không có lựa chọn, thay bằng khối chữ giải thích (Q11). Mở khóa: chỉ Ghi chú nội bộ, nút `primary` "Mở khóa {username}". Server: một lựa chọn Gỡ server (luôn mở dialog `type-name`). Khi người này còn việc đang chờ, chọn Khóa / Đặt lại hồ sơ hiện dòng `info` "Khóa từ đây không đóng {n} việc đang chờ về {username} (#60, #68)." (Q10). Xong: biên nhận tại chỗ + nút `secondary` "Hành động khác" (đưa panel về chưa chọn); trang server không có nút.
+- **Trang người dùng / server (W2 Q4, 02/11/2026):** cùng panel, **không** `SubjectCard`; lý do không chọn sẵn (bấm khi chưa chọn → `missing-reason`). Lựa chọn theo trạng thái tài khoản: Hoạt động — Khóa tài khoản · Đặt lại hồ sơ; Bị khóa — Mở khóa · Khóa tài khoản · Đặt lại hồ sơ; Chờ xóa (W2 E0, thay Q11) — Khóa tài khoản · Đặt lại hồ sơ vô hiệu ("Hồ sơ bị xóa cùng tài khoản.") kèm dòng `DP info` `clock` luôn hiện; đã xóa hẳn / server đã gỡ — không có lựa chọn, thay bằng khối chữ giải thích (icon `trash-2`). Mở khóa: chỉ Ghi chú nội bộ, nút `primary` "Mở khóa {username}". Server: một lựa chọn Gỡ server (luôn mở dialog `type-name`). Khi người này còn việc đang chờ, chọn Khóa / Đặt lại hồ sơ hiện dòng `info` "Khóa từ đây không đóng {n} việc đang chờ về {username} (#60, #68)." (Q10). Xong: biên nhận tại chỗ + nút `secondary` "Hành động khác" (đưa panel về chưa chọn); trang server không có nút.
 
 ### Accessibility
 Nhóm Hành động là `radiogroup` "Hành động"; nút xác nhận đọc đúng nhãn hậu quả; biên nhận đọc qua `aria-live` ("Đã khóa khanh.le 7 ngày và xóa tin").

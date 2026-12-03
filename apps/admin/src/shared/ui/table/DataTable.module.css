@@ -196,6 +196,8 @@
   color: var(--color-text-secondary);
   font: var(--font-mono);
   font-size: 0.8125rem;
+  /* "19/10/2026 21:46" is 125 wide: in a 144 column it runs into the right padding, never wraps. */
+  white-space: nowrap;
 }
 
 .number {

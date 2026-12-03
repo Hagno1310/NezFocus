@@ -14,7 +14,12 @@ export type MemberRow = {
   joinedAt: Date;
   timeoutUntil: Date | null;
   timeoutReason: string | null;
+  canOwn: boolean;
 };
+
+// 08 S-SET-08 A1 (CR-29): a hint for the Owner picker, by the database clock; transfer() checks
+// again with the Clock (40303).
+const canOwn = sql<boolean>`(${users.accountStatus} = 'active' AND (${users.suspendedAt} IS NULL OR ${users.suspendedUntil} <= now()))`;
 
 const roleIds = sql<string[]>`coalesce((
   SELECT array_agg(${serverMemberRoles.roleId}::text ORDER BY ${serverMemberRoles.roleId})
@@ -52,6 +57,7 @@ export class MembersRepository {
         joinedAt: serverMembers.joinedAt,
         timeoutUntil: serverMembers.timeoutUntil,
         timeoutReason: serverMembers.timeoutReason,
+        canOwn,
       })
       .from(serverMembers)
       .innerJoin(users, eq(users.id, serverMembers.userId))

@@ -238,6 +238,26 @@ describe('ApiClient', () => {
     });
   });
 
+  it('SAFE-02 AC5: 40308 keeps the lock end, reason and message for the dialog', async () => {
+    const suspension = {
+      until: '2026-12-10T14:32:55.837Z',
+      reason: 'scam',
+      message: 'Bán tài liệu giả cho người khác là lừa đảo.',
+    };
+    const { client } = setup({
+      route: () =>
+        json(403, {
+          code: ErrorCode.AccountSuspended,
+          message: 'This account is suspended',
+          suspension,
+        }),
+    });
+    const err = await client
+      .request('/auth/login', { method: 'POST', auth: false })
+      .catch((e: unknown) => e);
+    expect(err).toMatchObject({ code: ErrorCode.AccountSuspended, suspension });
+  });
+
   it('a body that is not an SRS error still becomes an ApiError', async () => {
     const { client } = setup({
       route: () => new Response('<html>Bad gateway</html>', { status: 502 }),

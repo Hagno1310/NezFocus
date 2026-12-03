@@ -7,6 +7,7 @@ import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { EmailCodeRepository } from './email-code.repository.js';
 import { EmailCodeService } from './email-code.service.js';
+import { LoginLimiter } from './login-limiter.js';
 import { PasswordHasher } from './password-hasher.js';
 import { SessionRepository } from './session.repository.js';
 import { SessionService } from './session.service.js';
@@ -23,11 +24,20 @@ import { TokenService } from './token.service.js';
     SessionRepository,
     TokenService,
     PasswordHasher,
+    LoginLimiter,
     { provide: AuthMailer, useClass: LogAuthMailer },
     { provide: APP_GUARD, useClass: AuthGuard },
   ],
   // The Gateway checks IDENTIFY / RESUME tokens the same way (P0-5.2); AuthService asks for
-  // the password again (SRV-05 transfer, AUTH-10 delete).
-  exports: [TokenService, SessionRepository, AuthService, SessionService],
+  // the password again (SRV-05 transfer, AUTH-10 delete). The admin web signs in with the same
+  // hashing and limits (REQ-ADMIN-01).
+  exports: [
+    TokenService,
+    SessionRepository,
+    AuthService,
+    SessionService,
+    PasswordHasher,
+    LoginLimiter,
+  ],
 })
 export class AuthModule {}

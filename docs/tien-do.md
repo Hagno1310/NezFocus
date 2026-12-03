@@ -203,7 +203,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
 
 ### P4 · Hiếu
 
-- [ ] **P4-A3** [#33](https://github.com/Hagno1310/NezFocus/issues/33) Web quản trị: nền móng, đăng nhập admin, menu CLI (ADMIN-01, W4)
+- [x] **P4-A3** [#33](https://github.com/Hagno1310/NezFocus/issues/33) Web quản trị: nền móng, đăng nhập admin, menu CLI (ADMIN-01, W4)
   - Cần trước: P0-1, P0-2, P0-7
 - [ ] **P4-A4** [#34](https://github.com/Hagno1310/NezFocus/issues/34) Web quản trị: Báo cáo, Người dùng & Server, Tổng quan & Nhật ký (SAFE-02, ADMIN-02…06)
   - Cần trước: P0-4, P3-A4, P3-A5, P4-A3

@@ -1,0 +1,32 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--color-surface-1);
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button {
+  font: inherit;
+}
+
+/* DESIGN.md › Web quản trị: a 2 `primary` ring with a 2 gap, keyboard only. */
+:focus-visible {
+  outline: var(--focus-ring-border-width) solid var(--focus-ring-border-color);
+  outline-offset: var(--focus-ring-gap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0ms !important;
+  }
+}

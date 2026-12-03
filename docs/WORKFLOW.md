@@ -95,6 +95,7 @@ export type HealthResponse = z.infer<typeof HealthResponse>;
 
 - `src/data/<mảng>/Remote<X>Repository.ts` và `Fake<X>Repository.ts` cùng implement interface trong `src/domain/<mảng>/`. `src/data/<mảng>/index.ts` chọn một bằng `pickRepository` (`src/data/fake.ts`); hook và use case chỉ import từ `index.ts`.
 - `EXPO_PUBLIC_FAKE` (trong `apps/mobile/.env`) là danh sách tên thư mục `src/data/<mảng>/`, phân cách bằng dấu phẩy, vd `EXPO_PUBLIC_FAKE=auth,servers`. Để trống = gọi backend thật. Đổi biến thì khởi động lại Metro (`expo start -c`) vì giá trị được đóng vào bundle.
+- Web quản trị dùng cùng cách với `VITE_FAKE` (trong `apps/admin/.env`, mẫu ở `apps/admin/.env.example`), vd `VITE_FAKE=admin-auth` để xem khung trang khi chưa có backend. Đổi biến thì khởi động lại `pnpm --filter admin dev`.
 
 ```ts
 // apps/mobile/src/data/health/index.ts
@@ -244,7 +245,7 @@ Bản gốc của SRS, `GLOSSARY.md`, `DESIGN.md`, spec màn hình và `Des/nezf
 
 - **Agent được** commit và merge giữa các branch **trên máy mình** (branch ticket, integration branch); trên GitHub được gán issue, bình luận / tích AC, và mở PR khi người bảo. **Người** push và merge vào `main`. Agent không push, không merge vào `main`, không `reset --hard` / `rebase` branch đã push, không sửa lịch sử.
 - **Commit không có dòng `Co-Authored-By`** (của bất kỳ agent nào).
-- Conventional Commits, scope: `mobile backend shared mascot infra docs ci deps` (hook chặn sai), footer `Refs #<số>`.
+- Conventional Commits, scope: `mobile backend admin shared mascot infra docs ci deps` (hook chặn sai), footer `Refs #<số>`.
 - **Migration Drizzle**: trước khi merge PR có đổi schema, cập nhật branch từ `main`, xóa migration của branch mình, chạy lại `pnpm --filter backend db:generate`. Không sửa migration đã merge.
 - **File chung hay conflict**: `app.module.ts`, `src/db/schema.ts`, `packages/shared/src/index.ts`, file điều hướng gốc của app. Chỉ thêm dòng, không sắp xếp lại; PR nhỏ, merge sớm.
 - **Thư viện có native code** (LiveKit, FCM…): người thêm build lại dev client và báo người kia cài APK mới.

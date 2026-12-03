@@ -63,9 +63,9 @@ Area thứ tư của web quản trị (CR-27, SRS v1.10). Màn chính là **Đă
                 │ Quên mật khẩu hoặc chưa có tài khoản?           │  label text-secondary
                 │ Nhờ người vận hành NezFocus đặt lại.            │  (Q2)
                 └─────────────────────────────────────────────────┘
-Cột căn giữa theo chiều dọc, lệch lên trên (đỉnh khối thương hiệu ở 1/4 chiều cao khi form
-ngắn); khi có khối thông báo + khối lỗi, cột dài xuống, khối thương hiệu giữ chỗ.
-1024 × 768: cùng cột 360, đỉnh ở 120.
+Đỉnh khối thương hiệu là số cố định (theo frame, P4-A3 #33): 200 ở 1440 × 900; khi có khối
+thông báo + khối lỗi, cột dài xuống, khối thương hiệu giữ chỗ.
+1024 × 768 (tới dưới 1440): cùng cột 360, đỉnh ở 120. Dưới 1024: đỉnh ở 1/4 chiều cao (211 ở 390 × 844).
 ```
 Nội dung căn trái trong cột (`DESIGN.md` › Màn đăng nhập: "form căn trái trong một cột hẹp"); cột giữa trang theo hồ sơ web (màn ngắn một việc căn giữa một khối có độ rộng giới hạn) — Q1.
 
@@ -97,7 +97,7 @@ C-02 `TextField` (email; `password` có nút hiện/ẩn), C-14 `FormMessage` (`
 | `rate-limited` | `40029`: khối thông báo trung tính (icon `clock-3`) trên nút; nút `disabled` theo `Retry-After`, số phút đếm lùi mỗi phút, hết thì nút bật lại và khối biến mất. Frame: giới hạn theo IP (sửa email không mở lại). Lần sai thứ 5 trong 10 phút với cùng email (Q16) dùng đúng khuôn này, "Thử lại sau 10 phút.", và sửa email thì nút bật lại | "Bạn đã thử sai quá nhiều lần. Thử lại sau 38 phút." |
 | `account-disabled` | Thế giới D: Trâm đúng mật khẩu → khối lỗi (`40302`); ô mật khẩu xóa trống | "Tài khoản quản trị này đã bị vô hiệu hóa." |
 | `submitting` | Nút `loading` (giữ rộng); hai ô vẫn hiện chữ, không sửa được trong lúc chờ | |
-| `network-error` | Không tới được máy chủ: khối lỗi; mật khẩu **giữ** (không phải lỗi của người gõ) | "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." |
+| `network-error` | Không tới được máy chủ: khối lỗi (icon `wifi-off`, P4-A3 #33); mật khẩu **giữ** (không phải lỗi của người gõ) | "Không kết nối được máy chủ. Kiểm tra mạng rồi thử lại." |
 | `session-expired` | 22:20, từ việc #52: khối thông báo lý do trên ô Email; email điền sẵn, focus ở ô Mật khẩu | (bảng dưới) |
 | `password-reset` | Người vận hành đặt mật khẩu mới cho Hiếu qua menu CLI khi Hiếu đang mở trang (REQ-ADMIN-01 AC4) | (bảng dưới) |
 | `signed-out` | Sau "Đăng xuất": khối thông báo; email **không** điền (máy có thể dùng chung) | (bảng dưới) |
@@ -166,7 +166,7 @@ Không có nhãn hay lời nhắc riêng (thanh cuộn của trình duyệt đã
 | State | Khác gì | Chữ / hành động riêng |
 |---|---|---|
 | `boot` | Đang hỏi `GET /admin/auth/me`: nền `surface-1`, chữ N `primary` 32 giữa trang, không chữ, không spinner. Chỉ hiện nếu chờ quá 300ms (tránh nháy) | |
-| `boot-error` | Không tới được máy chủ khi khởi động (chưa biết có phiên không): không sidebar; khối giữa trang: logo, kẻ 32, icon `wifi-off` 24 `text-tertiary`, tiêu đề `body` 600, nút | "Không kết nối được máy chủ quản trị." · nút `secondary` "Thử lại" |
+| `boot-error` | Không tới được máy chủ khi khởi động (chưa biết có phiên không): không sidebar; khối giữa trang (ở ≥ 1024, theo frame — P4-A3 #33): logo, cách 44 (khoảng 20 + hai khoảng 12 của cột), icon `wifi-off` 24 `text-tertiary`, tiêu đề `body` 600, nút | "Không kết nối được máy chủ quản trị." · nút `secondary` "Thử lại" |
 | `not-found` | URL lạ (`/reprots`): trong khung, sidebar không mục nào chọn; vùng nội dung báo lỗi đúng khuôn W2 `not-found` (icon `search-x` 24 `text-tertiary`, tiêu đề `body` 600, nút `secondary` cao 40) | "Không có trang này" · "Về Tổng quan" |
 | `account-menu` | (Q17) Bấm "Hiếu" ở chân sidebar trên Tổng quan (thế giới A 22:10): `AccountButton · open` (nền `surface-2`) + `AccountMenu` mở phía trên nút, cách 8, mép trái theo đệm sidebar 12 — tên, email, dòng gợi ý (Q18), Giao diện (dấu chọn ở "Theo hệ thống"), Đăng xuất. Có bản tối | "Hiếu" · "hieupt1003@gmail.com" · "Đổi tên hoặc mật khẩu: nhờ người vận hành NezFocus." · "Giao diện" · "Theo hệ thống" · "Sáng" · "Tối" · "Đăng xuất" |
 | `crash` | Lỗi khi hiển thị (lỗi của web, không phải mạng): trong khung, mục của trang đó vẫn chọn trên sidebar (vd Người dùng); vùng nội dung cùng khuôn `not-found`, icon `triangle-alert` | "Trang này gặp lỗi khi hiển thị." · "Tải lại trang" |
@@ -270,7 +270,7 @@ Frame nằm trong nhóm "W4 · Đăng nhập & khung — Edge case", tên `W4-ED
 | C1 · Enter hai lần | Lần hai bị bỏ qua khi nút đang `loading`; một lần gửi |
 | C2 · Mật khẩu vừa bị đặt lại khi đang gõ mật khẩu cũ | `40102` như mọi lần sai — không nói "mật khẩu vừa đổi" (người lạ cũng đọc được) |
 | D1 · `Retry-After` < 90 giây | "Thử lại sau 45 giây.", đếm từng giây; ≥ 90 giây đếm theo phút ("38 phút"); dài nhất 60 phút (giới hạn 20 lần / giờ) |
-| D2 · Lần sai thứ 4 / 5 | (Q16) Lần 4: khối lỗi `40102` như thường; lần 5 trong 10 phút với cùng email: `rate-limited` "Thử lại sau 10 phút." (đếm từ lần sai thứ 5); sửa sang email khác thì nút bật lại. v1.x: lần 5 thành `captcha` (REQ-AUTH-02) |
+| D2 · Lần sai thứ 5 / 6 | (Q16; P4-A3 03/12/2026 theo REQ-AUTH-02 AC3) Lần 4 và 5: khối lỗi `40102` như thường; lần sai thứ 5 bắt đầu thời gian chờ 10 phút, nên lần thử kế tiếp với cùng email (lần 6): `rate-limited` "Thử lại sau 10 phút." (đếm từ lần sai thứ 5); sửa sang email khác thì nút bật lại. v1.x: lần 5 thành `captcha` (REQ-AUTH-02) |
 | D3 · `next` tới trang không còn | Đăng nhập xong mở `not-found` của trang đó (W1 "Không có việc #…", W2 "Không có người dùng này" / "Không có server này"), không âm thầm về Tổng quan |
 | D4 · Email admin rất dài | Ô email cuộn ngang bên trong ô (như mọi ô nhập); khối báo không chứa email nên không vỡ |
 | D5 · Trình quản lý mật khẩu tự điền | Nền ô do trình duyệt tô (bước do trình duyệt vẽ); ô giữ viền, nhãn, focus của C-02 |

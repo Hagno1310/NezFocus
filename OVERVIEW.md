@@ -24,6 +24,7 @@
 | ---------- | ---------------------------------------------------------------------------------------------------------------- |
 | Mobile     | React Native 0.88, Expo SDK 58 (dev build + CNG), TypeScript strict, TanStack Query, Zustand*, React Navigation* |
 | Backend    | NestJS 12 (ESM), Drizzle ORM, PostgreSQL 16, zod 4                                                               |
+| Web admin  | React 19, Vite, React Router (data router), TanStack Query, CSS modules, token sinh từ `DESIGN.md`               |
 | Hạ tầng    | Docker Compose: Postgres, Redis, SeaweedFS (S3); Caddy (TLS) khi deploy 1 VM                                     |
 | Dùng chung | `@nezfocus/shared`: zod schema, mã lỗi, Snowflake ID                                                             |
 | Tooling    | pnpm 10 workspace (node_modules hoisted), Node 22, oxlint, Prettier, Vitest 4, husky + commitlint                |
@@ -49,6 +50,7 @@ LiveKit, Meilisearch, ClamAV, op-sqlite, Firebase: thêm khi feature cần (xem 
 │   └── mobile-build.yml       Chạy tay, EAS build Android (profile development/preview/production)
 │
 ├── apps/
+│   ├── admin/                 Web quản trị (React + Vite) — xem mục 5b
 │   ├── backend/               NestJS — xem mục 4
 │   └── mobile/                React Native + Expo — xem mục 5
 │
@@ -163,6 +165,26 @@ Ví dụ đầy đủ: `ExampleScreen` → `useBackendStatus` → `checkBackend`
 - Thêm thư viện: `pnpm exec expo install <pkg>` (không `pnpm add`). Thư viện có native code → phải build lại dev client (`pnpm --filter mobile build:dev`) và báo cả nhóm.
 - Expo đổi API mỗi SDK: tra docs đúng phiên bản (`https://docs.expo.dev/versions/v58.0.0/`), không code theo trí nhớ.
 - `EXPO_PUBLIC_*` bị đóng vào app, ai cũng đọc được: không đặt secret.
+
+## 5b. Web quản trị — `apps/admin`
+
+```text
+apps/admin/
+├── scripts/build-tokens.mjs   `pnpm --filter admin tokens`: DESIGN.md → src/shared/theme/tokens.{css,ts} (không sửa tay)
+└── src/
+    ├── app/                   App, routes.tsx (khung + trang; /dev/* chỉ bản dev), queryClient, session.flow.spec.tsx
+    ├── features/<area>/       login, session (phiên, hết hạn, nháp, giữa các tab), shell (sidebar, menu tài khoản, trang lỗi), dev (gallery), pages
+    ├── domain/<area>/         Interface repository
+    ├── data/<area>/           Remote / Fake repository; repositories.ts chọn qua VITE_FAKE (data/fake.ts); data/api = ApiClient (cookie, lỗi SRS 5.2)
+    └── shared/
+        ├── ui/                Component W1–W4: Button, TextField, table/, inputs/, page/, decision/, dialog/, menu/
+        ├── list/              useListQuery: tìm / lọc / trang / sort / dir trong URL
+        └── format/ theme/     Định dạng số, đếm ký tự; theme sáng / tối
+```
+
+- Chỉ chạy trên máy tính (≥ 1024 px). Phiên admin là cookie HttpOnly `admin_session`; web không giữ token.
+- Component nào có sẵn và trạng thái của nó: mở `/dev/ui` khi chạy `pnpm --filter admin dev`.
+- Chạy không backend: `VITE_FAKE=admin-auth` (phiên đăng nhập giả; `window.nezfocusFake` trong console để kết thúc phiên, hết hạn, mất mạng).
 
 ## 6. Shared — `packages/shared`
 

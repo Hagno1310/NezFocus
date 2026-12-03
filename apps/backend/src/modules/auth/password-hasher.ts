@@ -12,3 +12,19 @@ export class PasswordHasher {
     return verify(passwordHash, password);
   }
 }
+
+const dummyHashes = new WeakMap<PasswordHasher, Promise<string>>();
+
+// Hashes even when there is no account to compare with, so timing does not reveal which
+// emails are registered (REQ-AUTH-02, REQ-ADMIN-01).
+export async function verifyAccountPassword(
+  hasher: PasswordHasher,
+  passwordHash: string | null | undefined,
+  password: string,
+): Promise<boolean> {
+  if (passwordHash) return hasher.verify(passwordHash, password);
+  let dummy = dummyHashes.get(hasher);
+  if (!dummy) dummyHashes.set(hasher, (dummy = hasher.hash('no-such-account')));
+  await hasher.verify(await dummy, password);
+  return false;
+}

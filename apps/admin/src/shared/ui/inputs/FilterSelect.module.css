@@ -48,3 +48,100 @@
 .ticked {
   box-shadow: inset 0 0 0 1.5px var(--color-primary);
 }
+
+/* W3 Người làm (frame L3TF3R): "(đã vô hiệu hóa)" after the name, muted. */
+.suffix {
+  color: var(--color-text-tertiary);
+}
+
+/* ✕ in the search box once something is typed (#34 C18). */
+.clearSearch {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-badge);
+  background: transparent;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.clearSearch:hover {
+  background: var(--color-surface-2);
+  color: var(--color-text-primary);
+}
+
+/* ——— C-45 DateRangeMenu (frames d6HZdY, kIpjp) ——— */
+
+.datePanel {
+  width: 272px;
+  max-height: none;
+}
+
+.dateBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: 4px 6px 6px;
+}
+
+.dateFields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.dateField {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.dateLabel {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 500;
+}
+
+.dateInput {
+  width: 100%;
+  height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-input);
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-border-input);
+  color: var(--color-text-primary);
+  font: var(--font-mono);
+  font-size: 0.875rem;
+}
+
+.dateInput:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.dateInvalid,
+.dateInvalid:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+
+.dateError {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.dateError svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-danger);
+}

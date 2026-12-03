@@ -76,7 +76,8 @@ export const caseNoOf = (q: string | undefined): number | null => {
   return m ? Number(m[1]) : null;
 };
 
-const csv = <T extends z.ZodType<string, string>>(item: T) =>
+// "a,b,a" → ["a", "b"]: a query list, each item checked.
+export const csvList = <T extends z.ZodType<string, string>>(item: T) =>
   z
     .string()
     .transform((s) => [...new Set(s.split(',').filter(Boolean))])
@@ -91,8 +92,8 @@ export const AdminReportHandlerFilter = z.union([
 const filterShape = {
   status: AdminReportStatus.default('open'),
   scope: AdminReportScope.optional(),
-  type: csv(ReportTargetType).optional(),
-  reason: csv(ReportReason).optional(),
+  type: csvList(ReportTargetType).optional(),
+  reason: csvList(ReportReason).optional(),
   handled_by: AdminReportHandlerFilter.optional(),
   subject: SnowflakeId.optional(), // a user's cases, from S-ADM-USR-02 (CR-29)
   q: z.string().trim().max(64).optional(),

@@ -105,7 +105,7 @@ export class AdminUsersService {
         avatar: avatarUrls(u.avatarKey),
         ...stateOf(u, now),
         created_at: u.createdAt.toISOString(),
-        last_active_on: null, // ponytail: user_daily_activity, P4-A4.8 (#182)
+        last_active_on: u.lastActiveOn,
         open_reports: u.openReports,
       })),
       total,
@@ -167,7 +167,7 @@ export class AdminUsersService {
       profile_updated_at: u.profileUpdatedAt?.toISOString() ?? null,
       ...stateOf(u, now),
       created_at: u.createdAt.toISOString(),
-      last_active_on: null, // ponytail: user_daily_activity, P4-A4.8 (#182)
+      last_active_on: u.lastActiveOn,
       open_reports: open.items,
       handled_reports: handled.total,
       history,

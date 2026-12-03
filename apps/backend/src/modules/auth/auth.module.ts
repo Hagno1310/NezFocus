@@ -24,8 +24,7 @@ import { SessionRepository } from './session.repository.js';
 import { SessionService } from './session.service.js';
 import { TokenService } from './token.service.js';
 
-// P1-A6: SMTP_HOST set → real email through the BullMQ `mail` queue; unset (tests, CI, a PC
-// without Mailpit) → LogAuthMailer prints it. Production refuses to boot without it (env.ts).
+// SRS 5.7: SMTP_HOST set → the BullMQ `mail` queue; unset (tests, CI) → LogAuthMailer.
 const mailProviders = [
   {
     provide: AuthMailer,

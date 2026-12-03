@@ -1,5 +1,7 @@
+import type { SignInDevice } from './auth-mailer.js';
 import {
   EMAIL_CODE_TTL_SECONDS,
+  type ClientPlatform,
   type Locale,
   type ReportReason,
 } from '@nezfocus/shared';
@@ -11,21 +13,24 @@ export type Mail =
   | {
       kind: 'new_device';
       email: string;
-      device: { name?: string; platform: string };
+      device: SignInDevice;
       at: string; // ISO
     }
   | { kind: 'password_changed'; email: string; at: string }
   | {
       kind: 'server_removed';
       serverName: string;
-      reason: string; // ReportReason code
+      reason: ReportReason;
       message: string | null;
     };
 
 export type MailText = { subject: string; text: string };
 
 const MINUTES = EMAIL_CODE_TTL_SECONDS / 60;
-const PLATFORM: Record<string, string> = { android: 'Android', ios: 'iOS' };
+const PLATFORM: Record<ClientPlatform, string> = {
+  android: 'Android',
+  ios: 'iOS',
+};
 const MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ');
 
 // The report form's labels (mobile i18n `report.reasons`), as the inbox shows them.
@@ -178,7 +183,7 @@ export function mailText(
       case 'password_reset_code':
         return t.resetCode(mail.code);
       case 'new_device': {
-        const platform = PLATFORM[mail.device.platform] ?? mail.device.platform;
+        const platform = PLATFORM[mail.device.platform];
         return t.newDevice(
           mail.email,
           t.device(platform, mail.device.name),
@@ -193,7 +198,7 @@ export function mailText(
       case 'server_removed':
         return t.serverRemoved(
           mail.serverName,
-          REASON[locale][mail.reason as ReportReason] ?? mail.reason,
+          REASON[locale][mail.reason],
           mail.message,
         );
     }

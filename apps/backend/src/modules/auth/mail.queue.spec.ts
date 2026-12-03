@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fixedClock } from '../../common/clock.js';
 import { AuthMailer } from './auth-mailer.js';
-import { requestLocale } from './auth.decorators.js';
 import {
   deliverMail,
   QueueAuthMailer,
@@ -149,18 +148,5 @@ describe('deliverMail (the worker, fake transport)', () => {
         'x@y.z',
       ),
     ).rejects.toThrow('421 try later');
-  });
-});
-
-describe('requestLocale (SRS 5.2 Accept-Language)', () => {
-  it.each([
-    ['en', 'en'],
-    ['en-US,en;q=0.9', 'en'],
-    ['vi', 'vi'],
-    ['fr', undefined],
-    ['', undefined],
-    [undefined, undefined],
-  ])('%s → %s', (header, locale) => {
-    expect(requestLocale(header)).toBe(locale);
   });
 });

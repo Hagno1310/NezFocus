@@ -58,7 +58,7 @@ export class ServerRemovalService {
     };
   }
 
-  // Not pushed; the same words by email (P1-A6 #196 sends it for real).
+  // Not pushed; the same words go by email (spec 01 › Email).
   private async tellOwner(ownerId: bigint, told: ServerRemovedData) {
     await this.notifications
       .create(ownerId, 'server_removed', told)

@@ -49,7 +49,11 @@ export function HistoryItem({
               #{item.case_no}
             </Link>
           ) : (
-            <span className={styles.secondary}>Từ trang người dùng</span>
+            <span className={styles.secondary}>
+              {item.action === 'SERVER_REMOVE'
+                ? 'Từ trang server'
+                : 'Từ trang người dùng'}
+            </span>
           )}
         </Row>
         <Row label="Lý do">{item.reason && REASON_LABEL[item.reason]}</Row>

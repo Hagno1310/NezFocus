@@ -1,0 +1,1 @@
+ALTER TABLE "servers" ADD COLUMN "name_search" varchar(100) GENERATED ALWAYS AS (btrim(regexp_replace(translate(lower(name), 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ', 'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'), '[[:space:]]+', ' ', 'g'))) STORED NOT NULL;

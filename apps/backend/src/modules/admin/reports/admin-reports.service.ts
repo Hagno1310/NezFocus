@@ -152,7 +152,9 @@ export class AdminReportsService {
     private readonly clock: Clock,
   ) {}
 
-  async list(query: AdminReportListQuery): Promise<AdminReportListResponse> {
+  async list(
+    query: AdminReportListQuery & { server?: bigint },
+  ): Promise<AdminReportListResponse> {
     const { page, page_size, ...filter } = query;
     const now = this.clock.now();
     const [{ rows, total }, notDue] = await Promise.all([

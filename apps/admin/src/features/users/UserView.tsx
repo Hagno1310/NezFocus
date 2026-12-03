@@ -9,21 +9,14 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   Ban,
-  ChevronDown,
   Clock,
   History,
   LockOpen,
   Trash2,
   TriangleAlert,
 } from 'lucide-react';
-import {
-  useEffect,
-  useRef,
-  useState,
-  type MouseEvent,
-  type ReactNode,
-} from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Link } from 'react-router';
 import { ApiError } from '../../data/api/client';
 import { adminUsers } from '../../data/repositories';
 import { DURATION_LABEL, historyTitle } from '../../domain/reports/caseText';
@@ -76,7 +69,8 @@ import { reportKeys } from '../reports/reportQueries';
 import styles from '../reports/case/CasePage.module.css';
 import { registerDraft, takeDraft } from '../session/drafts';
 import { useSession } from '../session/session';
-import { userKeys, type UserLinkState } from './userQueries';
+import { More, useLeaveGuard } from './detailParts';
+import { userKeys } from './userQueries';
 import own from './UserView.module.css';
 
 const DURATIONS = (['1d', '7d', '30d', 'permanent'] as const).map((value) => ({
@@ -130,24 +124,6 @@ const SERVER_COLUMNS: Column<AdminUserServer>[] = [
     cell: (s) => <MonoCell>{formatDate(s.joined_at)}</MonoCell>,
   },
 ];
-
-function More({
-  left,
-  noun,
-  onClick,
-}: {
-  left: number;
-  noun: string;
-  onClick: () => void;
-}) {
-  if (left <= 0) return null;
-  return (
-    <button type="button" className={styles.more} onClick={onClick}>
-      Xem thêm {left} {noun}
-      <ChevronDown size={14} aria-hidden />
-    </button>
-  );
-}
 
 // Links inside it (#57, notes) go through the page's leave guard, not their own.
 function HistorySection({ history }: { history: AdminHistoryItem[] }) {
@@ -228,13 +204,10 @@ export function UserView({
   back: string;
 }) {
   const { admin } = useSession();
-  const navigate = useNavigate();
-  const location = useLocation();
   const queryClient = useQueryClient();
   const title = useRef<HTMLHeadingElement>(null);
   const u = user.username;
   const draftKey = `user:${user.id}`;
-  const here = location.pathname + location.search;
 
   const [restored] = useState(() =>
     takeDraft<DecisionState>(draftKey, admin.id),
@@ -248,7 +221,6 @@ export function UserView({
   const [failed, setFailed] = useState(false);
   const [permanent, setPermanent] = useState<DecisionValues | null>(null);
   const [doneLog, setDoneLog] = useState<string | null>(null);
-  const [leaveTo, setLeaveTo] = useState<string | null>(null);
   const [allCases, setAllCases] = useState(false);
   const [allServers, setAllServers] = useState(false);
 
@@ -320,19 +292,8 @@ export function UserView({
   };
 
   const dirty = !receiptShown && !!(state.message.trim() || state.note.trim());
-  const leave = (to: string) =>
-    void navigate(to, { state: { from: here } satisfies UserLinkState });
-  // Q13: BackLink and every link in the page ask before dropping typed text; the browser's own
-  // Back, reload and closing the tab do not.
-  const guard = (e: MouseEvent) => {
-    if (!dirty || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0)
-      return;
-    const a = (e.target as Element).closest('a[href]');
-    const href = a?.getAttribute('href');
-    if (!href?.startsWith('/')) return;
-    e.preventDefault();
-    setLeaveTo(href);
-  };
+  const leaving = useLeaveGuard(dirty, u);
+  const here = leaving.from;
 
   const done = doneLog ? user.history.find((h) => h.id === doneLog) : undefined;
   const receipt: ReceiptProps | undefined = done && {
@@ -416,7 +377,7 @@ export function UserView({
     );
 
   return (
-    <div className={styles.page} onClickCapture={guard}>
+    <div className={styles.page} onClickCapture={leaving.guard}>
       <DetailHeader
         back={{ to: back, label: 'Người dùng' }}
         leading={<Avatar name={u} size={40} src={user.avatar?.['256']} />}
@@ -559,22 +520,7 @@ export function UserView({
         </AdminDialog>
       )}
 
-      {leaveTo !== null && (
-        <AdminDialog
-          variant="discard"
-          title="Bỏ lời nhắn đang viết?"
-          confirm={{ label: 'Bỏ và rời trang', tone: 'primary' }}
-          cancelLabel="Ở lại"
-          onConfirm={() => {
-            const to = leaveTo;
-            setLeaveTo(null);
-            leave(to);
-          }}
-          onClose={() => setLeaveTo(null)}
-        >
-          <p>Lời nhắn và ghi chú bạn đã gõ cho {u} sẽ mất.</p>
-        </AdminDialog>
-      )}
+      {leaving.dialog}
     </div>
   );
 }

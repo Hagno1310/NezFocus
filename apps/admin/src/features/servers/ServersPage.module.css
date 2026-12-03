@@ -1,0 +1,31 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* As the user list: 320 at 1440, ~240 at 1024; two classes to win over C-45's 340. */
+.page .search {
+  width: 320px;
+}
+
+@media (max-width: 1279px) {
+  .page .search {
+    width: 240px;
+  }
+}
+
+.serverCell {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* edge `long-server-name · list`: one line, cut with "…". */
+.serverName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

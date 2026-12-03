@@ -92,37 +92,49 @@ export const QUEUE_COLUMNS: Column<AdminReportRow>[] = [
   },
 ];
 
+const result = (wrap: boolean): Column<AdminReportRow> => ({
+  key: 'result',
+  header: 'Kết quả',
+  cell: (r) =>
+    r.handled && (
+      <TextCell wrap={wrap}>
+        {resultText(r.handled.actions, r.handled.via)}
+      </TextCell>
+    ),
+});
+
+const handler = (
+  width: number,
+  hideNarrow = false,
+): Column<AdminReportRow> => ({
+  key: 'handler',
+  header: 'Người xử lý',
+  width,
+  hideNarrow,
+  cell: (r) => {
+    if (!r.handled) return null;
+    const { main, side } = handlerText(r.handled.by);
+    return <TwoLineCell main={main} side={side} />;
+  },
+});
+
+const handledAt = (width: number): Column<AdminReportRow> => ({
+  key: 'handled_at',
+  header: 'Xử lý lúc',
+  width,
+  hideNarrow: true,
+  cell: (r) =>
+    r.handled && <MonoCell>{formatDateTimeCell(r.handled.at)}</MonoCell>,
+});
+
 // C-43 `Handled/row`; at 1024 "Nơi" and "Xử lý lúc" hide (#34 C5).
 export const HANDLED_COLUMNS: Column<AdminReportRow>[] = [
   code,
   subject(236),
-  {
-    key: 'result',
-    header: 'Kết quả',
-    cell: (r) =>
-      r.handled && (
-        <TextCell>{resultText(r.handled.actions, r.handled.via)}</TextCell>
-      ),
-  },
-  {
-    key: 'handler',
-    header: 'Người xử lý',
-    width: 200,
-    cell: (r) => {
-      if (!r.handled) return null;
-      const { main, side } = handlerText(r.handled.by);
-      return <TwoLineCell main={main} side={side} />;
-    },
-  },
+  result(false),
+  handler(200),
   place,
-  {
-    key: 'handled_at',
-    header: 'Xử lý lúc',
-    width: 152,
-    hideNarrow: true,
-    cell: (r) =>
-      r.handled && <MonoCell>{formatDateTimeCell(r.handled.at)}</MonoCell>,
-  },
+  handledAt(152),
 ];
 
 // S-ADM-USR-02 "Báo cáo đang chờ": the person is known, so "Đối tượng" says only the kind.
@@ -151,4 +163,45 @@ export const USER_CASE_COLUMNS: Column<AdminReportRow>[] = [
     hideNarrow: true,
     cell: (r) => <MonoCell>{formatDateTimeCell(r.first_reported_at)}</MonoCell>,
   },
+];
+
+// S-ADM-SRV-02: "Nơi" is the channel only (the server is the page); reason and result wrap to two
+// lines (S6); 1024 keeps Mã · Đối tượng · Lý do / Kết quả.
+const channelOnly: Column<AdminReportRow> = {
+  key: 'place',
+  header: 'Nơi',
+  width: 160,
+  hideNarrow: true,
+  cell: (r) =>
+    r.place.kind === 'channel' && r.place.channel_name ? (
+      <TextCell secondary>#{r.place.channel_name}</TextCell>
+    ) : (
+      <span aria-label="không có">–</span>
+    ),
+};
+
+export const SERVER_CASE_COLUMNS: Column<AdminReportRow>[] = [
+  code,
+  subject(216),
+  {
+    key: 'reasons',
+    header: 'Lý do',
+    cell: (r) => <TextCell wrap>{reasonsText(r.reasons)}</TextCell>,
+  },
+  channelOnly,
+  {
+    key: 'first_reported_at',
+    header: 'Báo cáo đầu',
+    width: 144,
+    hideNarrow: true,
+    cell: (r) => <MonoCell>{formatDateTimeCell(r.first_reported_at)}</MonoCell>,
+  },
+];
+
+export const SERVER_HANDLED_COLUMNS: Column<AdminReportRow>[] = [
+  code,
+  subject(216),
+  result(true),
+  handler(150, true),
+  handledAt(144),
 ];

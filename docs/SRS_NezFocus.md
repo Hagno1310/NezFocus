@@ -1733,7 +1733,7 @@ CREATE INDEX idx_push_tokens_user ON push_tokens(user_id);
 CREATE TABLE servers (
     id                  BIGINT PRIMARY KEY,
     name                VARCHAR(100) NOT NULL,
-    name_search         VARCHAR(100) NOT NULL,                -- (CR-29) tên bỏ dấu, chữ thường, cùng hàm với tasks.title_search;
+    name_search         VARCHAR(100) NOT NULL,                -- (CR-29) tên bỏ dấu, chữ thường, cùng luật với tasks.title_search; cột sinh (GENERATED … STORED) nên không chỗ ghi tên nào quên cập nhật;
                                                               -- ô tìm server của web quản trị (REQ-ADMIN-05)
     icon_key            TEXT,
     owner_id            BIGINT NOT NULL REFERENCES users(id),

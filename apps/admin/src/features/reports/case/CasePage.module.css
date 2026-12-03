@@ -224,6 +224,37 @@ a.subjectHead:hover .subjectName {
   color: var(--color-text-secondary);
 }
 
+.subjectTitle {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.subjectSide {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+}
+
+/* "Xem ›" on the history line (C-56). */
+.historyButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.historyButton:hover {
+  text-decoration: underline;
+}
+
 .subjectLines {
   display: flex;
   flex-direction: column;

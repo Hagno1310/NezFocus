@@ -71,6 +71,15 @@
   color: var(--color-text-tertiary);
 }
 
+.input[aria-invalid='true'] {
+  border-color: var(--color-danger);
+}
+
+.nameError {
+  color: var(--color-danger);
+  font: var(--font-label);
+}
+
 .input:focus-visible {
   border-color: transparent;
   outline: 2px solid var(--color-primary);

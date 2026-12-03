@@ -1,5 +1,6 @@
 import type {
   AdminActionBlock,
+  AdminHistoryItem,
   AdminReceipt,
   AdminReportAction,
   AdminReportActionRequest,
@@ -28,9 +29,12 @@ export const DURATION_LABEL: Record<SuspensionDuration, string> = {
 
 const DURATION_DAYS = { '1d': 1, '7d': 7, '30d': 30 } as const;
 
-// The person the case is about: the message author / profile owner.
+// The person the case is about: the message author / profile owner; a server's Owner, who gets
+// the reason and the message when it is removed (REQ-ADMIN-05).
 export const subjectName = (d: AdminReportDetail) =>
-  d.subject_account?.username ?? d.subject?.username ?? DELETED_ACCOUNT;
+  (d.current.kind === 'server'
+    ? d.current.owner?.username
+    : (d.subject_account?.username ?? d.subject?.username)) ?? DELETED_ACCOUNT;
 
 export const messageExists = (d: AdminReportDetail) =>
   d.current.kind === 'message' && d.current.exists;
@@ -68,6 +72,12 @@ export function caseActions(d: AdminReportDetail): DecisionAction[] {
           ? [...toSubject]
           : ['note'],
     ...(blocked && { disabledReason: BLOCK_TEXT[blocked] }),
+    // W1 `server-deleted-by-owner`: still possible, but the Owner loses the 30-day restore.
+    ...(action === 'remove_server' &&
+      d.current.kind === 'server' &&
+      d.current.deleted_at && {
+        note: 'Server đang chờ xóa; gỡ thì Owner không khôi phục được nữa.',
+      }),
   }));
 }
 
@@ -264,3 +274,54 @@ export const noteParts = (note: string) =>
         ? { caseNo: Number(part.slice(1)), text: part }
         : { text: part },
     );
+
+// C-56 HistoryItem title: "Khóa tài khoản 7 ngày, xóa tin" · "Đặt lại hồ sơ".
+export function historyTitle(h: AdminHistoryItem): string {
+  switch (h.action) {
+    case 'USER_SUSPEND': {
+      const lock =
+        h.duration === 'permanent' || !h.duration
+          ? 'Khóa tài khoản vĩnh viễn'
+          : `Khóa tài khoản ${DURATION_LABEL[h.duration]}`;
+      return h.message_deleted ? `${lock}, xóa tin` : lock;
+    }
+    case 'MESSAGE_DELETE':
+      return 'Xóa tin';
+    case 'PROFILE_RESET':
+      return 'Đặt lại hồ sơ';
+    case 'SERVER_REMOVE':
+      return 'Gỡ server';
+    default:
+      return 'Xử lý khác';
+  }
+}
+
+// "Đã đổi sau khi báo cáo: giới thiệu" — what differs between the snapshot and now.
+export function changedParts(d: AdminReportDetail): string[] {
+  const e = d.evidence;
+  const c = d.current;
+  if (e.kind === 'user' && c.kind === 'user') {
+    const parts: string[] = [];
+    if (
+      e.user.display_name !== c.user.display_name ||
+      e.user.username !== c.user.username
+    )
+      parts.push('tên');
+    if (e.user.avatar?.['256'] !== c.user.avatar?.['256']) parts.push('ảnh');
+    if ((e.user.bio ?? '') !== (c.user.bio ?? '')) parts.push('giới thiệu');
+    return parts;
+  }
+  if (e.kind === 'server' && c.kind === 'server') {
+    const parts: string[] = [];
+    if (e.server.name !== c.server.name) parts.push('tên');
+    if (e.server.icon_url !== c.server.icon_url) parts.push('ảnh');
+    return parts;
+  }
+  return [];
+}
+
+// The snapshot can be set beside the subject as it is now (REQ-ADMIN-03 "Lúc báo cáo / Hiện tại").
+export const hasCurrentView = (d: AdminReportDetail) =>
+  d.current.kind === 'message'
+    ? d.current.exists && d.current.edited_at !== null
+    : d.current.changed;

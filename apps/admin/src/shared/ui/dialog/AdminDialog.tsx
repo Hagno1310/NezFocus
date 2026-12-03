@@ -27,6 +27,7 @@ export function AdminDialog({
   confirm,
   cancelLabel = 'Hủy',
   name,
+  nameError,
   onConfirm,
   onClose,
   submitting = false,
@@ -38,6 +39,9 @@ export function AdminDialog({
   confirm: { label: string; tone: 'primary' | 'danger'; icon?: LucideIcon };
   cancelLabel?: string; // `discard`: "Ở lại"
   name?: string; // `type-name`: the server name to type
+  // `type-name`: the server was renamed meanwhile (`40910`); stays, with the old text, until
+  // the new name is typed.
+  nameError?: string;
   onConfirm: () => void;
   onClose: () => void;
   submitting?: boolean;
@@ -50,6 +54,7 @@ export function AdminDialog({
   const input = useRef<HTMLInputElement>(null);
   const [typed, setTyped] = useState('');
   const ready = variant !== 'type-name' || typedNameMatches(typed, name ?? '');
+  const badName = variant === 'type-name' && !!nameError && !ready;
 
   const close = () => {
     if (!submitting) onClose();
@@ -138,6 +143,8 @@ export function AdminDialog({
               autoComplete="off"
               spellCheck={false}
               disabled={submitting}
+              aria-invalid={badName || undefined}
+              aria-describedby={badName ? `${id}-name-error` : undefined}
               onChange={(e) => setTyped(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
@@ -146,6 +153,11 @@ export function AdminDialog({
                 }
               }}
             />
+            {badName && (
+              <span id={`${id}-name-error`} className={styles.nameError}>
+                {nameError}
+              </span>
+            )}
           </div>
         )}
         {error && (

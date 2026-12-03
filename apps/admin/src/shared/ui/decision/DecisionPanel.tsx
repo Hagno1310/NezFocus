@@ -276,7 +276,9 @@ function ActionGroup({
               data-action={action.id}
               aria-checked={checked}
               aria-describedby={
-                action.disabledReason ? `${id}-${action.id}-why` : undefined
+                action.disabledReason || action.note
+                  ? `${id}-${action.id}-why`
+                  : undefined
               }
               tabIndex={action === tabStop ? 0 : -1}
               disabled={disabled || !!action.disabledReason}
@@ -287,12 +289,12 @@ function ActionGroup({
                 <Icon size={18} aria-hidden className={styles.radio} />
                 {action.label}
               </span>
-              {action.disabledReason && (
+              {(action.disabledReason ?? action.note) && (
                 <span
                   id={`${id}-${action.id}-why`}
                   className={styles.optionWhy}
                 >
-                  {action.disabledReason}
+                  {action.disabledReason ?? action.note}
                 </span>
               )}
             </button>

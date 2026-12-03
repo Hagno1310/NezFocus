@@ -92,3 +92,95 @@ export function case57(
     ...over,
   };
 }
+
+// World A, case #61: nam.ho's profile, reported in Ôn thi Giải tích 2.
+export function profileCase(
+  over: Partial<AdminReportDetail> = {},
+): AdminReportDetail {
+  const user = {
+    username: 'nam.ho',
+    display_name: 'Nam',
+    avatar: null,
+    bio: 'Bán tài khoản premium giá rẻ, inbox',
+  };
+  return case57({
+    case_no: 61,
+    target_type: 'user',
+    subject: { id: '21', username: 'nam.ho' },
+    report_count: 1,
+    reasons: ['spam'],
+    evidence: {
+      kind: 'user',
+      taken_at: '2026-10-18T12:40:00Z',
+      user: { id: '21', ...user },
+    },
+    reports: [
+      {
+        reason: 'spam',
+        description: null,
+        created_at: '2026-10-18T12:40:00Z',
+        reporter: { id: '12', username: 'ha.nguyen' },
+      },
+    ],
+    current: { kind: 'user', changed: false, user },
+    subject_account: {
+      id: '21',
+      username: 'nam.ho',
+      status: 'active',
+      suspension: null,
+      owned_servers: [],
+      history: [],
+    },
+    available_actions: [
+      { action: 'dismiss', blocked: null },
+      { action: 'reset_profile', blocked: null },
+      { action: 'suspend', blocked: null },
+    ],
+    ...over,
+  });
+}
+
+// World A, case #59: the server Chợ tài liệu K22 (Owner khanh.le), admin only.
+export function serverCase(
+  over: Partial<AdminReportDetail> = {},
+): AdminReportDetail {
+  const server = { name: 'Chợ tài liệu K22', icon_url: null, member_count: 41 };
+  return case57({
+    case_no: 59,
+    target_type: 'server',
+    subject: null,
+    place: { kind: 'server', server_id: '58', server_name: server.name },
+    scope: 'admin_only',
+    admin_only_reason: 'server',
+    report_count: 1,
+    reasons: ['scam'],
+    evidence: {
+      kind: 'server',
+      taken_at: '2026-10-18T15:30:00Z',
+      server: { id: '58', ...server },
+    },
+    reports: [
+      {
+        reason: 'scam',
+        description: '“Mua tài liệu rồi bị chặn”',
+        created_at: '2026-10-18T15:30:00Z',
+        reporter: { id: '12', username: 'ha.nguyen' },
+      },
+    ],
+    current: {
+      kind: 'server',
+      changed: false,
+      server,
+      owner: { id: '11', username: 'khanh.le' },
+      deleted_at: null,
+      removed_at: null,
+    },
+    subject_account: null,
+    subject_membership: null,
+    available_actions: [
+      { action: 'dismiss', blocked: null },
+      { action: 'remove_server', blocked: null },
+    ],
+    ...over,
+  });
+}

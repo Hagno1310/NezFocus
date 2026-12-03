@@ -8,6 +8,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import {
   ArrowRight,
   Ban,
+  ChevronRight,
   CircleCheck,
   CircleDashed,
   ClockAlert,
@@ -15,8 +16,14 @@ import {
   Info,
   TriangleAlert,
 } from 'lucide-react';
-import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type MouseEvent,
+} from 'react';
+import { useNavigate } from 'react-router';
 import { ApiError } from '../../../data/api/client';
 import { adminReports } from '../../../data/repositories';
 import {
@@ -28,12 +35,12 @@ import {
   listText,
   messageExists,
   nextCase,
-  noteParts,
   receiptFacts,
   receiptSentence,
   subjectName,
 } from '../../../domain/reports/caseText';
 import { REASON_LABEL } from '../../../domain/reports/reportText';
+import { formatCount } from '../../../shared/format/number';
 import { Button } from '../../../shared/ui/Button';
 import { DecisionPanel } from '../../../shared/ui/decision/DecisionPanel';
 import {
@@ -59,7 +66,9 @@ import type { CaseLinkState } from '../ReportsQueuePage';
 import { reportKeys } from '../reportQueries';
 import styles from './CasePage.module.css';
 import { caseStrip, reportersNote } from './caseStrip';
-import { evidenceNote, MessageEvidenceFrame } from './EvidenceFrame';
+import { evidenceNote, EvidenceFrame } from './EvidenceFrame';
+import { HistoryPopover } from './HistoryPopover';
+import { NoteText } from './NoteText';
 import { ReportList } from './ReportList';
 import { SubjectCard } from './SubjectCard';
 
@@ -96,22 +105,6 @@ function statusChip(d: AdminReportDetail) {
     </ChipStatus>
   ) : (
     <ChipStatus icon={CircleDashed}>Đang chờ</ChipStatus>
-  );
-}
-
-function NoteText({ note }: { note: string }) {
-  return (
-    <>
-      {noteParts(note).map((part, i) =>
-        part.caseNo ? (
-          <Link key={i} to={`/reports/${part.caseNo}`} className={styles.link}>
-            {part.text}
-          </Link>
-        ) : (
-          <span key={i}>{part.text}</span>
-        ),
-      )}
-    </>
   );
 }
 
@@ -152,7 +145,13 @@ export function CaseView({
   const [conflict, setConflict] = useState<'other' | 'self' | null>(null);
   const [failed, setFailed] = useState(false);
   const [permanent, setPermanent] = useState<DecisionValues | null>(null);
-  const [leaveTo, setLeaveTo] = useState<number | null>(null);
+  const [removing, setRemoving] = useState<DecisionValues | null>(null);
+  const [renamed, setRenamed] = useState<string>();
+  const [leaveTo, setLeaveTo] = useState<string | null>(null);
+  const [historyOpen, setHistoryOpen] = useState(false);
+  const historyButton = useRef<HTMLButtonElement>(null);
+  const card = useRef<HTMLElement>(null);
+  const closeHistory = useCallback(() => setHistoryOpen(false), []);
 
   const current = useRef(state);
   useEffect(() => {
@@ -185,33 +184,50 @@ export function CaseView({
       ),
     );
 
+  // The case closed under us (40901, or the server was removed through another case): show
+  // whoever closed it, with a line saying so.
+  const closedMeanwhile = (fresh: AdminReportDetail) => {
+    const r = fresh.receipt;
+    if (!r) return false;
+    setConflict(
+      r.by.kind === 'admin' && r.by.id === admin.id ? 'self' : 'other',
+    );
+    void done();
+    return true;
+  };
+
   const mutation = useMutation({
     mutationFn: (body: AdminReportActionRequest) =>
       adminReports.act(caseNo, body),
     onSuccess: (closed) => {
       queryClient.setQueryData(reportKeys.detail(caseNo), closed);
+      setRemoving(null);
       void done();
     },
     onError: async (e) => {
+      const body = e instanceof ApiError ? e.body : null;
+      // REQ-ADMIN-05: renamed while the admin typed; the dialog stays and asks for the new name.
+      if (isCode(e, ErrorCode.AdminSubjectChanged)) {
+        await reload().catch(() => null);
+        const name = body?.errors?.confirm_name?.[0]?.message;
+        if (name) return setRenamed(name);
+      }
+      setRemoving(null);
       // 40901: someone closed it first (CR-29 A10: read the case again for their receipt).
       if (isCode(e, ErrorCode.Conflict)) {
         const fresh = await reload().catch(() => null);
-        if (!fresh?.receipt) return setFailed(true);
-        const mine =
-          fresh.receipt.by.kind === 'admin' && fresh.receipt.by.id === admin.id;
-        setConflict(mine ? 'self' : 'other');
-        void done();
+        if (!fresh || !closedMeanwhile(fresh)) setFailed(true);
         return;
       }
-      const field =
-        e instanceof ApiError ? e.body?.errors?.action?.[0]?.code : undefined;
-      // 40909 (CR-29 A9), or the message / account changed: nothing was done; look again.
+      const field = body?.errors?.action?.[0]?.code;
+      // 40909 (CR-29 A9), or the message / account / server changed: nothing was done; look again.
       if (
         isCode(e, ErrorCode.ReportTargetChanged) ||
         (field !== undefined && STALE.has(field))
       ) {
         const fresh = await reload().catch(() => null);
         if (!fresh) return setFailed(true);
+        if (closedMeanwhile(fresh)) return;
         const added = fresh.report_count - detail.report_count;
         const goneNow = messageExists(detail) && !messageExists(fresh);
         if (added > 0) setNewFrom(detail.report_count);
@@ -239,19 +255,30 @@ export function CaseView({
       ...(boxGone && { deleteMessage: false }),
     });
 
-  const send = (values: DecisionValues) => {
+  const send = (values: DecisionValues, confirmName?: string) => {
     setFailed(false);
     setNotice(null);
-    mutation.mutate(actionRequest(detail, values));
+    mutation.mutate(actionRequest(detail, values, confirmName));
   };
 
   const at = queue?.indexOf(caseNo) ?? -1;
   const dirty = !handled && !!(state.message.trim() || state.note.trim());
-  const go = (to: number, force = false) => {
+  const leave = (to: string, force = false) => {
     if (dirty && !force) return setLeaveTo(to);
-    void navigate(`/reports/${to}`, {
-      state: { from, queue } satisfies CaseLinkState,
+    // Another case keeps the way back and J/K; any other page starts fresh.
+    void navigate(to, {
+      state: to.startsWith('/reports/')
+        ? ({ from, queue } satisfies CaseLinkState)
+        : undefined,
     });
+  };
+  const go = (to: number) => leave(`/reports/${to}`);
+  // Links in the popover and the receipt ask first too, rather than drop the typed text.
+  const onLeave = (to: string, e: MouseEvent) => {
+    if (!dirty || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    setHistoryOpen(false);
+    setLeaveTo(to);
   };
 
   const next = nextCase(queue, caseNo);
@@ -271,7 +298,9 @@ export function CaseView({
                   { label: 'Lời nhắn', value: facts.message },
                   {
                     label: 'Ghi chú',
-                    value: facts.note && <NoteText note={facts.note} />,
+                    value: facts.note && (
+                      <NoteText note={facts.note} onLeave={onLeave} />
+                    ),
                   },
                 ]
               : [{ label: 'Lúc', value: facts.at, mono: true }],
@@ -305,7 +334,9 @@ export function CaseView({
     : undefined;
 
   const note = durationNote(detail.subject_account, state.duration, now);
-  const owned = detail.subject_account?.owned_servers ?? [];
+  const account = detail.subject_account;
+  const owned = account?.owned_servers ?? [];
+  const server = detail.current.kind === 'server' ? detail.current : null;
 
   return (
     <div className={styles.page}>
@@ -340,17 +371,10 @@ export function CaseView({
         <div className={styles.main}>
           <section className={styles.section}>
             <h2 className={styles.h2}>Bằng chứng</h2>
-            {detail.evidence.kind === 'message' && (
-              <>
-                <p className={styles.sectionNote}>
-                  {evidenceNote(detail.evidence)}
-                </p>
-                <MessageEvidenceFrame
-                  evidence={detail.evidence}
-                  deleted={!messageExists(detail)}
-                />
-              </>
-            )}
+            <p className={styles.sectionNote}>
+              {evidenceNote(detail.evidence)}
+            </p>
+            <EvidenceFrame detail={detail} />
           </section>
           <section className={styles.section}>
             <h2 className={styles.h2}>Báo cáo</h2>
@@ -367,11 +391,16 @@ export function CaseView({
               if (s.action !== state.action) setShowRestored(false);
               setState(s);
             }}
-            onConfirm={(values) =>
-              values.action === 'suspend' && values.duration === 'permanent'
-                ? setPermanent(values)
-                : send(values)
-            }
+            onConfirm={(values) => {
+              if (
+                values.action === 'suspend' &&
+                values.duration === 'permanent'
+              )
+                return setPermanent(values);
+              if (values.action !== 'remove_server') return send(values);
+              setRenamed(undefined);
+              setRemoving(values);
+            }}
             confirm={confirmLabel(detail, state)}
             text={{
               reason: `Lý do ${u} sẽ thấy`,
@@ -382,7 +411,26 @@ export function CaseView({
             }}
             durations={DURATIONS}
             reasons={REASONS}
-            subject={<SubjectCard detail={detail} now={now} />}
+            subject={
+              <SubjectCard
+                detail={detail}
+                now={now}
+                cardRef={card}
+                history={
+                  <button
+                    ref={historyButton}
+                    type="button"
+                    className={styles.historyButton}
+                    aria-expanded={historyOpen}
+                    aria-haspopup="dialog"
+                    onClick={() => setHistoryOpen((open) => !open)}
+                  >
+                    Xem
+                    <ChevronRight size={14} aria-hidden />
+                  </button>
+                }
+              />
+            }
             info={
               showRestored && (
                 <DecisionInfo icon={History}>
@@ -431,16 +479,57 @@ export function CaseView({
         </AdminDialog>
       )}
 
+      {historyOpen && account && (
+        <HistoryPopover
+          account={account}
+          anchor={historyButton}
+          card={card}
+          onClose={closeHistory}
+          onLeave={onLeave}
+        />
+      )}
+
+      {removing && server && (
+        <AdminDialog
+          variant="type-name"
+          title={`Gỡ server ${server.server.name}?`}
+          name={server.server.name}
+          nameError={
+            renamed && `Tên server vừa đổi thành “${renamed}”. Gõ lại tên mới.`
+          }
+          confirm={{ label: 'Gỡ server', tone: 'danger' }}
+          submitting={submitting}
+          onConfirm={() => send(removing, server.server.name)}
+          onClose={() => setRemoving(null)}
+        >
+          <p>
+            {server.deleted_at
+              ? 'Server đang chờ xóa. Gỡ thì Owner không khôi phục được nữa.' // CR-29
+              : `${formatCount(server.server.member_count)} thành viên mất server này ngay. Phòng học và cuộc gọi đang diễn ra trong server kết thúc. Không khôi phục được.`}
+          </p>
+          {server.owner?.username && (
+            <p>
+              {server.owner.username} (Owner) nhận thông báo và email kèm lý do.
+            </p>
+          )}
+        </AdminDialog>
+      )}
+
       {leaveTo !== null && (
         <AdminDialog
           variant="discard"
           title="Bỏ lời nhắn đang viết?"
-          confirm={{ label: 'Bỏ và sang việc', tone: 'primary' }}
+          confirm={{
+            label: leaveTo.startsWith('/reports/')
+              ? 'Bỏ và sang việc'
+              : 'Bỏ và rời trang',
+            tone: 'primary',
+          }}
           cancelLabel="Ở lại"
           onConfirm={() => {
             const to = leaveTo;
             setLeaveTo(null);
-            go(to, true);
+            leave(to, true);
           }}
           onClose={() => setLeaveTo(null)}
         >

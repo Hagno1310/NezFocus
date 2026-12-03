@@ -48,9 +48,13 @@
   transition: background-color 120ms;
 }
 
-.item:hover,
-.item[aria-selected='true'] {
+.item:hover {
   background: var(--color-surface-2);
+}
+
+/* The chosen option: 600 + check, no fill (frames W1 scope-open / handler-open; #34 C3). */
+.item[aria-selected='true'] {
+  font-weight: 600;
 }
 
 .item:focus-visible {

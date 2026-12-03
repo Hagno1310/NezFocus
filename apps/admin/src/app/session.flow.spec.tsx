@@ -21,6 +21,19 @@ vi.mock('../data/repositories', async () => {
     await import('../data/auth/FakeAdminAuthRepository');
   return {
     adminAuth: new FakeAdminAuthRepository({ signedIn: false }),
+    // The sidebar badge and the queue page; this flow is about the session, not the reports.
+    adminReports: {
+      counts: async () => ({ needs_admin: 0, open: 0 }),
+      list: async () => ({
+        items: [],
+        total: 0,
+        page: 1,
+        page_size: 50,
+        not_due_count: 0,
+      }),
+      caseNos: async () => ({ case_nos: [] }),
+      admins: async () => ({ admins: [] }),
+    },
     // Stands in for the ApiClient's 40100 hook.
     onSessionEnded: (listener: (reason?: string) => void) => {
       ended.add(listener);

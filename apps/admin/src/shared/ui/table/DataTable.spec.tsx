@@ -82,8 +82,8 @@ describe('DataTable (C-43)', () => {
     expect(document.querySelectorAll('tbody tr[aria-hidden]')).toHaveLength(8);
   });
 
-  it('empty with a filter on offers "Xóa bộ lọc"', () => {
-    const onClearFilters = vi.fn();
+  it('empty offers its own text button ("Xóa tìm kiếm")', () => {
+    const onClick = vi.fn();
     show(
       table({
         state: 'empty',
@@ -91,15 +91,15 @@ describe('DataTable (C-43)', () => {
         empty: {
           icon: SearchX,
           text: 'Không có người dùng nào khớp “zz”',
-          onClearFilters,
+          action: { label: 'Xóa tìm kiếm', onClick },
         },
       }),
     );
     expect(screen.getByRole('status').textContent).toContain(
       'Không có người dùng nào khớp “zz”',
     );
-    fireEvent.click(screen.getByRole('button', { name: 'Xóa bộ lọc' }));
-    expect(onClearFilters).toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: 'Xóa tìm kiếm' }));
+    expect(onClick).toHaveBeenCalled();
   });
 
   it('error offers "Thử lại"', () => {

@@ -303,18 +303,28 @@
   font: var(--font-body-sm);
 }
 
+/* Auto layout: 128 / 88 are minimums, so a long denominator (thế giới K) widens its column
+   instead of running over the name. */
 .kpiTable {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed;
+  table-layout: auto;
 }
 
-.kpiResultCol {
-  width: 128px;
+.kpiNameCol {
+  width: 100%;
 }
 
-.kpiTargetCol {
-  width: 88px;
+/* 128 and 88 with their padding, wider only for a long denominator. */
+td.kpiResult,
+.kpiTh.kpiResult {
+  min-width: 116px;
+}
+
+.kpiTarget,
+.kpiTh:last-child {
+  min-width: 88px;
+  white-space: nowrap;
 }
 
 .kpiTh {
@@ -365,7 +375,7 @@ td.kpiResult > *,
   display: flex;
 }
 
-/* Frame BeIhM: the denominator stays on one line, spilling left past the cell if it must. */
+/* Frame BeIhM: the denominator stays on one line. */
 td.kpiResult > * {
   justify-content: flex-end;
   white-space: nowrap;

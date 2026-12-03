@@ -1,5 +1,6 @@
 import type { INestApplication } from '@nestjs/common';
 import {
+  adminReportFilePath,
   AdminAccountRoutes,
   AdminReportRoutes,
   ErrorCode,
@@ -438,6 +439,16 @@ describe('Admin report queue (e2e)', () => {
       name: admin.name,
       disabled: false,
     });
+  });
+
+  it('serves an image only from the evidence of its own case', async () => {
+    const w = await kit.world();
+    const c = await w.fileMessage('Bán đề', new Date(now.getTime() - MINUTE));
+    const res = await get(
+      adminReportFilePath(c.caseNo, String(ids.next()), 'thumbnail'),
+    ).expect(404);
+    expect(res.body.code).toBe(ErrorCode.NotFound);
+    await get(adminReportFilePath(999_999_999, '1', 'original')).expect(404);
   });
 
   it('answers only an admin session', async () => {

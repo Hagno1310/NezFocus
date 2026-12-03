@@ -498581,6 +498581,39 @@
                                       "enabled": false
                                     }
                                   }
+                                },
+                                {
+                                  "id": "kqIeF",
+                                  "type": "ref",
+                                  "ref": "cNaUD",
+                                  "name": "EV msg · Chi 19:41",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "E41Ps/L56hqK": {
+                                      "content": "C"
+                                    },
+                                    "IfKVs": {
+                                      "enabled": false
+                                    },
+                                    "FkgAs": {
+                                      "content": "Chi"
+                                    },
+                                    "GO3lS": {
+                                      "content": "19:41"
+                                    },
+                                    "qOLHx": {
+                                      "content": "Đừng mua nha mọi người"
+                                    },
+                                    "DQyZF": {
+                                      "enabled": false
+                                    },
+                                    "TRcDO": {
+                                      "enabled": false
+                                    },
+                                    "D4W79": {
+                                      "enabled": false
+                                    }
+                                  }
                                 }
                               ]
                             }
@@ -498644,6 +498677,16 @@
                           "ref": "a7piz",
                           "name": "EVP · changed",
                           "descendants": {
+                            "ggPp4": {
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container"
+                            },
+                            "mUa6I": {
+                              "enabled": false
+                            },
+                            "D2lb6": {
+                              "enabled": true
+                            },
                             "OTgRK": {
                               "enabled": true
                             }
@@ -499058,6 +499101,39 @@
                                       "enabled": false
                                     }
                                   }
+                                },
+                                {
+                                  "id": "Bqdpa",
+                                  "type": "ref",
+                                  "ref": "cNaUD",
+                                  "name": "EV msg · Chi 19:41",
+                                  "width": "fill_container",
+                                  "descendants": {
+                                    "E41Ps/L56hqK": {
+                                      "content": "C"
+                                    },
+                                    "IfKVs": {
+                                      "enabled": false
+                                    },
+                                    "FkgAs": {
+                                      "content": "Chi"
+                                    },
+                                    "GO3lS": {
+                                      "content": "19:41"
+                                    },
+                                    "qOLHx": {
+                                      "content": "Đừng mua nha mọi người"
+                                    },
+                                    "DQyZF": {
+                                      "enabled": false
+                                    },
+                                    "TRcDO": {
+                                      "enabled": false
+                                    },
+                                    "D4W79": {
+                                      "enabled": false
+                                    }
+                                  }
                                 }
                               ]
                             }
@@ -499121,6 +499197,16 @@
                           "ref": "a7piz",
                           "name": "EVP · changed",
                           "descendants": {
+                            "ggPp4": {
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container"
+                            },
+                            "mUa6I": {
+                              "enabled": false
+                            },
+                            "D2lb6": {
+                              "enabled": true
+                            },
                             "OTgRK": {
                               "enabled": true
                             }
@@ -500073,7 +500159,7 @@
                                   "width": "fill_container",
                                   "descendants": {
                                     "fz4Fe": {
-                                      "icon": "clock"
+                                      "icon": "clock-3"
                                     },
                                     "u8teV": {
                                       "content": "Tài khoản chờ xóa"
@@ -500635,7 +500721,7 @@
                                   "width": "fill_container",
                                   "descendants": {
                                     "fz4Fe": {
-                                      "icon": "clock"
+                                      "icon": "clock-3"
                                     },
                                     "u8teV": {
                                       "content": "Tài khoản chờ xóa"
@@ -509436,6 +509522,102 @@
                         "nIr2J/ByZCG": {
                           "enabled": true
                         },
+                        "nIr2J/gWIy1": {
+                          "type": "frame",
+                          "id": "Rho9q",
+                          "name": "RC fact value",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "o7e2pZ",
+                              "name": "RC note line 1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FELtz",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "Tái phạm sau ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mckX5",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#23",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "BIMCw",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": " (đặt lại hồ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "a4XvpX",
+                              "name": "RC note line 2",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mxZ5D",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "sơ 10/10). Cùng người với",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "D8ab6",
+                              "name": "RC note line 3",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "b3gz5",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#64",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "aNkSf",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": ".",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
+                        },
                         "S1HEBd": {
                           "enabled": false
                         },
@@ -509848,6 +510030,102 @@
                         },
                         "nIr2J/ByZCG": {
                           "enabled": true
+                        },
+                        "nIr2J/gWIy1": {
+                          "type": "frame",
+                          "id": "lxHic",
+                          "name": "RC fact value",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fIrc7",
+                              "name": "RC note line 1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "v9moX",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "Tái phạm sau ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "zpQzs",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#23",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "mP8hu",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": " (đặt lại hồ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "AzPiO",
+                              "name": "RC note line 2",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GQd3V",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "sơ 10/10). Cùng người với",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YU9vd",
+                              "name": "RC note line 3",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "qBQPw",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#64",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "sh2nN",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": ".",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         "S1HEBd": {
                           "enabled": false
@@ -511292,7 +511570,7 @@
                       "height": "fill_container",
                       "descendants": {
                         "Jnnkk/DEp94/fz4Fe": {
-                          "icon": "clock"
+                          "icon": "clock-3"
                         },
                         "Jnnkk/DEp94/u8teV": {
                           "content": "Tài khoản chờ xóa"
@@ -511380,7 +511658,7 @@
                   "fill": "$surface-1"
                 },
                 "Le7jm/BclD0/XKsuX": {
-                  "content": "11"
+                  "content": "9"
                 }
               }
             },
@@ -511733,6 +512011,102 @@
                         },
                         "nIr2J/ByZCG": {
                           "enabled": true
+                        },
+                        "nIr2J/gWIy1": {
+                          "type": "frame",
+                          "id": "isrBc",
+                          "name": "RC fact value",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "pBKEo",
+                              "name": "RC note line 1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "mez3O",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "Tái phạm sau ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "S42Vs",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#23",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "yDZo9",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": " (đặt lại hồ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "p2yXJ",
+                              "name": "RC note line 2",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "l3ETbE",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "sơ 10/10). Cùng người với",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "r7Fer8",
+                              "name": "RC note line 3",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iBrDj",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#64",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "VcFF2",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": ".",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         "S1HEBd": {
                           "enabled": false
@@ -516806,6 +517180,102 @@
                         },
                         "nIr2J/ByZCG": {
                           "enabled": true
+                        },
+                        "nIr2J/gWIy1": {
+                          "type": "frame",
+                          "id": "HUdv7",
+                          "name": "RC fact value",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "MPjL7",
+                              "name": "RC note line 1",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "a8KMz",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "Tái phạm sau ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "A8T8h",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#23",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "YWHYq",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": " (đặt lại hồ",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "v8wX1r",
+                              "name": "RC note line 2",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ajjEj",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": "sơ 10/10). Cùng người với",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Ull1a",
+                              "name": "RC note line 3",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "vT4Ja",
+                                  "name": "RC note link",
+                                  "fill": "$primary",
+                                  "content": "#64",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "500"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "hfo1R",
+                                  "name": "RC note text",
+                                  "fill": "$text-primary",
+                                  "content": ".",
+                                  "lineHeight": 1.43,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body-sm",
+                                  "fontWeight": "normal"
+                                }
+                              ]
+                            }
+                          ]
                         },
                         "S1HEBd": {
                           "enabled": false
@@ -531350,6 +531820,115 @@
                   "layout": "vertical",
                   "children": [
                     {
+                      "id": "sJRwY",
+                      "type": "ref",
+                      "ref": "Nb7Ra",
+                      "name": "Row #47",
+                      "width": "fill_container",
+                      "descendants": {
+                        "KFrM8/Ubmeu": {
+                          "content": "#47"
+                        },
+                        "f22oc/HBXPL": {
+                          "icon": "message-square"
+                        },
+                        "f22oc/QnA5z": {
+                          "content": "Tin nhắn của phuc.le"
+                        },
+                        "j3wwE7/H3pvts": {
+                          "content": "Xóa tin trong kênh"
+                        },
+                        "RiIRM/RYnpn": {
+                          "content": "tuan.hoang"
+                        },
+                        "RiIRM/pGT2u": {
+                          "enabled": true,
+                          "content": "người quản lý server"
+                        },
+                        "s3nHkn/RYnpn": {
+                          "content": "Ôn thi Giải tích 2"
+                        },
+                        "s3nHkn/pGT2u": {
+                          "content": "#tai-lieu"
+                        },
+                        "A1K3C/Ubmeu": {
+                          "content": "16/10/2026 16:00"
+                        }
+                      }
+                    },
+                    {
+                      "id": "vsx3c",
+                      "type": "ref",
+                      "ref": "Nb7Ra",
+                      "name": "Row #46",
+                      "width": "fill_container",
+                      "descendants": {
+                        "KFrM8/Ubmeu": {
+                          "content": "#46"
+                        },
+                        "f22oc/HBXPL": {
+                          "icon": "message-square"
+                        },
+                        "f22oc/QnA5z": {
+                          "content": "Tin nhắn của vu.dang"
+                        },
+                        "j3wwE7/H3pvts": {
+                          "content": "Xóa tin"
+                        },
+                        "RiIRM/RYnpn": {
+                          "content": "Trâm"
+                        },
+                        "RiIRM/pGT2u": {
+                          "enabled": false
+                        },
+                        "s3nHkn/RYnpn": {
+                          "content": "Nhóm đồ án Mobile"
+                        },
+                        "s3nHkn/pGT2u": {
+                          "content": "#thong-bao"
+                        },
+                        "A1K3C/Ubmeu": {
+                          "content": "16/10/2026 11:15"
+                        }
+                      }
+                    },
+                    {
+                      "id": "q6spD",
+                      "type": "ref",
+                      "ref": "Nb7Ra",
+                      "name": "Row #45",
+                      "width": "fill_container",
+                      "descendants": {
+                        "KFrM8/Ubmeu": {
+                          "content": "#45"
+                        },
+                        "f22oc/HBXPL": {
+                          "icon": "user"
+                        },
+                        "f22oc/QnA5z": {
+                          "content": "Hồ sơ của phuc.le"
+                        },
+                        "j3wwE7/H3pvts": {
+                          "content": "Đặt lại hồ sơ"
+                        },
+                        "RiIRM/RYnpn": {
+                          "content": "Hiếu"
+                        },
+                        "RiIRM/pGT2u": {
+                          "enabled": false
+                        },
+                        "s3nHkn/RYnpn": {
+                          "content": "Ngoài server"
+                        },
+                        "s3nHkn/pGT2u": {
+                          "enabled": false
+                        },
+                        "A1K3C/Ubmeu": {
+                          "content": "15/10/2026 20:40"
+                        }
+                      }
+                    },
+                    {
                       "id": "Q76Twg",
                       "type": "ref",
                       "ref": "Nb7Ra",
@@ -538494,6 +539073,9 @@
                           "fill": "$text-secondary"
                         },
                         "Jnnkk/xTru8": {
+                          "enabled": false
+                        },
+                        "Jnnkk/DEp94": {
                           "enabled": false
                         },
                         "Jnnkk/DEp94/fz4Fe": {
@@ -574158,7 +574740,7 @@
                                   "content": "Hồ sơ"
                                 },
                                 "YWxz8/H3pvts": {
-                                  "content": "Mạo danh"
+                                  "content": "Mạo danh người khác"
                                 },
                                 "e932ZX": {
                                   "enabled": false
@@ -574534,7 +575116,7 @@
                                   "enabled": true
                                 },
                                 "uAZIj": {
-                                  "content": "Mạo danh",
+                                  "content": "Mạo danh người khác",
                                   "fill": "$text-primary"
                                 },
                                 "HZdOU": {
@@ -575309,7 +575891,7 @@
                                   "content": "Hồ sơ"
                                 },
                                 "YWxz8/H3pvts": {
-                                  "content": "Mạo danh"
+                                  "content": "Mạo danh người khác"
                                 },
                                 "e932ZX": {
                                   "enabled": false
@@ -575685,7 +576267,7 @@
                                   "enabled": true
                                 },
                                 "uAZIj": {
-                                  "content": "Mạo danh",
+                                  "content": "Mạo danh người khác",
                                   "fill": "$text-primary"
                                 },
                                 "HZdOU": {
@@ -586240,7 +586822,7 @@
                   "fontWeight": "600"
                 },
                 "Le7jm/BclD0/XKsuX": {
-                  "content": "9"
+                  "content": "1"
                 }
               }
             },
@@ -588285,7 +588867,67 @@
                           "content": "“Bán đề thi trong nhóm học là vi phạm quy tắc. Lần sau tài khoản sẽ bị khóa lâu hơn.”"
                         },
                         "bSsG4": {
-                          "content": "Tái phạm sau #23 (đặt lại hồ sơ 10/10). Cùng người với #64."
+                          "type": "frame",
+                          "id": "HaYRg",
+                          "name": "LD value",
+                          "width": "fill_container",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "JdzM7",
+                              "name": "LD note text",
+                              "fill": "$text-primary",
+                              "content": "Tái phạm sau ",
+                              "lineHeight": 1.43,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body-sm",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZNxZO",
+                              "name": "LD note link",
+                              "fill": "$primary",
+                              "content": "#23",
+                              "lineHeight": 1.43,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body-sm",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "YAdtn",
+                              "name": "LD note text",
+                              "fill": "$text-primary",
+                              "content": " (đặt lại hồ sơ 10/10). Cùng người với ",
+                              "lineHeight": 1.43,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body-sm",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "r6OORt",
+                              "name": "LD note link",
+                              "fill": "$primary",
+                              "content": "#64",
+                              "lineHeight": 1.43,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body-sm",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "X39HB",
+                              "name": "LD note text",
+                              "fill": "$text-primary",
+                              "content": ".",
+                              "lineHeight": 1.43,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body-sm",
+                              "fontWeight": "normal"
+                            }
+                          ]
                         }
                       }
                     },
@@ -597737,222 +598379,247 @@
                             "j97Pv": {
                               "content": "0"
                             },
+                            "DBokC": {
+                              "y": 75
+                            },
                             "wpXZ7": {
-                              "content": "160"
+                              "content": "250",
+                              "y": 66
+                            },
+                            "uRhJu": {
+                              "y": 0
                             },
                             "tPv1K": {
-                              "content": "320"
+                              "content": "500",
+                              "y": -9
+                            },
+                            "Y6d25p": {
+                              "enabled": false
                             },
                             "Zofse": {
-                              "content": "480"
+                              "content": "480",
+                              "enabled": false
                             },
                             "VO6k0": {
                               "enabled": true,
                               "x": 65,
                               "width": 24,
-                              "y": 82,
-                              "height": 68
+                              "y": 85,
+                              "height": 65
                             },
                             "zFzWa": {
                               "width": 24,
-                              "height": 26
+                              "height": 25,
+                              "y": 0
                             },
                             "Z1Ds4G": {
                               "width": 24,
-                              "y": 28,
-                              "height": 40
+                              "y": 27,
+                              "height": 38
                             },
                             "ZQAcO": {
                               "enabled": true,
                               "x": 114,
                               "width": 24,
-                              "y": 69,
-                              "height": 81
+                              "y": 72,
+                              "height": 78
                             },
                             "qJWE0": {
                               "width": 24,
-                              "height": 31
+                              "height": 30,
+                              "y": 0
                             },
                             "HvKxA": {
                               "width": 24,
-                              "y": 33,
-                              "height": 48
+                              "y": 32,
+                              "height": 46
                             },
                             "O1GDDp": {
                               "enabled": true,
                               "x": 164,
                               "width": 24,
-                              "y": 71,
-                              "height": 79
+                              "y": 74,
+                              "height": 76
                             },
                             "N4f3qB": {
                               "width": 24,
-                              "height": 31
+                              "height": 30,
+                              "y": 0
                             },
                             "d7DFJ": {
                               "width": 24,
-                              "y": 33,
-                              "height": 46
+                              "y": 32,
+                              "height": 44
                             },
                             "NI9Fv": {
                               "enabled": true,
                               "x": 213,
                               "width": 24,
-                              "y": 74,
-                              "height": 76
+                              "y": 77,
+                              "height": 73
                             },
                             "YE3jt": {
                               "width": 24,
-                              "height": 30
+                              "height": 29,
+                              "y": 0
                             },
                             "Bi9L3": {
                               "width": 24,
-                              "y": 32,
-                              "height": 44
+                              "y": 31,
+                              "height": 42
                             },
                             "yGMW1": {
                               "enabled": true,
                               "x": 263,
                               "width": 24,
-                              "y": 73,
-                              "height": 77
+                              "y": 76,
+                              "height": 74
                             },
                             "jilDr": {
                               "width": 24,
-                              "height": 30
+                              "height": 29,
+                              "y": 0
                             },
                             "sIM8K": {
                               "width": 24,
-                              "y": 32,
-                              "height": 45
+                              "y": 31,
+                              "height": 43
                             },
                             "zRxNv": {
                               "enabled": true,
                               "x": 312,
                               "width": 24,
-                              "y": 70,
-                              "height": 80
+                              "y": 73,
+                              "height": 77
                             },
                             "zrHqi": {
                               "width": 24,
-                              "height": 31
+                              "height": 30,
+                              "y": 0
                             },
                             "crOiL": {
                               "width": 24,
-                              "y": 33,
-                              "height": 47
+                              "y": 32,
+                              "height": 45
                             },
                             "Z3TeF": {
                               "enabled": true,
                               "x": 362,
                               "width": 24,
-                              "y": 67,
-                              "height": 83
+                              "y": 70,
+                              "height": 80
                             },
                             "WdOQb": {
                               "width": 24,
-                              "height": 32
+                              "height": 31,
+                              "y": 0
                             },
                             "E9g17": {
                               "width": 24,
-                              "y": 34,
-                              "height": 49
+                              "y": 33,
+                              "height": 47
                             },
                             "ZoCoC": {
                               "enabled": true,
                               "x": 412,
                               "width": 24,
-                              "y": 64,
-                              "height": 86
+                              "y": 67,
+                              "height": 83
                             },
                             "H1gfxM": {
                               "width": 24,
-                              "height": 33
+                              "height": 32,
+                              "y": 0
                             },
                             "b4OOM": {
                               "width": 24,
-                              "y": 35,
-                              "height": 51
+                              "y": 34,
+                              "height": 49
                             },
                             "G0Par": {
                               "enabled": true,
                               "x": 461,
                               "width": 24,
-                              "y": 59,
-                              "height": 91
+                              "y": 63,
+                              "height": 87
                             },
                             "aYUM5": {
                               "width": 24,
-                              "height": 35
+                              "height": 34,
+                              "y": 0
                             },
                             "csMFJ": {
                               "width": 24,
-                              "y": 37,
-                              "height": 54
+                              "y": 36,
+                              "height": 51
                             },
                             "NkPxW": {
                               "enabled": true,
                               "x": 511,
                               "width": 24,
-                              "y": 55,
-                              "height": 95
+                              "y": 59,
+                              "height": 91
                             },
                             "yqPvl": {
                               "width": 24,
-                              "height": 36
+                              "height": 35,
+                              "y": 0
                             },
                             "myG6X": {
                               "width": 24,
-                              "y": 38,
-                              "height": 57
+                              "y": 37,
+                              "height": 54
                             },
                             "s1D3p": {
                               "enabled": true,
                               "x": 560,
                               "width": 24,
-                              "y": 44,
-                              "height": 106
+                              "y": 48,
+                              "height": 102
                             },
                             "UG3O1": {
                               "width": 24,
-                              "height": 39
+                              "height": 37,
+                              "y": 0
                             },
                             "nSzMd": {
                               "width": 24,
-                              "y": 41,
-                              "height": 65
+                              "y": 39,
+                              "height": 63
                             },
                             "dVEVt": {
                               "enabled": true,
                               "x": 610,
                               "width": 24,
-                              "y": 31,
-                              "height": 119
+                              "y": 36,
+                              "height": 114
                             },
                             "yaM6c": {
                               "width": 24,
-                              "height": 42
+                              "height": 40,
+                              "y": 0
                             },
                             "JUysz": {
                               "width": 24,
-                              "y": 44,
-                              "height": 75
+                              "y": 42,
+                              "height": 72
                             },
                             "iyqqI": {
                               "enabled": true,
                               "x": 659,
                               "width": 24,
-                              "y": 8,
-                              "height": 142
+                              "y": 14,
+                              "height": 136
                             },
                             "HQ8tm": {
                               "width": 24,
-                              "height": 49
+                              "height": 47,
+                              "y": 0
                             },
                             "JsnJc": {
                               "width": 24,
-                              "y": 51,
-                              "height": 91
+                              "y": 49,
+                              "height": 87
                             },
                             "Q2RuA": {
                               "enabled": false

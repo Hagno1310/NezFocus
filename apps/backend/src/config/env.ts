@@ -10,6 +10,11 @@ const publicUrl = (url: string | undefined, protocol: string) => {
   return u.protocol === protocol && !LOCAL_HOSTS.has(u.hostname);
 };
 
+const emptyIsUnset = z
+  .string()
+  .optional()
+  .transform((v) => v || undefined);
+
 export const Env = z
   .object({
     NODE_ENV: z
@@ -51,6 +56,14 @@ export const Env = z
     FCM_PROJECT_ID: z.string().min(1).optional(),
     FCM_CLIENT_EMAIL: z.string().email().optional(),
     FCM_PRIVATE_KEY: z.string().min(1).optional(),
+    // SRS 5.7 Email provider over SMTP (dev: Mailpit). Unset outside production: emails and
+    // codes are only logged (LogAuthMailer).
+    // docker compose passes an unset variable as "": that counts as unset.
+    SMTP_HOST: emptyIsUnset,
+    SMTP_PORT: z.coerce.number().int().default(587),
+    SMTP_USER: emptyIsUnset,
+    SMTP_PASS: emptyIsUnset,
+    MAIL_FROM: emptyIsUnset, // "NezFocus <no-reply@nezfocus.app>"
   })
   .refine(
     (env) =>
@@ -99,6 +112,15 @@ export const Env = z
     {
       path: ['FCM_PRIVATE_KEY'],
       message: 'set FCM_PROJECT_ID, FCM_CLIENT_EMAIL and FCM_PRIVATE_KEY',
+    },
+  )
+  // Without them nobody could sign up or sign in (every code goes by email).
+  .refine(
+    (env) =>
+      env.NODE_ENV !== 'production' || Boolean(env.SMTP_HOST && env.MAIL_FROM),
+    {
+      path: ['SMTP_HOST'],
+      message: 'set SMTP_HOST and MAIL_FROM (infra/.env.prod.example)',
     },
   )
   .refine(

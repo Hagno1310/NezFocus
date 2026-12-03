@@ -23,6 +23,7 @@ import {
   type SessionInfo,
   VerifyEmailCodeRequest,
   type CurrentUser as CurrentUserJson,
+  type Locale,
   type EmailCodeSentResponse,
   type EmailSignInResponse,
   type SessionResponse,
@@ -35,6 +36,7 @@ import {
   Client,
   CurrentUser,
   Public,
+  RequestLocale,
   type AuthUser,
 } from './auth.decorators.js';
 import { AuthService } from './auth.service.js';
@@ -75,8 +77,9 @@ export class AuthController {
   sendEmailCode(
     @Body(new ZodValidationPipe(SendEmailCodeRequest))
     body: SendEmailCodeRequest,
+    @RequestLocale() language: Locale | undefined,
   ): Promise<EmailCodeSentResponse> {
-    return this.codes.send(body.email, body.device.id);
+    return this.codes.send(body.email, body.device.id, language);
   }
 
   @Public()

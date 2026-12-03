@@ -5,6 +5,7 @@ import {
   EMAIL_CODE_TTL_SECONDS,
   ErrorCode,
   type EmailCodeSentResponse,
+  type Locale,
 } from '@nezfocus/shared';
 import { AppError, rateLimited } from '../../common/app-error.js';
 import { Clock } from '../../common/clock.js';
@@ -40,7 +41,11 @@ export class EmailCodeService {
     private readonly clock: Clock,
   ) {}
 
-  async send(email: string, deviceId: string): Promise<EmailCodeSentResponse> {
+  async send(
+    email: string,
+    deviceId: string,
+    language?: Locale,
+  ): Promise<EmailCodeSentResponse> {
     await this.limit(
       `email-code:minute:${email}`,
       EMAIL_CODE_RESEND_SECONDS,
@@ -56,7 +61,7 @@ export class EmailCodeService {
     await this.kv.set(deviceKey, email, EMAIL_CODE_TTL_SECONDS);
 
     const code = await this.issue(email, 'sign_in');
-    await this.mailer.sendSignInCode(email, code);
+    await this.mailer.sendSignInCode(email, code, language);
     return this.timers();
   }
 

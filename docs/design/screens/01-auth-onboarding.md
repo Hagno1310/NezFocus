@@ -507,6 +507,29 @@ Bỏ ở v1.9 (CR-16): `registration-expired` (không còn đăng ký chờ 24 g
 | Bấm nút chính hai lần liên tiếp | Lần đầu đã chuyển nút sang `loading`, không bấm lại được |
 | Mật khẩu chứa username (vd `An.nguyen2026!`) | Hợp lệ — chỉ cấm mật khẩu **là** email, phần trước @ hoặc username (AUTH-01 AC6) |
 
+## Email (P1-A6 #196, chốt 03/12/2026)
+
+Email của tài khoản, gửi qua SMTP bằng job BullMQ (SRS 5.7 › Email provider). Chốt khi làm #196:
+
+| Hạng mục | Luật |
+|---|---|
+| Định dạng | **Chỉ text thuần** (`text/plain`): không HTML, không ảnh, không link (REQ-AUTH-13). Mẫu HTML có thương hiệu để v1.x, cần frame trước |
+| Ngôn ngữ | `user_settings.locale` nếu email đã có tài khoản; không thì `Accept-Language` của request (`en…` → en, còn lại vi); mặc định vi |
+| Giờ trong email | Theo `user_settings.timezone` của tài khoản: vi `21:47 · 18/10/2026`, en `21:47 · 18 Oct 2026` |
+| Gửi lỗi | 3 lần gửi tổng (lần đầu + 2 lần thử lại, cách 5 giây rồi 10 giây); hỏng cả 3 thì ghi log lỗi, request gốc không biết |
+| Người gửi | `MAIL_FROM` (vd `NezFocus <no-reply@nezfocus.app>`); production thiếu `SMTP_HOST` hoặc `MAIL_FROM` thì backend không khởi động |
+| Dev | Có `SMTP_HOST` thì gửi vào Mailpit (`http://localhost:8025`) **và** vẫn in mã ra log backend; production không bao giờ in mã |
+
+Mã nằm ở **tiêu đề** để bàn phím Android gợi ý được mã từ thông báo email (`code-autofill`). Mọi email ký "— Đội ngũ NezFocus" / "— The NezFocus team".
+
+| Email | Tiêu đề (vi · en) | Nội dung vi (en dịch tương ứng) |
+|---|---|---|
+| Mã OTP (đăng ký / đăng nhập, AUTH-01/13) | "482913 là mã OTP NezFocus của bạn" · "482913 is your NezFocus code" | "Mã OTP của bạn: 482913" · "Nhập mã này trong app NezFocus để tiếp tục. Mã có hiệu lực 15 phút. Đừng đưa mã này cho ai." · "Không phải bạn yêu cầu? Bỏ qua email này, tài khoản của bạn vẫn an toàn." |
+| Mã đặt lại mật khẩu (AUTH-08) | "482913 là mã đặt lại mật khẩu NezFocus" · "482913 is your NezFocus password reset code" | "Mã đặt lại mật khẩu: 482913" · "Nhập mã này cùng mật khẩu mới trong app NezFocus. Mã có hiệu lực 15 phút. Đừng đưa mã này cho ai." · "Không phải bạn yêu cầu? Bỏ qua email này, mật khẩu của bạn không đổi." |
+| Thiết bị mới (AUTH-02) | "Tài khoản NezFocus vừa đăng nhập trên thiết bị mới" · "New sign-in to your NezFocus account" | "Tài khoản an.nguyen@gmail.com vừa đăng nhập trên một thiết bị mới." · "Thiết bị: Pixel 7 (Android)" (không có tên máy: "Thiết bị Android") · "Thời gian: 21:47 · 18/10/2026" · "Là bạn? Không cần làm gì thêm." · "Không phải bạn? Mở app NezFocus › Cá nhân › Tài khoản và đổi mật khẩu ngay: mọi thiết bị khác sẽ bị đăng xuất." |
+| Đã đổi mật khẩu (AUTH-08 AC4, AUTH-14 AC1) | "Mật khẩu NezFocus của bạn vừa được đổi" · "Your NezFocus password was changed" | "Mật khẩu của tài khoản an.nguyen@gmail.com vừa được đổi lúc 21:47 · 18/10/2026. Các thiết bị khác đã bị đăng xuất." · "Là bạn? Không cần làm gì thêm." · "Không phải bạn? Mở app NezFocus, chọn "Quên mật khẩu?" ở màn đăng nhập để đặt lại mật khẩu bằng mã gửi tới email này." |
+| Server bị gỡ (ADMIN-05) | "Server {tên} đã bị gỡ" · "Your server {name} was removed" | Cùng chữ với mục hộp thư `server_removed` (06): "Server {tên} đã bị gỡ." · "Lý do: {lý do}" (nhãn lý do của form báo cáo) · lời nhắn của admin nếu có |
+
 ## Câu hỏi còn mở
 
 Không còn.

@@ -1,5 +1,8 @@
 import { ApiErrorBody, ErrorCode } from '@nezfocus/shared';
 
+// Same origin as the page (vite proxy in dev, Caddy in production).
+export const API_BASE = '/api/v1';
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -29,7 +32,7 @@ export type ApiClientOptions = {
 export type ApiClient = ReturnType<typeof createApiClient>;
 
 export function createApiClient({
-  baseUrl = '/api/v1',
+  baseUrl = API_BASE,
   fetch: doFetch = (...args) => globalThis.fetch(...args),
   onSessionEnded,
   onServerDate,

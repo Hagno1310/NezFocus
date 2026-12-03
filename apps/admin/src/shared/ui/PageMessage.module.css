@@ -9,6 +9,10 @@
   color: var(--color-text-tertiary);
 }
 
+.danger {
+  color: var(--color-danger);
+}
+
 .title {
   margin: 0;
   color: var(--color-text-primary);

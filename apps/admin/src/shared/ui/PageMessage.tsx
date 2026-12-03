@@ -6,18 +6,24 @@ import styles from './PageMessage.module.css';
 // `text-tertiary`, title `body` 600, one `secondary` button 40.
 export function PageMessage({
   icon: Icon,
+  tone,
   title,
   action,
   onAction,
 }: {
   icon: LucideIcon;
+  tone?: 'danger'; // W1 `load-error`: octagon-x in `danger`
   title: string;
   action: string;
   onAction: () => void;
 }) {
   return (
     <div className={styles.message}>
-      <Icon className={styles.icon} size={24} aria-hidden />
+      <Icon
+        className={tone === 'danger' ? styles.danger : styles.icon}
+        size={24}
+        aria-hidden
+      />
       <p className={styles.title} role="alert">
         {title}
       </p>

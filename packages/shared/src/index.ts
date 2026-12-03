@@ -53,3 +53,4 @@ export * from './calls/call-text.js';
 export * from './safety/report.contract.js';
 export * from './admin/auth.contract.js';
 export * from './admin/pagination.contract.js';
+export * from './admin/reports.contract.js';

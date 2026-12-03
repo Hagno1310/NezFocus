@@ -1,3 +1,4 @@
+import { reportFilePath } from '@nezfocus/shared';
 import {
   attachmentOfKey,
   excerptOf,
@@ -40,7 +41,9 @@ const stored: StoredEvidence = {
 
 describe('report evidence (REQ-SAFE-01)', () => {
   it('marks the reported message and reads its images through the report (CR-28 #43e)', () => {
-    const evidence = toEvidence(stored, '1', '2');
+    const evidence = toEvidence(stored, (id, variant) =>
+      reportFilePath('1', '2', id, variant),
+    );
     expect(evidence.kind === 'message' && evidence.messages).toEqual([
       { ...message('10', 'Ai có đề không?'), reported: false },
       {

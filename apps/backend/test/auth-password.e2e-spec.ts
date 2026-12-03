@@ -1,6 +1,9 @@
 import { randomInt } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
-import { AccountRoutes, AuthRoutes } from '@nezfocus/shared';
+import { AccountRoutes, AuthRoutes, ErrorCode } from '@nezfocus/shared';
+import { eq } from 'drizzle-orm';
+import { DB, type Db } from '../src/db/db.module.js';
+import { users } from '../src/modules/users/users.schema.js';
 import { KeyValueStore } from '../src/redis/key-value-store.js';
 import {
   CapturingMailer,
@@ -152,6 +155,27 @@ describe('Password reset and change (e2e)', () => {
     ).expect(400);
     expect(wrong.body).toMatchObject({ code: 40003, attempts_left: 4 });
     await reset(acc.email, code).expect(200);
+  });
+
+  it('a locked account gets 40308 from a reset and keeps its password (SAFE-02)', async () => {
+    const acc = await account();
+    const db = app.get<Db>(DB);
+    const lock = (suspendedAt: Date | null) =>
+      db
+        .update(users)
+        .set({
+          suspendedAt,
+          suspendedUntil: suspendedAt && new Date(Date.now() + 86_400_000),
+        })
+        .where(eq(users.email, acc.email));
+    await lock(new Date());
+    await forgot(acc.email).expect(202);
+    const code = mailer.resetCodes.get(acc.email)!;
+
+    const res = await reset(acc.email, code).expect(403);
+    expect(res.body.code).toBe(ErrorCode.AccountSuspended);
+    await lock(null);
+    await login(acc.email, OLD).expect(200);
   });
 
   it('limits reset requests to 3 an hour, also for an email without an account (AUTH-08 AC5)', async () => {

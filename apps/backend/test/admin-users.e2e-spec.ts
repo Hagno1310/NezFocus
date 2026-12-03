@@ -380,6 +380,19 @@ describe('Admin users (e2e)', () => {
       expect(await logsAbout(w.khanh.id)).toEqual([]);
     });
 
+    it('unlocking someone who is not locked, as the page saw them → 40910 and no history', async () => {
+      const w = await kit.world();
+      const res = await post(AdminUserRoutes.unsuspend, w.khanh.id, {
+        seen: {
+          account_status: 'active',
+          suspended: false,
+          suspended_until: null,
+        },
+      }).expect(409);
+      expect(res.body.code).toBe(ErrorCode.AdminSubjectChanged);
+      expect(await logsAbout(w.khanh.id)).toEqual([]);
+    });
+
     it('AC4: a pending deletion is locked; they cannot sign in to cancel, and the purge still runs', async () => {
       const vu = await realAccount();
       const requested = new Date(START.getTime() - 2 * DAY);

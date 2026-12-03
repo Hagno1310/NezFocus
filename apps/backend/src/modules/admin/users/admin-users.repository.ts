@@ -20,6 +20,7 @@ import { DB, type Db } from '../../../db/db.module.js';
 import { reportTargets } from '../../safety/reports.schema.js';
 import { platformAuditLogs } from '../admin.schema.js';
 import { serverMembers, servers } from '../../servers/servers.schema.js';
+import { userDailyActivity } from '../../users/activity.schema.js';
 import { users } from '../../users/users.schema.js';
 
 // CR-29: suspended_at without an end is permanent; a lock past its end is over.
@@ -31,6 +32,11 @@ const suspendedAt = (now: Date) =>
 
 // Drizzle leaves a lone table's columns unqualified in a select list, so name the outer row.
 const openReports = sql<number>`(select count(*) from ${reportTargets} where ${reportTargets.subjectId} = "users"."id" and ${reportTargets.status} = 'open')`;
+
+// "Hoạt động gần nhất": the last day in user_daily_activity (REQ-ADMIN-04), 'YYYY-MM-DD'.
+const lastActive = sql<
+  string | null
+>`(select max(${userDailyActivity.localDate})::text from ${userDailyActivity} where ${userDailyActivity.userId} = "users"."id")`;
 
 // REQ-ADMIN-04 "Danh sách": purged accounts and those never completed are not listed or counted.
 const listed = and(
@@ -74,8 +80,14 @@ export class AdminUsersRepository {
   async page(p: AdminUserListParams, now: Date) {
     const where = this.where(p, now);
     const by = p.dir === 'asc' ? asc : desc;
-    // ponytail: last_active sorts like created_at until user_daily_activity exists, P4-A4.8 (#182).
-    const first = p.sort === 'open_reports' ? [by(openReports)] : [];
+    // Never-active people go last whichever way (C-43).
+    const first =
+      p.sort === 'open_reports'
+        ? [by(openReports)]
+        : p.sort === 'last_active'
+          ? [sql`${lastActive} ${sql.raw(p.dir)} nulls last`]
+          : [];
+    const byDate = p.sort === 'created_at' ? by : desc;
     const [rows, [total]] = await Promise.all([
       this.db
         .select({
@@ -90,17 +102,12 @@ export class AdminUsersRepository {
           suspensionReason: users.suspensionReason,
           createdAt: users.createdAt,
           openReports: openReports.mapWith(Number),
+          lastActiveOn: lastActive,
         })
         .from(users)
         .where(where)
         // REQ-ADMIN-01: ties, and every other order, newest account first.
-        .orderBy(
-          ...first,
-          p.sort === 'open_reports'
-            ? desc(users.createdAt)
-            : by(users.createdAt),
-          p.sort === 'open_reports' ? desc(users.id) : by(users.id),
-        )
+        .orderBy(...first, byDate(users.createdAt), byDate(users.id))
         .limit(p.page_size)
         .offset((p.page - 1) * p.page_size),
       this.db.select({ n: count() }).from(users).where(where),
@@ -110,11 +117,11 @@ export class AdminUsersRepository {
 
   async user(id: bigint) {
     const [row] = await this.db
-      .select()
+      .select({ user: users, lastActiveOn: lastActive })
       .from(users)
       .where(and(eq(users.id, id), isNotNull(users.accountCompletedAt)))
       .limit(1);
-    return row;
+    return row && { ...row.user, lastActiveOn: row.lastActiveOn };
   }
 
   // Owned first, then the newest joined (spec W2 "Khối Server").

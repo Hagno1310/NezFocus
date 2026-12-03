@@ -1,0 +1,111 @@
+/* C-51: rules above and below, vertical rules between cells, no card, no fill. */
+.strip {
+  display: grid;
+  margin: 0;
+  border-top: 1px solid var(--color-border);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cell {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-3) 20px;
+}
+
+.cell + .cell {
+  border-left: 1px solid var(--color-border);
+}
+
+.link {
+  transition: background-color 120ms;
+}
+
+.link:hover {
+  background: var(--color-surface-2);
+}
+
+.link:hover .label {
+  color: var(--color-text-primary);
+}
+
+.cell:has(.cover:focus-visible) {
+  outline: var(--focus-ring-border-width) solid var(--focus-ring-border-color);
+  outline-offset: -2px;
+}
+
+.cover {
+  position: absolute;
+  inset: 0;
+}
+
+.cover:focus-visible {
+  outline: none;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 500;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.value {
+  color: var(--color-text-primary);
+  font: var(--font-stat);
+  font-variant-numeric: tabular-nums;
+}
+
+.zero {
+  color: var(--color-text-tertiary);
+  font: var(--font-title-2);
+  line-height: 2.5rem;
+}
+
+.unit,
+.sub {
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.unit {
+  font-weight: 500;
+}
+
+/* `loading`: still bars (DESIGN.md › Motion: no shimmer). */
+.skeletonValue,
+.skeletonSub {
+  display: block;
+  border-radius: var(--radius-badge);
+  background: var(--color-surface-2);
+}
+
+.skeletonValue {
+  width: 96px;
+  height: 32px;
+  margin: 4px 0;
+}
+
+.skeletonSub {
+  width: 120px;
+  height: 14px;
+  margin: 3px 0;
+}

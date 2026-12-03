@@ -1,19 +1,26 @@
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react';
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type ReactNode, type Ref } from 'react';
 import { Link, NavLink } from 'react-router';
+import { typingIn } from '../keys';
 import styles from './PageHeader.module.css';
 
-// C-46 `PageHeader · list`: `title-1` 700, no total (W2 Q9); actions on the right.
+// C-46 `PageHeader · list`: `title-1` 700, no total (W2 Q9); actions on the right. `lead` sits
+// 24 after the title (W3: the range picker says which days the page shows).
 export function ListHeader({
   title,
+  lead,
   actions,
 }: {
   title: string;
+  lead?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
     <header className={styles.list}>
-      <h1 className={styles.title}>{title}</h1>
+      <div className={styles.lead}>
+        <h1 className={styles.title}>{title}</h1>
+        {lead}
+      </div>
       {actions && <div className={styles.actions}>{actions}</div>}
     </header>
   );
@@ -28,6 +35,7 @@ export function DetailHeader({
   leading,
   title,
   status,
+  titleRef,
 }: {
   back: { to: string; label: string };
   pager?: ReactNode;
@@ -35,6 +43,8 @@ export function DetailHeader({
   leading?: ReactNode; // avatar 40 / server icon 40 (W2)
   title: string;
   status?: ReactNode;
+  // W1: the page puts the focus on the title when it opens (C-46 a11y).
+  titleRef?: Ref<HTMLHeadingElement>;
 }) {
   return (
     <header className={styles.detail}>
@@ -44,7 +54,11 @@ export function DetailHeader({
       </div>
       <div className={styles.titleRow}>
         {leading}
-        <h1 className={styles.title}>
+        <h1
+          ref={titleRef}
+          tabIndex={titleRef ? -1 : undefined}
+          className={styles.title}
+        >
           {code && <span className={styles.code}>{code} </span>}
           {title}
         </h1>
@@ -94,25 +108,20 @@ export function CasePager({
   total,
   onPrev,
   onNext,
+  disabled = false,
 }: {
   index: number; // 1-based
   total: number;
   onPrev: () => void;
   onNext: () => void;
+  disabled?: boolean; // while a decision is being sent (W1 `submitting`)
 }) {
-  const first = index <= 1;
-  const last = index >= total;
+  const first = disabled || index <= 1;
+  const last = disabled || index >= total;
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (
-        target.closest(
-          'input, textarea, select, [contenteditable=true], [role=dialog], [role=alertdialog]',
-        )
-      )
-        return;
+      if (e.ctrlKey || e.metaKey || e.altKey || typingIn(e.target)) return;
       if (e.key === 'j' && !last) onNext();
       if (e.key === 'k' && !first) onPrev();
     };
@@ -147,28 +156,43 @@ export function CasePager({
   );
 }
 
-// C-46 PageTabs (W1): tabs 40 high, the chosen one 600 + 2 `primary` underline; no counts.
-export function PageTabs({
-  label,
-  tabs,
-}: {
+type PageTab = {
+  to: string;
   label: string;
-  tabs: { to: string; label: string; end?: boolean }[];
-}) {
+  end?: boolean;
+  // Tabs kept in the query (W1 `?tab=handled`): the page says which one is chosen, since the
+  // path alone matches both.
+  active?: boolean;
+};
+
+const tabClass = (active: boolean) =>
+  `${styles.tab} ${active ? styles.tabActive : ''}`;
+
+// C-46 PageTabs (W1): tabs 40 high, the chosen one 600 + 2 `primary` underline; no counts.
+export function PageTabs({ label, tabs }: { label: string; tabs: PageTab[] }) {
   return (
     <nav aria-label={label} className={styles.tabs}>
-      {tabs.map((tab) => (
-        <NavLink
-          key={tab.to}
-          to={tab.to}
-          end={tab.end}
-          className={({ isActive }) =>
-            `${styles.tab} ${isActive ? styles.tabActive : ''}`
-          }
-        >
-          {tab.label}
-        </NavLink>
-      ))}
+      {tabs.map((tab) =>
+        tab.active === undefined ? (
+          <NavLink
+            key={tab.label}
+            to={tab.to}
+            end={tab.end}
+            className={({ isActive }) => tabClass(isActive)}
+          >
+            {tab.label}
+          </NavLink>
+        ) : (
+          <Link
+            key={tab.label}
+            to={tab.to}
+            aria-current={tab.active ? 'page' : undefined}
+            className={tabClass(tab.active)}
+          >
+            {tab.label}
+          </Link>
+        ),
+      )}
     </nav>
   );
 }

@@ -26,6 +26,13 @@ const tz = () => timestamp({ withTimezone: true });
 export const servers = pgTable('servers', {
   id: id().primaryKey(), // Snowflake; also the id of its @everyone role
   name: varchar({ length: 100 }).notNull(),
+  // CR-29 A13, REQ-ADMIN-05: the admin search; normalizeTaskSearch in SQL, so no write path
+  // can forget it. ponytail: NFC names only (the app sends NFC); NFD would keep its marks.
+  nameSearch: varchar({ length: 100 })
+    .notNull()
+    .generatedAlwaysAs(
+      sql`btrim(regexp_replace(translate(lower(name), 'àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ', 'aaaaaaaaaaaaaaaaaeeeeeeeeeeeiiiiiooooooooooooooooouuuuuuuuuuuyyyyyd'), '[[:space:]]+', ' ', 'g'))`,
+    ),
   ownerId: id()
     .notNull()
     .references(() => users.id),
@@ -39,6 +46,8 @@ export const servers = pgTable('servers', {
   // REQ-SRV-05: soft-delete, restorable for 30 days; every read of live servers filters on it.
   // The purge keeps the row (and its channels) so study history stays (CR-28 #42).
   deletedAt: tz(),
+  // REQ-ADMIN-05, CR-29: removed by an admin; never restorable, even inside the 30 days.
+  removedAt: tz(),
 });
 
 export const ChannelTypeCode = {

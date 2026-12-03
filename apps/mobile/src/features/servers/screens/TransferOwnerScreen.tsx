@@ -28,9 +28,11 @@ import { membersKey, useMembers } from '../hooks/useMembers';
 import { useServerAccess, useServerListLoaded } from '../hooks/useServerAccess';
 import { useServerLifecycle } from '../hooks/useServerLifecycle';
 
-// A pending-deletion account shows no name (AUTH-10 AC5): it cannot be the Owner (A1, v1.6).
+// A pending-deletion account shows no name (AUTH-10 AC5), a locked one says so (CR-29): neither
+// can be the Owner (A1, v1.6).
 const canOwn = (m: ServerMember, meId: string) =>
   m.user.id !== meId &&
+  m.can_own !== false &&
   (m.user.username !== null || m.user.display_name !== null);
 const nameOf = (m: ServerMember) =>
   m.user.display_name ?? m.user.username ?? '';
@@ -99,7 +101,14 @@ export function TransferOwnerScreen({
       await transfer(serverId, picked.user.id, password);
     } catch (err) {
       done.current = false;
-      throw err;
+      // `transfer-target-unavailable`: locked or deleting meanwhile; they leave the list.
+      if ((err as { code?: number }).code !== ErrorCode.CannotMessageUser)
+        throw err;
+      close();
+      showToast({
+        message: t('servers.transfer.unavailable', { name: nameOf(picked) }),
+      });
+      return;
     }
     setOpen(false);
     showToast({

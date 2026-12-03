@@ -67,17 +67,24 @@ export function Receipt({
   );
 }
 
-// C-50 `DP info` / `already-suspended`: icon 16 + a `label` line in `text-secondary`.
+// C-50 `DP info` / `already-suspended`: icon 16 + a `label` line in `text-secondary`; `warning`
+// tints the icon (W1 `replace-permanent`: `triangle-alert`).
 export function DecisionInfo({
   icon: Icon = Info,
+  tone,
   children,
 }: {
   icon?: LucideIcon;
+  tone?: 'warning';
   children: ReactNode;
 }) {
   return (
     <p className={styles.info}>
-      <Icon size={16} aria-hidden />
+      <Icon
+        size={16}
+        aria-hidden
+        className={tone === 'warning' ? styles.warning : undefined}
+      />
       <span>{children}</span>
     </p>
   );

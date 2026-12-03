@@ -1,0 +1,430 @@
+/* C-52 ChartBlock: head 20 above the content; between blocks 16 + rule + 16 (the page's gap). */
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.block + .block {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+}
+
+.head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-height: 32px;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-title-2);
+  font-weight: 700;
+}
+
+.range {
+  flex: 1;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.toggle {
+  align-self: center;
+  height: 32px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-button);
+  background: transparent;
+  color: var(--color-primary);
+  font: var(--font-body);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--color-surface-2);
+}
+
+.miniTitle {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  font-weight: 600;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: 12px;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+/* The unit sits over the tick column (44) and the legend starts at the plot's edge (52). */
+.legendUnit {
+  width: 44px;
+  margin-right: -8px;
+  font: var(--font-label);
+  font-weight: 400;
+  text-align: right;
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.swatchSolid,
+.swatchHollow,
+.swatchNone {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.swatchSolid {
+  background: var(--color-primary);
+}
+
+.swatchHollow {
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.plotSkeleton {
+  border-radius: var(--radius-input);
+  background: var(--color-surface-2);
+}
+
+/* ——— Chart ——— */
+
+.chart {
+  position: relative;
+  min-width: 0;
+}
+
+.chart svg {
+  display: block;
+  overflow: visible;
+}
+
+.grid {
+  stroke: var(--color-border);
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+
+.tick,
+.endLabel {
+  fill: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.endLabel {
+  fill: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.line {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.guide {
+  stroke: var(--color-border);
+  stroke-width: 1;
+}
+
+.dot,
+.endDot {
+  fill: var(--color-primary);
+  stroke: var(--color-surface-1);
+  stroke-width: 2;
+}
+
+.solid {
+  fill: var(--color-primary);
+}
+
+.hollow {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2;
+}
+
+.faded {
+  opacity: 0.4;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+  box-shadow: 0 4px 16px var(--color-shadow);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.tipTitle {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.tipRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.tipName {
+  flex: 1;
+  margin-right: var(--space-3);
+}
+
+.tipValue {
+  color: var(--color-text-primary);
+  font: var(--font-numeric-inline);
+}
+
+/* ——— ChartTable ——— */
+
+.tableWrap {
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+}
+
+.srOnly {
+  position: absolute;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+
+.th {
+  position: sticky;
+  top: 0;
+  height: 36px;
+  padding: 0 var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface-1);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 500;
+  text-align: left;
+}
+
+.th:first-child {
+  width: 43%;
+}
+
+.tr {
+  height: 36px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.date {
+  padding: 0 var(--space-3);
+  color: var(--color-text-secondary);
+  font: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.td {
+  padding: 0 var(--space-3);
+}
+
+.end {
+  text-align: right;
+}
+
+.number {
+  font: var(--font-numeric-inline);
+  font-variant-numeric: tabular-nums;
+}
+
+.none {
+  color: var(--color-text-tertiary);
+}
+
+/* ——— KpiTable ——— */
+
+.kpi {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.kpiHead {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-bottom: 12px;
+}
+
+.scope {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+/* Auto layout: 128 / 88 are minimums, so a long denominator (thế giới K) widens its column
+   instead of running over the name. */
+.kpiTable {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: auto;
+}
+
+.kpiNameCol {
+  width: 100%;
+}
+
+/* 128 and 88 with their padding, wider only for a long denominator. */
+td.kpiResult,
+.kpiTh.kpiResult {
+  min-width: 116px;
+}
+
+.kpiTarget,
+.kpiTh:last-child {
+  min-width: 88px;
+  white-space: nowrap;
+}
+
+.kpiTh {
+  height: 40px;
+  padding: 0;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 500;
+  text-align: left;
+}
+
+.kpiRow {
+  height: 60px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.kpiRow > * {
+  padding: 10px 0;
+  vertical-align: middle;
+}
+
+.kpiName {
+  padding-right: 12px;
+  color: var(--color-text-primary);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  text-align: left;
+}
+
+.kpiTh.kpiResult,
+td.kpiResult {
+  padding-right: 12px;
+  text-align: right;
+}
+
+td.kpiResult,
+.kpiTarget {
+  font: var(--font-body-sm);
+}
+
+.kpiTarget {
+  color: var(--color-text-primary);
+}
+
+td.kpiResult > *,
+.kpiTarget > * {
+  display: flex;
+}
+
+/* Frame BeIhM: the denominator stays on one line. */
+td.kpiResult > * {
+  justify-content: flex-end;
+  white-space: nowrap;
+}
+
+.kpiValue {
+  align-items: baseline;
+  gap: var(--space-1);
+  color: var(--color-text-primary);
+}
+
+.kpiUnit {
+  color: var(--color-text-secondary);
+}
+
+.kpiSub {
+  align-items: center;
+  gap: var(--space-1);
+  margin-top: 2px;
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.insufficient {
+  color: var(--color-text-tertiary);
+}
+
+.met {
+  color: var(--color-success);
+}
+
+.unmet {
+  color: var(--color-warning);
+}
+
+.skeletonBar,
+.skeletonShort {
+  display: block;
+  height: 12px;
+  border-radius: var(--radius-badge);
+  background: var(--color-surface-2);
+}
+
+.skeletonBar {
+  width: 80%;
+}
+
+.skeletonShort {
+  width: 48px;
+  margin-left: auto;
+}

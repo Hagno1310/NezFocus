@@ -32,6 +32,8 @@ export const ServerMember = z.object({
   joined_at: z.iso.datetime(),
   timeout_until: z.iso.datetime().nullable(), // REQ-ROLE-05
   timeout_reason: z.string().nullable(), // CR-28 #40: the `timed-out` chip of S-SET-03
+  // 08 S-SET-08 A1 (CR-29): false for an account pending deletion or locked; absent = can own
+  can_own: z.literal(false).optional(),
 });
 export type ServerMember = z.infer<typeof ServerMember>;
 

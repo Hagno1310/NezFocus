@@ -1,5 +1,6 @@
 import {
   Injectable,
+  Logger,
   type OnApplicationBootstrap,
   type OnApplicationShutdown,
 } from '@nestjs/common';
@@ -19,6 +20,7 @@ import { ReadStatesService } from '../messaging/read-states.service.js';
 import { SessionRepository } from '../auth/session.repository.js';
 import { TokenService } from '../auth/token.service.js';
 import { ServersService } from '../servers/servers.service.js';
+import { ActivityRecorder } from '../users/activity-recorder.js';
 import { SettingsService } from '../users/settings.service.js';
 import { UsersRepository } from '../users/users.repository.js';
 import { VoiceSessions } from '../voice/voice.service.js';
@@ -32,6 +34,7 @@ import { RoomSessionService } from '../study/room-session.service.js';
 export class GatewayListener
   implements OnApplicationBootstrap, OnApplicationShutdown
 {
+  private readonly logger = new Logger(GatewayListener.name);
   private wss?: WebSocketServer;
 
   constructor(
@@ -48,6 +51,7 @@ export class GatewayListener
     private readonly dms: DmService,
     private readonly voice: VoiceSessions,
     private readonly rooms: RoomSessionService,
+    private readonly activity: ActivityRecorder,
   ) {}
 
   onApplicationBootstrap() {
@@ -115,6 +119,12 @@ export class GatewayListener
       };
     const user = await this.users.findById(claims.userId);
     if (!user) return { ok: false, reason: null };
+    // REQ-ADMIN-02: IDENTIFY and RESUME both pass here; a failed write never costs the connection.
+    void this.activity
+      .record(claims.userId)
+      .catch((err: unknown) =>
+        this.logger.warn(`activity ${claims.userId}`, err),
+      );
     return {
       ok: true,
       userId: claims.userId,

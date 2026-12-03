@@ -29,8 +29,14 @@ export class HttpExceptionFilter implements ExceptionFilter {
 
     if (exception instanceof AppError) {
       status = exception.status;
-      const { retryAfter, attemptsLeft, reason, timeoutUntil, ownedServers } =
-        exception.details;
+      const {
+        retryAfter,
+        attemptsLeft,
+        reason,
+        timeoutUntil,
+        ownedServers,
+        suspension,
+      } = exception.details;
       body = {
         code: exception.code,
         message: exception.message,
@@ -40,6 +46,10 @@ export class HttpExceptionFilter implements ExceptionFilter {
         reason,
         timeout_until: timeoutUntil?.toISOString(),
         owned_servers: ownedServers,
+        suspension: suspension && {
+          ...suspension,
+          until: suspension.until?.toISOString() ?? null,
+        },
       };
       if (retryAfter !== undefined) res.setHeader('Retry-After', retryAfter);
     } else if (exception instanceof HttpException) {

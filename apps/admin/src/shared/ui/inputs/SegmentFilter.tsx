@@ -18,8 +18,9 @@ export function SegmentFilter({
   options: SegmentOption[];
   value: string | null;
   onChange: (value: string) => void;
-  // 36 in a filter bar, 40 beside an S button (Tổng quan), 36 in the DecisionPanel.
-  size?: 36 | 40;
+  // 36 in a filter bar, 40 beside an S button (Tổng quan), 36 in the DecisionPanel, 28 on the
+  // evidence frame's caption row (W1 "Lúc báo cáo / Hiện tại").
+  size?: 28 | 36 | 40;
   block?: boolean;
   disabled?: boolean;
 }) {

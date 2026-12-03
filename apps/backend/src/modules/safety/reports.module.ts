@@ -10,6 +10,6 @@ import { ReportsService } from './reports.service.js';
   imports: [ServersModule],
   controllers: [ReportsController],
   providers: [ReportsRepository, ReportsService, ReportsListener],
-  exports: [ReportsService],
+  exports: [ReportsService, ReportsRepository],
 })
 export class ReportsModule {}

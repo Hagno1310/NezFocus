@@ -1,0 +1,78 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.updated,
+.failed {
+  white-space: nowrap;
+}
+
+.updated {
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.failed {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-primary);
+  font: var(--font-label);
+  font-weight: 400;
+}
+
+.failed svg {
+  color: var(--color-danger);
+}
+
+/* Frame BeIhM: charts 744 · 40 · KPI 360 (the 40 keeps "Xem dạng bảng" off the KPI title). */
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  align-items: start;
+  gap: 40px;
+}
+
+.charts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* Two small charts on one day axis, 20 apart (C-52 › ChartBlock). */
+.users {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 1024: Người dùng → Phút học → Chỉ số mục tiêu, the KPI as wide as the content. */
+@media (max-width: 1279px) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-3);
+  }
+
+  .kpi {
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+  }
+}
+
+/* `error`: the block under the title, centred like `Table · error`. */
+.error {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-height: 480px;
+}

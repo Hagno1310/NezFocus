@@ -140,7 +140,7 @@ Cột ở 1440 (vùng nội dung 1144): Người dùng 232 · Email 248 · Trạ
 | Ô tìm | placeholder "Tìm username hoặc email"; nhãn ẩn "Tìm người dùng"; không nhận tên hiển thị (R8) |
 | Lọc trạng thái | "Tất cả" · "Hoạt động" · "Bị khóa" · "Chờ xóa" (`SegmentFilter`, mặc định Tất cả) |
 | Đầu cột | "Người dùng" · "Email" · "Trạng thái" · "Ngày tạo" · "Hoạt động gần nhất" · "Báo cáo chờ"; ba cột cuối sắp xếp được (`Head · sortable`), mặc định "Ngày tạo" có mũi tên giảm dần (`Head · sorted`) — R9 |
-| Ô trạng thái | "Hoạt động" (chữ trơn) · "Bị khóa tới 15/11/2026" (`lock` `warning`) · "Bị khóa vĩnh viễn" (`ban` `danger`) · "Chờ xóa tới 01/11/2026" (`clock` `text-tertiary`) — C-43 |
+| Ô trạng thái | "Hoạt động" (chữ trơn) · "Bị khóa tới 15/11/2026" (`lock` `warning`) · "Bị khóa vĩnh viễn" (`ban` `danger`) · "Chờ xóa tới 01/11/2026" (`clock` `text-tertiary`) — C-43. **(CR-29, 03/12/2026)** Khóa lưu riêng, không đổi trạng thái tài khoản: người vừa chờ xóa vừa bị khóa hiện "Bị khóa tới…" / "Bị khóa vĩnh viễn" (khóa là việc admin cần thấy trước), và có mặt ở cả bộ lọc "Bị khóa" lẫn "Chờ xóa" |
 | Hoạt động gần nhất chưa có | "–" (tài khoản chưa kết nối lần nào) |
 | Phân trang | "Hiện [50] trong số 1.284 người dùng" |
 
@@ -181,26 +181,26 @@ Dùng lại của W1 (luật chung, không vẽ lại): `page-size-open` / `page
 
 ### Bố cục (`default` — vu.dang, 1440)
 ```
-┌ Sidebar ┬──────────────────────────────────────────────────────────┬──────────────────────────────┐
-│         │ ‹ Người dùng                                              │ Hành động                    │
-│         │ (V) vu.dang                                               │ ○ Khóa tài khoản             │
-│         │ ──────────────────────────────────────────────────────── │ ○ Đặt lại hồ sơ              │
-│         │ Trạng thái   Email                  Ngày tạo    Hoạt động gần nhất │                      │
-│         │ Hoạt động    vu.dang@gmail.com      11/09/2026  19/10/2026        │                      │
-│         │                                     lúc 22:47                    │                      │
-│         │ ──────────────────────────────────────────────────────── │                              │
-│         │ Báo cáo đang chờ (2)                                      │                              │
-│         │ #60  Tin nhắn  Lừa đảo              Tin nhắn riêng  19/10/2026 09:30 │                   │
-│         │ #68  Hồ sơ     Spam hoặc quảng cáo  Ngoài server    19/10/2026 20:48 │                   │
+┌ Sidebar ┬─────────────────────────────────────────────────────────────────────────────────────────┐
+│         │ ‹ Người dùng                                                                             │
+│         │ (V) vu.dang                                                                              │
+│         │ ──────────────────────────────────────────────────────────────────────────────────────── │
+│         │ Trạng thái   Email                  Ngày tạo    Hoạt động gần nhất                       │
+│         │ Hoạt động    vu.dang@gmail.com      11/09/2026  19/10/2026                               │
+│         │                                     lúc 22:47                                            │
+│         │ ─────────────────────────────────────────────────────────┬────────────────────────────── │
+│         │ Báo cáo đang chờ (2)                                      │ Hành động                    │
+│         │ #60  Tin nhắn  Lừa đảo              Tin nhắn riêng  …     │ ○ Khóa tài khoản             │
+│         │ #68  Hồ sơ     Spam hoặc quảng cáo  Ngoài server    …     │ ○ Đặt lại hồ sơ              │
 │         │ Xem 4 việc đã xử lý về vu.dang ›                          │                              │
 │         │ Lịch sử xử lý (2)                                         │                              │
 │         │ Xóa tin   Lúc 18/10/2026 20:05 · Admin Hiếu · Việc #56 …  │ (bộ 6 dòng cố định, C-56)    │
 │         │ Hồ sơ  · Sửa lần cuối 12/10/2026 lúc 23:10                │ [  Chọn một hành động   ] ░  │
 │         │ [(V) Vũ  Kèo thơm mỗi ngày, inbox nhận link]              │                              │
 │         │ Server (2)                                                │                              │
-└─────────┴──────────────────────────────────────────────────────────┴──────────────────────────────┘
+└─────────┴───────────────────────────────────────────────────────────┴──────────────────────────────┘
 ```
-Cột trái cuộn theo trang; cột phải là `DecisionPanel` (C-50) 360 (320 ở 1024), ghim như W1, **không có `SubjectCard`** (hồ sơ đã ở cột trái) (Q4). **Thứ tự khối cột trái (duyệt W2, 02/11/2026):** dải nhãn–giá trị → Báo cáo đang chờ → Lịch sử xử lý → Hồ sơ → Server — việc cần làm ngay đứng trước, lịch sử dài không đẩy báo cáo xuống. **Danh sách dài:** khối Báo cáo đang chờ và khối Lịch sử hiện 5 mục (báo cáo cũ nhất trước, lịch sử mới nhất trước) rồi nút `text` "Xem thêm {n} việc" / "Xem thêm {n} lần" mở hết tại chỗ; chỉ trang cuộn, không có vùng cuộn lồng trong khối. Cột trái rộng 744 ở 1440: bảng Mã 72 · Đối tượng 120 · Lý do (giãn) · Nơi 184 · Báo cáo đầu 152. **1024** (cột trái 396): bảng báo cáo chỉ giữ Mã · Đối tượng 100 · Lý do; bảng Server chỉ giữ Server · Vai trò (đo trên canvas 02/11/2026: thêm cột nào chữ cũng đè cột kế bên).
+**(Chốt 03/12/2026, #34 C13 — theo frame)** `PageHeader` (BackLink + tiêu đề) và dải nhãn–giá trị chạy hết bề ngang vùng nội dung; hai cột bắt đầu từ dưới dải. Cột trái cuộn theo trang; cột phải là `DecisionPanel` (C-50) 360 (320 ở 1024), ghim như W1, **không có `SubjectCard`** (hồ sơ đã ở cột trái) (Q4). **Thứ tự khối cột trái (duyệt W2, 02/11/2026):** dải nhãn–giá trị → Báo cáo đang chờ → Lịch sử xử lý → Hồ sơ → Server — việc cần làm ngay đứng trước, lịch sử dài không đẩy báo cáo xuống. **Danh sách dài:** khối Báo cáo đang chờ và khối Lịch sử hiện 5 mục (báo cáo cũ nhất trước, lịch sử mới nhất trước) rồi nút `text` "Xem thêm {n} việc" / "Xem thêm {n} lần" mở hết tại chỗ; chỉ trang cuộn, không có vùng cuộn lồng trong khối. Cột trái rộng 744 ở 1440: bảng Mã 72 · Đối tượng 120 · Lý do (giãn) · Nơi 184 · Báo cáo đầu 152. **1024** (cột trái 396): bảng báo cáo chỉ giữ Mã · Đối tượng 100 · Lý do; bảng Server chỉ giữ Server · Vai trò (đo trên canvas 02/11/2026: thêm cột nào chữ cũng đè cột kế bên).
 
 ### Component
 `AdminSidebar`, `PageHeader · detail` + `BackLink` (C-46; tiêu đề = avatar 40 + username qua ô `PHD avatar` mới của master, tắt sẵn; không mã việc, không `CasePager`, không chip — trạng thái nằm ở dải), `KeyValueStrip` 4–5 ô (C-47; ô Email rộng 300, các ô khác chia đều; không icon), thẻ hồ sơ `ProfileCard/compact` (master mới, C-48), `HistoryItem` (C-56, bộ 6 dòng cố định) xếp thành danh sách, `DataTable` (C-43: hàng báo cáo dựng từ `Queue/row` bỏ cột thừa; hàng server `UserServer/row`), `DecisionPanel` (C-50: `ActionOption`, `SegmentFilter`, `SelectField`, `TextArea`, `Receipt`, `Button`), `AdminDialog` (C-53).
@@ -213,9 +213,9 @@ Cột trái cuộn theo trang; cột phải là `DecisionPanel` (C-50) 360 (320 
 | Dải nhãn–giá trị | **(duyệt W2)** không icon. "Trạng thái": "Hoạt động" / "Bị khóa tới 26/10/2026" + dòng phụ "lúc 21:46" / "Bị khóa vĩnh viễn" / "Chờ xóa tới 01/11/2026" + "lúc 09:00" (cùng mẫu với "Ngày tạo") · "Lý do khóa" (chỉ khi đang bị khóa: "Gian lận học tập") · "Email" (ô rộng 300) · "Ngày tạo" ("11/09/2026" + "lúc 22:47") · "Hoạt động gần nhất" ("19/10/2026"). Không có ô "Báo cáo chờ" (khối Báo cáo đang chờ ngay bên dưới đã có số) |
 | Khối Hồ sơ | tiêu đề "Hồ sơ" + dòng phụ "Bản hiện tại, sửa lần cuối 12/10/2026 lúc 23:10." (`users.profile_updated_at`; chưa sửa lần nào: "Bản hiện tại, chưa sửa từ khi tạo tài khoản."); thẻ `ProfileCard/compact`: avatar 48, tên hiển thị (`headline`), giới thiệu (trống: "Chưa viết giới thiệu" `text-tertiary`); banner chỉ khi người dùng có banner; không có username (đã ở tiêu đề) |
 | Khối Lịch sử | "Lịch sử xử lý ({n})" (không ghi "(0)") + dòng phụ "Chỉ tính các lần admin xử lý."; mỗi lần là `HistoryItem`: tiêu đề hành động ("Khóa tài khoản 7 ngày, xóa tin" / "Đặt lại hồ sơ" / "Gỡ server Chợ tài liệu K22" / "Mở khóa") rồi **luôn đủ 6 dòng** theo thứ tự Lúc · Admin · Việc ("#57" link `primary` / "Từ trang người dùng") · Lý do · Lời nhắn · Ghi chú, dòng trống ghi "–" (C-56, duyệt W2); 5 mục rồi "Xem thêm {n} lần"; không có lần nào: "Chưa từng bị admin xử lý." |
-| Khối Báo cáo | **(duyệt W2)** chỉ việc **đang chờ**: "Báo cáo đang chờ ({n})"; cột Mã · Đối tượng · Lý do · Nơi · Báo cáo đầu (thứ tự cột của `Queue/row`; Đối tượng chỉ ghi loại "Tin nhắn" / "Hồ sơ" vì người đã rõ); cả hàng là link (C-43 — mã không xanh, như hàng đợi W1); 5 hàng cũ nhất rồi "Xem thêm {n} việc"; trống: "Không có việc nào đang chờ.". Dưới bảng: link `primary` "Xem {n} việc đã xử lý về {username} ›" (chỉ khi n > 0) → S-ADM-RPT-01 tab Đã xử lý, ô tìm điền sẵn username — gồm cả Bỏ qua và việc người quản lý server xử lý, những thứ Lịch sử không tính |
+| Khối Báo cáo | **(duyệt W2)** chỉ việc **đang chờ**: "Báo cáo đang chờ ({n})"; cột Mã · Đối tượng · Lý do · Nơi · Báo cáo đầu (thứ tự cột của `Queue/row`; Đối tượng chỉ ghi loại "Tin nhắn" / "Hồ sơ" vì người đã rõ); cả hàng là link (C-43 — mã không xanh, như hàng đợi W1); 5 hàng cũ nhất rồi "Xem thêm {n} việc"; trống: "Không có việc nào đang chờ.". Dưới bảng: link `primary` "Xem {n} việc đã xử lý về {username} ›" (chỉ khi n > 0) → S-ADM-RPT-01 tab Đã xử lý lọc theo người này (`?tab=handled&subject={user_id}` — chốt 03/12/2026, #34 C16; thay "ô tìm điền sẵn username") — gồm cả Bỏ qua và việc người quản lý server xử lý, những thứ Lịch sử không tính |
 | Khối Server | "Server ({n})"; cột "Server" (icon 24 + tên) · "Vai trò" ("Owner" / "Thành viên") · "Thành viên" (số) · "Vào server" (mono ngày); Owner xếp trước, rồi theo ngày vào mới nhất; 5 server rồi nút `text` "Xem thêm {n} server" mở hết tại chỗ (tối đa 100 server / người — edge case C4); không có: "Chưa ở server nào." |
-| Panel — nhóm | "Hành động" · "Thời hạn khóa" (1 ngày · 7 ngày · 30 ngày · Vĩnh viễn) · "Lý do {username} sẽ thấy" (ô chọn trống "Chọn lý do") · "Lời nhắn cho {username} (không bắt buộc)" · "Ghi chú nội bộ (chỉ admin thấy)" |
+| Panel — nhóm | "Hành động" · "Thời hạn khóa" (1 ngày · 7 ngày · 30 ngày · Vĩnh viễn; **chốt 03/12/2026, #34 C14:** chưa chọn hành động thì không có thời hạn nào được chọn; chọn "Khóa tài khoản" thì chọn sẵn 7 ngày, như W1) · "Lý do {username} sẽ thấy" (ô chọn trống "Chọn lý do") · "Lời nhắn cho {username} (không bắt buộc)" · "Ghi chú nội bộ (chỉ admin thấy)" |
 | Panel — lựa chọn theo trạng thái | Hoạt động: "Khóa tài khoản" · "Đặt lại hồ sơ". Bị khóa: "Mở khóa" · "Khóa tài khoản" · "Đặt lại hồ sơ". Chờ xóa (edge case E0): "Khóa tài khoản" · "Đặt lại hồ sơ" vô hiệu kèm dòng "Hồ sơ bị xóa cùng tài khoản."; dòng `info` luôn hiện (xem `pending-deletion`) |
 | Dòng báo cáo còn chờ (Q10) | khi chọn Khóa / Đặt lại hồ sơ và người này có việc đang chờ: `info` (ô `DP info` mới của master C-50) "Khóa từ đây không đóng 2 việc đang chờ về vu.dang (#60, #68)." / "Đặt lại hồ sơ từ đây không đóng 3 việc đang chờ về phuc.le (#59, #65, #66)." |
 | Nút xác nhận | "Chọn một hành động" (vô hiệu) · "Khóa vu.dang 30 ngày" · "Khóa vĩnh viễn vu.dang" (mở dialog) · "Đặt lại hồ sơ của vu.dang" · "Mở khóa khanh.le" (`primary`) |
@@ -246,7 +246,7 @@ Cột trái cuộn theo trang; cột phải là `DecisionPanel` (C-50) 360 (320 
 ### Dialog (C-53) trong màn
 | Dialog | Chữ |
 |---|---|
-| Khóa vĩnh viễn | "Khóa vĩnh viễn vu.dang?" · "vu.dang không đăng nhập được nữa cho tới khi admin mở khóa." · "vu.dang là Owner của Soi kèo bóng đá. Quyền Owner tự chuyển cho thành viên có vai trò cao nhất, và không trả lại khi mở khóa." (nhiều server: "là Owner của 2 server: Nhóm đồ án Mobile, Ôn thi Xác suất thống kê."; hơn 3 server: kể 3 tên đầu theo ngày tạo rồi "và {n} server khác" — edge case C6) · "Hủy" / "Khóa vĩnh viễn" (`danger`) |
+| Khóa vĩnh viễn | "Khóa vĩnh viễn vu.dang?" · "vu.dang không đăng nhập được nữa cho tới khi admin mở khóa." · "vu.dang là Owner của Soi kèo bóng đá. Quyền Owner tự chuyển cho thành viên có vai trò cao nhất, và không trả lại khi mở khóa." (nhiều server: "là Owner của 2 server: Nhóm đồ án Mobile, Ôn thi Xác suất thống kê."; hơn 3 server: kể 3 tên đầu theo ngày tạo, server cũ nhất trước (chốt 03/12/2026, #34 C15), rồi "và {n} server khác" — edge case C6) · "Hủy" / "Khóa vĩnh viễn" (`danger`) |
 | Bỏ chữ đang gõ (`discard`) | rời trang (BackLink, link trong trang; Back / tải lại / đóng tab của trình duyệt không hỏi) khi panel có lời nhắn / ghi chú chưa xác nhận: "Bỏ lời nhắn đang viết?" · "Lời nhắn và ghi chú bạn đã gõ cho vu.dang sẽ mất." · "Ở lại" / "Bỏ và rời trang" (`primary`) (Q13) |
 
 ### Tương tác
@@ -331,7 +331,7 @@ Không áp dụng: `empty` (luôn có server), lọc (không có), `offline`, `f
 │         │ Báo cáo đã xử lý (12)  #57 … (5 hàng + "Xem thêm 7 việc") │ [  Chọn một hành động   ] ░  │
 └─────────┴──────────────────────────────────────────────────────────┴──────────────────────────────┘
 ```
-Cùng khung hai cột như trang việc và trang người dùng (Q4); panel chỉ có một lựa chọn "Gỡ server" (giữ dạng lựa chọn như trang người dùng: chọn rồi mới hiện form, khó bấm nhầm hành động phá hủy). **Thứ tự khối (vòng 2):** dải → Báo cáo đang chờ → Lịch sử xử lý (chỉ khi đã gỡ) → Báo cáo đã xử lý — cùng tên khối, cùng thứ tự "việc cần làm trước, lịch sử sau" với trang người dùng.
+Cùng khung như trang người dùng (Q4; header và dải chạy hết ngang, hai cột bắt đầu dưới dải — #34 C13, 03/12/2026); panel chỉ có một lựa chọn "Gỡ server" (giữ dạng lựa chọn như trang người dùng: chọn rồi mới hiện form, khó bấm nhầm hành động phá hủy). **Thứ tự khối (vòng 2):** dải → Báo cáo đang chờ → Lịch sử xử lý (chỉ khi đã gỡ) → Báo cáo đã xử lý — cùng tên khối, cùng thứ tự "việc cần làm trước, lịch sử sau" với trang người dùng.
 
 ### Nội dung chữ
 | Vị trí | Chữ |
@@ -363,7 +363,7 @@ Cùng khung hai cột như trang việc và trang người dùng (Q4); panel ch�
 ### Dialog (C-53)
 | Dialog | Chữ |
 |---|---|
-| Gỡ server | "Gỡ server Soi kèo bóng đá?" · "12 thành viên mất server này ngay. Phòng học và cuộc gọi đang diễn ra trong server kết thúc. Không khôi phục được." · "vu.dang (Owner) nhận thông báo và email kèm lý do." · ô "Gõ tên server để xác nhận" · "Hủy" / "Gỡ server" — đúng mẫu W1; thêm câu "3 việc đang chờ sẽ đóng." khi có việc chờ |
+| Gỡ server | "Gỡ server Soi kèo bóng đá?" · "12 thành viên mất server này ngay. Phòng học và cuộc gọi đang diễn ra trong server kết thúc. Không khôi phục được." · "vu.dang (Owner) nhận thông báo và email kèm lý do." · ô "Gõ tên server để xác nhận" · "Hủy" / "Gỡ server" — đúng mẫu W1; thêm câu "3 việc đang chờ sẽ đóng." khi có việc chờ. Lý do, lời nhắn, ghi chú chọn ở panel; dialog chỉ có ô gõ tên (CR-29). **Server Owner đã tự xóa (`owner-deleted`, CR-29 / #34 A15):** câu "{n} thành viên mất server này ngay…" thay bằng "Server đang chờ xóa. Gỡ thì Owner không khôi phục được nữa." |
 
 ### Checklist duyệt
 - [ ] Không có nội dung kênh, danh sách thành viên.
@@ -455,6 +455,22 @@ Agent rà 14 frame server theo các luật vòng 1 trước khi Product Owner xe
 
 ---
 
+## Chốt 03/12/2026 (bảng hỏi bước 3 của #34, theo khuyến nghị)
+
+Nguồn: CR-29 trong `docs/SRS_v1.2_change_notes.md`. Đã ghi vào các mục trên của file này:
+
+| # | Chốt | Ghi ở |
+|---|---|---|
+| A2 | Khóa lưu riêng (`suspended_at` / `suspended_until`), không đổi trạng thái tài khoản; ô trạng thái hiện "Bị khóa tới…" cho người vừa chờ xóa vừa bị khóa, bộ lọc "Bị khóa" và "Chờ xóa" đều có người đó | S-ADM-USR-01 › Ô trạng thái |
+| A14 | Server admin đã gỡ rồi bị purge vẫn mở trang "Đã gỡ" chỉ đọc | Chỉ ghi luật › D3b |
+| A15 / A16 | Dialog Gỡ server của server Owner đã xóa thay câu thành viên; lý do / lời nhắn / ghi chú ở panel, dialog chỉ gõ tên | Dialog S-ADM-SRV-02 |
+| C13 | Header và dải chạy hết ngang, hai cột bắt đầu dưới dải (cả trang server) | Bố cục S-ADM-USR-02, S-ADM-SRV-02 |
+| C14 | Không chọn sẵn thời hạn; chọn Khóa thì chọn sẵn 7 ngày | Panel — nhóm |
+| C15 | `owner-of-many`: kể server cũ nhất trước | Dialog Khóa vĩnh viễn; edge case C6 |
+| C16 | Link "Xem {n} việc đã xử lý" lọc bằng `subject` thay vì điền ô tìm | Khối Báo cáo |
+
+**Frame còn nợ sửa** (agent sửa qua pen.dev cuối phiên): bố cục S-ADM-USR-02 / S-ADM-SRV-02 nếu frame còn dải nằm trong cột trái; dòng `DP info` icon `clock` (chờ xóa) — C-50.
+
 ## Edge case (rà ngày 02/11/2026)
 
 Product Owner chọn **tất cả** (E0 + A1–A4, B1–B3, C1–C6, D1–D5). Frame nằm trong nhóm "W2 · Người dùng & Server — Edge case" (x 77706, y 26400), tên `W2-EDGE · <trường hợp>`; mỗi frame ghi thế giới trên tên. **Thế giới K (giả định, có nhãn):** chỉ dùng cho frame cực trị kích thước — số người, số server, số việc vượt bộ mẫu; tên vẫn lấy từ bộ mẫu và bộ nền. Tên dài (C1, C2) là ngoại lệ chữ dài của README.
@@ -479,7 +495,7 @@ Product Owner chọn **tất cả** (E0 + A1–A4, B1–B3, C1–C6, D1–D5). F
 | `many-items · scrolled` (C4) | Cuộn tới đáy: Hồ sơ; Server (100): 5 hàng mới vào nhất (Ôn thi Toán rời rạc, Phòng tự học thư viện, CLB Tiếng Anh PTIT, Ôn thi Vật lý 1, Nhóm đồ án Web — giang.vo không là Owner server nào) + "Xem thêm 95 server"; panel `DecisionPanel` ghim ở đầu khung nhìn (C-50), không cuộn theo trang | File này › Khối Server |
 | `big-numbers · users` (C5) — thế giới K: 12.345 người dùng, xếp Báo cáo chờ giảm dần | tailieu.giare99 120 (cột 132 vừa 3 chữ số), …; "Hiện 50 trong số 12.345 người dùng"; "‹ 1 2 3 4 5 … 247 ›" | C-43, C-44 |
 | `big-numbers · servers` (C5) — thế giới K: 2.468 server, xếp Thành viên giảm dần | Hội sinh viên K22 1.250 thành viên, …; "trong số 2.468 server"; "‹ 1 2 3 4 5 … 50 ›" | C-43, C-44 |
-| `owner-of-many` (C6) — thế giới K: vu.dang là Owner của 6 server, Hiếu chọn Khóa vĩnh viễn | Dialog: "vu.dang là Owner của 6 server: Soi kèo bóng đá, Nhóm đồ án Web, Luyện code mỗi tối và 3 server khác. Quyền Owner tự chuyển cho thành viên có vai trò cao nhất, và không trả lại khi mở khóa." | REQ-SAFE-02, DEC-28 |
+| `owner-of-many` (C6) — thế giới K: vu.dang là Owner của 6 server, Hiếu chọn Khóa vĩnh viễn | Dialog (server cũ nhất trước — #34 C15): "vu.dang là Owner của 6 server: Soi kèo bóng đá, Nhóm đồ án Web, Luyện code mỗi tối và 3 server khác. Quyền Owner tự chuyển cho thành viên có vai trò cao nhất, và không trả lại khi mở khóa." | REQ-SAFE-02, DEC-28 |
 
 ### Chỉ ghi luật (giao diện không đổi)
 | Tình huống | Luật |
@@ -492,6 +508,7 @@ Product Owner chọn **tất cả** (E0 + A1–A4, B1–B3, C1–C6, D1–D5). F
 | D1 · Mở khóa khi khóa vừa hết hạn (khanh.le 26/10 21:46, bấm 21:47) | `40910` → trang tải lại "Hoạt động" + dòng `info` "Khóa đã hết hạn lúc 21:46, không cần mở khóa."; không ghi lịch sử |
 | D2 · Hết hạn chờ xóa khi đang mở trang (hoa.dang 01/11 09:00) | Lần tải / thao tác kế tiếp → trang `deleted-account` |
 | D3 · Server Owner xóa quá 30 ngày | Trang server → `not-found`; link trong lịch sử vẫn ghi tên server, mở ra `not-found` |
+| D3b · Server **admin đã gỡ** rồi bị purge (CR-29, 03/12/2026, #34 A14) | Khác D3: trang vẫn mở như `removed-earlier` (chỉ đọc, dải "Đã gỡ ngày …"); số thành viên lấy từ dòng nhật ký lần gỡ; link trong lịch sử / Nhật ký vẫn là link |
 | D4 · Khóa 30 ngày lúc 15/12/2026 | "Bị khóa tới 14/01/2027"; ngày luôn có năm |
 | Lỗi tìm thấy khi vẽ edge case (đã sửa 02/11/2026) | (1) `S-ADM-USR-02 · scrolled`: panel cuộn theo trang, mất "Hành động" — sửa cho panel ghim ở đầu khung nhìn như luật W1 / C-50. (2) Tên dài làm nút xác nhận cắt chữ và nhãn "Lời nhắn cho …" tràn: nút và nhãn xuống dòng (luật W1 `long-username`). (3) Tiêu đề trang 100 ký tự làm hàng tiêu đề co lại: hàng tiêu đề giãn hết bề rộng, chữ tối đa 2 dòng (C-46) |
 | D5 · Tài khoản tạo hôm nay, chưa kết nối | "Hoạt động gần nhất" "–"; trang chi tiết như `history-empty`, Hồ sơ "chưa sửa từ khi tạo tài khoản"; xếp Hoạt động gần nhất giảm dần thì "–" đứng cuối (C-43) |

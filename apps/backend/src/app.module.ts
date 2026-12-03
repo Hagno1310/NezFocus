@@ -24,6 +24,11 @@ import { CallsModule } from './modules/calls/calls.module.js';
 import { SafetyModule } from './modules/safety/safety.module.js';
 import { ReportsModule } from './modules/safety/reports.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
+import { AdminReportsModule } from './modules/admin/reports/admin-reports.module.js';
+import { AdminUsersModule } from './modules/admin/users/admin-users.module.js';
+import { AdminServersModule } from './modules/admin/servers/admin-servers.module.js';
+import { AdminOverviewModule } from './modules/admin/overview/admin-overview.module.js';
+import { AdminAuditModule } from './modules/admin/audit/admin-audit.module.js';
 
 @Module({
   imports: [
@@ -51,6 +56,11 @@ import { AdminModule } from './modules/admin/admin.module.js';
     SafetyModule,
     ReportsModule,
     AdminModule,
+    AdminReportsModule,
+    AdminUsersModule,
+    AdminServersModule,
+    AdminOverviewModule,
+    AdminAuditModule,
   ],
 })
 export class AppModule {}

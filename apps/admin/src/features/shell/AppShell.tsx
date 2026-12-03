@@ -1,5 +1,8 @@
-import { Outlet } from 'react-router';
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { Outlet, useLocation } from 'react-router';
+import { adminReports } from '../../data/repositories';
 import { useTheme } from '../../shared/theme/theme';
+import { reportKeys } from '../reports/reportQueries';
 import { useSession } from '../session/session';
 import { AdminSidebar } from './AdminSidebar';
 import styles from './AppShell.module.css';
@@ -9,10 +12,18 @@ import styles from './AppShell.module.css';
 export function AppShell() {
   const { admin, signOut } = useSession();
   const { preference, setPreference } = useTheme();
+  const { pathname } = useLocation();
+  // C-42 badge: cases needing an admin (REQ-ADMIN-03 AC8), reloaded on every page change.
+  const counts = useQuery({
+    queryKey: reportKeys.counts(pathname),
+    queryFn: () => adminReports.counts(),
+    placeholderData: keepPreviousData,
+  });
   return (
     <div className={styles.shell}>
       <AdminSidebar
         admin={admin}
+        reportsWaiting={counts.data?.needs_admin}
         theme={preference}
         onTheme={setPreference}
         onSignOut={() => void signOut()}

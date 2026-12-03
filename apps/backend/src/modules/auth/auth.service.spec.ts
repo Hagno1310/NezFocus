@@ -52,6 +52,10 @@ const fakeUsers = () => {
         termsAcceptedAt: null,
         accountCompletedAt: null,
         deletionRequestedAt: null,
+        suspendedAt: null,
+        suspendedUntil: null,
+        suspensionReason: null,
+        suspensionMessage: null,
         createdAt: now,
         updatedAt: now,
       };

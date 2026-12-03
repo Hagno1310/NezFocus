@@ -250,3 +250,8 @@
     padding-left: 20px;
   }
 }
+
+.warning {
+  flex: none;
+  color: var(--color-warning);
+}

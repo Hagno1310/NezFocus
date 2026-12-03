@@ -268,12 +268,18 @@ export class ServersRepository {
     return done.length > 0;
   }
 
-  // false: not deleted, or deleted before `since` (30 days are over).
+  // false: not deleted, deleted before `since` (30 days are over), or removed by an admin.
   async restore(serverId: bigint, since: Date): Promise<boolean> {
     const done = await this.db
       .update(servers)
       .set({ deletedAt: null })
-      .where(and(eq(servers.id, serverId), gt(servers.deletedAt, since)))
+      .where(
+        and(
+          eq(servers.id, serverId),
+          gt(servers.deletedAt, since),
+          isNull(servers.removedAt),
+        ),
+      )
       .returning({ id: servers.id });
     return done.length > 0;
   }
@@ -283,8 +289,62 @@ export class ServersRepository {
     return this.db
       .select()
       .from(servers)
-      .where(and(eq(servers.ownerId, ownerId), gt(servers.deletedAt, since)))
+      .where(
+        and(
+          eq(servers.ownerId, ownerId),
+          gt(servers.deletedAt, since),
+          isNull(servers.removedAt),
+        ),
+      )
       .orderBy(desc(servers.deletedAt));
+  }
+
+  // REQ-ADMIN-05: never restored; undefined when removed already.
+  async markRemoved(
+    serverId: bigint,
+    at: Date,
+  ): Promise<ServerRow | undefined> {
+    const [row] = await this.db
+      .update(servers)
+      .set({ removedAt: at })
+      .where(and(eq(servers.id, serverId), isNull(servers.removedAt)))
+      .returning();
+    return row;
+  }
+
+  // REQ-SAFE-02 AC3: the member with the highest role (same: the earliest to join) who can
+  // own a server — active, not locked.
+  async heirOf(serverId: bigint, ownerId: bigint, now: Date) {
+    const top = sql<
+      number | null
+    >`(SELECT max(${roles.position}) FROM ${serverMemberRoles} JOIN ${roles} ON ${roles.id} = ${serverMemberRoles.roleId} WHERE ${serverMemberRoles.serverId} = ${serverMembers.serverId} AND ${serverMemberRoles.userId} = ${serverMembers.userId})`;
+    const [row] = await this.db
+      .select({ userId: serverMembers.userId })
+      .from(serverMembers)
+      .innerJoin(users, eq(users.id, serverMembers.userId))
+      .where(
+        and(
+          eq(serverMembers.serverId, serverId),
+          ne(serverMembers.userId, ownerId),
+          eq(users.accountStatus, 'active'),
+          sql`(${users.suspendedAt} IS NULL OR ${users.suspendedUntil} <= ${now})`,
+        ),
+      )
+      .orderBy(
+        sql`${top} DESC NULLS LAST`,
+        asc(serverMembers.joinedAt),
+        asc(serverMembers.userId),
+      )
+      .limit(1);
+    return row?.userId;
+  }
+
+  ownedLive(ownerId: bigint): Promise<{ id: bigint; name: string }[]> {
+    return this.db
+      .select({ id: servers.id, name: servers.name })
+      .from(servers)
+      .where(and(eq(servers.ownerId, ownerId), isNull(servers.deletedAt)))
+      .orderBy(asc(servers.createdAt));
   }
 
   // REQ-SRV-05 AC1, in one statement so a recipient who just left cannot become Owner.

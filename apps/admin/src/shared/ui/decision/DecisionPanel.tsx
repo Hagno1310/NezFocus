@@ -45,6 +45,7 @@ export function DecisionPanel({
   durationNote,
   submitting = false,
   error = false,
+  notice,
   receipt,
   children,
 }: {
@@ -68,6 +69,8 @@ export function DecisionPanel({
   durationNote?: ReactNode; // `already-suspended`
   submitting?: boolean;
   error?: boolean;
+  // A neutral line above the button (W1 `40909`: "Có 1 báo cáo mới về việc này…").
+  notice?: ReactNode;
   // Once handled: the groups go and C-50 `Receipt` takes their place.
   receipt?: ReceiptProps;
   // In place of the actions when there is nothing to choose (pending deletion, W2 Q11).
@@ -184,6 +187,7 @@ export function DecisionPanel({
       </div>
 
       <div className={styles.foot}>
+        {notice}
         {error && (
           <FormMessage icon={OctagonX} tone="danger">
             Chưa xử lý được. Thử lại.
@@ -272,7 +276,9 @@ function ActionGroup({
               data-action={action.id}
               aria-checked={checked}
               aria-describedby={
-                action.disabledReason ? `${id}-${action.id}-why` : undefined
+                action.disabledReason || action.note
+                  ? `${id}-${action.id}-why`
+                  : undefined
               }
               tabIndex={action === tabStop ? 0 : -1}
               disabled={disabled || !!action.disabledReason}
@@ -283,12 +289,12 @@ function ActionGroup({
                 <Icon size={18} aria-hidden className={styles.radio} />
                 {action.label}
               </span>
-              {action.disabledReason && (
+              {(action.disabledReason ?? action.note) && (
                 <span
                   id={`${id}-${action.id}-why`}
                   className={styles.optionWhy}
                 >
-                  {action.disabledReason}
+                  {action.disabledReason ?? action.note}
                 </span>
               )}
             </button>

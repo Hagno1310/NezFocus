@@ -262,6 +262,36 @@ export class ReportsRepository {
     return row;
   }
 
+  async target(id: bigint): Promise<ReportTargetRow | undefined> {
+    const [row] = await this.db
+      .select()
+      .from(reportTargets)
+      .where(eq(reportTargets.id, id));
+    return row;
+  }
+
+  // REQ-ADMIN-05: the open cases about a server or a message in it (not a profile reported there).
+  openAboutServer(serverId: bigint): Promise<ReportTargetRow[]> {
+    return this.db
+      .select()
+      .from(reportTargets)
+      .where(
+        and(
+          eq(reportTargets.status, OPEN),
+          or(
+            and(
+              eq(reportTargets.targetType, 'server'),
+              eq(reportTargets.targetId, serverId),
+            ),
+            and(
+              eq(reportTargets.targetType, 'message'),
+              eq(reportTargets.serverId, serverId),
+            ),
+          ),
+        ),
+      );
+  }
+
   // CR-18 #6, CR-28 #44e: targets a moderator's delete closes; admin-only ones stay.
   openOfMessages(messageIds: bigint[]): Promise<ReportTargetRow[]> {
     if (!messageIds.length) return Promise.resolve([]);

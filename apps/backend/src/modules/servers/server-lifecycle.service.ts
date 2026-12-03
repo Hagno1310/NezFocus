@@ -19,6 +19,7 @@ import { EventPublisher } from '../gateway/event-publisher.js';
 import { NotificationService } from '../notifications/notification-service.js';
 import { PermissionCache } from '../permissions/permission-cache.js';
 import { AuditLogService } from '../safety/audit-log.service.js';
+import { isSuspended } from '../users/suspension.js';
 import { UsersRepository } from '../users/users.repository.js';
 import { VoiceService } from '../voice/voice.service.js';
 import { serverIconUrl } from '../attachments/media.js';
@@ -28,6 +29,12 @@ import { ServersRepository } from './servers.repository.js';
 import { ServersService } from './servers.service.js';
 
 const DAY_MS = 24 * 60 * 60_000;
+
+export type SuccessionResult = {
+  serverId: bigint;
+  name: string;
+  heirId: bigint | null; // null: nobody left, the server was soft-deleted
+};
 const PURGE_EVERY_MS = 60 * 60_000;
 
 const notFound = () => new AppError(ErrorCode.NotFound, 'Unknown server');
@@ -103,8 +110,19 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
     if (!server || !(await this.repo.isMember(serverId, userId)))
       throw notFound();
     if (server.ownerId !== userId) throw notOwner();
+    if (!(await this.takeDown(serverId))) return;
+    await this.audit.record({
+      serverId,
+      actorId: userId,
+      targetId: serverId,
+      action: 'SERVER_DELETE',
+    });
+  }
+
+  // false: deleted already.
+  private async takeDown(serverId: bigint) {
     const rooms = await this.repo.voiceChannelIds(serverId);
-    if (!(await this.repo.softDelete(serverId, this.clock.now()))) return;
+    if (!(await this.repo.softDelete(serverId, this.clock.now()))) return false;
     await this.cache.invalidateServer(serverId);
     // First, so the app drops the server (and leaves its room) before the room's own
     // `channel_deleted` copy could show "{phòng} không còn khả dụng".
@@ -115,12 +133,35 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
       await this.voice
         .roomDeleted(serverId, channelId)
         .catch((err: unknown) => this.logger.error(`room ${channelId}`, err));
-    await this.audit.record({
-      serverId,
-      actorId: userId,
-      targetId: serverId,
-      action: 'SERVER_DELETE',
-    });
+    return true;
+  }
+
+  // REQ-ADMIN-05 "Gỡ server": as the Owner's delete, never restored; a server its Owner
+  // deleted already is only marked. undefined: removed already.
+  async remove(serverId: bigint) {
+    const members = (await this.repo.memberIds(serverId)).length;
+    const server = await this.repo.markRemoved(serverId, this.clock.now());
+    if (!server) return undefined;
+    await this.takeDown(serverId);
+    return { server, members };
+  }
+
+  // REQ-SAFE-02 AC3: a permanent lock hands each server on; nobody to take it → soft-delete.
+  async passOn(ownerId: bigint): Promise<SuccessionResult[]> {
+    const done: SuccessionResult[] = [];
+    for (const s of await this.repo.ownedLive(ownerId)) {
+      const heirId = await this.repo.heirOf(s.id, ownerId, this.clock.now());
+      if (!heirId) {
+        if (await this.takeDown(s.id))
+          done.push({ serverId: s.id, name: s.name, heirId: null });
+        continue;
+      }
+      if ((await this.repo.transferOwner(s.id, ownerId, heirId)) !== 'ok')
+        continue;
+      await this.ownerChanged(s.id, ownerId, heirId, true);
+      done.push({ serverId: s.id, name: s.name, heirId });
+    }
+    return done;
   }
 
   // v1.7: back on every member's rail, nobody is notified.
@@ -178,7 +219,11 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
     if (!me) throw notFound();
     await this.auth.confirmPassword(me, body.password);
     const to = await this.users.findById(toId);
-    if (to && to.accountStatus !== 'active')
+    // REQ-SAFE-02 (CR-29): a locked account cannot be the Owner either.
+    if (
+      to &&
+      (to.accountStatus !== 'active' || isSuspended(to, this.clock.now()))
+    )
       throw new AppError(
         ErrorCode.CannotMessageUser,
         'This account cannot be the Owner',
@@ -187,7 +232,15 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
     if (done === 'not_owner') throw notOwner();
     if (done === 'not_member')
       throw new AppError(ErrorCode.NotFound, 'Unknown member');
+    await this.ownerChanged(serverId, userId, toId, false);
+  }
 
+  private async ownerChanged(
+    serverId: bigint,
+    fromId: bigint,
+    toId: bigint,
+    auto: boolean,
+  ) {
     await this.cache.invalidateServer(serverId);
     const summary = await this.repo.summary(serverId);
     if (summary)
@@ -196,19 +249,21 @@ export class ServerLifecycleService implements OnModuleInit, OnModuleDestroy {
         'SERVER_UPDATE',
         toServerSummary(summary),
       );
+    // An automatic one keeps the former Owner as actor: audit_logs has no "system" actor.
     await this.audit.record({
       serverId,
-      actorId: userId,
+      actorId: fromId,
       targetId: toId,
       action: 'SERVER_OWNER_TRANSFER',
       changes: {
-        before: { owner_id: userId.toString() },
-        after: { owner_id: toId.toString() },
+        before: { owner_id: fromId.toString() },
+        after: { owner_id: toId.toString(), ...(auto && { auto: true }) },
       },
     });
     await this.notifications.create(toId, 'owner_transferred', {
-      actor_id: userId.toString(),
+      actor_id: fromId.toString(),
       server_id: serverId.toString(),
+      ...(auto && { auto: true }),
     });
   }
 

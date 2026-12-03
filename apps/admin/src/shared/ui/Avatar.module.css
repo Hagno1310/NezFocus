@@ -1,0 +1,25 @@
+.avatar {
+  display: grid;
+  object-fit: cover;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-3);
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  font-weight: 600;
+}
+
+.avatar[data-size='24'] {
+  font: var(--font-label);
+  font-weight: 600;
+}
+
+.avatar[data-size='56'] {
+  font: var(--font-title-2);
+}
+
+/* A server's icon (C-48, C-49): the same block with rounded corners. */
+.server {
+  border-radius: var(--radius-server);
+}

@@ -31,6 +31,14 @@ export type AppErrorDetails = {
   reason?: string;
   timeoutUntil?: Date; // 40307
   ownedServers?: OwnedServer[]; // 40010
+  suspension?: Suspension; // 40308
+};
+
+// REQ-SAFE-02 AC5: what the locked person sees; until null = permanent.
+export type Suspension = {
+  until: Date | null;
+  reason: string | null;
+  message: string | null;
 };
 
 export class AppError extends Error {

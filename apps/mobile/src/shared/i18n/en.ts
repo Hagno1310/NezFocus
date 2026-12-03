@@ -345,6 +345,14 @@ export const en: Strings = {
       expired: 'Your session has expired · please log in again',
       account_deleted:
         'Your account is waiting to be deleted · log in before then to restore it',
+      suspended: 'Your account is locked · sign in to see the details',
+    },
+    suspended: {
+      title: 'Your account is locked',
+      until: 'Your account is locked until {{date}}.',
+      forever: 'Your account is locked permanently.',
+      reason: 'Reason: {{reason}}',
+      ok: 'Got it',
     },
     pendingDeletion: {
       title: 'Account waiting to be deleted',
@@ -648,6 +656,7 @@ export const en: Strings = {
       confirm: 'Transfer',
       done: '{{name}} is now the Owner',
       gone: '{{name}} is no longer in the server',
+      unavailable: "Can't hand it to {{name}}. Pick someone else.",
     },
     deleteServer: {
       title: 'Delete {{server}}?',
@@ -1821,6 +1830,11 @@ export const en: Strings = {
       kickNamed: 'kicked {{name}} from the server',
       ban: 'banned from the server',
       banNamed: 'banned {{name}}',
+      suspend_one: 'suspended the account for {{count}} day',
+      suspend_other: 'suspended the account for {{count}} days',
+      suspendForever: 'suspended the account permanently',
+      resetProfile: 'reset the profile',
+      removeServer: 'removed the server',
     },
     toast: {
       timeout: 'Timed out {{name}} for {{level}}',

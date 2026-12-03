@@ -14,9 +14,21 @@ export abstract class AuthMailer {
   abstract sendPasswordResetCode(email: string, code: string): Promise<void>;
   // REQ-AUTH-08 AC4, AUTH-14 AC1: the password was reset or changed.
   abstract sendPasswordChanged(email: string): Promise<void>;
+  // REQ-ADMIN-05: the Owner of a server an admin removed, same words as `server_removed`.
+  abstract sendServerRemoved(
+    email: string,
+    notice: ServerRemovedNotice,
+  ): Promise<void>;
 }
 
-// ponytail: dev prints the code to the backend log; real mail (SMTP, queue) comes with P1-A6 (#196).
+export type ServerRemovedNotice = {
+  serverName: string;
+  reason: string; // ReportReason code
+  message: string | null;
+};
+
+// ponytail: dev prints the code to the backend log; real mail (SMTP, queue) comes with P1-A6 (#196),
+// the server-removed email too.
 // Never prints codes in production: whoever reads the logs could sign in as anyone.
 @Injectable()
 export class LogAuthMailer extends AuthMailer {
@@ -47,6 +59,12 @@ export class LogAuthMailer extends AuthMailer {
 
   async sendPasswordChanged(email: string) {
     this.logger.log(`password-changed notice for ${email}`);
+  }
+
+  async sendServerRemoved(email: string, notice: ServerRemovedNotice) {
+    this.logger.log(
+      `server-removed notice for ${email}: ${notice.serverName} (${notice.reason})`,
+    );
   }
 
   async sendNewDeviceAlert(

@@ -40,6 +40,7 @@ export const toServerMember = (m: MemberRow): ServerMember => ({
   joined_at: m.joinedAt.toISOString(),
   timeout_until: m.timeoutUntil?.toISOString() ?? null,
   timeout_reason: m.timeoutReason,
+  ...(!m.canOwn && { can_own: false }),
 });
 
 // REQ-ROLE-04: the member list (S-SET-03, S-HOME-03) and giving / taking one role (CR-28 #23).

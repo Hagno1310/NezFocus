@@ -18,6 +18,7 @@ import { UsersRepository } from './users.repository.js';
     SettingsService,
   ],
   // SettingsService: READY's settings (Gateway) and REQ-DM-02 for DmAccessPolicy (P2-B3.2 #115).
-  exports: [UsersRepository, SettingsService],
+  // ProfileService: the admin's profile reset (REQ-ADMIN-03).
+  exports: [UsersRepository, SettingsService, ProfileService],
 })
 export class UsersModule {}

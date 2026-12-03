@@ -3,6 +3,7 @@ import {
   CalendarX,
   Clock3,
   KeyRound,
+  Lock,
   LogOut,
   ShieldAlert,
   type LucideIcon,
@@ -17,6 +18,7 @@ import {
   secondsLeft,
   signInModeAfterEnd,
   type SignInMode,
+  type Suspension,
 } from '../../../domain/auth/authFlow';
 import {
   sessionStore,
@@ -26,6 +28,7 @@ import { space } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { Banner, SystemBanner } from '../../../shared/ui/Feedback';
 import { PendingDeletionDialog } from '../components/PendingDeletionDialog';
+import { SuspendedDialog } from '../components/SuspendedDialog';
 import { PendingInviteBanner } from '../components/PendingInviteBanner';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { Text } from '../../../shared/ui/Text';
@@ -48,6 +51,7 @@ const endedIcon: Record<EndReason, LucideIcon> = {
   reuse_detected: ShieldAlert,
   expired: Clock3,
   account_deleted: CalendarX, // CR-28 #41
+  suspended: Lock, // CR-29
 };
 
 // S-AUTH-04: OTP mode (default on a new phone) and password mode; opens the way of the last
@@ -81,6 +85,7 @@ export function SignInScreen({ navigation, route }: Props) {
     until: number;
   } | null>(null);
   const [otpLimitedEmail, setOtpLimitedEmail] = useState<string | null>(null);
+  const [suspension, setSuspension] = useState<Suspension | null>(null);
   const now = useNow(loginLimit?.until ?? 0);
   const loginWait =
     loginLimit?.email === email ? secondsLeft(loginLimit.until, now) : 0;
@@ -129,7 +134,10 @@ export function SignInScreen({ navigation, route }: Props) {
       const result = await loginMutation.run(checked.email, password);
       if (!result || result.ok) return;
       const state = result.error;
-      if (state.kind === 'wrong-password') {
+      if (state.kind === 'suspended') {
+        setSuspension(state.suspension);
+        setPassword('');
+      } else if (state.kind === 'wrong-password') {
         setWrongPassword(true);
         setPassword('');
       } else if (state.kind === 'rate-limited')
@@ -282,6 +290,10 @@ export function SignInScreen({ navigation, route }: Props) {
       />
       <PendingDeletionDialog
         onLater={(mode, email) => navigation.setParams({ mode, email })}
+      />
+      <SuspendedDialog
+        suspension={suspension}
+        onClose={() => setSuspension(null)}
       />
     </AuthScreen>
   );

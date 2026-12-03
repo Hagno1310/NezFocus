@@ -1,9 +1,6 @@
-import { randomInt, randomUUID } from 'node:crypto';
 import type { INestApplication } from '@nestjs/common';
 import {
-  ADMIN_SESSION_COOKIE,
   AdminAccountRoutes,
-  AdminAuthRoutes,
   AdminReportRoutes,
   ErrorCode,
   type AdminAccountList,
@@ -11,36 +8,22 @@ import {
   type AdminReportCounts,
   type AdminReportDetail,
   type AdminReportListResponse,
-  type ReportReason,
-  type ReportTargetType,
 } from '@nezfocus/shared';
 import { eq } from 'drizzle-orm';
 import request from 'supertest';
 import { Clock } from '../src/common/clock.js';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
-import { AdminAccountsService } from '../src/modules/admin/admin-accounts.service.js';
 import { platformAuditLogs } from '../src/modules/admin/admin.schema.js';
-import { channelRecipients } from '../src/modules/channels/dm.schema.js';
-import { messages } from '../src/modules/messaging/messages.schema.js';
-import {
-  reportTargets,
-  reports,
-  type StoredEvidence,
-} from '../src/modules/safety/reports.schema.js';
-import {
-  channels,
-  roles,
-  serverMembers,
-  servers,
-} from '../src/modules/servers/servers.schema.js';
 import { users } from '../src/modules/users/users.schema.js';
-import { createTestApp, uniqueEmail } from './helpers.js';
-
-const PASSWORD = 'Quantri@2026';
-const MINUTE = 60_000;
-const DAY = 24 * 60 * MINUTE;
-const randomIp = () => `198.51.${randomInt(0, 256)}.${randomInt(1, 255)}`;
+import {
+  DAY,
+  MINUTE,
+  reportWorld,
+  signInAdmin,
+  type ReportWorld,
+} from './admin-world.js';
+import { createTestApp } from './helpers.js';
 
 // REQ-ADMIN-03 read side (P4-A4.1 #174) through HTTP and Postgres; needs `pnpm dev:infra`.
 // The database is shared and the queue is platform-wide: each test builds its own small world
@@ -49,6 +32,7 @@ describe('Admin report queue (e2e)', () => {
   let app: INestApplication;
   let db: Db;
   let ids: SnowflakeGenerator;
+  let kit: ReportWorld;
   let cookie: string;
   let admin: { id: bigint; name: string };
   let now = new Date('2026-10-19T14:40:00.000Z'); // 21:40 in Hà Nội (spec W1, world A)
@@ -59,21 +43,8 @@ describe('Admin report queue (e2e)', () => {
     ));
     db = app.get(DB);
     ids = app.get(SnowflakeGenerator);
-    const email = uniqueEmail('admin');
-    const name = `Hiếu ${randomUUID().slice(0, 6)}`;
-    const made = await app
-      .get(AdminAccountsService)
-      .create({ email, displayName: name, password: PASSWORD });
-    admin = { id: BigInt(made.id), name };
-    const res = await request(app.getHttpServer())
-      .post(`/api/v1${AdminAuthRoutes.login}`)
-      .set('X-Forwarded-For', randomIp())
-      .send({ email, password: PASSWORD })
-      .expect(200);
-    cookie = ([] as string[])
-      .concat(res.headers['set-cookie'] ?? [])
-      .find((c) => c.startsWith(`${ADMIN_SESSION_COOKIE}=`))!
-      .split(';')[0]!;
+    kit = reportWorld(app, () => now);
+    ({ admin, cookie } = await signInAdmin(app));
   });
 
   afterAll(async () => {
@@ -94,199 +65,8 @@ describe('Admin report queue (e2e)', () => {
   const counts = async () =>
     (await get(AdminReportRoutes.counts).expect(200)).body as AdminReportCounts;
 
-  const person = async (
-    displayName: string,
-    accountStatus = 'active',
-  ): Promise<{ id: bigint; username: string }> => {
-    const id = ids.next();
-    const username = `w1_${randomUUID().slice(0, 8)}`;
-    await db
-      .insert(users)
-      .values({ id, username, displayName, accountStatus, createdAt: now });
-    return { id, username };
-  };
-
-  const serverWith = async (
-    name: string,
-    ownerId: bigint,
-    members: bigint[],
-  ) => {
-    const id = ids.next();
-    await db.insert(servers).values({ id, name, ownerId });
-    await db
-      .insert(roles)
-      .values({ id, serverId: id, name: '@everyone', permissions: 0n });
-    await db
-      .insert(serverMembers)
-      .values(
-        [ownerId, ...members].map((userId) => ({ serverId: id, userId })),
-      );
-    const channelId = ids.next();
-    await db
-      .insert(channels)
-      .values({ id: channelId, serverId: id, type: 1, name: 'hoi-dap' });
-    return { id, channelId };
-  };
-
-  const dm = async (a: bigint, b: bigint) => {
-    const channelId = ids.next();
-    await db.insert(channels).values({ id: channelId, type: 3 });
-    await db.insert(channelRecipients).values([
-      { channelId, userId: a },
-      { channelId, userId: b },
-    ]);
-    return channelId;
-  };
-
-  const message = async (
-    channelId: bigint,
-    authorId: bigint,
-    content: string,
-  ) => {
-    const id = ids.next();
-    await db.insert(messages).values({ id, channelId, authorId, content });
-    return id;
-  };
-
-  const messageEvidence = (
-    channelId: bigint,
-    messageId: bigint,
-    author: { id: bigint; username: string },
-    content: string,
-    takenAt: Date,
-  ): StoredEvidence => ({
-    kind: 'message',
-    taken_at: takenAt.toISOString(),
-    channel: { id: String(channelId), name: 'hoi-dap' },
-    message_id: String(messageId),
-    messages: [
-      {
-        id: String(messageId),
-        author: {
-          id: String(author.id),
-          username: author.username,
-          display_name: 'Khánh',
-          avatar: null,
-        },
-        type: 'default',
-        content,
-        attachments: [],
-        created_at: takenAt.toISOString(),
-        edited_at: null,
-      },
-    ],
-  });
-
-  type Filed = {
-    targetType?: ReportTargetType;
-    targetId: bigint;
-    serverId?: bigint | null;
-    channelId?: bigint | null;
-    subjectId?: bigint | null;
-    adminOnly?: boolean;
-    at: Date;
-    evidence: StoredEvidence;
-    reports: { reporterId: bigint; reason: ReportReason; at?: Date }[];
-    handled?: {
-      status: 'actioned' | 'dismissed';
-      by: bigint;
-      via: 'admin' | 'reports' | 'channel';
-      at: Date;
-    };
-  };
-
-  const file = async (f: Filed) => {
-    const id = ids.next();
-    const [row] = await db
-      .insert(reportTargets)
-      .values({
-        id,
-        targetType: f.targetType ?? 'message',
-        targetId: f.targetId,
-        serverId: f.serverId ?? null,
-        channelId: f.channelId ?? null,
-        subjectId: f.subjectId ?? null,
-        adminOnly: f.adminOnly ?? false,
-        firstReportedAt: f.at,
-        ...(f.handled && {
-          status: f.handled.status,
-          handledBy: f.handled.by,
-          handledVia: f.handled.via,
-          handledAt: f.handled.at,
-          actions: [
-            {
-              type:
-                f.handled.status === 'dismissed' ? 'dismiss' : 'delete_message',
-            },
-          ],
-        }),
-      })
-      .returning();
-    for (const r of f.reports)
-      await db.insert(reports).values({
-        id: ids.next(),
-        reportTargetId: id,
-        reporterId: r.reporterId,
-        targetType: f.targetType ?? 'message',
-        targetId: f.targetId,
-        serverId: f.serverId ?? null,
-        reason: r.reason,
-        evidence: f.evidence,
-        createdAt: r.at ?? f.at,
-      });
-    return { id, caseNo: row!.caseNo };
-  };
-
-  // Khánh posts in An's server; Hà and Mai report it. World A in miniature.
-  const world = async () => {
-    const [an, ha, mai, khanh] = await Promise.all([
-      person('An'),
-      person('Hà'),
-      person('Mai'),
-      person('Khánh'),
-    ]);
-    const server = await serverWith('Ôn thi Giải tích 2', an.id, [
-      ha.id,
-      mai.id,
-      khanh.id,
-    ]);
-    const say = async (content: string) =>
-      message(server.channelId, khanh.id, content);
-    const fileMessage = async (
-      content: string,
-      at: Date,
-      extra: Partial<Filed> = {},
-    ) => {
-      const messageId = await say(content);
-      return file({
-        targetId: messageId,
-        serverId: server.id,
-        channelId: server.channelId,
-        subjectId: khanh.id,
-        at,
-        evidence: messageEvidence(
-          server.channelId,
-          messageId,
-          khanh,
-          content,
-          at,
-        ),
-        reports: [
-          { reporterId: ha.id, reason: 'cheating' },
-          {
-            reporterId: mai.id,
-            reason: 'scam',
-            at: new Date(at.getTime() + 2 * MINUTE),
-          },
-        ],
-        ...extra,
-      });
-    };
-    return { an, ha, mai, khanh, server, fileMessage };
-  };
-
   it('AC8: a moderated case joins "Cần admin" just over 24 hours after its first report', async () => {
-    const w = await world();
+    const w = await kit.world();
     const firstAt = new Date(now.getTime() - DAY + MINUTE); // 20:07 → due at 20:07 next day
     const c = await w.fileMessage('Bán đề thi giữa kỳ có đáp án 50k', firstAt);
     const before = await counts();
@@ -314,20 +94,23 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('AC5: a report in a DM is "Chỉ admin", place "Tin nhắn riêng" between the two', async () => {
-    const [phong, an] = await Promise.all([person('Phong'), person('An')]);
-    const channelId = await dm(phong.id, an.id);
-    const messageId = await message(
+    const [phong, an] = await Promise.all([
+      kit.person('Phong'),
+      kit.person('An'),
+    ]);
+    const channelId = await kit.dm(phong.id, an.id);
+    const messageId = await kit.message(
       channelId,
       phong.id,
       'Mai lên lớp biết tay',
     );
     const at = new Date(now.getTime() - 2 * DAY);
-    const c = await file({
+    const c = await kit.file({
       targetId: messageId,
       channelId,
       subjectId: phong.id,
       at,
-      evidence: messageEvidence(
+      evidence: kit.messageEvidence(
         channelId,
         messageId,
         phong,
@@ -351,7 +134,7 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('AC6: "#57" or "57" finds the case on either tab; an unknown number finds nothing', async () => {
-    const w = await world();
+    const w = await kit.world();
     const c = await w.fileMessage('Bán đề', new Date(now.getTime() - 3 * DAY), {
       handled: { status: 'dismissed', by: w.an.id, via: 'reports', at: now },
     });
@@ -369,16 +152,20 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('AC7: a message reported again after its case closed gets a new case number', async () => {
-    const w = await world();
+    const w = await kit.world();
     const content = 'Bán đề có đáp án';
-    const messageId = await message(w.server.channelId, w.khanh.id, content);
+    const messageId = await kit.message(
+      w.server.channelId,
+      w.khanh.id,
+      content,
+    );
     const at = new Date(now.getTime() - 3 * DAY);
     const base = {
       targetId: messageId,
       serverId: w.server.id,
       channelId: w.server.channelId,
       subjectId: w.khanh.id,
-      evidence: messageEvidence(
+      evidence: kit.messageEvidence(
         w.server.channelId,
         messageId,
         w.khanh,
@@ -387,7 +174,7 @@ describe('Admin report queue (e2e)', () => {
       ),
       reports: [{ reporterId: w.ha.id, reason: 'cheating' as const }],
     };
-    const first = await file({
+    const first = await kit.file({
       ...base,
       at,
       handled: {
@@ -397,7 +184,7 @@ describe('Admin report queue (e2e)', () => {
         at: new Date(at.getTime() + DAY),
       },
     });
-    const again = await file({
+    const again = await kit.file({
       ...base,
       at: new Date(now.getTime() - 2 * DAY),
     });
@@ -412,7 +199,7 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('orders the waiting tab oldest first and the handled tab last handled first, with the real handler', async () => {
-    const w = await world();
+    const w = await kit.world();
     const older = await w.fileMessage('một', new Date(now.getTime() - 3 * DAY));
     const newer = await w.fileMessage('hai', new Date(now.getTime() - 2 * DAY));
     const byAdmin = await w.fileMessage(
@@ -477,7 +264,7 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('filters by type, reason and part of a username; pages report the total', async () => {
-    const w = await world();
+    const w = await kit.world();
     await w.fileMessage('một', new Date(now.getTime() - 3 * DAY));
     await w.fileMessage('hai', new Date(now.getTime() - 3 * DAY + MINUTE));
     const subject = String(w.khanh.id);
@@ -509,7 +296,7 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('shows a case with its evidence, every reporter, what is true now and what the admin may do', async () => {
-    const w = await world();
+    const w = await kit.world();
     const c = await w.fileMessage(
       'Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình',
       new Date(now.getTime() - DAY - 20 * MINUTE),
@@ -585,7 +372,7 @@ describe('Admin report queue (e2e)', () => {
   });
 
   it('gives a handled case its receipt and counts the admin actions against the subject', async () => {
-    const w = await world();
+    const w = await kit.world();
     const c = await w.fileMessage('Bán đề', new Date(now.getTime() - 3 * DAY), {
       handled: {
         status: 'actioned',

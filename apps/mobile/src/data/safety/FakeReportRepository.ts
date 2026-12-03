@@ -171,6 +171,78 @@ function samples(now: number): ReportTargetDetail[] {
         { reason: 'scam', description: null, created_at: ago(3) },
       ],
     },
+    // 08 S-SET-05 `handled-by-admin` (v1.10): the NezFocus team, never the admin's name.
+    {
+      ...handled,
+      id: 'r-khanh-admin',
+      target_type: 'message',
+      subject: KHANH,
+      channel: { id: 'c-hoi-dap', name: 'hoi-dap' },
+      message_id: 'm-khanh-2',
+      excerpt: 'Đề cuối kỳ có đáp án luôn, 100k một bộ, inbox mình',
+      report_count: 2,
+      reasons: ['cheating', 'scam'],
+      first_reported_at: ago(40),
+      result: {
+        handled_by: { kind: 'admin' },
+        handled_via: 'admin',
+        handled_at: ago(6),
+        actions: [
+          { type: 'delete_message' },
+          {
+            type: 'suspend',
+            duration: '7d',
+            until: iso(now - 6 * MIN + 7 * DAY),
+          },
+        ],
+      },
+      evidence: {
+        kind: 'message',
+        taken_at: ago(40),
+        channel: { id: 'c-hoi-dap', name: 'hoi-dap' },
+        messages: [
+          msg(
+            'm-khanh-2',
+            KHANH,
+            41,
+            'Đề cuối kỳ có đáp án luôn, 100k một bộ, inbox mình',
+            true,
+          ),
+        ],
+      },
+      reports: [
+        { reason: 'cheating', description: null, created_at: ago(40) },
+        { reason: 'scam', description: null, created_at: ago(38) },
+      ],
+    },
+    {
+      ...handled,
+      id: 'r-nam-admin',
+      target_type: 'user',
+      subject: NAM,
+      channel: null,
+      message_id: null,
+      excerpt: null,
+      report_count: 1,
+      reasons: ['offensive_profile'],
+      first_reported_at: ago(90),
+      message_exists: null,
+      profile_changed: true,
+      result: {
+        handled_by: { kind: 'admin' },
+        handled_via: 'admin',
+        handled_at: ago(2),
+        actions: [{ type: 'reset_profile' }],
+      },
+      evidence: {
+        kind: 'user',
+        taken_at: ago(90),
+        user: { ...NAM, bio },
+      },
+      reports: [
+        { reason: 'offensive_profile', description: null, created_at: ago(90) },
+      ],
+    },
     {
       ...handled,
       id: 'r-mai',

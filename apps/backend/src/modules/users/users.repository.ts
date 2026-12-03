@@ -129,4 +129,39 @@ export class UsersRepository {
       .returning();
     return row;
   }
+
+  // REQ-SAFE-02 AC9: a new lock replaces the one before it.
+  async suspend(
+    id: bigint,
+    lock: Pick<
+      UserRow,
+      | 'suspendedAt'
+      | 'suspendedUntil'
+      | 'suspensionReason'
+      | 'suspensionMessage'
+    >,
+  ): Promise<UserRow | undefined> {
+    const [row] = await this.db
+      .update(users)
+      .set({ ...lock, updatedAt: lock.suspendedAt! })
+      .where(eq(users.id, id))
+      .returning();
+    return row;
+  }
+
+  // REQ-ADMIN-04 "Mở khóa sớm" (P4-A4.6 #180).
+  async unsuspend(id: bigint, now: Date): Promise<UserRow | undefined> {
+    const [row] = await this.db
+      .update(users)
+      .set({
+        suspendedAt: null,
+        suspendedUntil: null,
+        suspensionReason: null,
+        suspensionMessage: null,
+        updatedAt: now,
+      })
+      .where(eq(users.id, id))
+      .returning();
+    return row;
+  }
 }

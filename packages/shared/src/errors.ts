@@ -70,6 +70,15 @@ export const ApiErrorBody = z.object({
   reason: z.string().optional(),
   timeout_until: z.iso.datetime().optional(), // 40307 (REQ-ROLE-05 AC2)
   owned_servers: z.array(OwnedServer).optional(), // 40010 (REQ-AUTH-10 AC2, CR-28 #41)
+  // 40308 (REQ-SAFE-02 AC5): until null = permanent; reason is a ReportReason code. Never the
+  // reporter, the evidence or the admin.
+  suspension: z
+    .object({
+      until: z.iso.datetime().nullable(),
+      reason: z.string().nullable(),
+      message: z.string().nullable(),
+    })
+    .optional(),
   // 42601: the lowest app version the backend accepts (S-AUTH-00 shows it when present)
   min_version: z.string().optional(),
 });

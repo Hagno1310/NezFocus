@@ -1,9 +1,10 @@
-import { Injectable } from '@nestjs/common';
+import { Injectable, Logger } from '@nestjs/common';
 import {
   adminReportFilePath,
   ErrorCode,
   Permission,
   type AdminAccountList,
+  type AdminReportActionBody,
   type AdminHistoryItem,
   type AdminOnlyReason,
   type AdminReceipt,
@@ -19,12 +20,17 @@ import {
   type AdminReportRow,
   type AdminSubjectAccount,
   type AttachmentVariant,
+  type ReportOutcome,
   type ReportReason,
+  type ServerRemovedData,
   type SuspensionDuration,
 } from '@nezfocus/shared';
 import { AppError } from '../../../common/app-error.js';
 import { Clock } from '../../../common/clock.js';
 import { avatarUrls, serverIconUrl } from '../../attachments/media.js';
+import { AuthMailer } from '../../auth/auth-mailer.js';
+import { MessageActionsService } from '../../messaging/message-actions.service.js';
+import { NotificationService } from '../../notifications/notification-service.js';
 import { PermissionService } from '../../permissions/permission.service.js';
 import { reasonsOf, toEvidence } from '../../safety/report-views.js';
 import { ReportsRepository } from '../../safety/reports.repository.js';
@@ -32,13 +38,48 @@ import type {
   ReportRow,
   ReportTargetRow,
 } from '../../safety/reports.schema.js';
+import {
+  ReportsService,
+  type ReportDecision,
+} from '../../safety/reports.service.js';
+import { ServerLifecycleService } from '../../servers/server-lifecycle.service.js';
 import { ObjectStorage } from '../../storage/object-storage.js';
+import { ProfileService } from '../../users/profile.service.js';
+import { isSuspended } from '../../users/suspension.js';
+import { UsersRepository } from '../../users/users.repository.js';
+import { AccountSuspensionService } from '../moderation/account-suspension.service.js';
+import {
+  PlatformAuditLog,
+  type PlatformAuditEntry,
+} from '../moderation/platform-audit-log.js';
 import { AdminReportsRepository } from './admin-reports.repository.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const READ_URL_SECONDS = 10 * 60;
 
 const notFound = (what: string) => new AppError(ErrorCode.NotFound, what);
+const invalid = (field: string, code: string, message: string) =>
+  new AppError(ErrorCode.ValidationError, 'Invalid request', {
+    [field]: [{ code, message }],
+  });
+const changed = () =>
+  new AppError(
+    ErrorCode.ReportTargetChanged,
+    'The case changed since it was opened',
+  );
+
+type Action = AdminReportActionBody['action'];
+type LogBase = Pick<PlatformAuditEntry, 'adminId' | 'reportTargetId' | 'note'>;
+
+// REQ-ADMIN-03 "Hành động": what each kind of target allows.
+const ALLOWED: Record<ReportTargetRow['targetType'], Action[]> = {
+  message: ['dismiss', 'delete_message', 'suspend'],
+  user: ['dismiss', 'reset_profile', 'suspend'],
+  server: ['dismiss', 'remove_server'],
+};
+
+// The decision plus its platform_audit_logs row, written once the case is closed.
+type Outcome = ReportDecision & { log: PlatformAuditEntry };
 
 type Person = Awaited<ReturnType<AdminReportsRepository['people']>>[number];
 type ServerInfo = Awaited<
@@ -68,18 +109,16 @@ type Lookup = {
 const usernameOf = (p: Person | undefined) =>
   p && p.accountStatus !== 'deleted' ? p.username : null;
 
-// REQ-SAFE-02: a lock holds until suspended_until; suspended_at without an end is permanent.
 export const suspensionOf = (
   p: Pick<Person, 'suspendedAt' | 'suspendedUntil' | 'suspensionReason'>,
   now: Date,
-): AdminSubjectAccount['suspension'] => {
-  if (!p.suspendedAt) return null;
-  if (p.suspendedUntil && p.suspendedUntil <= now) return null;
-  return {
-    until: p.suspendedUntil?.toISOString() ?? null,
-    reason: p.suspensionReason ?? null,
-  };
-};
+): AdminSubjectAccount['suspension'] =>
+  isSuspended(p, now)
+    ? {
+        until: p.suspendedUntil?.toISOString() ?? null,
+        reason: p.suspensionReason ?? null,
+      }
+    : null;
 
 // REQ-ADMIN-03 "Ưu tiên": over 24 hours from the first report, to the second (spec W1).
 export const isOverdue = (
@@ -96,11 +135,22 @@ export const isOverdue = (
 
 @Injectable()
 export class AdminReportsService {
+  private readonly logger = new Logger(AdminReportsService.name);
+
   constructor(
     private readonly repo: AdminReportsRepository,
     private readonly reports: ReportsRepository,
+    private readonly decisions: ReportsService,
     private readonly permissions: PermissionService,
     private readonly storage: ObjectStorage,
+    private readonly messageActions: MessageActionsService,
+    private readonly suspensions: AccountSuspensionService,
+    private readonly profiles: ProfileService,
+    private readonly lifecycle: ServerLifecycleService,
+    private readonly users: UsersRepository,
+    private readonly notifications: NotificationService,
+    private readonly mailer: AuthMailer,
+    private readonly audit: PlatformAuditLog,
     private readonly clock: Clock,
   ) {}
 
@@ -161,6 +211,234 @@ export class AdminReportsService {
     const target = await this.repo.byCaseNo(caseNo);
     if (!target) throw notFound('Unknown case');
     return this.toDetail(target);
+  }
+
+  // REQ-ADMIN-03 AC1–AC4, AC9: one decision under the moderators' lock, one log row.
+  async act(
+    adminId: bigint,
+    caseNo: number,
+    body: AdminReportActionBody,
+  ): Promise<AdminReportDetail> {
+    const found = await this.repo.byCaseNo(caseNo);
+    if (!found) throw notFound('Unknown case');
+    const logs: PlatformAuditEntry[] = [];
+    const closed = await this.decisions.decide(found.id, adminId, async (t) => {
+      const outcome = await this.carryOut(adminId, t, body);
+      logs.push(outcome.log);
+      return outcome;
+    });
+    const [log] = logs;
+    // CR-29 A10: the web reads the case again for the other person's receipt.
+    if (!closed || !log)
+      throw new AppError(ErrorCode.Conflict, 'This case has been handled');
+    if (body.action === 'remove_server') {
+      const others = await this.decisions.closeRemovedServer(
+        closed.targetId,
+        adminId,
+      );
+      log.details = { ...log.details, closed_reports: others };
+    }
+    await this.audit.record(log);
+    return this.toDetail(closed);
+  }
+
+  private async carryOut(
+    adminId: bigint,
+    t: ReportTargetRow,
+    body: AdminReportActionBody,
+  ): Promise<Outcome> {
+    if (!ALLOWED[t.targetType].includes(body.action))
+      throw invalid('action', 'NOT_FOR_TARGET', `Not for a ${t.targetType}`);
+    const exists =
+      t.targetType === 'message'
+        ? await this.reports.messageExists(t.targetId)
+        : null;
+    const count = (await this.reports.reportsOf([t.id])).length;
+    // CR-29 A9: a report came in or the message went since the admin looked → nothing done.
+    if (body.seen.report_count !== count || body.seen.message_exists !== exists)
+      throw changed();
+    const base: LogBase = {
+      adminId,
+      reportTargetId: t.id,
+      note: body.note ?? null,
+    };
+    const actioned = (actions: ReportOutcome[]): ReportDecision => ({
+      status: 'actioned',
+      handledBy: adminId,
+      via: 'admin',
+      actions,
+    });
+
+    if (body.action === 'dismiss')
+      return {
+        status: 'dismissed',
+        handledBy: adminId,
+        via: 'admin',
+        actions: [{ type: 'dismiss' }],
+        log: {
+          ...base,
+          actionType: 'REPORT_DISMISS',
+          targetType: t.targetType,
+          targetId: t.targetId,
+        },
+      };
+
+    if (body.action === 'delete_message') {
+      if (!exists) throw invalid('action', 'MESSAGE_DELETED', 'Already gone');
+      await this.deleteMessage(t);
+      return {
+        ...actioned([{ type: 'delete_message' }]),
+        log: {
+          ...base,
+          actionType: 'MESSAGE_DELETE',
+          targetType: 'message',
+          targetId: t.targetId,
+          details: { user_id: t.subjectId?.toString() ?? null },
+        },
+      };
+    }
+
+    if (body.action === 'remove_server')
+      return {
+        ...actioned([{ type: 'remove_server' }]),
+        log: await this.removeServer(t, body, base),
+      };
+
+    const subjectId = t.subjectId;
+    if (!subjectId) throw invalid('action', 'NO_PERSON', 'Nobody to act on');
+    const subject = await this.users.findById(subjectId);
+    // REQ-ADMIN-03: an account pending deletion or purged is neither locked nor reset here.
+    if (subject?.accountStatus !== 'active')
+      throw invalid(
+        'action',
+        subject?.accountStatus === 'pending_deletion'
+          ? 'ACCOUNT_PENDING_DELETION'
+          : 'ACCOUNT_DELETED',
+        'This account cannot be acted on',
+      );
+    const told = { reason: body.reason, message: body.message ?? null };
+
+    if (body.action === 'reset_profile') {
+      await this.profiles.reset(subjectId);
+      await this.notifications
+        .create(subjectId, 'profile_reset', told)
+        .catch((err: unknown) =>
+          this.logger.error(`profile_reset ${subjectId}`, err),
+        );
+      return {
+        ...actioned([{ type: 'reset_profile' }]),
+        log: {
+          ...base,
+          actionType: 'PROFILE_RESET',
+          targetType: 'user',
+          targetId: subjectId,
+          details: { user_id: subjectId.toString(), ...told },
+        },
+      };
+    }
+
+    if (body.delete_message && !exists)
+      throw invalid('delete_message', 'MESSAGE_DELETED', 'Already gone');
+    // AC4: the message first, so a delete that fails locks nobody.
+    if (body.delete_message) await this.deleteMessage(t);
+    const lock = await this.suspensions.suspend(subjectId, {
+      duration: body.duration,
+      ...told,
+      reportTargetId: t.id,
+    });
+    if (!lock) throw invalid('action', 'ACCOUNT_DELETED', 'Unknown account');
+    const until = lock.until?.toISOString() ?? null;
+    return {
+      ...actioned([
+        ...(body.delete_message ? [{ type: 'delete_message' as const }] : []),
+        { type: 'suspend', duration: body.duration, until },
+      ]),
+      log: {
+        ...base,
+        actionType: 'USER_SUSPEND',
+        targetType: 'user',
+        targetId: subjectId,
+        details: {
+          user_id: subjectId.toString(),
+          ...told,
+          duration: body.duration,
+          until,
+          ...(lock.previousUntil !== undefined && {
+            previous_until: lock.previousUntil?.toISOString() ?? null,
+          }),
+          message_deleted: body.delete_message,
+          servers_deleted: lock.servers
+            .filter((s) => !s.heirId)
+            .map((s) => s.serverId.toString()),
+        },
+      },
+    };
+  }
+
+  private async deleteMessage(t: ReportTargetRow) {
+    const done = await this.messageActions.removeAsAdmin(
+      { id: t.channelId!, serverId: t.serverId },
+      t.targetId,
+    );
+    // Its author deleted it between the check above and now.
+    if (!done) throw changed();
+  }
+
+  // REQ-ADMIN-05: soft-deleted like the Owner's delete, never restored; the Owner is told twice.
+  private async removeServer(
+    t: ReportTargetRow,
+    body: Extract<AdminReportActionBody, { action: 'remove_server' }>,
+    base: LogBase,
+  ): Promise<PlatformAuditEntry> {
+    const [server] = await this.repo.servers([t.targetId]);
+    if (!server || server.removedAt)
+      throw invalid('action', 'SERVER_REMOVED', 'Already removed');
+    if (body.confirm_name.trim() !== server.name)
+      throw new AppError(
+        ErrorCode.AdminSubjectChanged,
+        'The server name changed',
+        { confirm_name: [{ code: 'NAME_CHANGED', message: server.name }] },
+      );
+    const removed = await this.lifecycle.remove(server.id);
+    if (!removed) throw invalid('action', 'SERVER_REMOVED', 'Already removed');
+    const told: ServerRemovedData = {
+      server_id: server.id.toString(),
+      server_name: server.name,
+      reason: body.reason,
+      message: body.message ?? null,
+    };
+    await this.tellOwner(server.ownerId, told);
+    return {
+      ...base,
+      actionType: 'SERVER_REMOVE',
+      targetType: 'server',
+      targetId: server.id,
+      details: {
+        user_id: server.ownerId.toString(),
+        ...told,
+        members_lost: removed.members,
+        owner_deleted_at: server.deletedAt?.toISOString() ?? null,
+      },
+    };
+  }
+
+  private async tellOwner(ownerId: bigint, told: ServerRemovedData) {
+    await this.notifications
+      .create(ownerId, 'server_removed', told)
+      .catch((err: unknown) =>
+        this.logger.error(`server_removed ${ownerId}`, err),
+      );
+    const owner = await this.users.findById(ownerId);
+    if (owner?.email && owner.accountStatus !== 'deleted')
+      await this.mailer
+        .sendServerRemoved(owner.email, {
+          serverName: told.server_name,
+          reason: told.reason,
+          message: told.message,
+        })
+        .catch((err: unknown) =>
+          this.logger.error(`server_removed email ${ownerId}`, err),
+        );
   }
 
   private async lookup(targets: ReportTargetRow[]): Promise<Lookup> {

@@ -52,7 +52,7 @@ export function ServerIcon({
   src,
 }: {
   name: string;
-  size: 24 | 40 | 56;
+  size: 24 | 28 | 40 | 56; // 28: S-ADM-SRV-01 rows
   src?: string | null;
 }) {
   const className = `${styles.avatar} ${styles.server}`;

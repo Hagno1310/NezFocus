@@ -50,12 +50,28 @@ const adminOnly = sql`(${reportTargets.serverId} IS NULL OR ${reportTargets.admi
 const moderated = not(adminOnly);
 const firstBefore = (at: Date) => lt(reportTargets.firstReportedAt, at);
 
+// The server page's cases (REQ-ADMIN-05, W2 Q6): the server itself and messages in it, not
+// profiles reported there. Not a query parameter of GET /admin/reports.
+export type AdminReportScopedFilter = AdminReportFilter & { server?: bigint };
+
+export const aboutServer = (serverId: bigint | SQL) =>
+  or(
+    and(
+      eq(reportTargets.targetType, 'server'),
+      eq(reportTargets.targetId, serverId),
+    ),
+    and(
+      eq(reportTargets.targetType, 'message'),
+      eq(reportTargets.serverId, serverId),
+    ),
+  );
+
 @Injectable()
 export class AdminReportsRepository {
   constructor(@Inject(DB) private readonly db: Db) {}
 
   // Every filter but the scope: the "Còn {n} việc …" line counts within them too.
-  private narrowed(f: AdminReportFilter): SQL | undefined {
+  private narrowed(f: AdminReportScopedFilter): SQL | undefined {
     const caseNo = caseNoOf(f.q);
     // AC6: a case number finds that case on either tab, whatever else is set.
     if (caseNo !== null) return eq(reportTargets.caseNo, caseNo);
@@ -87,6 +103,7 @@ export class AdminReportsRepository {
             )
           : undefined,
       f.subject ? eq(reportTargets.subjectId, BigInt(f.subject)) : undefined,
+      f.server === undefined ? undefined : aboutServer(f.server),
       q
         ? inArray(
             reportTargets.subjectId,
@@ -101,7 +118,7 @@ export class AdminReportsRepository {
     );
   }
 
-  private where(f: AdminReportFilter, now: Date): SQL | undefined {
+  private where(f: AdminReportScopedFilter, now: Date): SQL | undefined {
     if (caseNoOf(f.q) !== null) return this.narrowed(f);
     const scope =
       f.scope === 'admin_only'
@@ -120,7 +137,12 @@ export class AdminReportsRepository {
       : [desc(reportTargets.handledAt), desc(reportTargets.id)];
   }
 
-  async page(f: AdminReportFilter, now: Date, page: number, size: number) {
+  async page(
+    f: AdminReportScopedFilter,
+    now: Date,
+    page: number,
+    size: number,
+  ) {
     const where = this.where(f, now);
     const [rows, [total]] = await Promise.all([
       this.db
@@ -292,6 +314,26 @@ export class AdminReportsRepository {
     userId: bigint,
     actions: readonly AdminAuditAction[] = COUNTED_ACTIONS,
   ) {
+    return this.logs(
+      and(
+        inArray(platformAuditLogs.actionType, [...actions]),
+        sql`${platformAuditLogs.details}->>'user_id' = ${String(userId)}`,
+      ),
+    );
+  }
+
+  // REQ-ADMIN-05: what admins did to the server itself, i.e. its removal.
+  serverHistory(serverId: bigint) {
+    return this.logs(
+      and(
+        eq(platformAuditLogs.actionType, 'SERVER_REMOVE'),
+        eq(platformAuditLogs.targetType, 'server'),
+        eq(platformAuditLogs.targetId, serverId),
+      ),
+    );
+  }
+
+  private logs(where: SQL | undefined) {
     return this.db
       .select({
         log: platformAuditLogs,
@@ -304,12 +346,7 @@ export class AdminReportsRepository {
         reportTargets,
         eq(reportTargets.id, platformAuditLogs.reportTargetId),
       )
-      .where(
-        and(
-          inArray(platformAuditLogs.actionType, [...actions]),
-          sql`${platformAuditLogs.details}->>'user_id' = ${String(userId)}`,
-        ),
-      )
+      .where(where)
       .orderBy(desc(platformAuditLogs.createdAt), desc(platformAuditLogs.id));
   }
 

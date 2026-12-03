@@ -9,6 +9,8 @@ import { ReportsQueuePage } from '../features/reports/ReportsQueuePage';
 import { RequireSession } from '../features/session/session';
 import { AppShell } from '../features/shell/AppShell';
 import { CrashPage, NotFoundPage } from '../features/shell/FramePages';
+import { ServerPage } from '../features/servers/ServerPage';
+import { ServersListPage } from '../features/servers/ServersListPage';
 import { NAV } from '../features/shell/nav';
 import { UserPage } from '../features/users/UserPage';
 import { UsersListPage } from '../features/users/UsersListPage';
@@ -23,6 +25,7 @@ function Root() {
 const PAGES: Partial<Record<string, ReactNode>> = {
   '/reports': <ReportsQueuePage />,
   '/users': <UsersListPage />,
+  '/servers': <ServersListPage />,
 };
 
 const framePages: RouteObject[] = [
@@ -32,6 +35,7 @@ const framePages: RouteObject[] = [
   })),
   { path: '/reports/:caseNo', element: <ReportCasePage /> },
   { path: '/users/:id', element: <UserPage /> },
+  { path: '/servers/:id', element: <ServerPage /> },
   ...(import.meta.env.DEV
     ? [
         { path: '/dev/tokens', element: <TokenGallery /> },

@@ -95,8 +95,13 @@ function readPageSize(table: string): number {
 }
 
 // One list page's view state. `table` keys the remembered page size (C-44: per table, in this
-// browser). Changing search, a filter, the sort or the page size goes back to page 1.
-export function useListQuery(table: string, defaults: ListDefaults) {
+// browser). Changing search, a filter, the sort or the page size goes back to page 1. `keep`: URL
+// params the list does not own and leaves as they are (W1 `tab`).
+export function useListQuery(
+  table: string,
+  defaults: ListDefaults,
+  { keep = [] }: { keep?: string[] } = {},
+) {
   const [params, setParams] = useSearchParams();
   // The page's defaults are fixed for its lifetime; a new object each render changes nothing.
   const [fixed] = useState(defaults);
@@ -105,10 +110,21 @@ export function useListQuery(table: string, defaults: ListDefaults) {
   const [search, setSearchText] = useState(state.q);
   const [shownQ, setShownQ] = useState(state.q);
 
+  const [kept] = useState(keep);
   const go = useCallback(
     (next: ListState, replace = false) =>
-      setParams(writeList(next, fixed), { replace }),
-    [setParams, fixed],
+      setParams(
+        (current) => {
+          const written = writeList(next, fixed);
+          for (const name of kept) {
+            const value = current.get(name);
+            if (value != null) written.set(name, value);
+          }
+          return written;
+        },
+        { replace },
+      ),
+    [setParams, fixed, kept],
   );
 
   // Back / a link changed q: the box shows it.

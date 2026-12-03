@@ -317,7 +317,11 @@ function TableSection() {
           text: list.q
             ? `Không có người dùng nào khớp “${list.q}”`
             : 'Không có người dùng nào',
-          onClearFilters: list.filtered ? list.clearFilters : undefined,
+          action: list.q
+            ? { label: 'Xóa tìm kiếm', onClick: () => list.setSearch('') }
+            : list.filtered
+              ? { label: 'Xóa bộ lọc', onClick: list.clearFilters }
+              : undefined,
         }}
         onRetry={() => setState('ready')}
       />

@@ -34,13 +34,20 @@ type Props<T> = {
   state?: TableState;
   // Rows open their detail page (C-43 › Hàng mở chi tiết): the whole row is the link.
   rowHref?: (row: T) => string;
+  // Passed with the row's link (W1: the queue for CasePager and the URL to go back to).
+  rowState?: (row: T) => unknown;
   selectedKey?: string;
   // Nhật ký (W3 Q11): rows are not links; they open a detail block in place.
   detail?: (row: T) => ReactNode;
   sort?: string;
   dir?: SortDir;
   onSort?: (column: string) => void;
-  empty?: { icon: LucideIcon; text: string; onClearFilters?: () => void };
+  // `action`: a text button, "Xóa bộ lọc" or "Xóa tìm kiếm" (C-43 `Table · empty`).
+  empty?: {
+    icon: LucideIcon;
+    text: string;
+    action?: { label: string; onClick: () => void };
+  };
   onRetry?: () => void;
 };
 
@@ -58,6 +65,7 @@ export function DataTable<T>({
   rowKey,
   state = 'ready',
   rowHref,
+  rowState,
   selectedKey,
   detail,
   sort,
@@ -202,13 +210,13 @@ export function DataTable<T>({
                           className={styles.tertiary}
                         />
                         <span>{empty.text}</span>
-                        {empty.onClearFilters && (
+                        {empty.action && (
                           <button
                             type="button"
                             className={styles.textButton}
-                            onClick={empty.onClearFilters}
+                            onClick={empty.action.onClick}
                           >
-                            Xóa bộ lọc
+                            {empty.action.label}
                           </button>
                         )}
                       </>
@@ -265,7 +273,11 @@ export function DataTable<T>({
                         className={`${styles.cell} ${colClass(column)}`}
                       >
                         {href && i === 0 ? (
-                          <Link to={href} className={styles.rowLink}>
+                          <Link
+                            to={href}
+                            state={rowState?.(row)}
+                            className={styles.rowLink}
+                          >
                             {column.cell(row)}
                           </Link>
                         ) : (

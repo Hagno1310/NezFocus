@@ -69,10 +69,10 @@ describe('nextSort (REQ-ADMIN-01: first click descending, again flips, one colum
   });
 });
 
-function renderList(path = '/users') {
+function renderList(path = '/users', keep?: string[]) {
   const result = {} as { current: ReturnType<typeof useListQuery> };
   function Probe() {
-    const list = useListQuery('users', USERS);
+    const list = useListQuery('users', USERS, { keep });
     useEffect(() => {
       result.current = list;
     });
@@ -148,5 +148,13 @@ describe('useListQuery (C-45 › Cách tìm, C-44 › Số mục mỗi trang)', 
     );
     act(() => list().clearFilters());
     expect(router.state.location.search).toBe('?q=kh');
+  });
+
+  it('keeps the params it is told to keep (W1: the tab)', () => {
+    const { router, list } = renderList('/users?tab=handled&page=2', ['tab']);
+    act(() => list().setFilter('status', 'suspended'));
+    expect(router.state.location.search).toBe('?status=suspended&tab=handled');
+    act(() => list().clearFilters());
+    expect(router.state.location.search).toBe('?tab=handled');
   });
 });

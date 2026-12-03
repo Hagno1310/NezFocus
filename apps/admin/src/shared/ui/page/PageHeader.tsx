@@ -1,6 +1,7 @@
 import { ChevronLeft, ChevronRight, type LucideIcon } from 'lucide-react';
 import { useEffect, type ReactNode } from 'react';
 import { Link, NavLink } from 'react-router';
+import { typingIn } from '../keys';
 import styles from './PageHeader.module.css';
 
 // C-46 `PageHeader · list`: `title-1` 700, no total (W2 Q9); actions on the right.
@@ -105,14 +106,7 @@ export function CasePager({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement;
-      if (e.ctrlKey || e.metaKey || e.altKey) return;
-      if (
-        target.closest(
-          'input, textarea, select, [contenteditable=true], [role=dialog], [role=alertdialog]',
-        )
-      )
-        return;
+      if (e.ctrlKey || e.metaKey || e.altKey || typingIn(e.target)) return;
       if (e.key === 'j' && !last) onNext();
       if (e.key === 'k' && !first) onPrev();
     };
@@ -147,28 +141,43 @@ export function CasePager({
   );
 }
 
-// C-46 PageTabs (W1): tabs 40 high, the chosen one 600 + 2 `primary` underline; no counts.
-export function PageTabs({
-  label,
-  tabs,
-}: {
+type PageTab = {
+  to: string;
   label: string;
-  tabs: { to: string; label: string; end?: boolean }[];
-}) {
+  end?: boolean;
+  // Tabs kept in the query (W1 `?tab=handled`): the page says which one is chosen, since the
+  // path alone matches both.
+  active?: boolean;
+};
+
+const tabClass = (active: boolean) =>
+  `${styles.tab} ${active ? styles.tabActive : ''}`;
+
+// C-46 PageTabs (W1): tabs 40 high, the chosen one 600 + 2 `primary` underline; no counts.
+export function PageTabs({ label, tabs }: { label: string; tabs: PageTab[] }) {
   return (
     <nav aria-label={label} className={styles.tabs}>
-      {tabs.map((tab) => (
-        <NavLink
-          key={tab.to}
-          to={tab.to}
-          end={tab.end}
-          className={({ isActive }) =>
-            `${styles.tab} ${isActive ? styles.tabActive : ''}`
-          }
-        >
-          {tab.label}
-        </NavLink>
-      ))}
+      {tabs.map((tab) =>
+        tab.active === undefined ? (
+          <NavLink
+            key={tab.label}
+            to={tab.to}
+            end={tab.end}
+            className={({ isActive }) => tabClass(isActive)}
+          >
+            {tab.label}
+          </NavLink>
+        ) : (
+          <Link
+            key={tab.label}
+            to={tab.to}
+            aria-current={tab.active ? 'page' : undefined}
+            className={tabClass(tab.active)}
+          >
+            {tab.label}
+          </Link>
+        ),
+      )}
     </nav>
   );
 }

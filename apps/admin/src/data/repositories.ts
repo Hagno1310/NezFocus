@@ -1,5 +1,6 @@
 import type { AdminSessionEndReason } from '@nezfocus/shared';
 import type { AdminAuthRepository } from '../domain/auth/AdminAuthRepository';
+import type { AdminReportsRepository } from '../domain/reports/AdminReportsRepository';
 import { createApiClient } from './api/client';
 import {
   FakeAdminAuthRepository,
@@ -7,6 +8,7 @@ import {
 } from './auth/FakeAdminAuthRepository';
 import { RemoteAdminAuthRepository } from './auth/RemoteAdminAuthRepository';
 import { pickRepository } from './fake';
+import { RemoteAdminReportsRepository } from './reports/RemoteAdminReportsRepository';
 
 type SessionEndedListener = (reason: string | undefined) => void;
 const sessionEndedListeners = new Set<SessionEndedListener>();
@@ -56,3 +58,6 @@ if (import.meta.env.DEV && adminAuth instanceof FakeAdminAuthRepository) {
     },
   });
 }
+
+export const adminReports: AdminReportsRepository =
+  new RemoteAdminReportsRepository(api);

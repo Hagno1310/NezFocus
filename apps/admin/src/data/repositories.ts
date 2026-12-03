@@ -1,5 +1,6 @@
 import type { AdminSessionEndReason } from '@nezfocus/shared';
 import type { AdminAuthRepository } from '../domain/auth/AdminAuthRepository';
+import type { AdminOverviewRepository } from '../domain/overview/AdminOverviewRepository';
 import type { AdminReportsRepository } from '../domain/reports/AdminReportsRepository';
 import type { AdminServersRepository } from '../domain/servers/AdminServersRepository';
 import type { AdminUsersRepository } from '../domain/users/AdminUsersRepository';
@@ -10,6 +11,11 @@ import {
 } from './auth/FakeAdminAuthRepository';
 import { RemoteAdminAuthRepository } from './auth/RemoteAdminAuthRepository';
 import { pickRepository } from './fake';
+import {
+  FakeAdminOverviewRepository,
+  type FakeOverviewWorld,
+} from './overview/FakeAdminOverviewRepository';
+import { RemoteAdminOverviewRepository } from './overview/RemoteAdminOverviewRepository';
 import { RemoteAdminReportsRepository } from './reports/RemoteAdminReportsRepository';
 import { RemoteAdminServersRepository } from './servers/RemoteAdminServersRepository';
 import { RemoteAdminUsersRepository } from './users/RemoteAdminUsersRepository';
@@ -72,3 +78,27 @@ export const adminUsers: AdminUsersRepository = new RemoteAdminUsersRepository(
 
 export const adminServers: AdminServersRepository =
   new RemoteAdminServersRepository(api);
+
+export const adminOverview = pickRepository<AdminOverviewRepository>(
+  'admin-overview',
+  {
+    remote: () => new RemoteAdminOverviewRepository(api),
+    fake: () => new FakeAdminOverviewRepository(),
+  },
+);
+
+// Dev only, with VITE_FAKE=admin-overview: `nezfocusOverview.fail(true)`, `.slow(5000)`,
+// `.world('N')`, then "Làm mới" on the page.
+if (
+  import.meta.env.DEV &&
+  adminOverview instanceof FakeAdminOverviewRepository
+) {
+  const fake = adminOverview;
+  Object.assign(window, {
+    nezfocusOverview: {
+      fail: (on = true) => (fake.failing = on),
+      slow: (ms = 5000) => (fake.delayMs = ms),
+      world: (w: FakeOverviewWorld) => (fake.world = w),
+    },
+  });
+}

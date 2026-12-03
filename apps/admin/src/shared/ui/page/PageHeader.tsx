@@ -4,17 +4,23 @@ import { Link, NavLink } from 'react-router';
 import { typingIn } from '../keys';
 import styles from './PageHeader.module.css';
 
-// C-46 `PageHeader · list`: `title-1` 700, no total (W2 Q9); actions on the right.
+// C-46 `PageHeader · list`: `title-1` 700, no total (W2 Q9); actions on the right. `lead` sits
+// 24 after the title (W3: the range picker says which days the page shows).
 export function ListHeader({
   title,
+  lead,
   actions,
 }: {
   title: string;
+  lead?: ReactNode;
   actions?: ReactNode;
 }) {
   return (
     <header className={styles.list}>
-      <h1 className={styles.title}>{title}</h1>
+      <div className={styles.lead}>
+        <h1 className={styles.title}>{title}</h1>
+        {lead}
+      </div>
       {actions && <div className={styles.actions}>{actions}</div>}
     </header>
   );

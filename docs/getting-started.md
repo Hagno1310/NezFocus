@@ -152,11 +152,11 @@ Hai module mẫu để xem code chạy thế nào: `apps/backend/src/modules/_ex
 
 Cần chạy **cả ba**, mỗi lệnh một terminal, ở thư mục gốc repo:
 
-| Terminal | Lệnh               | Tác dụng                                                           |
-| -------- | ------------------ | ------------------------------------------------------------------ |
-| 1        | `pnpm dev:infra`   | Bật Postgres, Redis, S3, LiveKit (chạy nền; 1 lần sau khi bật máy) |
-| 2        | `pnpm dev:backend` | API ở cổng 3000, tự reload khi sửa code                            |
-| 3        | `pnpm dev:mobile`  | Metro. Mở app dev client trên điện thoại để tải code               |
+| Terminal | Lệnh               | Tác dụng                                                                    |
+| -------- | ------------------ | --------------------------------------------------------------------------- |
+| 1        | `pnpm dev:infra`   | Bật Postgres, Redis, S3, LiveKit, Mailpit (chạy nền; 1 lần sau khi bật máy) |
+| 2        | `pnpm dev:backend` | API ở cổng 3000, tự reload khi sửa code                                     |
+| 3        | `pnpm dev:mobile`  | Metro. Mở app dev client trên điện thoại để tải code                        |
 
 - Sửa code TypeScript ở app hay backend: **tự cập nhật**, không cần build lại APK.
 - Sửa `packages/shared`: chạy thêm `pnpm --filter @nezfocus/shared dev` (tự build lại khi lưu).
@@ -164,6 +164,7 @@ Cần chạy **cả ba**, mỗi lệnh một terminal, ở thư mục gốc repo
 - Tắt hạ tầng: `docker compose -f infra/docker-compose.yml down` (dữ liệu vẫn giữ).
 - Ở Wi-Fi trường/quán không kết nối được: xem [mục 4.3](#43-mạng-chặn-kết-nối-giữa-các-thiết-bị).
 - Phòng voice trên điện thoại (P3-B1): tạo `infra/.env` có `LIVEKIT_NODE_IP=<IP Wi-Fi của máy tính>` và đặt `LIVEKIT_URL=ws://<IP đó>:7880` trong `apps/backend/.env`, rồi `pnpm dev:infra` lại. Thiếu bước này điện thoại vẫn lấy được token nhưng không nghe được ai (media đi tới `127.0.0.1`). Firewall Windows phải cho UDP 3478, 50000–50100 và TCP 7880, 7881.
+- Email (mã OTP, cảnh báo thiết bị mới…, P1-A6): có `SMTP_HOST` trong `apps/backend/.env` (như `.env.example`) thì backend gửi vào Mailpit, xem ở <http://localhost:8025>; mã vẫn in ra log backend. Bỏ `SMTP_HOST` thì email chỉ in ra log.
 - Gửi ảnh / tệp từ điện thoại: đặt `S3_PUBLIC_ENDPOINT=http://<IP Wi-Fi của máy tính>:8333` trong `apps/backend/.env` (backend tự gọi S3 vẫn qua `S3_ENDPOINT`), firewall cho TCP 8333. Link tải lên / tải về là link ký sẵn trỏ thẳng tới S3; thiếu biến này thì link là `localhost`, điện thoại gọi vào chính nó và tin có tệp nằm mờ (`pending`) mãi.
 
 ---
@@ -301,17 +302,18 @@ pnpm db:studio       # (tùy chọn) giao diện xem dữ liệu
 
 ## 6. Biến môi trường
 
-| File                | Biến                                                                                                           | Ý nghĩa                                                                                                                                             |
-| ------------------- | -------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `apps/backend/.env` | `DATABASE_URL`                                                                                                 | Chuỗi kết nối Postgres (mặc định khớp `infra/docker-compose.yml`)                                                                                   |
-|                     | `PORT`                                                                                                         | Cổng API, mặc định 3000                                                                                                                             |
-|                     | `WORKER_ID`                                                                                                    | 0–1023, phần worker của Snowflake ID (mỗi instance backend một giá trị)                                                                             |
-|                     | `REDIS_URL`, `S3_*`                                                                                            | Redis và object storage (SeaweedFS)                                                                                                                 |
-|                     | `JWT_SECRET`                                                                                                   | Khóa ký access token (≥ 32 ký tự); production không nhận giá trị mẫu                                                                                |
-|                     | `LIVEKIT_URL`, `LIVEKIT_API_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`                                      | LiveKit (REQ-VC-01): app gọi `LIVEKIT_URL` (dev: `ws://<IP Wi-Fi>:7880`), backend gọi `LIVEKIT_API_URL`; khóa khớp `infra/livekit/livekit.dev.yaml` |
-| `infra/.env`        | `LIVEKIT_NODE_IP`                                                                                              | IP Wi-Fi của máy tính, để LiveKit báo đúng địa chỉ media cho điện thoại                                                                             |
-| `apps/mobile/.env`  | `EXPO_PUBLIC_API_URL`                                                                                          | Địa chỉ API điện thoại gọi tới; dùng IP Wi-Fi của máy tính                                                                                          |
-| `infra/.env.prod`   | `API_DOMAIN`, `TURN_DOMAIN`, `S3_DOMAIN`, `BACKEND_IMAGE`, `POSTGRES_*`, `S3_*`, `JWT_SECRET`, `LIVEKIT_API_*` | Chỉ dùng trên server deploy                                                                                                                         |
+| File                | Biến                                                                                                                                  | Ý nghĩa                                                                                                                                                                                            |
+| ------------------- | ------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `apps/backend/.env` | `DATABASE_URL`                                                                                                                        | Chuỗi kết nối Postgres (mặc định khớp `infra/docker-compose.yml`)                                                                                                                                  |
+|                     | `PORT`                                                                                                                                | Cổng API, mặc định 3000                                                                                                                                                                            |
+|                     | `WORKER_ID`                                                                                                                           | 0–1023, phần worker của Snowflake ID (mỗi instance backend một giá trị)                                                                                                                            |
+|                     | `REDIS_URL`, `S3_*`                                                                                                                   | Redis và object storage (SeaweedFS)                                                                                                                                                                |
+|                     | `JWT_SECRET`                                                                                                                          | Khóa ký access token (≥ 32 ký tự); production không nhận giá trị mẫu                                                                                                                               |
+|                     | `LIVEKIT_URL`, `LIVEKIT_API_URL`, `LIVEKIT_API_KEY`, `LIVEKIT_API_SECRET`                                                             | LiveKit (REQ-VC-01): app gọi `LIVEKIT_URL` (dev: `ws://<IP Wi-Fi>:7880`), backend gọi `LIVEKIT_API_URL`; khóa khớp `infra/livekit/livekit.dev.yaml`                                                |
+|                     | `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `MAIL_FROM`                                                                       | Email qua SMTP (P1-A6): dev trỏ Mailpit `localhost:1025`; không có `SMTP_HOST` thì chỉ in ra log; production bắt buộc `SMTP_HOST` và `MAIL_FROM` (`infra/.env.prod.example` ghi cách lấy từ Brevo) |
+| `infra/.env`        | `LIVEKIT_NODE_IP`                                                                                                                     | IP Wi-Fi của máy tính, để LiveKit báo đúng địa chỉ media cho điện thoại                                                                                                                            |
+| `apps/mobile/.env`  | `EXPO_PUBLIC_API_URL`                                                                                                                 | Địa chỉ API điện thoại gọi tới; dùng IP Wi-Fi của máy tính                                                                                                                                         |
+| `infra/.env.prod`   | `API_DOMAIN`, `TURN_DOMAIN`, `S3_DOMAIN`, `BACKEND_IMAGE`, `POSTGRES_*`, `S3_*`, `JWT_SECRET`, `LIVEKIT_API_*`, `SMTP_*`, `MAIL_FROM` | Chỉ dùng trên server deploy                                                                                                                                                                        |
 
 Biến có tiền tố `EXPO_PUBLIC_` được đóng vào app và **ai cũng đọc được**: không đặt secret vào đó.
 
@@ -321,20 +323,20 @@ Biến có tiền tố `EXPO_PUBLIC_` được đóng vào app và **ai cũng đ
 
 Chạy ở thư mục gốc repo, trừ khi ghi khác.
 
-| Lệnh                                         | Tác dụng                                  |
-| -------------------------------------------- | ----------------------------------------- |
-| `pnpm install`                               | Cài dependency, build `packages/shared`   |
-| `pnpm dev:infra`                             | Bật Postgres, Redis, S3, LiveKit (Docker) |
-| `pnpm dev:backend`                           | Chạy API ở chế độ watch                   |
-| `pnpm dev:mobile`                            | Chạy Metro cho dev client                 |
-| `pnpm --filter mobile start:go`              | Chạy Metro cho Expo Go                    |
-| `pnpm --filter mobile build:dev`             | Build APK dev client trên EAS             |
-| `pnpm --filter mobile doctor`                | Kiểm tra cấu hình Expo                    |
-| `pnpm lint` / `pnpm typecheck` / `pnpm test` | Kiểm tra toàn repo                        |
-| `pnpm format`                                | Định dạng code bằng Prettier              |
-| `pnpm --filter backend test:e2e`             | E2E test backend (cần `pnpm dev:infra`)   |
-| `pnpm build`                                 | Build mọi package                         |
-| `pnpm --filter backend admin`                | Menu quản lý tài khoản web quản trị       |
+| Lệnh                                         | Tác dụng                                           |
+| -------------------------------------------- | -------------------------------------------------- |
+| `pnpm install`                               | Cài dependency, build `packages/shared`            |
+| `pnpm dev:infra`                             | Bật Postgres, Redis, S3, LiveKit, Mailpit (Docker) |
+| `pnpm dev:backend`                           | Chạy API ở chế độ watch                            |
+| `pnpm dev:mobile`                            | Chạy Metro cho dev client                          |
+| `pnpm --filter mobile start:go`              | Chạy Metro cho Expo Go                             |
+| `pnpm --filter mobile build:dev`             | Build APK dev client trên EAS                      |
+| `pnpm --filter mobile doctor`                | Kiểm tra cấu hình Expo                             |
+| `pnpm lint` / `pnpm typecheck` / `pnpm test` | Kiểm tra toàn repo                                 |
+| `pnpm format`                                | Định dạng code bằng Prettier                       |
+| `pnpm --filter backend test:e2e`             | E2E test backend (cần `pnpm dev:infra`)            |
+| `pnpm build`                                 | Build mọi package                                  |
+| `pnpm --filter backend admin`                | Menu quản lý tài khoản web quản trị                |
 
 Menu admin trên máy chủ (image production không có pnpm): `docker compose exec backend node dist/modules/admin/cli/admin-cli.js`. Seed dev có sẵn admin `hieupt1003@gmail.com` / `NezFocus@2026`.
 

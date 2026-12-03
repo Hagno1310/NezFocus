@@ -1,10 +1,16 @@
 import { Injectable, Logger } from '@nestjs/common';
-import { ConfigService } from '@nestjs/config';
+import type { Locale } from '@nezfocus/shared';
 
 // Emails sent by the auth flow. Abstract class = DI token; e2e tests swap in a capturing fake.
+// Which one runs: auth.module (SMTP_HOST set → QueueAuthMailer, else LogAuthMailer).
 export abstract class AuthMailer {
-  // REQ-AUTH-13: the email holds only the 6-digit code, never a link.
-  abstract sendSignInCode(email: string, code: string): Promise<void>;
+  // REQ-AUTH-13: the email holds only the 6-digit code, never a link. `language` is the
+  // request's Accept-Language, used when the email has no account yet (spec 01 › Email).
+  abstract sendSignInCode(
+    email: string,
+    code: string,
+    language?: Locale,
+  ): Promise<void>;
   // REQ-AUTH-02: successful sign-in from a device this account has not used.
   abstract sendNewDeviceAlert(
     email: string,
@@ -27,34 +33,18 @@ export type ServerRemovedNotice = {
   message: string | null;
 };
 
-// ponytail: dev prints the code to the backend log; real mail (SMTP, queue) comes with P1-A6 (#196),
-// the server-removed email too.
-// Never prints codes in production: whoever reads the logs could sign in as anyone.
+// Prints what would be sent, codes included. Never runs in production: env.ts refuses to
+// boot there without SMTP_HOST, and QueueAuthMailer echoes through it only outside production.
 @Injectable()
 export class LogAuthMailer extends AuthMailer {
   private readonly logger = new Logger('AuthMailer');
-  private readonly showCodes: boolean;
-
-  constructor(config: ConfigService) {
-    super();
-    this.showCodes = config.get<string>('NODE_ENV') !== 'production';
-  }
 
   async sendSignInCode(email: string, code: string) {
-    if (this.showCodes) this.logger.log(`sign-in code for ${email}: ${code}`);
-    else
-      this.logger.warn(
-        `no mail provider: sign-in code for ${email} was not delivered`,
-      );
+    this.logger.log(`sign-in code for ${email}: ${code}`);
   }
 
   async sendPasswordResetCode(email: string, code: string) {
-    if (this.showCodes)
-      this.logger.log(`password-reset code for ${email}: ${code}`);
-    else
-      this.logger.warn(
-        `no mail provider: password-reset code for ${email} was not delivered`,
-      );
+    this.logger.log(`password-reset code for ${email}: ${code}`);
   }
 
   async sendPasswordChanged(email: string) {

@@ -33,9 +33,9 @@ export function KpiTable({
       </div>
       <table className={styles.kpiTable} aria-labelledby={id}>
         <colgroup>
+          <col className={styles.kpiNameCol} />
           <col />
-          <col className={styles.kpiResultCol} />
-          <col className={styles.kpiTargetCol} />
+          <col />
         </colgroup>
         <thead>
           <tr>

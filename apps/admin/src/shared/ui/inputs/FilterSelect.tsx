@@ -1,10 +1,16 @@
-import { Check, ChevronDown, Search } from 'lucide-react';
+import { Check, ChevronDown, Search, X } from 'lucide-react';
 import { Fragment, useRef, useState } from 'react';
 import menu from '../menu/Menu.module.css';
 import { moveFocus, useMenu } from '../menu/useMenu';
 import styles from './FilterSelect.module.css';
 
-export type FilterOption = { value: string; label: string; group?: string };
+// `suffix`: muted words after the label, not searched ("(đã vô hiệu hóa)").
+export type FilterOption = {
+  value: string;
+  label: string;
+  group?: string;
+  suffix?: string;
+};
 
 type Common = {
   label: string;
@@ -36,11 +42,13 @@ const fold = (text: string) =>
     .toLocaleLowerCase('vi');
 
 // C-45 FilterSelect: "{Tên}: {giá trị}" (single) or "{Tên} ({n})" (multiple), options in groups
-// with a thin rule between them (`grouped`), optional search box (`searchable`).
+// (`grouped`), optional search box (`searchable`). A rule closes a group (frames E5GdO, vJRp9):
+// none between a leading "Tất cả" and the first group's label.
 export function FilterSelect(props: Single | Multi) {
   const { label, options, search } = props;
   const { open, setOpen, close, root, button, menuId } = useMenu();
   const panel = useRef<HTMLDivElement>(null);
+  const searchBox = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState('');
 
   const chosen = (value: string) =>
@@ -116,12 +124,26 @@ export function FilterSelect(props: Single | Multi) {
             <div className={menu.search}>
               <Search size={14} aria-hidden />
               <input
+                ref={searchBox}
                 className={menu.searchInput}
                 placeholder={search.placeholder}
                 aria-label={search.placeholder}
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
               />
+              {query && (
+                <button
+                  type="button"
+                  className={styles.clearSearch}
+                  aria-label="Xóa tìm kiếm"
+                  onClick={() => {
+                    setQuery('');
+                    searchBox.current?.focus();
+                  }}
+                >
+                  <X size={14} aria-hidden />
+                </button>
+              )}
             </div>
           )}
           <div className={menu.list}>
@@ -132,12 +154,16 @@ export function FilterSelect(props: Single | Multi) {
             )}
             {shown.map((option, i) => {
               const group = option.group;
-              const newGroup = group && group !== shown[i - 1]?.group;
+              const before = shown[i - 1]?.group;
               const isChosen = chosen(option.value);
               return (
                 <Fragment key={option.value}>
-                  {newGroup && i > 0 && <div className={menu.separator} />}
-                  {newGroup && <div className={menu.groupLabel}>{group}</div>}
+                  {before && before !== group && (
+                    <div className={menu.separator} />
+                  )}
+                  {group && group !== before && (
+                    <div className={menu.groupLabel}>{group}</div>
+                  )}
                   <button
                     type="button"
                     role={props.multiple ? 'menuitemcheckbox' : 'option'}
@@ -154,7 +180,12 @@ export function FilterSelect(props: Single | Multi) {
                         {isChosen && <Check size={12} strokeWidth={3} />}
                       </span>
                     )}
-                    <span className={menu.itemLabel}>{option.label}</span>
+                    <span className={menu.itemLabel}>
+                      {option.label}
+                      {option.suffix && (
+                        <span className={styles.suffix}> {option.suffix}</span>
+                      )}
+                    </span>
                     {!props.multiple && isChosen && (
                       <Check size={16} aria-hidden className={menu.check} />
                     )}

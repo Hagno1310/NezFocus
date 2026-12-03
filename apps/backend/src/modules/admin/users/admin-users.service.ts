@@ -231,7 +231,12 @@ export class AdminUsersService {
         targetId: id,
         reportTargetId: null,
         note: body.note ?? null,
-        details: { user_id: id.toString(), username: u.username },
+        details: {
+          user_id: id.toString(),
+          username: u.username,
+          // REQ-ADMIN-06 "Mở trước hạn {…}": the end the lock had; null = permanent.
+          previous_until: u.suspendedUntil?.toISOString() ?? null,
+        },
       });
     });
   }

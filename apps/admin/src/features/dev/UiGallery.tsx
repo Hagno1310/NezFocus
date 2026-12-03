@@ -25,6 +25,11 @@ import { DecisionInfo } from '../../shared/ui/decision/Receipt';
 import type { ReceiptProps } from '../../shared/ui/decision/Receipt';
 import { AdminDialog } from '../../shared/ui/dialog/AdminDialog';
 import { FilterBar } from '../../shared/ui/inputs/FilterBar';
+import { dayField } from '../../shared/ui/inputs/dateRange';
+import {
+  DateRangeMenu,
+  type DateRangeValue,
+} from '../../shared/ui/inputs/DateRangeMenu';
 import { FilterSelect } from '../../shared/ui/inputs/FilterSelect';
 import { SearchInput } from '../../shared/ui/inputs/SearchInput';
 import { SegmentFilter } from '../../shared/ui/inputs/SegmentFilter';
@@ -232,6 +237,20 @@ const ACTORS = [
   { value: 'hoang', label: 'Hoàng', group: 'Admin' },
   { value: 'binh.tran', label: 'binh.tran', group: 'Người quản lý server' },
   { value: 'giang.do', label: 'giang.do', group: 'Người quản lý server' },
+  {
+    value: 'triet',
+    label: 'Triết',
+    group: 'Người quản lý server',
+    suffix: '(đã vô hiệu hóa)',
+  },
+  { value: 'cli', label: 'Người vận hành (CLI)' },
+];
+
+const TIME_PRESETS = [
+  { value: 'all', label: 'Mọi lúc' },
+  { value: 'today', label: 'Hôm nay' },
+  { value: '7d', label: '7 ngày qua' },
+  { value: '30d', label: '30 ngày qua' },
 ];
 
 const fold = (s: string) =>
@@ -244,10 +263,13 @@ function TableSection() {
   const list = useListQuery('dev-users', {
     sort: 'joined',
     dir: 'desc',
-    filters: { status: 'all', reason: [], actor: 'all' },
+    filters: { status: 'all', reason: [], actor: 'all', time: 'all' },
   });
   const [state, setState] = useState<TableState>('ready');
   const status = list.filters.status as string;
+  const [from, to] = String(list.filters.time).split('~');
+  const time: DateRangeValue =
+    from && to ? { days: { from, to } } : { preset: from ?? 'all' };
 
   const matching = USERS.filter(
     (u) =>
@@ -319,6 +341,23 @@ function TableSection() {
           defaultValue="all"
           search={{ placeholder: 'Tìm người làm', noun: 'người làm' }}
           onChange={(v) => list.setFilter('actor', v)}
+        />
+        <DateRangeMenu
+          label="Thời gian"
+          presets={TIME_PRESETS}
+          value={time}
+          defaultPreset="all"
+          text={
+            'days' in time
+              ? `${dayField(time.days.from)} – ${dayField(time.days.to)}`
+              : (TIME_PRESETS.find((p) => p.value === time.preset)?.label ?? '')
+          }
+          onChange={(v) =>
+            list.setFilter(
+              'time',
+              'days' in v ? `${v.days.from}~${v.days.to}` : v.preset,
+            )
+          }
         />
       </FilterBar>
       <DataTable

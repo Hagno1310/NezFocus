@@ -1,10 +1,10 @@
 import type { ReactNode } from 'react';
 import { Outlet, type RouteObject } from 'react-router';
+import { AuditLogPage } from '../features/audit/AuditLogPage';
 import { TokenGallery } from '../features/dev/TokenGallery';
 import { UiGallery } from '../features/dev/UiGallery';
 import { LoginPage } from '../features/login/LoginPage';
 import { OverviewPage } from '../features/overview/OverviewPage';
-import { PlaceholderPage } from '../features/pages/PlaceholderPage';
 import { ReportCasePage } from '../features/reports/case/ReportCasePage';
 import { ReportsQueuePage } from '../features/reports/ReportsQueuePage';
 import { RequireSession } from '../features/session/session';
@@ -23,17 +23,18 @@ function Root() {
 }
 
 // Every page of the frame shows `crash` in place when it fails to draw (spec W4 S-ADM-APP-01).
-const PAGES: Partial<Record<string, ReactNode>> = {
+const PAGES: Record<string, ReactNode> = {
   '/': <OverviewPage />,
   '/reports': <ReportsQueuePage />,
   '/users': <UsersListPage />,
   '/servers': <ServersListPage />,
+  '/audit-logs': <AuditLogPage />,
 };
 
 const framePages: RouteObject[] = [
   ...NAV.map((item) => ({
     path: item.path,
-    element: PAGES[item.path] ?? <PlaceholderPage title={item.label} />,
+    element: PAGES[item.path],
   })),
   { path: '/reports/:caseNo', element: <ReportCasePage /> },
   { path: '/users/:id', element: <UserPage /> },

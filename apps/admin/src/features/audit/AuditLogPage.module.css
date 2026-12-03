@@ -1,0 +1,97 @@
+.page {
+  --log-action-width: 216px;
+  --log-target-width: 208px;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* C-43 `Table · narrow`: Lý do and Ghi chú go, Hành động / Đối tượng narrow (frame hWf7H). */
+@media (max-width: 1279px) {
+  .page {
+    --log-action-width: 176px;
+    --log-target-width: 136px;
+  }
+}
+
+.intro {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.introLink {
+  color: var(--color-primary);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.introLink:hover,
+.link:hover,
+.caseLink:hover {
+  text-decoration: underline;
+}
+
+.none {
+  color: var(--color-text-tertiary);
+}
+
+/* `Cell/object`: icon 16 `text-secondary` + `body-sm` 500, primary when it opens a page. */
+.target {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  font-weight: 500;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+.cut {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.link {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.caseLink {
+  color: var(--color-primary);
+  font: var(--font-mono);
+  font-size: 0.8125rem;
+  text-decoration: none;
+}
+
+/* `Log/detail`: label 80 `text-secondary`, value wraps, never cut. */
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  font: var(--font-body-sm);
+}
+
+.fact {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.factLabel {
+  flex: none;
+  width: 80px;
+  color: var(--color-text-secondary);
+}
+
+.factValue {
+  margin: 0;
+  color: var(--color-text-primary);
+  overflow-wrap: anywhere;
+}

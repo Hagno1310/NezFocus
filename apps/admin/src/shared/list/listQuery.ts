@@ -155,6 +155,9 @@ export function useListQuery(
     setSearch: setSearchText,
     setFilter: (name: string, value: FilterValue) =>
       go({ ...state, filters: { ...state.filters, [name]: value }, page: 1 }),
+    // Several filters in one history step (W3 Thời gian: from + to, range dropped).
+    setFilters: (patch: Record<string, FilterValue>) =>
+      go({ ...state, filters: { ...state.filters, ...patch }, page: 1 }),
     clearFilters: () =>
       go({ ...state, filters: { ...fixed.filters }, page: 1 }),
     setSort: (column: string) =>

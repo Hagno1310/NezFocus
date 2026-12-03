@@ -8,7 +8,7 @@ import {
   RefreshCw,
   type LucideIcon,
 } from 'lucide-react';
-import { Fragment, useState, type ReactNode } from 'react';
+import { Fragment, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Button } from '../Button';
 import styles from './DataTable.module.css';
@@ -17,7 +17,7 @@ export type Column<T> = {
   key: string;
   header: string;
   cell: (row: T) => ReactNode;
-  width?: number;
+  width?: number | string; // a string for a CSS variable that changes at 1024
   align?: 'start' | 'end'; // numbers right-aligned
   sortable?: boolean;
   // C-43 `Table · narrow`: hidden at 1024–1279 (each page marks its columns).
@@ -39,6 +39,8 @@ type Props<T> = {
   selectedKey?: string;
   // Nhật ký (W3 Q11): rows are not links; they open a detail block in place.
   detail?: (row: T) => ReactNode;
+  // Nhật ký `entry`: this row comes open, marked and scrolled to once it is on the page.
+  openKey?: string;
   sort?: string;
   dir?: SortDir;
   onSort?: (column: string) => void;
@@ -49,6 +51,7 @@ type Props<T> = {
     action?: { label: string; onClick: () => void };
   };
   onRetry?: () => void;
+  errorText?: string; // `Table · error`, e.g. "Không tải được nhật ký."
 };
 
 const SKELETON_ROWS = 8;
@@ -68,13 +71,29 @@ export function DataTable<T>({
   rowState,
   selectedKey,
   detail,
+  openKey,
   sort,
   dir,
   onSort,
   empty,
   onRetry,
+  errorText = 'Không tải được danh sách.',
 }: Props<T>) {
   const [open, setOpen] = useState<Set<string>>(() => new Set());
+  const [opened, setOpened] = useState<string>();
+  const marked = useRef<HTMLTableRowElement>(null);
+  const shownKey =
+    openKey && state === 'ready' && rows.some((r) => rowKey(r) === openKey)
+      ? openKey
+      : undefined;
+  if (shownKey && shownKey !== opened) {
+    setOpened(shownKey);
+    setOpen((now) => new Set(now).add(shownKey));
+  }
+  useEffect(() => {
+    if (opened) marked.current?.scrollIntoView?.({ block: 'center' });
+  }, [opened]);
+  const selected = selectedKey ?? shownKey;
   const [announcement, setAnnouncement] = useState('');
   const span = columns.length + (detail ? 1 : 0);
 
@@ -193,7 +212,7 @@ export function DataTable<T>({
                         aria-hidden
                         className={styles.danger}
                       />
-                      <span>Không tải được danh sách.</span>
+                      <span>{errorText}</span>
                       {onRetry && (
                         <Button variant="secondary" size="S" onClick={onRetry}>
                           <RefreshCw size={18} aria-hidden />
@@ -235,15 +254,16 @@ export function DataTable<T>({
               return (
                 <Fragment key={key}>
                   <tr
+                    ref={key === shownKey ? marked : undefined}
                     className={[
                       styles.row,
                       (href || detail) && styles.clickable,
-                      key === selectedKey && styles.selected,
+                      key === selected && styles.selected,
                       expanded && styles.expanded,
                     ]
                       .filter(Boolean)
                       .join(' ')}
-                    aria-current={key === selectedKey || undefined}
+                    aria-current={key === selected || undefined}
                     onClick={
                       detail
                         ? (e) => {

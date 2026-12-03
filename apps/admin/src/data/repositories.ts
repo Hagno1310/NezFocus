@@ -1,10 +1,14 @@
 import type { AdminSessionEndReason } from '@nezfocus/shared';
+import type { AdminAuditRepository } from '../domain/audit/AdminAuditRepository';
+import type { AuditWorld } from '../domain/audit/auditFixture';
 import type { AdminAuthRepository } from '../domain/auth/AdminAuthRepository';
 import type { AdminOverviewRepository } from '../domain/overview/AdminOverviewRepository';
 import type { AdminReportsRepository } from '../domain/reports/AdminReportsRepository';
 import type { AdminServersRepository } from '../domain/servers/AdminServersRepository';
 import type { AdminUsersRepository } from '../domain/users/AdminUsersRepository';
 import { createApiClient } from './api/client';
+import { FakeAdminAuditRepository } from './audit/FakeAdminAuditRepository';
+import { RemoteAdminAuditRepository } from './audit/RemoteAdminAuditRepository';
 import {
   FakeAdminAuthRepository,
   type FakeFailure,
@@ -99,6 +103,25 @@ if (
       fail: (on = true) => (fake.failing = on),
       slow: (ms = 5000) => (fake.delayMs = ms),
       world: (w: FakeOverviewWorld) => (fake.world = w),
+    },
+  });
+}
+
+export const adminAudit = pickRepository<AdminAuditRepository>('admin-audit', {
+  remote: () => new RemoteAdminAuditRepository(api),
+  fake: () => new FakeAdminAuditRepository(),
+});
+
+// Dev only, with VITE_FAKE=admin-audit: `nezfocusAudit.fail(true)`, `.slow(5000)`,
+// `.world('K')` (K many admins, L automatic row, M renamed admin, H long names), then reload
+// the list (change a filter).
+if (import.meta.env.DEV && adminAudit instanceof FakeAdminAuditRepository) {
+  const fake = adminAudit;
+  Object.assign(window, {
+    nezfocusAudit: {
+      fail: (on = true) => (fake.failing = on),
+      slow: (ms = 5000) => (fake.delayMs = ms),
+      world: (w: AuditWorld) => (fake.world = w),
     },
   });
 }

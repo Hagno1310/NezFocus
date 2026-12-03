@@ -22,13 +22,11 @@ import {
   type AttachmentVariant,
   type ReportOutcome,
   type ReportReason,
-  type ServerRemovedData,
   type SuspensionDuration,
 } from '@nezfocus/shared';
 import { AppError } from '../../../common/app-error.js';
 import { Clock } from '../../../common/clock.js';
 import { avatarUrls, serverIconUrl } from '../../attachments/media.js';
-import { AuthMailer } from '../../auth/auth-mailer.js';
 import { MessageActionsService } from '../../messaging/message-actions.service.js';
 import { NotificationService } from '../../notifications/notification-service.js';
 import { PermissionService } from '../../permissions/permission.service.js';
@@ -42,7 +40,6 @@ import {
   ReportsService,
   type ReportDecision,
 } from '../../safety/reports.service.js';
-import { ServerLifecycleService } from '../../servers/server-lifecycle.service.js';
 import { ObjectStorage } from '../../storage/object-storage.js';
 import { ProfileService } from '../../users/profile.service.js';
 import { isSuspended } from '../../users/suspension.js';
@@ -52,6 +49,7 @@ import {
   PlatformAuditLog,
   type PlatformAuditEntry,
 } from '../moderation/platform-audit-log.js';
+import { ServerRemovalService } from '../moderation/server-removal.service.js';
 import { AdminReportsRepository } from './admin-reports.repository.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -146,10 +144,9 @@ export class AdminReportsService {
     private readonly messageActions: MessageActionsService,
     private readonly suspensions: AccountSuspensionService,
     private readonly profiles: ProfileService,
-    private readonly lifecycle: ServerLifecycleService,
+    private readonly removals: ServerRemovalService,
     private readonly users: UsersRepository,
     private readonly notifications: NotificationService,
-    private readonly mailer: AuthMailer,
     private readonly audit: PlatformAuditLog,
     private readonly clock: Clock,
   ) {}
@@ -390,55 +387,23 @@ export class AdminReportsService {
     body: Extract<AdminReportActionBody, { action: 'remove_server' }>,
     base: LogBase,
   ): Promise<PlatformAuditEntry> {
-    const [server] = await this.repo.servers([t.targetId]);
-    if (!server || server.removedAt)
-      throw invalid('action', 'SERVER_REMOVED', 'Already removed');
-    if (body.confirm_name.trim() !== server.name)
-      throw new AppError(
-        ErrorCode.AdminSubjectChanged,
-        'The server name changed',
-        { confirm_name: [{ code: 'NAME_CHANGED', message: server.name }] },
-      );
-    const removed = await this.lifecycle.remove(server.id);
-    if (!removed) throw invalid('action', 'SERVER_REMOVED', 'Already removed');
-    const told: ServerRemovedData = {
-      server_id: server.id.toString(),
-      server_name: server.name,
+    const done = await this.removals.remove(t.targetId, {
       reason: body.reason,
       message: body.message ?? null,
-    };
-    await this.tellOwner(server.ownerId, told);
+      confirmName: body.confirm_name,
+    });
     return {
       ...base,
       actionType: 'SERVER_REMOVE',
       targetType: 'server',
-      targetId: server.id,
+      targetId: t.targetId,
       details: {
-        user_id: server.ownerId.toString(),
-        ...told,
-        members_lost: removed.members,
-        owner_deleted_at: server.deletedAt?.toISOString() ?? null,
+        user_id: done.ownerId.toString(),
+        ...done.told,
+        members_lost: done.members,
+        owner_deleted_at: done.ownerDeletedAt?.toISOString() ?? null,
       },
     };
-  }
-
-  private async tellOwner(ownerId: bigint, told: ServerRemovedData) {
-    await this.notifications
-      .create(ownerId, 'server_removed', told)
-      .catch((err: unknown) =>
-        this.logger.error(`server_removed ${ownerId}`, err),
-      );
-    const owner = await this.users.findById(ownerId);
-    if (owner?.email && owner.accountStatus !== 'deleted')
-      await this.mailer
-        .sendServerRemoved(owner.email, {
-          serverName: told.server_name,
-          reason: told.reason,
-          message: told.message,
-        })
-        .catch((err: unknown) =>
-          this.logger.error(`server_removed email ${ownerId}`, err),
-        );
   }
 
   private async lookup(targets: ReportTargetRow[]): Promise<Lookup> {

@@ -1,0 +1,50 @@
+/* Spec W4 S-ADM-AUTH-01: a 360 column in the middle, content left-aligned, no card. The top is a
+   fixed number (agreed at P4-A3 #33): 200 at 1440, 120 at 1024; below 1024 a quarter of the
+   height (211 on a 390 × 844 phone). Messages make the column longer; the brand never moves. */
+.page {
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 200px var(--space-4) var(--space-6);
+  background: var(--color-surface-1);
+}
+
+@media (max-width: 1439px) {
+  .page {
+    padding-top: 120px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .page {
+    padding-top: 25vh;
+  }
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  width: 360px;
+  max-width: 100%;
+}
+
+.title {
+  margin: 0;
+  padding: var(--space-5) 0 var(--space-4);
+  color: var(--color-text-primary);
+  font: var(--font-title-1);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.help {
+  margin: 0;
+  padding-top: var(--space-4);
+  color: var(--color-text-secondary);
+  font: var(--font-label);
+  font-weight: 400;
+}

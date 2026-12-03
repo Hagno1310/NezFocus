@@ -4,6 +4,7 @@ NezFocus: app mobile học nhóm cho sinh viên (đồ án môn App). pnpm monor
 
 - `apps/mobile` — React Native + Expo dev build, **chỉ Android** (DEC-30, SRS v1.3). Bỏ qua phần iOS-only của SRS (APNs, CallKit/PushKit, Sign in with Apple) trừ khi người dùng yêu cầu. Quy tắc riêng: `apps/mobile/AGENTS.md`.
 - `apps/backend` — NestJS modular monolith, Drizzle + PostgreSQL.
+- `apps/admin` — web quản trị (React + Vite), chỉ cho máy tính; phiên bằng cookie HttpOnly. Component dùng chung ở `src/shared/ui/`, xem ở `/dev/ui`.
 - `packages/shared` — code dùng chung app ↔ backend (zod schema, permission calculator, mã lỗi).
 - `packages/mascot` — mascot Runtime (Rive CLI). Quy tắc riêng: `packages/mascot/AGENTS.md`.
 - `docs/SRS_NezFocus.md` — **SRS, nguồn sự thật duy nhất** về chức năng (**v1.11**, CR-28, 05/11/2026). Nội dung từng CR: `docs/SRS_v1.2_change_notes.md`. Còn mở: các REQ đề xuất hoãn (label `de-xuat-hoan` trên GitHub Issues).
@@ -57,7 +58,7 @@ Task là GitHub Issues của repo (quy ước nhãn, body, branch: `docs/agents/
 
 - Agent **được** `git commit` và merge giữa các branch **trên máy** (branch ticket, integration branch của `/implement-spec`). Trên GitHub, agent được gán issue cho người đang làm (`gh issue edit --add-assignee`), bình luận / tích AC trên issue, và **mở PR khi người bảo** (sau khi người đã push).
 - Agent **không** push, không merge vào `main`, không approve PR, không `reset --hard`, không `rebase` branch đã push, không sửa lịch sử. Push và merge vào `main` là việc của người.
-- Commit message: Conventional Commits (`feat(mobile): …`; scope: mobile, backend, shared, mascot, infra, docs, ci, deps), footer `Refs #<số>`. **Không thêm dòng `Co-Authored-By`** hay bất kỳ dòng ghi công agent nào.
+- Commit message: Conventional Commits (`feat(mobile): …`; scope: mobile, backend, admin, shared, mascot, infra, docs, ci, deps), footer `Refs #<số>`. **Không thêm dòng `Co-Authored-By`** hay bất kỳ dòng ghi công agent nào.
 - Sau `git pull` / `git switch` / merge có file mới trong `apps/backend/drizzle/`: chạy `pnpm build && pnpm db:migrate` trong `apps/backend` trước khi chạy backend hay e2e (hook husky in dòng nhắc "Co migration moi"). Backend báo `column ... does not exist` → kiểm migration chưa chạy trước khi sửa code; người dùng gặp lỗi đó thì nhắc họ migrate.
 - Kết thúc mỗi việc: tóm tắt đã đổi gì, AC đạt / chưa đạt.
 

@@ -1667,7 +1667,7 @@ Thanh là `nav` "Phân trang"; nút số đọc "Trang 2"; trang hiện tại đ
 | `DateRangeMenu · invalid` (W3) | ngày kết thúc trước ngày bắt đầu hoặc ngày không có thật: viền 2 `danger` ở ô sai + dòng `label` icon `octagon-x` ("Ngày kết thúc phải sau ngày bắt đầu." / "Ngày không hợp lệ."); "Áp dụng" vô hiệu. Ngày sau hôm nay được nhận (không có mục nào, không phải lỗi) |
 
 ### Luật
-- **Cách tìm (chốt 01/11/2026):** tìm khi đang gõ (chờ 300ms sau phím cuối), không phân biệt hoa thường và dấu; ô tìm, bộ lọc và trang hiện tại nằm trong URL (Back của trình duyệt quay lại đúng bộ lọc, gửi link được cho admin khác). Đổi tìm / lọc về trang 1.
+- **Cách tìm (chốt 01/11/2026):** tìm khi đang gõ (chờ 300ms sau phím cuối), không phân biệt hoa thường và dấu; ô tìm, bộ lọc và trang hiện tại nằm trong URL (Back của trình duyệt quay lại đúng bộ lọc, gửi link được cho admin khác). Đổi tìm / lọc về trang 1. Bắt đầu tìm (ô đang trống) là một bước của lịch sử; gõ tiếp hay xóa chữ thay bước đó, không thêm bước mỗi lần ngừng gõ (P4-A3 #33, 03/12/2026).
 - **Trang Báo cáo:** ô tìm nhận "57" / "#57" → mở thẳng chi tiết việc đó (SRS REQ-ADMIN-03); chữ khác tìm trong tóm tắt và tên người bị báo cáo.
 
 ### Accessibility
@@ -1908,7 +1908,7 @@ Nhóm Hành động là `radiogroup` "Hành động"; nút xác nhận đọc đ
 ### Cấu tạo
 ```
 ░░░░░░░░░░░░░░░░░ scrim ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░
-░   ┌─ rộng 480, nền surface-1, bo sheet, bóng shadow, đệm 24 ─┐
+░   ┌─ rộng 480, nền surface-1, viền 1 border, bo sheet, bóng 0 8 32 shadow, đệm 24 ─┐
 ░   │ Khóa vĩnh viễn khanh.le?                  ← title-2 700      │
 ░   │ khanh.le không đăng nhập được nữa cho tới  ← body text-secondary, mỗi hệ quả một đoạn
 ░   │ khi admin mở khóa.                                       │
@@ -1922,7 +1922,7 @@ Dialog căn giữa khung nhìn; nút căn phải theo thứ tự đọc "Hủy" 
 | Biến thể | Khác gì | Ghi chú |
 |---|---|---|
 | `confirm` | tiêu đề + 1–3 đoạn hệ quả + hai nút | Khóa vĩnh viễn |
-| `type-name` | thêm `TextField` 40 "Gõ tên server để xác nhận" (nhãn `label` 500 trên ô); nút hành động vô hiệu tới khi chữ gõ **đúng** tên (so phân biệt hoa thường và dấu, bỏ khoảng trắng hai đầu) | Gỡ server (REQ-ADMIN-05 AC2) |
+| `type-name` | thêm `TextField` 40 "Gõ tên server để xác nhận" (nhãn `label` 500 trên ô; placeholder là chính tên server, `text-tertiary` — P4-A3 #33, 03/12/2026); nút hành động vô hiệu tới khi chữ gõ **đúng** tên (so phân biệt hoa thường và dấu, bỏ khoảng trắng hai đầu) | Gỡ server (REQ-ADMIN-05 AC2) |
 | `discard` | nút "Ở lại" (`secondary`) + "Bỏ và sang việc" (`primary`, không `danger` — chỉ mất chữ chưa gửi); trang người dùng / server: "Bỏ và rời trang" | Chuyển việc khi đã gõ lời nhắn / ghi chú (W1 Q14); rời trang qua link trong trang (W2 Q13 — Back / tải lại / đóng tab của trình duyệt không hỏi) |
 
 ### Trạng thái

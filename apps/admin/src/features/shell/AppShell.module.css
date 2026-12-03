@@ -1,0 +1,20 @@
+.shell {
+  display: flex;
+  min-width: 1024px;
+  min-height: 100vh;
+  background: var(--color-surface-1);
+}
+
+/* DESIGN.md › Web quản trị › Layout: padding 32 (24 at 1024), at most 1440, left-aligned. */
+.content {
+  flex: 1;
+  min-width: 0;
+  max-width: 1440px;
+  padding: var(--space-4) var(--space-5);
+}
+
+@media (max-width: 1279px) {
+  .content {
+    padding: var(--space-4);
+  }
+}

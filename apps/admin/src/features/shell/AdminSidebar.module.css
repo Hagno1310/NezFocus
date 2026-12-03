@@ -1,0 +1,82 @@
+/* C-42: 232 wide on `bg`, ruled right; the account button sits at the foot. */
+.sidebar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: var(--admin-sidebar-width);
+  height: 100vh;
+  padding: 12px;
+  border-right: 1px solid var(--admin-sidebar-border-color);
+  background: var(--admin-sidebar-background-color);
+}
+
+.brand {
+  height: 52px;
+  margin-bottom: 12px;
+  padding: 0 12px;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: var(--radius-input);
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 120ms;
+}
+
+.item:hover {
+  background: var(--color-surface-2);
+}
+
+/* No left bar on the selected item (DESIGN.md › Web quản trị). */
+.item[aria-current='page'] {
+  background: var(--color-surface-3);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.item[aria-current='page'] .icon {
+  color: var(--color-primary);
+}
+
+.label {
+  flex: 1;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-full);
+  background: var(--badge-count-neutral-background-color);
+  color: var(--badge-count-neutral-text-color);
+  font: var(--font-numeric-inline);
+  font-variant-numeric: tabular-nums;
+}
+
+/* A badge on the selected (surface-3) item switches to surface-1 to stay visible. */
+.item[aria-current='page'] .badge {
+  background: var(--color-surface-1);
+}
+
+.footer {
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border);
+}

@@ -23,6 +23,7 @@ import {
   UsernameTakenError,
   UsersRepository,
 } from '../users/users.repository.js';
+import { suspensionOf } from '../users/suspension.js';
 import { toCurrentUser } from '../users/users.dto.js';
 import type { UserRow } from '../users/users.schema.js';
 import { AuthMailer } from './auth-mailer.js';
@@ -128,6 +129,15 @@ export class AuthService {
     device: DeviceInfo,
     client: ClientInfo,
   ) {
+    // REQ-SAFE-02 AC1, AC5: before the pending-deletion dialog (REQ-ADMIN-04 AC4), no session.
+    const suspension = suspensionOf(user, this.clock.now());
+    if (suspension)
+      throw new AppError(
+        ErrorCode.AccountSuspended,
+        'This account is suspended',
+        undefined,
+        { suspension },
+      );
     const known = await this.sessions.isKnownDevice(user.id, device.id);
     const session = await this.sessions.start(user.id, device, client);
     if (!known && user.email)

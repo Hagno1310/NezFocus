@@ -65,7 +65,7 @@ export class MessageActionsService {
   }
 
   private emit<T extends ActionEvent>(
-    channel: ChannelRow,
+    channel: Pick<ChannelRow, 'id' | 'serverId'>,
     t: T,
     d: Omit<DispatchPayload<T>, 'server_id'>,
   ) {
@@ -141,16 +141,7 @@ export class MessageActionsService {
       )
     )
       throw forbidden();
-    if (!(await this.repo.softDelete(channelId, messageId, this.clock.now())))
-      throw unknownMessage();
-    this.emit(channel, 'MESSAGE_DELETE', {
-      id: messageId.toString(),
-      channel_id: channelId.toString(),
-    });
-    // Its mention / reply items go with it (NOTIFICATION_DELETE).
-    await this.notifications
-      .deleteBySource({ message_id: messageId })
-      .catch((err: unknown) => this.logger.error(`items of ${messageId}`, err));
+    if (!(await this.softDelete(channel, messageId))) throw unknownMessage();
     // REQ-SAFE-01 AC8: a moderator's delete closes the reports; the author's own does not.
     if (!own && channel.serverId) {
       const removed: MessagesRemoved = {
@@ -160,6 +151,32 @@ export class MessageActionsService {
       };
       await this.emitter.emitAsync(MESSAGES_REMOVED, removed);
     }
+  }
+
+  // REQ-ADMIN-03 "Xóa tin": the admin web needs no permission here, and its reports close with
+  // the admin's own decision, so no MESSAGES_REMOVED. false: gone already.
+  removeAsAdmin(
+    channel: Pick<ChannelRow, 'id' | 'serverId'>,
+    messageId: bigint,
+  ) {
+    return this.softDelete(channel, messageId);
+  }
+
+  private async softDelete(
+    channel: Pick<ChannelRow, 'id' | 'serverId'>,
+    messageId: bigint,
+  ) {
+    if (!(await this.repo.softDelete(channel.id, messageId, this.clock.now())))
+      return false;
+    this.emit(channel, 'MESSAGE_DELETE', {
+      id: messageId.toString(),
+      channel_id: channel.id.toString(),
+    });
+    // Its mention / reply items go with it (NOTIFICATION_DELETE).
+    await this.notifications
+      .deleteBySource({ message_id: messageId })
+      .catch((err: unknown) => this.logger.error(`items of ${messageId}`, err));
+    return true;
   }
 
   // AC4, AC5; a new emoji needs ADD_REACTIONS, one already there does not. ROLE-05: not

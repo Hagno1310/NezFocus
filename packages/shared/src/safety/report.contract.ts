@@ -215,8 +215,13 @@ export const ReportEvidence = z.discriminatedUnion('kind', [
 ]);
 export type ReportEvidence = z.infer<typeof ReportEvidence>;
 
+// REQ-SAFE-02: "Thời hạn khóa"; a new lock replaces the old one, from the moment of confirming.
+export const SuspensionDuration = z.enum(['1d', '7d', '30d', 'permanent']);
+export type SuspensionDuration = z.infer<typeof SuspensionDuration>;
+
 // SRS 8.2 report_targets.actions: every action of the one decision, in the order of the
-// sentence ("đã xóa tin và tạm khóa 1 giờ"). The admin actions come with P4-A4.2 (#176).
+// sentence ("đã xóa tin và tạm khóa 1 giờ"). The last four are an admin's (REQ-ADMIN-03, -05):
+// server_removed closes the other cases of a server an admin removed ("Server đã bị gỡ").
 export const ReportOutcome = z.discriminatedUnion('type', [
   z.object({ type: z.literal('dismiss') }),
   z.object({ type: z.literal('delete_message') }),
@@ -230,6 +235,14 @@ export const ReportOutcome = z.discriminatedUnion('type', [
     type: z.literal('ban'),
     delete_message_days: z.union([z.literal(0), z.literal(1), z.literal(7)]),
   }),
+  z.object({
+    type: z.literal('suspend'),
+    duration: SuspensionDuration,
+    until: z.iso.datetime().nullable(), // null = permanent
+  }),
+  z.object({ type: z.literal('reset_profile') }),
+  z.object({ type: z.literal('remove_server') }),
+  z.object({ type: z.literal('server_removed') }),
 ]);
 export type ReportOutcome = z.infer<typeof ReportOutcome>;
 

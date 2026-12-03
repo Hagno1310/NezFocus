@@ -6,6 +6,7 @@ import {
   ReportOutcome,
   ReportReason,
   ReportTargetType,
+  SuspensionDuration,
 } from '../safety/report.contract.js';
 import { SnowflakeId } from '../snowflake.js';
 import { adminPage, AdminPageQuery } from './pagination.contract.js';
@@ -23,6 +24,11 @@ export const AdminReportRoutes = {
   one: '/admin/reports/:caseNo',
   // GET → 302 to a short-lived URL, also after the message is deleted · 40401
   file: '/admin/reports/:caseNo/attachments/:attachmentId/:variant',
+  // POST AdminReportActionRequest → AdminReportDetail (handled, with its receipt) · 40001,
+  // 40401, 40901 (handled meanwhile, or a moderator is acting: read the case again for the
+  // receipt), 40909 (new reports or the message gone since `seen`: nothing done), 40910 (remove
+  // server: the name typed is no longer the server's name)
+  actions: '/admin/reports/:caseNo/actions',
 } as const;
 
 // CR-29: the admins for the "Người xử lý" / "Người làm" filters, disabled ones too.
@@ -212,9 +218,6 @@ export const AdminReportCounts = z.object({
 export type AdminReportCounts = z.infer<typeof AdminReportCounts>;
 
 // The admin actions of REQ-ADMIN-03 / ADMIN-04 / ADMIN-05 (platform_audit_logs.action_type).
-export const SuspensionDuration = z.enum(['1d', '7d', '30d', 'permanent']);
-export type SuspensionDuration = z.infer<typeof SuspensionDuration>;
-
 export const AdminAuditAction = z.enum([
   'REPORT_DISMISS',
   'MESSAGE_DELETE',
@@ -364,3 +367,68 @@ export const AdminAccountList = z.object({
   admins: z.array(AdminAccountSummary), // by name
 });
 export type AdminAccountList = z.infer<typeof AdminAccountList>;
+
+// REQ-ADMIN-03: lời nhắn ≤ 200, ghi chú ≤ 500, counted in characters (an emoji is one), like the
+// admin web counts them; `.max()` would count UTF-16 units.
+export const ADMIN_MESSAGE_MAX = 200;
+export const ADMIN_NOTE_MAX = 500;
+const upTo = (max: number) =>
+  z
+    .string()
+    .trim()
+    .refine((s) => [...s].length <= max, {
+      message: `At most ${max} characters`,
+      params: { code: 'too_long' },
+    })
+    .transform((s) => s || null)
+    .nullable()
+    .optional();
+
+// What the admin saw when confirming (CR-29): a new report or the message gone since → 40909.
+export const AdminActionSeen = z.object({
+  report_count: z.number().int().min(0),
+  message_exists: z.boolean().nullable(),
+});
+
+const base = { seen: AdminActionSeen, note: upTo(ADMIN_NOTE_MAX) };
+const toSubject = {
+  ...base,
+  reason: ReportReason,
+  message: upTo(ADMIN_MESSAGE_MAX),
+};
+
+// One request per decision (REQ-ADMIN-03 "Hành động"); suspend with delete_message is still one
+// decision and one platform_audit_logs row.
+export const AdminReportActionRequest = z.discriminatedUnion('action', [
+  z.object({ action: z.literal('dismiss'), ...base }),
+  z.object({ action: z.literal('delete_message'), ...base }),
+  z.object({
+    action: z.literal('suspend'),
+    ...toSubject,
+    duration: SuspensionDuration,
+    delete_message: z.boolean().default(false),
+  }),
+  z.object({ action: z.literal('reset_profile'), ...toSubject }),
+  z.object({
+    action: z.literal('remove_server'),
+    ...toSubject,
+    confirm_name: z.string().max(200), // REQ-ADMIN-05: typed into the dialog
+  }),
+]);
+export type AdminReportActionRequest = z.input<typeof AdminReportActionRequest>;
+export type AdminReportActionBody = z.output<typeof AdminReportActionRequest>;
+
+// REQ-NOTIF-05 data of the two admin items (P4-B1.1 #187 adopts them, CR-29).
+export const ProfileResetData = z.object({
+  reason: ReportReason,
+  message: z.string().nullable(),
+});
+export type ProfileResetData = z.infer<typeof ProfileResetData>;
+
+export const ServerRemovedData = z.object({
+  server_id: SnowflakeId,
+  server_name: z.string(),
+  reason: ReportReason,
+  message: z.string().nullable(),
+});
+export type ServerRemovedData = z.infer<typeof ServerRemovedData>;

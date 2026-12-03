@@ -1,5 +1,9 @@
 import { z } from 'zod';
 import {
+  ProfileResetData,
+  ServerRemovedData,
+} from '../admin/reports.contract.js';
+import {
   ReportReviewedData,
   ReportsPendingData,
 } from '../safety/report.contract.js';
@@ -57,9 +61,12 @@ export const ModerationData = z.object({
 export type ModerationData = z.infer<typeof ModerationData>;
 
 // REQ-SRV-05 (08 A4): "An đã chuyển quyền Owner của Ôn thi Giải tích 2 cho bạn".
+// auto (REQ-SAFE-02 AC3, CR-29): the Owner was locked for good and the server passed on by
+// itself; actor_id is then the former Owner.
 export const OwnerTransferredData = z.object({
   actor_id: SnowflakeId,
   server_id: SnowflakeId,
+  auto: z.boolean().optional(),
 });
 export type OwnerTransferredData = z.infer<typeof OwnerTransferredData>;
 
@@ -71,10 +78,6 @@ export const MissedCallData = z.object({
   has_video: z.boolean(),
 });
 export type MissedCallData = z.infer<typeof MissedCallData>;
-
-// ponytail: the owner of each remaining type fills in its fields (P4-B1.1 #187); until then
-// any object passes so callers can already create them.
-const Pending = z.looseObject({});
 
 export const NotificationData = {
   mention: MentionData,
@@ -89,8 +92,8 @@ export const NotificationData = {
   moderation: ModerationData,
   report_reviewed: ReportReviewedData, // REQ-SAFE-01 (P3-A5.1 #134)
   reports_pending: ReportsPendingData,
-  profile_reset: Pending,
-  server_removed: Pending,
+  profile_reset: ProfileResetData, // REQ-ADMIN-03 (P4-A4.2 #176)
+  server_removed: ServerRemovedData, // REQ-ADMIN-05
 } as const satisfies Record<NotificationType, z.ZodType>;
 export type NotificationData<T extends NotificationType = NotificationType> =
   z.infer<(typeof NotificationData)[T]>;

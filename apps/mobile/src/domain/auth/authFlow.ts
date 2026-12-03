@@ -8,7 +8,42 @@ export type ApiErrorLike = {
   attempts_left?: number;
   retry_after?: number | null;
   errors?: Record<string, { code: string; message?: string }[]>;
+  suspension?: Suspension;
 };
+
+// 01 S-AUTH-04 `suspended` (40308, REQ-SAFE-02 AC5): until null = permanent; never the reporter,
+// the evidence or the admin.
+export type Suspension = {
+  until: string | null;
+  reason: string | null;
+  message: string | null;
+};
+export type SuspendedState = { kind: 'suspended'; suspension: Suspension };
+
+export function suspendedState(err: unknown): SuspendedState | null {
+  const e = asApiError(err);
+  return e?.code === ErrorCode.AccountSuspended
+    ? {
+        kind: 'suspended',
+        suspension: e.suspension ?? {
+          until: null,
+          reason: null,
+          message: null,
+        },
+      }
+    : null;
+}
+
+// "26/10/2026" in the phone's time zone; null = permanent.
+export const suspendedUntilDay = (s: Suspension, timeZone: string) =>
+  s.until
+    ? new Intl.DateTimeFormat('en-GB', {
+        day: '2-digit',
+        month: '2-digit',
+        year: 'numeric',
+        timeZone,
+      }).format(Date.parse(s.until))
+    : null;
 
 export const asApiError = (err: unknown): ApiErrorLike | null =>
   typeof err === 'object' &&
@@ -73,6 +108,7 @@ export function codeErrorState(err: unknown): CodeErrorState {
 }
 
 export type LoginErrorState =
+  | SuspendedState
   | { kind: 'wrong-password' }
   | { kind: 'rate-limited'; until: number }
   | { kind: 'invalid-email' }
@@ -82,6 +118,8 @@ export type LoginErrorState =
 export function loginErrorState(err: unknown, now: number): LoginErrorState {
   const e = asApiError(err);
   if (!e) return { kind: 'network' };
+  const suspended = suspendedState(e);
+  if (suspended) return suspended;
   if (e.code === ErrorCode.InvalidCredentials)
     return { kind: 'wrong-password' };
   if (e.code === ErrorCode.ValidationError) return { kind: 'invalid-email' };

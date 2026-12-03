@@ -198,6 +198,26 @@ describe('resultText', () => {
     ).toBe('Đội ngũ NezFocus đã xóa tin · 19:46');
   });
 
+  it('`handled-by-admin`: the team locks an account, resets a profile, removes a server (#176)', () => {
+    const admin = (actions: ReportResult['actions']) =>
+      line(by(null, '2026-10-18T19:46:00', actions, 'admin'));
+    expect(
+      admin([
+        { type: 'delete_message' },
+        { type: 'suspend', duration: '7d', until: at('2026-10-25T19:46:00') },
+      ]),
+    ).toBe('Đội ngũ NezFocus đã xóa tin và khóa tài khoản 7 ngày · 19:46');
+    expect(
+      admin([{ type: 'suspend', duration: 'permanent', until: null }]),
+    ).toBe('Đội ngũ NezFocus đã khóa tài khoản vĩnh viễn · 19:46');
+    expect(admin([{ type: 'reset_profile' }])).toBe(
+      'Đội ngũ NezFocus đã đặt lại hồ sơ · 19:46',
+    );
+    expect(admin([{ type: 'server_removed' }])).toBe(
+      'Đội ngũ NezFocus đã gỡ server · 19:46',
+    );
+  });
+
   it('a deleted account: "Tài khoản đã bị xóa"', () => {
     const r = by('An', '2026-10-18T20:00:00', [{ type: 'dismiss' }]);
     if (r.handled_by.kind === 'member')

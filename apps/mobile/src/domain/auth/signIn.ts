@@ -14,10 +14,12 @@ import {
   codeErrorState,
   loginErrorState,
   sendCodeErrorState,
+  suspendedState,
   type CodeErrorState,
   type LoginErrorState,
   type SendCodeErrorState,
   type SentCode,
+  type SuspendedState,
 } from './authFlow';
 import { serverErrors, type CompleteAccountErrors } from './completeAccount';
 
@@ -70,12 +72,12 @@ export async function verifyCode(
   code: string,
 ): Promise<
   | { ok: true; session: EmailSignInResponse }
-  | { ok: false; error: CodeErrorState }
+  | { ok: false; error: CodeErrorState | SuspendedState }
 > {
   try {
     return { ok: true, session: await repo.verifyEmailCode(email, code) };
   } catch (err) {
-    return { ok: false, error: codeErrorState(err) };
+    return { ok: false, error: suspendedState(err) ?? codeErrorState(err) };
   }
 }
 

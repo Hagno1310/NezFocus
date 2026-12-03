@@ -80,7 +80,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
 - [x] **P1-A5** [#10](https://github.com/Hagno1310/NezFocus/issues/10) Cài đặt cá nhân còn lại: quyền riêng tư, thông báo, giao diện / ngôn ngữ / múi giờ · **Thùy chạy phiên**
   - Cần trước: P0-4, P1-A1, P1-A4, P1-B4.1 (Hoàng)
   - Trong lúc làm: P1-A5.2 chờ P1-B4.2 (Hoàng); P1-A5.3 chờ P1-B2.3 (Hoàng)
-- [ ] **P1-A6** [#196](https://github.com/Hagno1310/NezFocus/issues/196) Gửi email thật: SMTP qua hàng đợi, mẫu song ngữ, Mailpit cho dev
+- [x] **P1-A6** [#196](https://github.com/Hagno1310/NezFocus/issues/196) Gửi email thật: SMTP qua hàng đợi, mẫu song ngữ, Mailpit cho dev
   - Cần trước: P0-2
 
 ### P1 · Hoàng

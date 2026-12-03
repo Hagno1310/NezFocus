@@ -12,6 +12,8 @@ const reachable = {
   FCM_CLIENT_EMAIL: 'push@nezfocus-app.iam.gserviceaccount.com',
   FCM_PRIVATE_KEY:
     '-----BEGIN PRIVATE KEY-----\nabc\n-----END PRIVATE KEY-----\n',
+  SMTP_HOST: 'smtp-relay.brevo.com',
+  MAIL_FROM: 'NezFocus <no-reply@nezfocus.app>',
 };
 
 describe('Env', () => {
@@ -81,6 +83,31 @@ describe('Env', () => {
     expect(Env.safeParse({ ...base, JWT_SECRET: 'q'.repeat(48) }).success).toBe(
       true,
     );
+  });
+
+  it('refuses a production that cannot send email (P1-A6, SRS 5.7)', () => {
+    const prod = {
+      ...base,
+      NODE_ENV: 'production',
+      JWT_SECRET: 'q'.repeat(48),
+      S3_SECRET_KEY: 's'.repeat(40),
+      LIVEKIT_API_SECRET: 'l'.repeat(40),
+      ...reachable,
+    };
+    expect(Env.safeParse(prod).success).toBe(true);
+    const { SMTP_HOST: _host, ...noHost } = prod;
+    const { MAIL_FROM: _from, ...noFrom } = prod;
+    expect(Env.safeParse(noHost).success).toBe(false);
+    expect(Env.safeParse(noFrom).success).toBe(false);
+    expect(Env.safeParse({ ...prod, SMTP_HOST: '' }).success).toBe(false);
+    // Mailpit and some relays need no login; compose passes the unset ones as "".
+    expect(
+      Env.safeParse({ ...prod, SMTP_USER: '', SMTP_PASS: '' }).success,
+    ).toBe(true);
+    // Outside production no SMTP_HOST means LogAuthMailer.
+    const dev = { ...base, JWT_SECRET: 'q'.repeat(48) };
+    expect(Env.safeParse(dev).success).toBe(true);
+    expect(Env.parse({ ...dev, SMTP_HOST: 'localhost' }).SMTP_PORT).toBe(587);
   });
 
   it('refuses phone-facing URLs a phone cannot reach in production', () => {

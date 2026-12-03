@@ -43,6 +43,14 @@ services:
       - ./livekit/livekit.dev.yaml:/etc/livekit.yaml:ro
     extra_hosts: ['host.docker.internal:host-gateway']
 
+  # P1-A6 (SRS 5.7): fake inbox for dev. The backend sends to SMTP localhost:1025 (.env.example);
+  # read the emails at http://localhost:8025.
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - '1025:1025'
+      - '8025:8025'
+
 volumes:
   pgdata:
   s3data:

@@ -34,6 +34,18 @@ export class UsersRepository {
     return row;
   }
 
+  // Spec 01 › Email: the language and clock an account's emails are written in.
+  async mailPrefs(
+    email: string,
+  ): Promise<{ locale: string; timezone: string } | undefined> {
+    const [row] = await this.db
+      .select({ locale: userSettings.locale, timezone: userSettings.timezone })
+      .from(users)
+      .innerJoin(userSettings, eq(userSettings.userId, users.id))
+      .where(sql`lower(${users.email}) = ${email.toLowerCase()}`);
+    return row;
+  }
+
   // AUTH-13 AC1: the account is born active with a verified email, not yet completed.
   // Two verifies racing for one email: the loser reads the winner's row.
   async createVerified(input: {

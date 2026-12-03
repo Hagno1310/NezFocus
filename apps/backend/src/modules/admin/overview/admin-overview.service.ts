@@ -131,14 +131,12 @@ export class AdminOverviewService {
       this.repo.accountsCreated(from, today),
       this.repo.cohort(from, today),
     ]);
-    const ids = cohort.map((u) => u.id);
+    const window = { from, to: today };
     const [activated, days, week, tasks] = await Promise.all([
-      this.repo.activated(
-        cohort.filter((u) => grownUp(u.createdAt)).map((u) => u.id),
-      ),
-      this.repo.activeDays(ids, from, today),
-      this.repo.cohortSeconds(ids, weekFrom, today),
-      this.repo.taskCompletion(ids, now),
+      this.repo.activated(window, new Date(now.getTime() - DAY_MS)),
+      this.repo.activeDays(window, from, today),
+      this.repo.cohortSeconds(window, weekFrom, today),
+      this.repo.taskCompletion(window, now),
     ]);
 
     // AC4: accounts past their first 24 hours, or completed sooner.
@@ -155,11 +153,15 @@ export class AdminOverviewService {
       days.filter((d) => d.day >= weekFrom).map((d) => d.userId),
     );
     const d7 = cohort.filter((u) => addDays(u.createdDay, 7) < today);
+    // One "today" per time zone: an Intl formatter per user is seconds on a big cohort.
+    const todays = new Map<string, string>();
+    const todayIn = (tz: string) =>
+      todays.get(tz) ?? todays.set(tz, localDateIn(now.getTime(), tz)).get(tz)!;
     const streaking = cohort.filter(
       (u) =>
         visibleStreak(
           { current: u.streak ?? 0, longest: 0, last: u.lastQualified },
-          localDateIn(now.getTime(), u.timezone ?? ADMIN_TIMEZONE),
+          todayIn(u.timezone ?? ADMIN_TIMEZONE),
         ) >= 3,
     );
     const weekMinutes = minutes(week.room + week.solo);

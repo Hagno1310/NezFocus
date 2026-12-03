@@ -1,5 +1,14 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, between, count, eq, inArray, isNotNull, sql } from 'drizzle-orm';
+import {
+  and,
+  between,
+  count,
+  eq,
+  inArray,
+  isNotNull,
+  lte,
+  sql,
+} from 'drizzle-orm';
 import type { AnyPgColumn } from 'drizzle-orm/pg-core';
 import { DB, type Db } from '../../../db/db.module.js';
 import { focusSessionParticipations } from '../../study/focus.schema.js';
@@ -18,6 +27,10 @@ const DONE = 2; // tasks.status (8.4.4)
 const vnDate = (at: AnyPgColumn) =>
   sql<string>`(${at} at time zone '${sql.raw(ADMIN_TIMEZONE)}')::date`;
 const asText = (d: ReturnType<typeof vnDate>) => sql<string>`${d}::text`;
+
+// The KPI cohort over [from, to] (CR-29 B1), as a subquery: an id list could pass Postgres'
+// 65 535 parameters.
+export type CohortWindow = { from: string; to: string };
 
 // REQ-ADMIN-02, SRS 2.7: read only. The study tables belong to the study module (P1-B3.2 #85).
 @Injectable()
@@ -119,9 +132,31 @@ export class AdminOverviewRepository {
       );
   }
 
-  // CR-29 B3: focused seconds of Solo Sessions and Room turns that began in the first 24 hours.
-  async activated(ids: bigint[]): Promise<Set<bigint>> {
-    if (!ids.length) return new Set();
+  private cohortIds({ from, to }: CohortWindow) {
+    const day = vnDate(users.createdAt);
+    return this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(
+        and(
+          isNotNull(users.accountCompletedAt),
+          sql`${day} between ${from} and ${to}`,
+        ),
+      );
+  }
+
+  // CR-29 B3: focused seconds of Solo Sessions and Room turns that began in the first 24 hours,
+  // for the cohort's accounts created by `grownBy` (24 hours old).
+  async activated(c: CohortWindow, grownBy: Date): Promise<Set<bigint>> {
+    const ids = this.db
+      .select({ id: users.id })
+      .from(users)
+      .where(
+        and(
+          inArray(users.id, this.cohortIds(c)),
+          lte(users.createdAt, grownBy),
+        ),
+      );
     const first24h = (col: AnyPgColumn) =>
       sql`${col} >= ${users.createdAt} and ${col} < ${users.createdAt} + interval '24 hours'`;
     const [solo, room] = await Promise.all([
@@ -165,8 +200,8 @@ export class AdminOverviewRepository {
   }
 
   // The cohort's study seconds over [from, to], split Room / Solo.
-  async cohortSeconds(ids: bigint[], from: string, to: string) {
-    if (!ids.length) return { room: 0, solo: 0 };
+  async cohortSeconds(c: CohortWindow, from: string, to: string) {
+    const ids = this.cohortIds(c);
     const [row] = await this.db
       .select({
         room: sql<number>`coalesce(sum(${dailyStudyStats.focusedSeconds} - ${dailyStudyStats.soloSeconds}), 0)`.mapWith(
@@ -187,8 +222,8 @@ export class AdminOverviewRepository {
   }
 
   // (user, day) rows of the cohort over [from, to].
-  async activeDays(ids: bigint[], from: string, to: string) {
-    if (!ids.length) return [];
+  async activeDays(c: CohortWindow, from: string, to: string) {
+    const ids = this.cohortIds(c);
     return this.db
       .select({
         userId: userDailyActivity.userId,
@@ -204,8 +239,8 @@ export class AdminOverviewRepository {
   }
 
   // CR-29 B6: tasks with a due date by the cohort, done or past due; the done ones on time.
-  async taskCompletion(ids: bigint[], now: Date) {
-    if (!ids.length) return { onTime: 0, counted: 0 };
+  async taskCompletion(c: CohortWindow, now: Date) {
+    const ids = this.cohortIds(c);
     const [row] = await this.db
       .select({
         counted: count(),

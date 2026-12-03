@@ -2,12 +2,14 @@ import {
   decide,
   initialDecision,
 } from '../../shared/ui/decision/decisionState';
-import { case57 } from './caseFixture';
+import { case57, serverCase } from './caseFixture';
 import {
   actionRequest,
   caseActions,
+  changedParts,
   confirmLabel,
   durationNote,
+  historyTitle,
   listText,
   nextCase,
   noteParts,
@@ -236,5 +238,54 @@ describe('helpers', () => {
   it('listText', () => {
     expect(listText(['A'])).toBe('A');
     expect(listText(['A', 'B', 'C'])).toBe('A, B và C');
+  });
+});
+
+describe('C-56 historyTitle', () => {
+  const item = {
+    id: '1',
+    at: '2026-10-19T13:00:00Z',
+    admin: null,
+    case_no: null,
+    duration: null,
+    message_deleted: false,
+    reason: null,
+    message: null,
+    note: null,
+  };
+  it('names the action, the lock length and a deleted message', () => {
+    expect(
+      historyTitle({
+        ...item,
+        action: 'USER_SUSPEND',
+        duration: '7d',
+        message_deleted: true,
+      }),
+    ).toBe('Khóa tài khoản 7 ngày, xóa tin');
+    expect(
+      historyTitle({ ...item, action: 'USER_SUSPEND', duration: 'permanent' }),
+    ).toBe('Khóa tài khoản vĩnh viễn');
+    expect(historyTitle({ ...item, action: 'PROFILE_RESET' })).toBe(
+      'Đặt lại hồ sơ',
+    );
+  });
+});
+
+describe('changedParts / server pending deletion', () => {
+  it('a renamed server: "tên"; one the Owner deleted notes it under Gỡ server', () => {
+    const d = serverCase({
+      current: {
+        kind: 'server',
+        changed: true,
+        server: { name: 'Thư viện K22', icon_url: null, member_count: 43 },
+        owner: null,
+        deleted_at: '2026-10-19T04:20:00Z',
+        removed_at: null,
+      },
+    });
+    expect(changedParts(d)).toEqual(['tên']);
+    expect(caseActions(d).find((a) => a.id === 'remove_server')?.note).toBe(
+      'Server đang chờ xóa; gỡ thì Owner không khôi phục được nữa.',
+    );
   });
 });

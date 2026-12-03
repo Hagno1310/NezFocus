@@ -17,6 +17,8 @@ export type DecisionAction = {
   fields: DecisionField[];
   // ActionOption disabled with its reason line, e.g. "Tài khoản đang chờ xóa".
   disabledReason?: string;
+  // A line under an option that stays possible (W1 `server-deleted-by-owner`).
+  note?: string;
 };
 
 export type DecisionState = {

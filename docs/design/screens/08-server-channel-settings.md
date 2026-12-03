@@ -567,6 +567,7 @@ Kênh riêng tư lúc tạo (v1.9): tạo xong kênh có @everyone bị từ ch�
 | `transfer-search` | Gõ "bi" → Bình | — |
 | `transfer-alone` | Server chỉ còn An: `EmptyState` | "Server chưa có thành viên khác" · "Mời bạn bè vào trước, hoặc xóa server nếu không dùng nữa." · "Xóa server" (`danger · text`) |
 | `transfer-confirm` | 10 S-MOD-03 `password` trên danh sách (A2). Frame thiếu "Quên mật khẩu?" là lỗi vẽ (28/11/2026, bảng hỏi #24): luôn có như S-MOD-03 | "Chuyển quyền Owner cho Bình?" |
+| `transfer-target-unavailable` (03/12/2026, #34 / CR-29) | Người được chọn vừa bị khóa hoặc vừa yêu cầu xóa tài khoản trong lúc xác nhận (`40303`): dialog đóng, danh sách tải lại (người đó biến mất theo A1), `Toast` ngay trên danh sách — thay Toast chung của `40303` ("Không thể gửi tin nhắn…", sai ngữ cảnh). Không vẽ frame riêng | "Không chuyển được cho Bình. Chọn người khác." |
 | `transferred` | Từ Cài đặt server: về S-SET-01 ở góc nhìn mới (An còn Trưởng nhóm → `moderator`-like, mất nhóm CHỈ OWNER) + `Toast` "Bình đã là Owner" (A3) | Dòng ghi chú như `moderator`: "Bạn thấy các mục mà vai trò Trưởng nhóm được quản lý." |
 | `transferred-leave` | Từ luồng rời server: `Toast` + mở ngay 02 S-HOME-09 `leave-confirm` (A3); Toast hiện cùng dialog như frame (ngoại lệ có chủ đích của luật "không toast trên lớp phủ", 28/11/2026) | — |
 | `delete-confirm` | 10 S-MOD-03 `type-name` (chữ đã có ở 10) | — |

@@ -4,7 +4,7 @@
 
 | Cần gì                               | Đọc                                                                        |
 | ------------------------------------ | -------------------------------------------------------------------------- |
-| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.11)                     |
+| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.12)                     |
 | Luật bắt buộc cho người & agent      | [`AGENTS.md`](AGENTS.md), [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md) |
 | Cài máy, chạy hằng ngày, xử lý sự cố | [`docs/getting-started.md`](docs/getting-started.md)                       |
 | Ai làm gì, thứ tự giai đoạn          | [`docs/task-breakdown.md`](docs/task-breakdown.md)                         |

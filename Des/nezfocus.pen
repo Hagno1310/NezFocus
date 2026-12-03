@@ -535954,6 +535954,11 @@
                       "type": "frame",
                       "id": "MRDzL",
                       "name": "HP footer",
+                      "width": "fill_container",
+                      "stroke": "$border",
+                      "strokeWidth": {
+                        "top": 1
+                      },
                       "gap": 4,
                       "padding": [
                         12,
@@ -536537,7 +536542,7 @@
               "layoutPosition": "absolute",
               "x": 1048,
               "y": 462,
-              "height": 422,
+              "height": 420,
               "descendants": {
                 "Dr62q": {
                   "height": "fill_container",

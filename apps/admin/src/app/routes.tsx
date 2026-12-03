@@ -4,6 +4,7 @@ import { TokenGallery } from '../features/dev/TokenGallery';
 import { UiGallery } from '../features/dev/UiGallery';
 import { LoginPage } from '../features/login/LoginPage';
 import { PlaceholderPage } from '../features/pages/PlaceholderPage';
+import { ReportCasePage } from '../features/reports/case/ReportCasePage';
 import { ReportsQueuePage } from '../features/reports/ReportsQueuePage';
 import { RequireSession } from '../features/session/session';
 import { AppShell } from '../features/shell/AppShell';
@@ -26,8 +27,7 @@ const framePages: RouteObject[] = [
     path: item.path,
     element: PAGES[item.path] ?? <PlaceholderPage title={item.label} />,
   })),
-  // ponytail: the case page (S-ADM-RPT-02) comes with P4-A4.4 (#178).
-  { path: '/reports/:caseNo', element: <PlaceholderPage title="Báo cáo" /> },
+  { path: '/reports/:caseNo', element: <ReportCasePage /> },
   ...(import.meta.env.DEV
     ? [
         { path: '/dev/tokens', element: <TokenGallery /> },

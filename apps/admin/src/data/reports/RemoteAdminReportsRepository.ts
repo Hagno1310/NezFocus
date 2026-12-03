@@ -2,6 +2,7 @@ import {
   AdminAccountRoutes,
   AdminReportRoutes,
   type AdminAccountList,
+  type AdminReportActionRequest,
   type AdminReportCaseNos,
   type AdminReportCounts,
   type AdminReportDetail,
@@ -48,6 +49,13 @@ export class RemoteAdminReportsRepository implements AdminReportsRepository {
   detail(caseNo: number) {
     return this.api.get<AdminReportDetail>(
       AdminReportRoutes.one.replace(':caseNo', String(caseNo)),
+    );
+  }
+
+  act(caseNo: number, body: AdminReportActionRequest) {
+    return this.api.post<AdminReportDetail>(
+      AdminReportRoutes.actions.replace(':caseNo', String(caseNo)),
+      body,
     );
   }
 

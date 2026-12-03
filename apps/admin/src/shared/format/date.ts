@@ -37,3 +37,8 @@ export function formatDate(at: Date | string): string {
 // DESIGN.md › Web quản trị: counts as "1.284".
 const counts = new Intl.NumberFormat('vi-VN');
 export const formatCount = (n: number) => counts.format(n);
+
+// Message times in the evidence frame (C-48): "20:05".
+export function formatTime(at: Date | string): string {
+  return pieces(at).time;
+}

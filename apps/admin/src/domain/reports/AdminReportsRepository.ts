@@ -1,5 +1,6 @@
 import type {
   AdminAccountList,
+  AdminReportActionRequest,
   AdminReportCaseNos,
   AdminReportCounts,
   AdminReportDetail,
@@ -30,5 +31,10 @@ export interface AdminReportsRepository {
   caseNos(filter: ReportFilter): Promise<AdminReportCaseNos>;
   counts(): Promise<AdminReportCounts>;
   detail(caseNo: number): Promise<AdminReportDetail>;
+  // REQ-ADMIN-03: one decision, answered with the case closed and its receipt.
+  act(
+    caseNo: number,
+    body: AdminReportActionRequest,
+  ): Promise<AdminReportDetail>;
   admins(): Promise<AdminAccountList>;
 }

@@ -218,6 +218,7 @@ Màn có ô nhập: neo ở trên. Không có nút "Tiếp tục" (mã tự gử
 | `resent` | `Toast` icon `mail` trong khoảng trống ngay trên bàn phím, dưới cụm gửi lại (chốt 22/10/2026: đặt trên cụm gửi lại sẽ che ô mã và dòng hướng dẫn); "Gửi lại mã" `disabled` đếm ngược; các ô trống | "Đã gửi mã OTP mới tới an.nguyen@gmail.com" · "Gửi lại sau 0:59" |
 | `rate-limited` | Đủ 10 lần gửi trong ngày (`40029`): "Gửi lại mã" `disabled` + khối thông báo trung tính; mã đang có vẫn nhập được | "Bạn đã gửi lại 10 lần hôm nay. Thử lại vào ngày mai, hoặc đăng nhập bằng mật khẩu." |
 | `offline` | `Banner · offline`; các ô và "Gửi lại mã" `disabled` | "Cần kết nối mạng để nhập mã OTP" |
+| `suspended` (CR-29, 03/12/2026) | Nhập đúng mã nhưng tài khoản đang bị khóa (`40308`): cùng `Dialog` của S-AUTH-04 `suspended` (không mascot, một nút); "Đã hiểu" đóng dialog, các ô xóa trắng. Không vẽ frame riêng | Như S-AUTH-04 `suspended` |
 
 Bỏ ở v1.9 (CR-16): `verified` ("Đã tạo tài khoản" + Runtime happy 160) — đúng mã thì sang thẳng màn đích (email mới → S-ONB-01, câu chào nằm ở đó).
 
@@ -468,6 +469,7 @@ Backend gửi lý do kèm close code `4004` / lỗi `40103` (`40100` = hết h�
 | Mật khẩu được đổi / đặt lại ở thiết bị khác | `key-round` | "Mật khẩu vừa được đổi trên thiết bị khác · hãy đăng nhập lại" | `session-revoked` |
 | Bị thu hồi từ thiết bị khác (07 S-ME-03 "Đăng xuất" / "Đăng xuất mọi thiết bị khác") | `log-out` | "Bạn đã bị đăng xuất khỏi thiết bị này · hãy đăng nhập lại" | 07 S-ME-EDGE `session-revoked-here` |
 | Tài khoản vừa được yêu cầu xóa trên thiết bị khác (CR-28 #41, `account_deleted`) | `calendar-x` | "Tài khoản đang chờ xóa · đăng nhập trước hạn để khôi phục" | — (cùng khuôn) |
+| Tài khoản bị admin khóa (CR-29, 03/12/2026, `suspended`; close `4004`, refresh `40100` `reason: suspended`) | `lock` | "Tài khoản đang bị khóa · đăng nhập để xem chi tiết" (đăng nhập lại thì hiện dialog `suspended` có thời hạn, lý do, lời nhắn) | — (cùng khuôn) |
 | Refresh token bị dùng lại (mới) | `shield-alert` | "Phiên đăng nhập đã được đóng để bảo vệ tài khoản · hãy đổi mật khẩu nếu đó không phải bạn" | `session-reuse` |
 | Còn lại (hết hạn, `40100`, không có lý do) | `clock-3` | "Phiên đăng nhập đã hết hạn · hãy đăng nhập lại" | — (cùng khuôn) |
 

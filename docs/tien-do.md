@@ -208,6 +208,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
 - [ ] **P4-A4** [#34](https://github.com/Hagno1310/NezFocus/issues/34) Web quản trị: Báo cáo, Người dùng & Server, Tổng quan & Nhật ký (SAFE-02, ADMIN-02…06)
   - Cần trước: P0-4, P3-A4, P3-A5, P4-A3
   - Trong lúc làm: P4-A4.2 chờ P4-B1.1 (Hoàng); P4-A4.8 chờ P1-B3.2 (Hoàng); P4-A4.8 chờ P1-B4.2 (Hoàng)
+  - Chia commit: Hiếu chạy phiên; Hoàng đứng tên P4-A4.1 [#174](https://github.com/Hagno1310/NezFocus/issues/174), P4-A4.2 [#176](https://github.com/Hagno1310/NezFocus/issues/176), P4-A4.8 [#182](https://github.com/Hagno1310/NezFocus/issues/182); các ticket con còn lại và commit cuối phiên là Hiếu
   - [ ] mốc **P4-A4.8** [#182](https://github.com/Hagno1310/NezFocus/issues/182) Backend Tổng quan và user_daily_activity (ADMIN-02) · người kia chờ: P4-B2 (Hoàng)
 - [x] **P4-A1** [#32](https://github.com/Hagno1310/NezFocus/issues/32) Task Board và Việc cần làm (STUDY-06, STUDY-08)
   - Cần trước: P1-A2, P1-A3, P2-A4, P3-A4, P3-B5.1 (Hoàng)

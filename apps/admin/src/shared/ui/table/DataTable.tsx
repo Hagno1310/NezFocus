@@ -5,6 +5,7 @@ import {
   ChevronRight,
   ChevronsUpDown,
   OctagonX,
+  RefreshCw,
   type LucideIcon,
 } from 'lucide-react';
 import { Fragment, useState, type ReactNode } from 'react';
@@ -187,6 +188,7 @@ export function DataTable<T>({
                       <span>Không tải được danh sách.</span>
                       {onRetry && (
                         <Button variant="secondary" size="S" onClick={onRetry}>
+                          <RefreshCw size={18} aria-hidden />
                           Thử lại
                         </Button>
                       )}

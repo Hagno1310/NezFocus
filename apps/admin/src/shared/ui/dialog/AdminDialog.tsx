@@ -44,6 +44,7 @@ export function AdminDialog({
   error?: boolean;
 }) {
   const id = useId();
+  const scrim = useRef<HTMLDivElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const cancel = useRef<HTMLButtonElement>(null);
   const input = useRef<HTMLInputElement>(null);
@@ -57,11 +58,19 @@ export function AdminDialog({
     if (ready && !submitting) onConfirm();
   };
 
-  // C-53 Luật: focus on "Hủy" (or the field), and back on the opener once closed.
+  // C-53 Luật: focus on "Hủy" (or the field), and back on the opener once closed. The rest of
+  // the page goes inert meanwhile, so nothing there can take the focus or be read out.
   useLayoutEffect(() => {
     const opener = document.activeElement as HTMLElement | null;
+    const page = [...document.body.children].filter(
+      (el) => el !== scrim.current && !el.hasAttribute('inert'),
+    );
+    for (const el of page) el.setAttribute('inert', '');
     (variant === 'type-name' ? input.current : cancel.current)?.focus();
-    return () => opener?.focus();
+    return () => {
+      for (const el of page) el.removeAttribute('inert');
+      opener?.focus();
+    };
   }, [variant]);
 
   // C-53 Luật: the browser's Back closes the dialog before leaving the page.
@@ -96,6 +105,7 @@ export function AdminDialog({
 
   return createPortal(
     <div
+      ref={scrim}
       className={styles.scrim}
       onMouseDown={(e) => e.target === e.currentTarget && close()}
     >

@@ -80,6 +80,17 @@ describe('AdminDialog (C-53)', () => {
     expect(document.activeElement).toBe(opener);
   });
 
+  it('makes the rest of the page inert while open, and gives it back after', () => {
+    show(<Harness />);
+    const page = [...document.body.children].filter(
+      (el) => !el.contains(dialog()),
+    );
+    expect(page.length).toBeGreaterThan(0);
+    expect(page.every((el) => el.hasAttribute('inert'))).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Hủy' }));
+    expect(page.some((el) => el.hasAttribute('inert'))).toBe(false);
+  });
+
   it('Esc and a click on the scrim close it', () => {
     show(<Harness />);
     fireEvent.keyDown(dialog()!, { key: 'Escape' });

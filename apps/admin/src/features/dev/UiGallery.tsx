@@ -1,12 +1,11 @@
 import {
   Ban,
   CircleCheck,
+  CircleDashed,
   History,
-  Lock,
   SearchX,
   Server,
   Trash2,
-  TriangleAlert,
   Users,
 } from 'lucide-react';
 import { useState, type ReactNode } from 'react';
@@ -107,7 +106,7 @@ type User = {
   id: string;
   username: string;
   email: string;
-  status: 'active' | 'suspended' | 'pending_deletion';
+  status: 'active' | 'suspended' | 'banned' | 'pending_deletion';
   reports: number;
   joined: string;
 };
@@ -129,8 +128,9 @@ const USERS: User[] = Array.from({ length: 137 }, (_, i) => {
       'suspended',
       'active',
       'pending_deletion',
+      'banned',
     ] as const
-  )[i % 6]!;
+  )[i % 7]!;
   return {
     id: String(1000 + i),
     username: `${names[i % names.length]}${i >= names.length ? i : ''}`,
@@ -143,13 +143,10 @@ const USERS: User[] = Array.from({ length: 137 }, (_, i) => {
 
 const STATUS_TEXT = {
   active: { text: 'Hoạt động' },
-  suspended: { text: 'Bị khóa tới 25/10', icon: Lock, tone: 'danger' as const },
-  pending_deletion: {
-    text: 'Chờ xóa',
-    icon: Trash2,
-    tone: 'tertiary' as const,
-  },
-};
+  suspended: { text: 'Bị khóa tới 25/10/2026', kind: 'suspended' },
+  banned: { text: 'Bị khóa vĩnh viễn', kind: 'banned' },
+  pending_deletion: { text: 'Chờ xóa tới 30/10/2026', kind: 'pendingDeletion' },
+} as const;
 
 const USER_COLUMNS: Column<User>[] = [
   {
@@ -169,15 +166,13 @@ const USER_COLUMNS: Column<User>[] = [
     header: 'Trạng thái',
     cell: (u) => {
       const s = STATUS_TEXT[u.status];
-      return 'icon' in s ? (
-        <StatusCell icon={s.icon} tone={s.tone}>
+      return (
+        <StatusCell kind={'kind' in s ? s.kind : undefined}>
           {s.text}
         </StatusCell>
-      ) : (
-        <StatusCell>{s.text}</StatusCell>
       );
     },
-    width: 180,
+    width: 220,
   },
   {
     key: 'reports',
@@ -368,6 +363,30 @@ function TableSection() {
           detail={(r) => <TextCell wrap>Chi tiết của {r.what}.</TextCell>}
         />
       </Cell>
+      <Cell label="Cell/status (STATUS trong cells.tsx) · Cell/number">
+        <div className={styles.statusGrid}>
+          <StatusCell>Hoạt động</StatusCell>
+          {(
+            [
+              ['suspended', 'Bị khóa tới 25/10/2026'],
+              ['banned', 'Bị khóa vĩnh viễn'],
+              ['pendingDeletion', 'Chờ xóa tới 30/10/2026'],
+              ['waiting', 'Đang chờ'],
+              ['overdue', 'Quá 24 giờ'],
+              ['handled', 'Đã xử lý'],
+              ['adminOnly', 'Chỉ admin'],
+              ['moderated', 'Có người quản lý server'],
+            ] as const
+          ).map(([kind, text]) => (
+            <StatusCell key={kind} kind={kind}>
+              {text}
+            </StatusCell>
+          ))}
+          <NumberCell value={2} />
+          <NumberCell value={0} />
+          <NumberCell value={1284} />
+        </div>
+      </Cell>
       <Cell label="Pagination · 1 trang · 12 trang">
         <Pagination
           page={1}
@@ -428,11 +447,7 @@ function HeaderSection() {
           }
           code={`#${54 + at}`}
           title="Tin nhắn trong Ôn thi Giải tích 2"
-          status={
-            <ChipStatus icon={TriangleAlert} iconClass={styles.warning}>
-              Đang chờ
-            </ChipStatus>
-          }
+          status={<ChipStatus icon={CircleDashed}>Đang chờ</ChipStatus>}
         />
       </Cell>
       <Cell label="detail · handled, first / last case">
@@ -479,15 +494,20 @@ function StripSection() {
       <Cell label="≤ 5 ô: chia đều">
         <KeyValueStrip
           items={[
-            { label: 'Người bị báo cáo', value: 'khanh.le' },
-            { label: 'Server', value: 'Ôn thi Giải tích 2', icon: Users },
+            { label: 'Nơi', value: '#hoi-dap', sub: 'Ôn thi Giải tích 2' },
             {
               label: 'Báo cáo đầu tiên',
               value: '18/10/2026',
               sub: 'lúc 20:07',
-              dropSubNarrow: true,
             },
             { label: 'Số báo cáo', value: 2, kind: 'number' },
+            {
+              label: 'Ai xử lý được',
+              value: 'Admin và người quản lý server',
+              icon: Users,
+              sub: 'Ai xử lý trước thì việc đóng ở cả hai',
+              dropSubNarrow: true,
+            },
           ]}
         />
       </Cell>
@@ -734,6 +754,14 @@ function DecisionSection() {
           start={{ action: 'suspend', duration: 'permanent' }}
         />
         <PanelDemo
+          label="reset-profile (đối tượng hồ sơ)"
+          start={{ action: 'reset_profile' }}
+          actions={PROFILE_ACTIONS.map((a) => ({
+            ...a,
+            disabledReason: undefined,
+          }))}
+        />
+        <PanelDemo
           label="missing-reason"
           start={{ action: 'suspend', reason: null, missingReason: true }}
         />
@@ -827,7 +855,22 @@ function DialogSection() {
         <Button size="S" variant="secondary" onClick={() => show('error')}>
           error
         </Button>
+        <Button size="S" variant="secondary" onClick={() => show('long')}>
+          tiêu đề 2 dòng
+        </Button>
       </div>
+      {open === 'long' && (
+        <AdminDialog
+          variant="type-name"
+          name="Nhóm ôn thi cuối kỳ Giải tích 2 và Đại số tuyến tính K22"
+          title="Gỡ server Nhóm ôn thi cuối kỳ Giải tích 2 và Đại số tuyến tính K22?"
+          confirm={{ label: 'Gỡ server', tone: 'danger', icon: Trash2 }}
+          onConfirm={slowly}
+          onClose={close}
+        >
+          <p>58 thành viên mất server này ngay. Không khôi phục được.</p>
+        </AdminDialog>
+      )}
       {open === 'confirm' && (
         <AdminDialog
           title="Khóa vĩnh viễn khanh.le?"

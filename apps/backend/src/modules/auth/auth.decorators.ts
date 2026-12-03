@@ -7,6 +7,7 @@ import {
   CLIENT_PLATFORM_HEADER,
   ClientPlatform,
   ErrorCode,
+  Locale,
 } from '@nezfocus/shared';
 import type { Request } from 'express';
 import { AppError } from '../../common/app-error.js';
@@ -48,4 +49,19 @@ export const Client = createParamDecorator(
       });
     return { platform: platform.data, ip: req.ip };
   },
+);
+
+// SRS 5.2: the app sends `vi` or `en`; anything else falls back to the default.
+export function requestLocale(header: string | undefined): Locale | undefined {
+  const first = header?.split(',')[0]?.trim().split(/[-;]/)[0]?.toLowerCase();
+  const parsed = Locale.safeParse(first);
+  return parsed.success ? parsed.data : undefined;
+}
+
+// Accept-Language: the language of an email to an address with no account (spec 01 › Email).
+export const RequestLocale = createParamDecorator(
+  (_: unknown, ctx: ExecutionContext): Locale | undefined =>
+    requestLocale(
+      ctx.switchToHttp().getRequest<Request>().header('accept-language'),
+    ),
 );

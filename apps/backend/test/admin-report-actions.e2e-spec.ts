@@ -23,6 +23,8 @@ import {
 } from '../src/modules/servers/servers.schema.js';
 import { users } from '../src/modules/users/users.schema.js';
 import { KeyValueStore } from '../src/redis/key-value-store.js';
+import { MembersRepository } from '../src/modules/servers/members.repository.js';
+import { ServersRepository } from '../src/modules/servers/servers.repository.js';
 import {
   DAY,
   MINUTE,
@@ -113,7 +115,12 @@ describe('Admin report actions (e2e)', () => {
       .auth(session.access_token, { type: 'bearer' })
       .send({ ...completion(uniqueUsername()), display_name: 'Khánh' })
       .expect(200);
-    return { id: BigInt(session.user.id), email, token: session.access_token };
+    return {
+      id: BigInt(session.user.id),
+      email,
+      token: session.access_token,
+      refreshToken: session.refresh_token,
+    };
   };
   const login = (email: string) =>
     http(app)
@@ -205,6 +212,11 @@ describe('Admin report actions (e2e)', () => {
       .auth(khanh.token, { type: 'bearer' })
       .expect(401);
     expect(probe.body).toMatchObject({ code: 40100, reason: 'suspended' });
+    const refreshed = await http(app)
+      .post('/auth/refresh')
+      .send({ refresh_token: khanh.refreshToken })
+      .expect(401);
+    expect(refreshed.body).toMatchObject({ code: 40100, reason: 'suspended' });
     const refused = await login(khanh.email).expect(403);
     expect(refused.body).toMatchObject({
       code: ErrorCode.AccountSuspended,
@@ -307,6 +319,14 @@ describe('Admin report actions (e2e)', () => {
         ),
       );
     expect(serverLog).toHaveLength(1);
+    // 08 S-SET-08 A1: neither can be picked as the Owner by hand.
+    const members = await app.get(MembersRepository).list(s.id);
+    expect(
+      members
+        .filter((m) => !m.canOwn)
+        .map((m) => m.userId)
+        .sort(),
+    ).toEqual([c.khanh.id, leaving.id, locked.id].sort());
     const automatic = (await logsOf(c.id)).filter((l) => l.adminId === null);
     expect(automatic).toEqual([
       expect.objectContaining({
@@ -557,6 +577,11 @@ describe('Admin report actions (e2e)', () => {
 
     it('AC1, AC3: every member loses it, the Owner is told twice, and its other cases close', async () => {
       const c = await serverCase();
+      const ownerEmail = uniqueEmail('an');
+      await db
+        .update(users)
+        .set({ email: ownerEmail })
+        .where(eq(users.id, c.an.id));
       const say = (content: string) =>
         kit.message(c.server.channelId, c.khanh.id, content);
       const others = [];
@@ -619,6 +644,20 @@ describe('Admin report actions (e2e)', () => {
           closed_reports: 2,
         }),
       });
+      expect(mailer.serversRemoved).toContainEqual({
+        email: ownerEmail,
+        notice: {
+          serverName: 'Ôn thi Giải tích 2',
+          reason: 'scam',
+          message: 'Server lừa đảo.',
+        },
+      });
+      // Never restored, never in the Owner's list of deleted servers.
+      const repo = app.get(ServersRepository);
+      expect(await repo.restore(c.server.id, new Date(0))).toBe(false);
+      expect(
+        (await repo.deletedOwnedBy(c.an.id, new Date(0))).map((x) => x.id),
+      ).not.toContain(c.server.id);
     });
 
     it('removes a server its Owner deleted already', async () => {

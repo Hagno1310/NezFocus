@@ -82,7 +82,15 @@ export function reportWorld(app: INestApplication, now: () => Date) {
     const username = `w1_${randomUUID().slice(0, 8)}`;
     await db
       .insert(users)
-      .values({ id, username, displayName, accountStatus, createdAt: now() });
+      // Completed, so the user pages of W2 list them too.
+      .values({
+        id,
+        username,
+        displayName,
+        accountStatus,
+        createdAt: now(),
+        accountCompletedAt: now(),
+      });
     return { id, username };
   };
 

@@ -25,6 +25,7 @@ import { SafetyModule } from './modules/safety/safety.module.js';
 import { ReportsModule } from './modules/safety/reports.module.js';
 import { AdminModule } from './modules/admin/admin.module.js';
 import { AdminReportsModule } from './modules/admin/reports/admin-reports.module.js';
+import { AdminUsersModule } from './modules/admin/users/admin-users.module.js';
 
 @Module({
   imports: [
@@ -53,6 +54,7 @@ import { AdminReportsModule } from './modules/admin/reports/admin-reports.module
     ReportsModule,
     AdminModule,
     AdminReportsModule,
+    AdminUsersModule,
   ],
 })
 export class AppModule {}

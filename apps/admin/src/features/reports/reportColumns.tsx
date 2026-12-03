@@ -6,6 +6,7 @@ import {
   reasonsText,
   resultText,
   subjectText,
+  TYPE_LABEL,
 } from '../../domain/reports/reportText';
 import { formatDateTimeCell } from '../../shared/format/date';
 import type { Column } from '../../shared/ui/table/DataTable';
@@ -121,5 +122,33 @@ export const HANDLED_COLUMNS: Column<AdminReportRow>[] = [
     hideNarrow: true,
     cell: (r) =>
       r.handled && <MonoCell>{formatDateTimeCell(r.handled.at)}</MonoCell>,
+  },
+];
+
+// S-ADM-USR-02 "Báo cáo đang chờ": the person is known, so "Đối tượng" says only the kind.
+export const USER_CASE_COLUMNS: Column<AdminReportRow>[] = [
+  code,
+  {
+    key: 'subject',
+    header: 'Đối tượng',
+    width: 120,
+    cell: (r) => (
+      <ObjectCell icon={TYPE_ICON[r.target_type]}>
+        {TYPE_LABEL[r.target_type]}
+      </ObjectCell>
+    ),
+  },
+  {
+    key: 'reasons',
+    header: 'Lý do',
+    cell: (r) => <TextCell>{reasonsText(r.reasons)}</TextCell>,
+  },
+  place,
+  {
+    key: 'first_reported_at',
+    header: 'Báo cáo đầu',
+    width: 152,
+    hideNarrow: true,
+    cell: (r) => <MonoCell>{formatDateTimeCell(r.first_reported_at)}</MonoCell>,
   },
 ];

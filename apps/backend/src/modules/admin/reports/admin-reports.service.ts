@@ -91,6 +91,7 @@ type LogDetails = {
   message?: string | null;
   duration?: SuspensionDuration;
   message_deleted?: boolean;
+  server_name?: string;
 };
 
 // What one page of rows needs, read once for the page.
@@ -736,7 +737,7 @@ export class AdminReportsService {
   }
 }
 
-const historyItem = (h: HistoryRow): AdminHistoryItem => {
+export const historyItem = (h: HistoryRow): AdminHistoryItem => {
   const d = (h.log.details ?? {}) as LogDetails;
   return {
     id: h.log.id.toString(),
@@ -752,5 +753,6 @@ const historyItem = (h: HistoryRow): AdminHistoryItem => {
     reason: d.reason ?? null,
     message: d.message ?? null,
     note: h.log.note ?? null,
+    server_name: d.server_name ?? null,
   };
 };

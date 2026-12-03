@@ -12,5 +12,6 @@ import { AdminReportsService } from './admin-reports.service.js';
   imports: [AdminModule, AdminModerationModule, ReportsModule, UsersModule],
   controllers: [AdminReportsController],
   providers: [AdminReportsRepository, AdminReportsService],
+  exports: [AdminReportsRepository, AdminReportsService],
 })
 export class AdminReportsModule {}

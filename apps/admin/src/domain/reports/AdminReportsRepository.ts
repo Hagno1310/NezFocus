@@ -18,6 +18,7 @@ export type ReportFilter = {
   type: ReportTargetType[];
   reason: ReportReason[];
   handled_by?: string; // "admin:123" | "moderator"
+  subject?: string; // a user's cases (CR-29 C16)
   q?: string;
 };
 

@@ -25,13 +25,15 @@ const MAX_HEIGHT = 420;
 export function HistoryItem({
   item,
   onLeave,
+  title = historyTitle(item),
 }: {
   item: AdminHistoryItem;
   onLeave?: LeaveGuard;
+  title?: string; // W2 names the server: "Gỡ server Chợ tài liệu K22"
 }) {
   return (
     <div className={styles.item}>
-      <p className={styles.itemTitle}>{historyTitle(item)}</p>
+      <p className={styles.itemTitle}>{title}</p>
       <dl className={styles.rows}>
         <Row label="Lúc">
           <span className={styles.mono}>{formatDateTimeCell(item.at)}</span>

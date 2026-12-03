@@ -1,0 +1,83 @@
+/* ProfileCard/compact (C-48): avatar 48, display name, bio; no username (it is the title). */
+.profile {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-input);
+  background: var(--color-surface-1);
+}
+
+.profileText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.displayName {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-headline);
+  overflow-wrap: anywhere;
+}
+
+.bio {
+  margin: 0;
+  color: var(--color-text-primary);
+  font: var(--font-body);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.noBio {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font: var(--font-body);
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+}
+
+.empty {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.handledLink {
+  align-self: flex-start;
+  font: var(--font-body-sm);
+  font-weight: 500;
+}
+
+.serverName {
+  display: inline-flex;
+  gap: var(--space-2);
+  align-items: center;
+  min-width: 0;
+}
+
+.serverName > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* `deleted-account`: the right column holds only this line (Q12). */
+.deletedNote {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font: var(--font-body-sm);
+}
+
+.deletedNote svg {
+  flex: none;
+  margin-top: 2px;
+}

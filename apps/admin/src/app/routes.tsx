@@ -10,6 +10,8 @@ import { RequireSession } from '../features/session/session';
 import { AppShell } from '../features/shell/AppShell';
 import { CrashPage, NotFoundPage } from '../features/shell/FramePages';
 import { NAV } from '../features/shell/nav';
+import { UserPage } from '../features/users/UserPage';
+import { UsersListPage } from '../features/users/UsersListPage';
 import { useTheme } from '../shared/theme/theme';
 
 function Root() {
@@ -20,6 +22,7 @@ function Root() {
 // Every page of the frame shows `crash` in place when it fails to draw (spec W4 S-ADM-APP-01).
 const PAGES: Partial<Record<string, ReactNode>> = {
   '/reports': <ReportsQueuePage />,
+  '/users': <UsersListPage />,
 };
 
 const framePages: RouteObject[] = [
@@ -28,6 +31,7 @@ const framePages: RouteObject[] = [
     element: PAGES[item.path] ?? <PlaceholderPage title={item.label} />,
   })),
   { path: '/reports/:caseNo', element: <ReportCasePage /> },
+  { path: '/users/:id', element: <UserPage /> },
   ...(import.meta.env.DEV
     ? [
         { path: '/dev/tokens', element: <TokenGallery /> },

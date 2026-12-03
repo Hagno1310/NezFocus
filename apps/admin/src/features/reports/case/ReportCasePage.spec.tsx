@@ -429,6 +429,7 @@ const HISTORY: NonNullable<AdminReportDetail['subject_account']>['history'] = [
     reason: 'scam',
     message: null,
     note: null,
+    server_name: null,
   },
   {
     id: '700',
@@ -441,6 +442,7 @@ const HISTORY: NonNullable<AdminReportDetail['subject_account']>['history'] = [
     reason: null,
     message: null,
     note: 'Lần đầu, xem #23',
+    server_name: null,
   },
 ];
 

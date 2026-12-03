@@ -21,9 +21,12 @@ type Filters = Record<string, string | string[]>;
 // Each tab keeps its own filters (spec W1 › Bộ lọc): Đang chờ starts at "Cần admin", Đã xử lý at
 // "Tất cả" with every handler.
 export const QUEUE_DEFAULTS: Record<QueueTab, { filters: Filters }> = {
-  open: { filters: { scope: DEFAULT_SCOPE.open, type: [], reason: [] } },
+  open: {
+    filters: { scope: DEFAULT_SCOPE.open, type: [], reason: [], subject: '' },
+  },
   handled: {
     filters: {
+      subject: '',
       handled_by: 'all',
       scope: DEFAULT_SCOPE.handled,
       type: [],
@@ -54,6 +57,7 @@ export function filterOf(
     ? (filters.scope as AdminReportScope)
     : DEFAULT_SCOPE[tab];
   const handler = filters.handled_by;
+  const subject = filters.subject;
   return {
     status: tab,
     scope,
@@ -62,6 +66,9 @@ export function filterOf(
     ...(tab === 'handled' &&
       typeof handler === 'string' &&
       /^(moderator|admin:\d{1,20})$/.test(handler) && { handled_by: handler }),
+    // "Xem {n} việc đã xử lý về …" of S-ADM-USR-02 (#34 C16).
+    ...(typeof subject === 'string' &&
+      /^\d{1,20}$/.test(subject) && { subject }),
     ...(q.trim() && { q: q.trim() }),
   };
 }

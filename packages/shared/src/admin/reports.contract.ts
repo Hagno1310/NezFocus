@@ -247,6 +247,7 @@ export const AdminHistoryItem = z.object({
   reason: ReportReason.nullable(),
   message: z.string().nullable(),
   note: z.string().nullable(),
+  server_name: z.string().nullable(), // SERVER_REMOVE: "Gỡ server Chợ tài liệu K22" (W2)
 });
 export type AdminHistoryItem = z.infer<typeof AdminHistoryItem>;
 
@@ -372,7 +373,7 @@ export type AdminAccountList = z.infer<typeof AdminAccountList>;
 // admin web counts them; `.max()` would count UTF-16 units.
 export const ADMIN_MESSAGE_MAX = 200;
 export const ADMIN_NOTE_MAX = 500;
-const upTo = (max: number) =>
+export const adminText = (max: number) =>
   z
     .string()
     .trim()
@@ -390,11 +391,11 @@ export const AdminActionSeen = z.object({
   message_exists: z.boolean().nullable(),
 });
 
-const base = { seen: AdminActionSeen, note: upTo(ADMIN_NOTE_MAX) };
+const base = { seen: AdminActionSeen, note: adminText(ADMIN_NOTE_MAX) };
 const toSubject = {
   ...base,
   reason: ReportReason,
-  message: upTo(ADMIN_MESSAGE_MAX),
+  message: adminText(ADMIN_MESSAGE_MAX),
 };
 
 // One request per decision (REQ-ADMIN-03 "Hành động"); suspend with delete_message is still one

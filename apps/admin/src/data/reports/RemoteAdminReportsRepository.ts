@@ -15,8 +15,8 @@ import type {
 } from '../../domain/reports/AdminReportsRepository';
 import type { ApiClient } from '../api/client';
 
-// Lists go as "type=message,user"; empty filters stay out of the URL.
-export function reportQuery(params: ReportFilter | ReportListParams): string {
+// Lists go as "type=message,user"; empty filters stay out of the URL (every admin list).
+export function reportQuery(params: object): string {
   const search = new URLSearchParams();
   for (const [key, value] of Object.entries(params)) {
     if (value === undefined || value === '') continue;

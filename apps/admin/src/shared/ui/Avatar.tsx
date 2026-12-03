@@ -12,7 +12,7 @@ export function Avatar({
   src,
 }: {
   name: string | null;
-  size: 24 | 40 | 56;
+  size: 24 | 40 | 48 | 56;
   src?: string | null;
 }) {
   if (src)
@@ -52,7 +52,7 @@ export function ServerIcon({
   src,
 }: {
   name: string;
-  size: 40 | 56;
+  size: 24 | 40 | 56;
   src?: string | null;
 }) {
   const className = `${styles.avatar} ${styles.server}`;

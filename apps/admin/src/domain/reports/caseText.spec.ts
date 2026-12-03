@@ -252,6 +252,7 @@ describe('C-56 historyTitle', () => {
     reason: null,
     message: null,
     note: null,
+    server_name: null,
   };
   it('names the action, the lock length and a deleted message', () => {
     expect(

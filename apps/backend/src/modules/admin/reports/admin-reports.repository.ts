@@ -1,5 +1,9 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { caseNoOf, type AdminReportFilter } from '@nezfocus/shared';
+import {
+  caseNoOf,
+  type AdminAuditAction,
+  type AdminReportFilter,
+} from '@nezfocus/shared';
 import {
   and,
   asc,
@@ -282,8 +286,12 @@ export class AdminReportsRepository {
       .orderBy(asc(servers.createdAt), asc(servers.id));
   }
 
-  // The admin actions taken against a user: details.user_id names them (CR-29).
-  history(userId: bigint) {
+  // The admin actions taken against a user: details.user_id names them (CR-29). The user page
+  // (W2) lists unsuspends too; "Bị admin xử lý {n} lần" does not.
+  history(
+    userId: bigint,
+    actions: readonly AdminAuditAction[] = COUNTED_ACTIONS,
+  ) {
     return this.db
       .select({
         log: platformAuditLogs,
@@ -298,7 +306,7 @@ export class AdminReportsRepository {
       )
       .where(
         and(
-          inArray(platformAuditLogs.actionType, [...COUNTED_ACTIONS]),
+          inArray(platformAuditLogs.actionType, [...actions]),
           sql`${platformAuditLogs.details}->>'user_id' = ${String(userId)}`,
         ),
       )

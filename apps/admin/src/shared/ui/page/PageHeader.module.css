@@ -5,10 +5,20 @@
   gap: var(--space-4);
 }
 
+.lead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
 .title {
   margin: 0;
   color: var(--color-text-primary);
   font: var(--font-title-1);
+}
+
+.list .title {
+  white-space: nowrap;
 }
 
 .actions {

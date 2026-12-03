@@ -1,7 +1,6 @@
 import { usePageTitle } from '../shell/usePageTitle';
 
-// ponytail: empty until each page's ticket fills it — Tổng quan P4-A4.9 (#183), Nhật ký
-// P4-A4.10 (#175).
+// ponytail: empty until each page's ticket fills it — Nhật ký P4-A4.10 (#175).
 export function PlaceholderPage({ title }: { title: string }) {
   usePageTitle(title);
   return (

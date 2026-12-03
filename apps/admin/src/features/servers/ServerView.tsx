@@ -53,6 +53,7 @@ import {
   SERVER_HANDLED_COLUMNS,
 } from '../reports/reportColumns';
 import { reportKeys } from '../reports/reportQueries';
+import { fillToWindowBottom } from '../reports/case/fillToWindowBottom';
 import styles from '../reports/case/CasePage.module.css';
 import { registerDraft, takeDraft } from '../session/drafts';
 import { useSession } from '../session/session';
@@ -331,7 +332,7 @@ export function ServerView({
           />
         </div>
 
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           {open || receipt ? (
             <DecisionPanel
               actions={actions}

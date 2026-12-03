@@ -9,6 +9,7 @@ import { BackLink } from '../../../shared/ui/page/PageHeader';
 import { usePageTitle } from '../../shell/usePageTitle';
 import type { CaseLinkState } from '../ReportsQueuePage';
 import { reportKeys } from '../reportQueries';
+import { fillToWindowBottom } from './fillToWindowBottom';
 import styles from './CasePage.module.css';
 import { CaseView } from './CaseView';
 
@@ -103,7 +104,7 @@ function CaseSkeleton({ back }: { back: string }) {
           {bar('100%', 64)}
           {bar('100%', 64)}
         </div>
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           {bar('100%', 180)}
           {bar(80, 12)}
           {bar('70%')}

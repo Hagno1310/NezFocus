@@ -95,3 +95,7 @@
   color: var(--color-text-primary);
   overflow-wrap: anywhere;
 }
+
+.oneLine {
+  white-space: nowrap;
+}

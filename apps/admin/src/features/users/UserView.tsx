@@ -66,6 +66,7 @@ import { HistoryItem } from '../reports/case/HistoryPopover';
 import { NoteText } from '../reports/case/NoteText';
 import { USER_CASE_COLUMNS } from '../reports/reportColumns';
 import { reportKeys } from '../reports/reportQueries';
+import { fillToWindowBottom } from '../reports/case/fillToWindowBottom';
 import styles from '../reports/case/CasePage.module.css';
 import { registerDraft, takeDraft } from '../session/drafts';
 import { useSession } from '../session/session';
@@ -468,7 +469,7 @@ export function UserView({
           </section>
         </div>
 
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           <DecisionPanel
             actions={actions}
             state={state}
@@ -560,7 +561,7 @@ export function DeletedUserView({
         <div className={styles.main}>
           <HistorySection history={user.history} />
         </div>
-        <div className={styles.aside}>
+        <div className={styles.aside} ref={fillToWindowBottom}>
           <p className={own.deletedNote}>
             <Trash2 size={16} aria-hidden />
             Tài khoản này đã bị xóa hẳn. Hồ sơ và email không còn; chỉ giữ các

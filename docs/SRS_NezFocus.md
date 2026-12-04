@@ -1162,7 +1162,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 | NFR-OBS-03   | Crash & error reporting mobile (Sentry `@sentry/react-native`) kèm source map, phân biệt iOS/Android và phiên bản app   | Bắt buộc                               | Bắt buộc                     |
 | NFR-OBS-04   | Analytics tách khỏi CSDL giao dịch (tracking plan 2.7)                                                                  | Event lưu bảng riêng/dịch vụ analytics<br>**(v1.7)** **v1.x** — MVP không gửi event analytics (2.7). | ETL sang data warehouse (R3) |
 | NFR-MAINT-01 | TypeScript `strict` cả app và backend; ESLint + Prettier; CI chạy lint + typecheck + test cho mọi PR                    | Bắt buộc                               | Bắt buộc                     |
-| NFR-MAINT-02 | Code coverage unit test: module Permission & Study ≥ 80%, toàn backend ≥ 60%, logic app (store/use case) ≥ 50%. **(v1.13, CR-30)** Tính theo dòng; backend đo unit + e2e (Postgres thật) chung một lượt, app và `packages/shared` đo unit | Bắt buộc                               | ≥ 70% toàn bộ                |
+| NFR-MAINT-02 | Code coverage (tính theo dòng): module Permission & Study ≥ 80%, toàn backend ≥ 60%, logic app (store/use case) ≥ 50%. **(v1.13, CR-30)** Backend đo unit + e2e (Postgres thật) chung một lượt; app và `packages/shared` đo unit test | Bắt buộc                               | ≥ 70% toàn bộ                |
 | NFR-MAINT-03 | Migration CSDL có version (Drizzle Kit) cho backend và CSDL cục bộ của app; không sửa migration đã chạy                 | Bắt buộc                               | Bắt buộc                     |
 
 ### <a id="s-6-6"></a>6.6. Mobile (NFR-MOB)

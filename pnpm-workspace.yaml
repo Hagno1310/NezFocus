@@ -8,8 +8,7 @@ onlyBuiltDependencies:
 # Expo/Metro and native autolinking are most reliable with a flat node_modules.
 nodeLinker: hoisted
 
-# NFR-SEC-10: patched releases of transitive deps whose parents still pin a vulnerable one
-# (same major only). Drop a line once `pnpm why <pkg>` shows the parent moved past it.
+# NFR-SEC-10: same-major fixes the parents still pin back; drop once `pnpm why` shows them moved.
 overrides:
   body-parser@>=2.0.0 <2.4.0: ^2.4.0 # @nestjs/platform-express › express
   multer@>=2.0.0 <2.5.0: ^2.5.0 # @nestjs/platform-express
@@ -22,6 +21,5 @@ overrides:
 # NFR-SEC-10 exceptions to `pnpm audit --audit-level high` (CI): each has a reason and a review date.
 auditConfig:
   ignoreGhsas:
-    # zod 3 inside @expo/cli (dev machine and EAS build only, never in the APK); it validates local
-    # config, not user input. The fix exists only in zod 4. Review 04/03/2027 or on the next Expo SDK.
+    # zod 3 in @expo/cli (build tool, not in the APK; fix only in zod 4). Review 04/03/2027 or next SDK.
     - GHSA-mrhx-c7xc-m3w5

@@ -1,5 +1,4 @@
-# NFR-SEC-10. Grouped so a week's bumps come as one PR per ecosystem. Expo and React Native
-# move with the Expo SDK (`expo install --fix`), not one package at a time.
+# NFR-SEC-10. Expo / React Native ignored: they move with the SDK (`expo install --fix`).
 version: 2
 updates:
   - package-ecosystem: npm

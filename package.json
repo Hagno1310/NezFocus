@@ -15,7 +15,7 @@
     "format:check": "prettier --check .",
     "typecheck": "pnpm -r typecheck",
     "test": "pnpm -r test",
-    "test:cov": "pnpm -r --if-present test:cov",
+    "test:cov": "pnpm -r --no-bail --if-present test:cov",
     "prepare": "husky",
     "postinstall": "pnpm --filter @nezfocus/shared build"
   },

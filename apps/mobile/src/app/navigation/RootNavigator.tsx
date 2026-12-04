@@ -128,6 +128,8 @@ import { Placeholder } from './Placeholder';
 import { taskNav, type TaskNavRequest } from '../../domain/tasks/taskNav';
 import { useMyTasksBadge } from '../../features/tasks/hooks/useMyTasks';
 import { MyTasksScreen } from '../../features/tasks/screens/MyTasksScreen';
+import { useInboxBadge } from '../../features/inbox/hooks/useInbox';
+import { InboxScreen } from '../../features/inbox/screens/InboxScreen';
 import { TaskDetailScreen } from '../../features/tasks/screens/TaskDetailScreen';
 import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
 import { TaskHistoryScreen } from '../../features/tasks/screens/TaskHistoryScreen';
@@ -1177,6 +1179,7 @@ function MainTabs() {
   const solo = useSolo();
   const home = useUnreadTotals().home;
   const tasksBadge = useMyTasksBadge();
+  const inboxBadge = useInboxBadge();
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
   const tabs = {
@@ -1188,7 +1191,8 @@ function MainTabs() {
     },
     // SRS 3.1: overdue + due today, not done.
     Tasks: { icon: ListChecks, badge: sampleBadges ? 12 : tasksBadge },
-    Inbox: { icon: Bell, badge: sampleBadges ? 120 : undefined },
+    // REQ-NOTIF-05: unread items still shown (spec 06 › Chốt khi làm code).
+    Inbox: { icon: Bell, badge: sampleBadges ? 120 : inboxBadge },
     Me: { icon: CircleUser },
   };
   const badgeToggle = __DEV__
@@ -1261,8 +1265,20 @@ function MainTabs() {
           component={TasksTab}
           options={{ title: t('tabs.tasks'), headerShown: false }}
         />
-        <Tab.Screen name="Inbox" options={{ title: t('tabs.inbox') }}>
-          {() => <Placeholder title={t('tabs.inbox')} />}
+        <Tab.Screen
+          name="Inbox"
+          options={{ title: t('tabs.inbox'), headerShown: false }}
+        >
+          {() => (
+            <InboxScreen
+              onOpenSettings={() =>
+                nav.navigate('Main', {
+                  screen: 'Me',
+                  params: { screen: 'Notifications' },
+                })
+              }
+            />
+          )}
         </Tab.Screen>
         <Tab.Screen
           name="Me"

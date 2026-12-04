@@ -162,7 +162,7 @@ export function createGatewayClient(deps: GatewayClientDeps): GatewayClient {
     try {
       frame = ServerFrame.parse(JSON.parse(text));
     } catch {
-      return; // ponytail: unreadable frames are dropped silently; log them with Sentry, P4-B2.1 (#191)
+      return; // ponytail: unreadable frames are dropped silently; report them once a crash reporter exists (NFR-OBS-03, v1.x)
     }
     switch (frame.op) {
       case GatewayOp.HELLO:

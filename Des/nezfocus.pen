@@ -197062,6 +197062,9 @@
                 "yQ1rn/F6Snt": {
                   "fill": "$primary"
                 },
+                "yQ1rn/jUeQU": {
+                  "enabled": false
+                },
                 "yQ1rn/QaBZO": {
                   "fill": "$primary",
                   "fontWeight": "600"
@@ -349439,7 +349442,7 @@
                                   "enabled": false
                                 },
                                 "JVB1z": {
-                                  "content": "Hôm qua"
+                                  "content": "20:05"
                                 },
                                 "qPvJT": {
                                   "enabled": true
@@ -349498,7 +349501,7 @@
                                   "enabled": false
                                 },
                                 "JVB1z": {
-                                  "content": "Hôm qua"
+                                  "content": "20:05"
                                 },
                                 "qPvJT": {
                                   "enabled": false
@@ -368779,7 +368782,7 @@
                                   "enabled": false
                                 },
                                 "JVB1z": {
-                                  "content": "Hôm qua"
+                                  "content": "20:05"
                                 },
                                 "qPvJT": {
                                   "enabled": true
@@ -368838,7 +368841,7 @@
                                   "enabled": false
                                 },
                                 "JVB1z": {
-                                  "content": "Hôm qua"
+                                  "content": "20:05"
                                 },
                                 "qPvJT": {
                                   "enabled": false

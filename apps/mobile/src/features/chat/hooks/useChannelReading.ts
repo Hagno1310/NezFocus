@@ -1,10 +1,20 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  type ComponentRef,
+  type RefObject,
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import type { View } from 'react-native';
 import { messageRepository } from '../../../data/messages';
 import {
   createAckBatcher,
   seenAtBottom,
 } from '../../../domain/messages/ackBatcher';
 import type { ChatRow } from '../../../domain/messages/chatRows';
+import { lineOnScreen, type Span } from '../../../domain/messages/lineOnScreen';
 import type { ChatItem } from '../../../domain/messages/messageStore';
 import {
   firstUnread,
@@ -18,6 +28,16 @@ import { useReadTracking } from './useReadTracking';
 // Chốt 22/11/2026: back to the last read, at most 100 messages (two pages).
 const MAX_PAGES_BACK = 1;
 const NEVER_READ = '0';
+// The list's native scroll back to the bottom after rows are added takes ~250 ms.
+const SETTLE_MS = 300;
+
+export type HostView = ComponentRef<typeof View>;
+const spanOf = (v: HostView | null) =>
+  new Promise<Span | null>((resolve) =>
+    v
+      ? v.measureInWindow((_x, y, _w, height) => resolve({ y, height }))
+      : resolve(null),
+  );
 
 // A folded run of blocked messages is seen through its newest one.
 const idOf = (r: ChatRow) =>
@@ -48,6 +68,8 @@ export function useChannelReading({
   reachedStart,
   loadOlder,
   atBottom,
+  lineView,
+  listView,
 }: {
   channelId: string;
   items: readonly ChatItem[];
@@ -56,6 +78,9 @@ export function useChannelReading({
   reachedStart: boolean;
   loadOlder: () => Promise<void>;
   atBottom: boolean;
+  // The "Tin nhắn mới" row and the box the list fills, measured on screen.
+  lineView: RefObject<HostView | null>;
+  listView: RefObject<HostView | null>;
 }) {
   const { active, canAck } = useReadTracking();
   // 02 › Thứ tự tin: opened with unread, the list starts at the bottom and then goes to the
@@ -98,6 +123,8 @@ export function useChannelReading({
 
   // …except back in the foreground with new unread: it moves to the first of them.
   const wasActive = useRef(active);
+  const [moved, setMoved] = useState(0);
+  const recheck = useRef(false);
   useEffect(() => {
     if (
       active &&
@@ -106,9 +133,35 @@ export function useChannelReading({
     ) {
       setAnchor(anchorOf(channelId));
       setDismissed(false);
+      recheck.current = true;
+      setMoved((n) => n + 1);
     }
     wasActive.current = active;
   }, [active, channelId]);
+
+  const newestId = sent.at(-1)?.id ?? null;
+  // #233: at the bottom the list reports nothing after rows are added (see seenAtBottom), so
+  // where the moved line landed is measured once; scrolling has viewability report it.
+  useEffect(() => {
+    if (!recheck.current) return;
+    if (!atBottom) {
+      recheck.current = false;
+      return;
+    }
+    const id = setTimeout(() => {
+      void Promise.all([
+        spanOf(lineView.current),
+        spanOf(listView.current),
+      ]).then(([line, list]) => {
+        if (!list || !recheck.current) return;
+        recheck.current = false;
+        const on = !!line && lineOnScreen(line, list);
+        if (on) lineReached.current = true;
+        setDividerShown(on);
+      });
+    }, SETTLE_MS);
+    return () => clearTimeout(id);
+  }, [moved, atBottom, newestId, lineView, listView]);
 
   // Opening with unread further back than the first page: one more page (100 in all).
   const pagesBack = useRef(0);
@@ -151,7 +204,6 @@ export function useChannelReading({
       acks.seen(channelId, newestVisible.current, lastReadOf(channelId));
   }, [many, acks, channelId]);
 
-  const newestId = sent.at(-1)?.id ?? null;
   const shown = useRef({ newestId, canAck });
   useEffect(() => {
     const id = seenAtBottom(shown.current, {

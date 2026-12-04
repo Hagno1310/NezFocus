@@ -228,6 +228,11 @@ pnpm test
 
 Cả ba phải pass. CI chạy lại đúng các bước này, cộng e2e test với Postgres thật.
 
+CI còn chặn thêm hai thứ (#213):
+
+- **Coverage** (NFR-MAINT-02): `pnpm test:cov`. Cần `pnpm dev:infra`, vì backend đo trên unit + e2e trong cùng một lượt (CR-30). Ngưỡng tính theo dòng: Permission (`packages/shared/src/permissions`, `apps/backend/src/modules/permissions`) và Study (`apps/backend/src/modules/study`, `apps/mobile/src/domain/study`) ≥ 80%, toàn backend ≥ 60%, `apps/mobile/src/domain` (store, use case) ≥ 50%. Ngưỡng ghi trong `vitest.config.ts` của shared, mobile và `apps/backend/vitest.config.cov.ts`. Báo cáo HTML ở `coverage/index.html` của từng package. Chỉ đo một package: `pnpm --filter mobile test:cov`.
+- **Lỗ hổng phụ thuộc** (NFR-SEC-10): `pnpm audit --audit-level high` phải sạch. Sửa bằng cách nâng gói, hoặc thêm `overrides` trong `pnpm-workspace.yaml` nếu gói cha còn ghim bản lỗi. Chưa sửa được thì thêm GHSA vào `auditConfig.ignoreGhsas`, kèm lý do và ngày xem lại. Dependabot mở PR nâng phiên bản mỗi tuần.
+
 ### 3.5. Pull Request
 
 1. `git push -u origin feat/12-dang-ky-tai-khoan`, mở PR vào `main`.
@@ -335,6 +340,7 @@ Chạy ở thư mục gốc repo, trừ khi ghi khác.
 | `pnpm lint` / `pnpm typecheck` / `pnpm test` | Kiểm tra toàn repo                                 |
 | `pnpm format`                                | Định dạng code bằng Prettier                       |
 | `pnpm --filter backend test:e2e`             | E2E test backend (cần `pnpm dev:infra`)            |
+| `pnpm test:cov`                              | Test kèm ngưỡng coverage (cần `pnpm dev:infra`)    |
 | `pnpm build`                                 | Build mọi package                                  |
 | `pnpm --filter backend admin`                | Menu quản lý tài khoản web quản trị                |
 

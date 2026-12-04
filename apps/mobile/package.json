@@ -55,6 +55,7 @@
   },
   "devDependencies": {
     "@types/react": "~19.3.0",
+    "@vitest/coverage-v8": "^4.1.12",
     "babel-plugin-inline-import": "3.0.0",
     "drizzle-kit": "0.31.11",
     "emojibase-data": "18.0.0",
@@ -68,6 +69,7 @@
     "lint": "oxlint .",
     "doctor": "npx expo-doctor",
     "test": "vitest run",
+    "test:cov": "vitest run --coverage",
     "db:generate": "drizzle-kit generate",
     "start:go": "expo start --go",
     "build:dev": "npx eas-cli@latest build --profile development --platform android"

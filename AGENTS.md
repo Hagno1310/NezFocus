@@ -7,7 +7,7 @@ NezFocus: app mobile học nhóm cho sinh viên (đồ án môn App). pnpm monor
 - `apps/admin` — web quản trị (React + Vite), chỉ cho máy tính; phiên bằng cookie HttpOnly. Component dùng chung ở `src/shared/ui/`, xem ở `/dev/ui`.
 - `packages/shared` — code dùng chung app ↔ backend (zod schema, permission calculator, mã lỗi).
 - `packages/mascot` — mascot Runtime (Rive CLI). Quy tắc riêng: `packages/mascot/AGENTS.md`.
-- `docs/SRS_NezFocus.md` — **SRS, nguồn sự thật duy nhất** về chức năng (**v1.12**, CR-29, 03/12/2026). Nội dung từng CR: `docs/SRS_v1.2_change_notes.md`. Còn mở: các REQ đề xuất hoãn (label `de-xuat-hoan` trên GitHub Issues).
+- `docs/SRS_NezFocus.md` — **SRS, nguồn sự thật duy nhất** về chức năng (**v1.13**, CR-30, 04/12/2026). Nội dung từng CR: `docs/SRS_v1.2_change_notes.md`. Còn mở: các REQ đề xuất hoãn (label `de-xuat-hoan` trên GitHub Issues).
 - `DESIGN.md` — **nguồn sự thật về giao diện** (màu, chữ, spacing, motion, mascot). Đặc tả từng màn hình (app và web quản trị): `docs/design/screens/` (mục lục ở `README.md` trong đó). Bản vẽ: `Des/nezfocus.pen` (mở bằng pen.dev; ảnh mascot ở `Des/assets/`, logo và icon gốc ở `Des/brand/`). Đọc trước khi làm UI; hỏi người dùng trước khi đi chệch.
 - Từ 05/11/2026 **bản gốc** của SRS, change notes, `GLOSSARY.md`, `DESIGN.md`, `docs/design/` và `Des/` nằm trong repo này (thư mục thiết kế cũ chỉ còn để tham khảo). Sửa qua PR theo thứ tự SRS → spec → frame → code (`docs/WORKFLOW.md` mục 8). `Des/nezfocus.pen` chỉ một người sửa. `DESIGN.md` giữ định dạng do gstack kiểm; `.prettierignore` không format các file này.
 

@@ -116,7 +116,7 @@ Mảng Học của B ở P1 gần như không phụ thuộc A (chỉ cần đăn
 | P4-A3 | A     | Tạo `apps/admin` (React + Vite), ADMIN-01 đăng nhập + CLI tài khoản admin (W4)                                | —                           |
 | P4-A4 | A     | SAFE-02 + ADMIN-03 Báo cáo (W1), ADMIN-04, 05 Người dùng & Server (W2), ADMIN-02, 06 Tổng quan & Nhật ký (W3) | —                           |
 | P4-B1 | B     | NOTIF-05 Hộp thư + S-NOTI-01                                                                                  | —                           |
-| P4-B2 | B     | EAS bản preview, đo crash-free, checklist DoD (SRS 9.6), chạy pilot                                           | —                           |
+| P4-B2 | B     | EAS bản preview, checklist DoD (SRS 9.6), chạy pilot                                                          | —                           |
 | P4-AB | A + B | Sửa lỗi pilot, OpenAPI sinh từ code, báo cáo + slide                                                          | —                           |
 
 **Xong P4 khi** trên bản preview, luồng demo SRS 2.6 chạy trọn (đăng ký → tạo Study Server → mời bạn → chat → phòng học → Room Session → streak và việc cần làm → gọi 1-1); đội vận hành xử lý được một báo cáo trên web quản trị; pilot đã chạy và có số KPI.

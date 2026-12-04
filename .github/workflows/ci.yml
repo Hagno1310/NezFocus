@@ -43,10 +43,22 @@ jobs:
       - run: pnpm test
       # The admin web is only built here: Vite catches what tsc alone does not (imports, CSS).
       - run: pnpm --filter admin build
-      - run: pnpm --filter backend test:e2e
+      # NFR-MAINT-02 thresholds; the backend's run is unit + e2e against the Postgres above (CR-30).
+      - run: pnpm test:cov
+
+  # NFR-SEC-10: no High / Critical advisory unless listed with a reason in pnpm-workspace.yaml.
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - run: pnpm audit --audit-level high
 
   backend-image:
-    needs: check
+    needs: [check, audit]
     runs-on: ubuntu-latest
     permissions:
       contents: read

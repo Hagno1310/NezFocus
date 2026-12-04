@@ -12,10 +12,12 @@ import {
 import { UserX } from 'lucide-react-native';
 import { useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useStore } from 'zustand';
 import { friendActions } from '../../../data/friends';
 import { inboxRepository } from '../../../data/inbox';
 import { asApiError } from '../../../domain/auth/authFlow';
 import { onGatewayEvent } from '../../../domain/gateway/gatewayStore';
+import { sessionStore } from '../../../domain/session/sessionStore';
 import {
   applyCreate,
   applyDelete,
@@ -34,8 +36,8 @@ import {
 import { personName } from '../inboxLine';
 import {
   openInboxItem,
-  type DropItems,
   type InboxNavigation,
+  type OpenContext,
 } from '../openInboxItem';
 
 export const INBOX_KEY = ['inbox'] as const;
@@ -71,7 +73,7 @@ const update = (
 };
 
 const dropFrom =
-  (qc: QueryClient): DropItems =>
+  (qc: QueryClient): OpenContext['drop'] =>
   (gone) =>
     update(qc, (d) =>
       applyDelete(
@@ -81,6 +83,8 @@ const dropFrom =
           .map((i) => i.id),
       ),
     );
+
+const RESYNC_WAIT_MS = 500; // a role reorder sends one event per role: one reload for all
 
 const removal = (i: InboxItem) =>
   i.type === 'moderation' &&
@@ -92,26 +96,51 @@ export function useInboxSync(onViewRemoved: () => void) {
   const qc = useQueryClient();
   const query = useInboxQuery();
   const afterReady = useRef(false);
-  useEffect(
-    () =>
-      onGatewayEvent((e) => {
-        if (e.t === 'READY' || e.t === 'RESUMED') {
-          if (e.t === 'READY') afterReady.current = true;
-          if (qc.getQueryData(INBOX_KEY))
-            void qc.invalidateQueries({ queryKey: INBOX_KEY });
-        } else if (e.t === 'NOTIFICATION_CREATE') {
-          // Kicked / banned while connected: S-HOME-EDGE `removed` said it already.
-          if (removal(e.d)) void noteRemovalTold([e.d.id]);
-          update(qc, (d) => applyCreate(d, e.d));
-        } else if (e.t === 'NOTIFICATION_READ')
-          update(qc, (d) => applyRead(d, e.d));
-        else if (e.t === 'NOTIFICATION_DELETE')
-          update(qc, (d) => applyDelete(d, e.d.ids));
-        else if (e.t === 'RELATIONSHIP_ADD' && e.d.type === 'friend')
-          update(qc, (d) => applyFriend(d, e.d.user.id));
-      }),
-    [qc],
-  );
+  const me = useStore(sessionStore, (s) => s.user?.id ?? null);
+  useEffect(() => {
+    let wait: ReturnType<typeof setTimeout> | undefined;
+    // Hidden at list time (spec 06 › Chốt khi làm code): what changes who sees what reloads.
+    const resync = () => {
+      clearTimeout(wait);
+      wait = setTimeout(
+        () => void qc.invalidateQueries({ queryKey: INBOX_KEY }),
+        RESYNC_WAIT_MS,
+      );
+    };
+    const stop = onGatewayEvent((e) => {
+      if (e.t === 'READY' || e.t === 'RESUMED') {
+        if (e.t === 'READY') afterReady.current = true;
+        // A first load still on its way needs nothing; a failed one is tried again.
+        if (qc.getQueryState(INBOX_KEY)?.status !== 'pending')
+          void qc.invalidateQueries({ queryKey: INBOX_KEY });
+      } else if (
+        e.t === 'SERVER_DELETE' ||
+        e.t === 'CHANNEL_UPDATE' ||
+        e.t === 'CHANNEL_DELETE' ||
+        e.t === 'SERVER_ROLE_UPDATE' ||
+        e.t === 'SERVER_ROLE_DELETE' ||
+        e.t === 'RELATIONSHIP_REMOVE' ||
+        (e.t === 'RELATIONSHIP_ADD' && e.d.type === 'blocked') ||
+        (e.t === 'SERVER_MEMBER_REMOVE' && e.d.user_id === me) ||
+        (e.t === 'SERVER_MEMBER_UPDATE' && e.d.user.id === me)
+      )
+        resync();
+      else if (e.t === 'NOTIFICATION_CREATE') {
+        // Kicked / banned while connected: S-HOME-EDGE `removed` said it already.
+        if (removal(e.d)) void noteRemovalTold([e.d.id]);
+        update(qc, (d) => applyCreate(d, e.d));
+      } else if (e.t === 'NOTIFICATION_READ')
+        update(qc, (d) => applyRead(d, e.d));
+      else if (e.t === 'NOTIFICATION_DELETE')
+        update(qc, (d) => applyDelete(d, e.d.ids));
+      else if (e.t === 'RELATIONSHIP_ADD' && e.d.type === 'friend')
+        update(qc, (d) => applyFriend(d, e.d.user.id));
+    });
+    return () => {
+      stop();
+      clearTimeout(wait);
+    };
+  }, [qc, me]);
   // REQ-ROLE-05 AC7 `removed-while-offline`: once the list after READY is in.
   const view = useRef(onViewRemoved);
   useEffect(() => {
@@ -144,16 +173,28 @@ export function useInboxActions(nav: InboxNavigation) {
   const resync = () => void qc.invalidateQueries({ queryKey: INBOX_KEY });
   const drop = dropFrom(qc);
 
+  // Resolves true when the server no longer has the item (40401).
+  const send = (item: InboxItem) =>
+    inboxRepository
+      .markRead({ ids: [item.id] })
+      .then(() => false)
+      .catch((err: unknown) => {
+        resync();
+        return asApiError(err)?.code === ErrorCode.NotFound;
+      });
+
   const markRead = (item: InboxItem) => {
-    if (item.read || !online) return;
+    if (item.read || !online) return Promise.resolve(false);
     update(qc, (d) => applyRead(d, { ids: [item.id] }));
-    inboxRepository.markRead({ ids: [item.id] }).catch(resync);
+    return send(item);
   };
 
-  // A tap: marked first (the dot goes at once), then where the item points.
+  // A tap: marked first (the dot goes at once), then where the item points. A task item read
+  // already is asked anyway: the answer says whether the task still exists (AC10).
   const open = (item: InboxItem) => {
-    markRead(item);
-    void openInboxItem(item, nav, drop);
+    const sent =
+      item.read && item.task_id && online ? send(item) : markRead(item);
+    void openInboxItem(item, nav, { online, gone: () => sent, drop });
   };
 
   // AC7: up to the newest item the app has; one that arrives meanwhile stays unread.
@@ -176,20 +217,18 @@ export function useInboxActions(nav: InboxNavigation) {
       await (yes ? friendActions.accept(userId) : friendActions.remove(userId));
     } catch (err) {
       const code = asApiError(err)?.code;
-      if (yes && code === ErrorCode.AlreadyFriends) {
-        // fall through: already friends
-      } else if (code === ErrorCode.NotFound) {
-        showToast({ icon: UserX, message: t('friends.toast.gone') });
-        drop((i) => i.id === item.id);
-        return false;
-      } else {
-        showToast({ message: t('friends.addSheet.errors.generic') });
+      const alreadyFriends = yes && code === ErrorCode.AlreadyFriends;
+      if (!alreadyFriends) {
+        if (code === ErrorCode.NotFound) {
+          showToast({ icon: UserX, message: t('friends.toast.gone') });
+          drop((i) => i.id === item.id);
+        } else showToast({ message: t('friends.addSheet.errors.generic') });
         return false;
       }
     }
     if (yes) {
       update(qc, (d) => applyFriend(d, userId));
-      markRead(item);
+      void markRead(item);
     } else {
       // FRIEND-02: the sender is not told; the row goes (NOTIFICATION_DELETE follows).
       drop((i) => i.id === item.id);

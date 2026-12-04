@@ -5,7 +5,7 @@ import { Icon, type IconComponent } from './Icon';
 import { Avatar } from './People';
 import { Text } from './Text';
 
-const LARGE_TEXT = 1.5; // 200% font: title up to 3 lines, buttons stacked (C-31)
+export const LARGE_TEXT = 1.5; // 200% font: title up to 3 lines, buttons stacked (C-31)
 
 export type NotificationRowVisual =
   | {

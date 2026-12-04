@@ -23,6 +23,7 @@ import {
   SystemBanner,
 } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
+import { LARGE_TEXT } from '../../../shared/ui/NotificationRow';
 import { Text } from '../../../shared/ui/Text';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useOnline } from '../../gateway/hooks/useOnline';
@@ -38,7 +39,6 @@ const SKELETON_ROWS = 6; // `loading`
 const MORE_SKELETON_ROWS = 2; // next page on its way
 const AT_TOP = 48; // px: closer than this counts as "at the top" for `new-arrived`
 const CLOUD_OFF = 56; // `error`: icon `cloud-off` 56
-const LARGE_TEXT = 1.5; // `large-text` (200%): "Đọc hết" and ⚙ go to a line of their own
 
 const GROUP_LABEL = {
   today: 'inbox.today',
@@ -47,6 +47,9 @@ const GROUP_LABEL = {
 } as const satisfies Record<InboxGroup, string>;
 
 const newer = (a: string, b: string) => BigInt(a) > BigInt(b);
+
+const pendingRequest = (i: InboxItem) =>
+  i.type === 'friend_request' && i.friend?.state !== 'accepted';
 
 // S-NOTI-01. Opening the tab marks nothing; a tap marks that item and opens where it points.
 export function InboxScreen({
@@ -125,12 +128,7 @@ export function InboxScreen({
 
   // C-31 buttons: answer a request; "Nhắn tin" once friends (FRIEND-01 / 02, CR-21 #6).
   const buttons = (item: InboxItem) => {
-    const pending =
-      item.type === 'friend_request' && item.friend?.state !== 'accepted';
-    const friends =
-      item.type === 'friend_accepted' ||
-      (item.type === 'friend_request' && item.friend?.state === 'accepted');
-    if (pending)
+    if (pendingRequest(item))
       return (
         <>
           <Button
@@ -149,7 +147,7 @@ export function InboxScreen({
           />
         </>
       );
-    if (friends)
+    if (item.type === 'friend_accepted' || item.type === 'friend_request')
       return (
         <Button
           size="S"
@@ -223,7 +221,8 @@ export function InboxScreen({
     </View>
   );
 
-  if (!items && query.isError)
+  // `error`: failed, or offline with nothing loaded yet (the query waits for the network).
+  if (!items && (query.isError || query.fetchStatus === 'paused'))
     return screen(
       <View style={styles.center}>
         <CloudOff
@@ -318,9 +317,7 @@ export function InboxScreen({
                 timeZone={timeZone}
                 onPress={() => open(row.item)}
                 note={
-                  !online &&
-                  row.item.type === 'friend_request' &&
-                  row.item.friend?.state !== 'accepted'
+                  !online && pendingRequest(row.item)
                     ? t('inbox.offlineInvite')
                     : undefined
                 }

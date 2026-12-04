@@ -225,7 +225,7 @@ export function createFakeInboxRepository(): InboxRepository & {
     },
     async markRead(body: Parameters<InboxRepository['markRead']>[0]) {
       if ('ids' in body) {
-        // The gateway fake's arrival is not in the list: taken as read, like the backend would.
+        // FAKE_GONE_ID plays an item whose source went meanwhile; any other id is taken as read.
         if (body.ids.includes(FAKE_GONE_ID))
           throw new ApiError(404, {
             code: ErrorCode.NotFound,

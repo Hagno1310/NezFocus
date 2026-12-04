@@ -5,6 +5,11 @@ import {
   DbNotificationService,
   NotificationService,
 } from './notification-service.js';
+import { InboxCleanup } from './inbox-cleanup.js';
+import { InboxController } from './inbox.controller.js';
+import { InboxListener } from './inbox.listener.js';
+import { InboxSourcesRepository } from './inbox-sources.repository.js';
+import { InboxService } from './inbox.js';
 import { NotificationsEraser } from './notifications-eraser.js';
 import { NotificationsRepository } from './notifications.repository.js';
 import { PushContentRepository } from './push-content.repository.js';
@@ -20,9 +25,13 @@ import { PushListener } from './push.listener.js';
 @Global()
 @Module({
   imports: [UsersModule], // SettingsService: locale, hide_push_content
-  controllers: [PushTokensController],
+  controllers: [PushTokensController, InboxController],
   providers: [
     NotificationsRepository,
+    InboxSourcesRepository,
+    InboxService,
+    InboxListener,
+    InboxCleanup,
     { provide: NotificationService, useClass: DbNotificationService },
     PushTokensRepository,
     PushTokensService,

@@ -1,8 +1,7 @@
 import { defineConfig, mergeConfig } from 'vitest/config';
 import e2e from './vitest.config.e2e.js';
 
-// NFR-MAINT-02 (CR-30): the backend is measured on unit + e2e in one run, since services and
-// repositories are tested against a real Postgres rather than a mocked Drizzle.
+// NFR-MAINT-02 (CR-30): unit + e2e in one run, as services are tested against a real Postgres.
 export default mergeConfig(
   e2e,
   defineConfig({

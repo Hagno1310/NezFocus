@@ -3,7 +3,7 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     globals: true,
-    // `pnpm test:cov`: NFR-MAINT-02, the Permission module ≥ 80% (its backend half: apps/backend).
+    // NFR-MAINT-02: the Permission module's other half is apps/backend/src/modules/permissions.
     coverage: {
       provider: 'v8',
       reporter: ['text-summary', 'html'],

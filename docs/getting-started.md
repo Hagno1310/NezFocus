@@ -230,8 +230,8 @@ Cả ba phải pass. CI chạy lại đúng các bước này, cộng e2e test v
 
 CI còn chặn thêm hai thứ (#213):
 
-- **Coverage** (NFR-MAINT-02): `pnpm test:cov`. Cần `pnpm dev:infra`, vì backend đo trên unit + e2e trong cùng một lượt (CR-30). Ngưỡng tính theo dòng: Permission (`packages/shared/src/permissions`, `apps/backend/src/modules/permissions`) và Study (`apps/backend/src/modules/study`, `apps/mobile/src/domain/study`) ≥ 80%, toàn backend ≥ 60%, `apps/mobile/src/domain` (store, use case) ≥ 50%. Ngưỡng ghi trong `vitest.config.ts` của shared, mobile và `apps/backend/vitest.config.cov.ts`. Báo cáo HTML ở `coverage/index.html` của từng package. Chỉ đo một package: `pnpm --filter mobile test:cov`.
-- **Lỗ hổng phụ thuộc** (NFR-SEC-10): `pnpm audit --audit-level high` phải sạch. Sửa bằng cách nâng gói, hoặc thêm `overrides` trong `pnpm-workspace.yaml` nếu gói cha còn ghim bản lỗi. Chưa sửa được thì thêm GHSA vào `auditConfig.ignoreGhsas`, kèm lý do và ngày xem lại. Dependabot mở PR nâng phiên bản mỗi tuần.
+- **Coverage** (NFR-MAINT-02): `pnpm test:cov`. Cần `pnpm dev:infra`, vì backend đo trên unit + e2e trong cùng một lượt (CR-30). Ngưỡng tính theo dòng: Permission (`packages/shared/src/permissions`, `apps/backend/src/modules/permissions`) và Study (`apps/backend/src/modules/study`, `apps/mobile/src/domain/study`) ≥ 80%, toàn backend ≥ 60%, logic app (`apps/mobile/src/domain` và các `*Store.ts` trong `features/`) ≥ 50%. Ngưỡng ghi trong `vitest.config.ts` của shared, mobile và `apps/backend/vitest.config.cov.ts`. Báo cáo HTML ở `coverage/index.html` của từng package. Chỉ đo một package: `pnpm --filter mobile test:cov`.
+- **Lỗ hổng phụ thuộc** (NFR-SEC-10): `pnpm audit --audit-level high` phải sạch. Sửa bằng cách nâng gói, hoặc thêm `overrides` trong `pnpm-workspace.yaml` nếu gói cha còn ghim bản lỗi. Chưa sửa được thì thêm GHSA vào `auditConfig.ignoreGhsas`, kèm lý do và ngày xem lại. Dependabot mở PR nâng phiên bản mỗi tuần, trừ Expo / React Native (nâng cả SDK bằng `expo install --fix`; lỗ hổng của chúng vẫn bị `pnpm audit` chặn).
 
 ### 3.5. Pull Request
 

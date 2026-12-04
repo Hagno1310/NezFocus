@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import type { View } from 'react-native';
+import { useStore } from 'zustand';
 import { messageRepository } from '../../../data/messages';
 import {
   createAckBatcher,
@@ -30,6 +31,9 @@ const MAX_PAGES_BACK = 1;
 const NEVER_READ = '0';
 // The list's native scroll back to the bottom after rows are added takes ~250 ms.
 const SETTLE_MS = 300;
+// ponytail: a fixed wait for what was missed after > 30 s away (socket closed, RESUMED → catch-up);
+// khi cần: một tín hiệu "đã bắt kịp" từ messageStore.
+const CATCH_UP_MS = 15_000;
 
 export type HostView = ComponentRef<typeof View>;
 const spanOf = (v: HostView | null) =>
@@ -96,6 +100,10 @@ export function useChannelReading({
   const [anchor, setAnchor] = useState(() => anchorOf(channelId));
   // S-HOME-01 `new-messages`: the strip shows while the line is off screen.
   const [dividerShown, setDividerShown] = useState(false);
+  const markLine = useCallback((shown: boolean) => {
+    if (shown) lineReached.current = true;
+    setDividerShown(shown);
+  }, []);
   const [dismissed, setDismissed] = useState(false);
 
   const sent = useMemo(
@@ -123,29 +131,46 @@ export function useChannelReading({
 
   // …except back in the foreground with new unread: it moves to the first of them.
   const wasActive = useRef(active);
-  const [moved, setMoved] = useState(0);
-  const recheck = useRef(false);
+  const [reanchored, setReanchored] = useState(0);
+  // Measured, not yet: no strip meanwhile (it would flash and shrink the list being measured).
+  const [lineUnchecked, setLineUnchecked] = useState(false);
+  // At the bottom since the re-anchor: rows still arriving (catch-up after RESUMED) move the line.
+  const checkLine = useRef(false);
+  // Scrolled away before the measure: viewability reports from here.
+  if (lineUnchecked && !atBottom) setLineUnchecked(false);
+  const reanchor = useCallback(() => {
+    setAnchor(anchorOf(channelId));
+    setDismissed(false);
+    checkLine.current = true;
+    setLineUnchecked(true);
+    setReanchored((n) => n + 1);
+  }, [channelId]);
+  // Back in front with nothing unread yet: what was missed may still be on its way.
+  const returnedAt = useRef<number | null>(null);
   useEffect(() => {
-    if (
-      active &&
-      !wasActive.current &&
-      isUnread(unreadStore.getState()[channelId])
-    ) {
-      setAnchor(anchorOf(channelId));
-      setDismissed(false);
-      recheck.current = true;
-      setMoved((n) => n + 1);
-    }
+    const back = active && !wasActive.current;
     wasActive.current = active;
-  }, [active, channelId]);
+    returnedAt.current = back ? Date.now() : active ? returnedAt.current : null;
+    if (back && isUnread(unreadStore.getState()[channelId])) {
+      returnedAt.current = null;
+      reanchor();
+    }
+  }, [active, channelId, reanchor]);
 
   const newestId = sent.at(-1)?.id ?? null;
-  // #233: at the bottom the list reports nothing after rows are added (see seenAtBottom), so
-  // where the moved line landed is measured once; scrolling has viewability report it.
+  const unread = useStore(unreadStore, (s) => s[channelId]);
   useEffect(() => {
-    if (!recheck.current) return;
+    const at = returnedAt.current;
+    if (at === null || !isUnread(unread)) return;
+    returnedAt.current = null;
+    if (Date.now() - at <= CATCH_UP_MS) reanchor();
+  }, [unread, newestId, reanchor]);
+  // #233: at the bottom the list reports nothing as rows are added (see seenAtBottom), so the
+  // line is measured after the re-anchor and each new row; once scrolled, viewability reports.
+  useEffect(() => {
+    if (!checkLine.current) return;
     if (!atBottom) {
-      recheck.current = false;
+      checkLine.current = false;
       return;
     }
     const id = setTimeout(() => {
@@ -153,15 +178,14 @@ export function useChannelReading({
         spanOf(lineView.current),
         spanOf(listView.current),
       ]).then(([line, list]) => {
-        if (!list || !recheck.current) return;
-        recheck.current = false;
-        const on = !!line && lineOnScreen(line, list);
-        if (on) lineReached.current = true;
-        setDividerShown(on);
+        if (!checkLine.current) return;
+        if (list) markLine(!!line && lineOnScreen(line, list));
+        setLineUnchecked(false);
       });
     }, SETTLE_MS);
     return () => clearTimeout(id);
-  }, [moved, atBottom, newestId, lineView, listView]);
+    // `reanchored` / `newestId`: measure again after a re-anchor and after each new row.
+  }, [reanchored, newestId, atBottom, lineView, listView, markLine]);
 
   // Opening with unread further back than the first page: one more page (100 in all).
   const pagesBack = useRef(0);
@@ -221,11 +245,8 @@ export function useChannelReading({
   const onViewable = useCallback(
     (viewableItems: { item: ChatRow }[], tracksLine: boolean) => {
       let newest: string | null = null;
-      if (tracksLine) {
-        const line = viewableItems.some((v) => v.item.kind === 'new');
-        if (line) lineReached.current = true;
-        setDividerShown(line);
-      }
+      if (tracksLine)
+        markLine(viewableItems.some((v) => v.item.kind === 'new'));
       for (const { item: r } of viewableItems) {
         const id = idOf(r);
         if (id && (!newest || newerId(id, newest))) newest = id;
@@ -234,7 +255,7 @@ export function useChannelReading({
       if (newest && canAckNow.current && settled())
         acks.seen(channelId, newest, lastReadOf(channelId));
     },
-    [acks, channelId, settled],
+    [acks, channelId, settled, markLine],
   );
   // FlatList `viewabilityConfigCallbackPairs`, which must never change after mount.
   const viewPairs = useMemo(
@@ -263,7 +284,10 @@ export function useChannelReading({
     ? sent.filter((m) => m.authorId !== myId && !newerId(newFrom, m.id)).length
     : 0;
   const strip =
-    !dismissed && !dividerShown && (before ? backDone : newFrom !== null)
+    !dismissed &&
+    !dividerShown &&
+    !lineUnchecked &&
+    (before ? backDone : newFrom !== null)
       ? {
           many,
           count: unreadCount,

@@ -16,6 +16,7 @@ import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { IconComponent } from '../../../shared/ui/Icon';
 import { NotificationRow } from '../../../shared/ui/NotificationRow';
+import { avatarUri } from '../../me/avatarUri';
 import { inboxLine, personName, type TypeIcon } from '../inboxLine';
 
 const ICONS: Record<TypeIcon, IconComponent> = {
@@ -59,7 +60,7 @@ export function InboxItemRow({
           ? {
               kind: 'person',
               name: personName(t, v.person),
-              uri: v.person?.avatar?.['128'],
+              uri: avatarUri(v.person?.avatar, '128'),
               deleted: !v.person?.display_name && !v.person?.username,
               icon: ICONS[v.icon],
               // 06 › Màu ngữ nghĩa: `danger` only for the missed-call mark.

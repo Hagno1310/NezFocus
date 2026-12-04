@@ -687,3 +687,16 @@ Bối cảnh: bước 2 (WORKFLOW mục 5) của issue cha #34 (web quản trị
 | 20 | Endpoint đếm cho badge sidebar (`GET /admin/reports/counts`), route ảnh bằng chứng của admin (`GET /admin/reports/{case_no}/attachments/{attachment_id}/original` · `/thumbnail`), bộ lọc `subject` (id người bị báo cáo) cho link "Xem {n} việc đã xử lý về {username}" | SRS 5.3, REQ-ADMIN-04 |
 
 Kéo theo ngoài SRS: biểu đồ Tổng quan tự vẽ SVG, không thêm thư viện (B8); các chỗ frame ↔ spec (C1–C18, mục D) ghi ở spec từng area; frame còn nợ sửa (giữ spinner ở `S-ADM-RPT-02 · submitting`, icon `refresh-cw` ở màn lỗi, số KPI Activation của thế giới A / K / P, các lỗi vẽ ở mục D) — người cầm `.pen`. Ticket sửa / bàn giao: #174, #176, #179, #180, #181, #182, #183, #175, #187, #196.
+
+## 35. CR-30 — coverage backend đo unit + e2e (chốt 04/12/2026, **đã áp vào SRS v1.13 ngày 04/12/2026**)
+
+Bối cảnh: #213 (P1-B5) đặt ngưỡng NFR-MAINT-02 trên CI. Đo trên `main` ngày 04/12/2026, unit test riêng chỉ phủ 31% dòng của backend (Study 13%), vì service và repository của backend được test bằng e2e với Postgres thật. Viết unit test mock Drizzle chỉ để đạt số thì không thêm độ tin cậy. Người làm chốt ngày 04/12/2026.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | Coverage của NFR-MAINT-02 tính theo **dòng** | SRS NFR-MAINT-02 |
+| 2 | **Backend** đo unit + e2e chung một lượt (`apps/backend/vitest.config.cov.ts`); app (`apps/mobile/src/domain`) và `packages/shared` đo unit. Ngưỡng giữ nguyên: Permission & Study ≥ 80%, toàn backend ≥ 60%, logic app ≥ 50% | SRS NFR-MAINT-02 |
+
+Số đo lúc chốt: backend 92,6% (Permission 100%, Study 96,7%), shared Permission 100%, mobile `domain` 93,9% (Study 96,3%).
+
+Kéo theo ngoài SRS: CI chạy `pnpm test:cov` thay `test:e2e`; cách chạy ở máy ghi ở `docs/getting-started.md` mục 3.4.

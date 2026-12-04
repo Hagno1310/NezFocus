@@ -7,3 +7,19 @@ onlyBuiltDependencies:
 
 # Expo/Metro and native autolinking are most reliable with a flat node_modules.
 nodeLinker: hoisted
+
+# NFR-SEC-10: same-major fixes the parents still pin back; drop once `pnpm why` shows them moved.
+overrides:
+  body-parser@>=2.0.0 <2.4.0: ^2.4.0 # @nestjs/platform-express › express
+  multer@>=2.0.0 <2.5.0: ^2.5.0 # @nestjs/platform-express
+  websocket-driver@<0.8.2: ^0.8.2 # firebase-admin › faye-websocket
+  ws@>=7.0.0 <7.5.14: ^7.5.14 # @expo/cli › @react-native/dev-middleware
+  ws@>=8.0.0 <8.23.0: ^8.23.0 # @expo/cli
+  node-forge@<1.4.1: ^1.4.1 # @expo/cli
+  cross-spawn@>=7.0.0 <7.1.0: ^7.1.0 # @expo/cli › @expo/spawn-async
+
+# NFR-SEC-10 exceptions to `pnpm audit --audit-level high` (CI): each has a reason and a review date.
+auditConfig:
+  ignoreGhsas:
+    # zod 3 in @expo/cli (build tool, not in the APK; fix only in zod 4). Review 04/03/2027 or next SDK.
+    - GHSA-mrhx-c7xc-m3w5

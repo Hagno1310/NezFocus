@@ -30,6 +30,7 @@ export function NotificationRow({
   unread,
   unreadLabel,
   onPress,
+  note,
   children,
 }: {
   visual: NotificationRowVisual;
@@ -40,6 +41,7 @@ export function NotificationRow({
   unread: boolean;
   unreadLabel: string; // "Chưa đọc. "
   onPress?: () => void;
+  note?: string; // under the buttons: why they are off ("Cần kết nối mạng…")
   children?: ReactNode;
 }) {
   const { colors } = useTheme();
@@ -101,6 +103,11 @@ export function NotificationRow({
         <View style={[styles.actions, large && styles.actionsStacked]}>
           {children}
         </View>
+      )}
+      {!!note && (
+        <Text variant="label" color="text-tertiary" style={styles.note}>
+          {note}
+        </Text>
       )}
       <View style={[styles.divider, { backgroundColor: colors.border }]} />
     </View>
@@ -181,6 +188,12 @@ const styles = StyleSheet.create({
     marginTop: -space[1],
   },
   actionsStacked: { flexDirection: 'column', alignItems: 'stretch' },
+  note: {
+    paddingLeft: TEXT_LEFT,
+    paddingRight: space[3],
+    paddingBottom: GAP,
+    marginTop: -space[2],
+  },
   divider: {
     height: StyleSheet.hairlineWidth,
     marginLeft: TEXT_LEFT,

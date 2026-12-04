@@ -1,9 +1,5 @@
 import { Injectable } from '@nestjs/common';
-import {
-  NotificationData,
-  type InboxItem,
-  type NotificationType,
-} from '@nezfocus/shared';
+import { NotificationData, type NotificationType } from '@nezfocus/shared';
 import { Clock } from '../../common/clock.js';
 import { SnowflakeGenerator } from '../../common/snowflake.js';
 import { EventPublisher } from '../gateway/event-publisher.js';
@@ -11,8 +7,8 @@ import {
   NotificationsRepository,
   type NotificationSource,
 } from './notifications.repository.js';
+import { InboxService } from './inbox.js';
 import { PushDispatcher } from './push-service.js';
-import type { NotificationRow } from './notifications.schema.js';
 
 export type { NotificationSource };
 
@@ -51,6 +47,7 @@ export class DbNotificationService extends NotificationService {
     private readonly ids: SnowflakeGenerator,
     private readonly clock: Clock,
     private readonly push: PushDispatcher,
+    private readonly inbox: InboxService,
   ) {
     super();
   }
@@ -75,7 +72,9 @@ export class DbNotificationService extends NotificationService {
       readAt: opts.read ? this.clock.now() : null,
     });
     if (!row) return null;
-    await this.events.toUser(userId, 'NOTIFICATION_CREATE', toInboxItem(row));
+    // AC1: the row ready to show, like the list (names, channel, preview).
+    const [item] = await this.inbox.items(userId, [row]);
+    await this.events.toUser(userId, 'NOTIFICATION_CREATE', item!);
     // Not awaited: a friend request's 201 does not wait for FCM; forItem never throws.
     void this.push.forItem(userId, row.id, type, parsed as NotificationData<T>);
     return row.id;
@@ -106,20 +105,3 @@ export class DbNotificationService extends NotificationService {
       });
   }
 }
-
-// ponytail: P4-B1.2 (#188) dựng actor / server / kênh / preview như danh sách trước khi gửi.
-const toInboxItem = (row: NotificationRow) =>
-  ({
-    id: String(row.id),
-    type: row.type,
-    data: row.data,
-    task_id: row.taskId === null ? null : String(row.taskId),
-    read: row.readAt !== null,
-    created_at: row.createdAt.toISOString(),
-    actor: null,
-    server: null,
-    channel: null,
-    role_name: null,
-    preview: null,
-    friend: null,
-  }) as InboxItem;

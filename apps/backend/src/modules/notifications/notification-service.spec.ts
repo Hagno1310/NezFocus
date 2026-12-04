@@ -31,6 +31,22 @@ function setup(existing: NotificationRow[] = []) {
       rows.push(created);
       return created;
     },
+    markReadByMessage: async (
+      userId: bigint,
+      channelId: bigint,
+      upTo: bigint,
+      at: Date,
+    ) =>
+      rows
+        .filter(
+          (r) =>
+            r.userId === userId &&
+            r.readAt === null &&
+            ['mention', 'reply'].includes(r.type) &&
+            r.data.channel_id === String(channelId) &&
+            BigInt(r.data.message_id as string) <= upTo,
+        )
+        .map((r) => ((r.readAt = at), r.id)),
     deleteBySource: async (source: { message_id: bigint }) => {
       const gone = rows.filter(
         (r) => r.data.message_id === String(source.message_id),
@@ -82,6 +98,12 @@ describe('NotificationService.create (REQ-NOTIF-05)', () => {
           task_id: null,
           read: false,
           created_at: NOW.toISOString(),
+          actor: null,
+          server: null,
+          channel: null,
+          role_name: null,
+          preview: null,
+          friend: null,
         },
       },
     ]);
@@ -180,4 +202,30 @@ const row = (id: bigint, userId: bigint): NotificationRow => ({
   taskId: null,
   readAt: null,
   createdAt: NOW,
+});
+
+describe('NotificationService.markReadByMessage (REQ-NOTIF-05 AC5)', () => {
+  it('reading in the channel marks my items up to that message, NOTIFICATION_READ', async () => {
+    const { service, rows, sent } = setup();
+    await service.create(AN, 'reply', reply); // message 5 in channel 4
+    await service.create(AN, 'mention', {
+      ...reply,
+      message_id: '7',
+      via: 'user',
+    });
+    sent.length = 0;
+    await service.markReadByMessage(AN, 4n, 6n);
+    expect(rows.map((r) => r.readAt)).toEqual([NOW, null]);
+    expect(sent).toEqual([
+      { userId: AN, t: 'NOTIFICATION_READ', d: { ids: ['100'] } },
+    ]);
+  });
+
+  it('(negative) nothing unread there: no event', async () => {
+    const { service, sent } = setup();
+    await service.create(AN, 'reply', reply);
+    sent.length = 0;
+    await service.markReadByMessage(AN, 99n, 6n);
+    expect(sent).toEqual([]);
+  });
 });

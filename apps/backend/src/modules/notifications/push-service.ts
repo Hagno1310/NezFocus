@@ -2,6 +2,7 @@ import { Injectable, Logger } from '@nestjs/common';
 import {
   concealPush,
   isDataPush,
+  NOTIFICATION_PUSH,
   parseMentions,
   PushPayload,
   type Locale,
@@ -28,16 +29,6 @@ import { PushQueue } from './push.queue.js';
 export abstract class PushService {
   abstract send(userId: bigint, request: PushRequest): Promise<void>;
 }
-
-// Inbox types that push.
-const ITEM_PUSH: Partial<Record<NotificationType, PushType>> = {
-  mention: 'mention',
-  reply: 'reply',
-  friend_request: 'friend_request',
-  owner_transferred: 'owner_transferred',
-  task_assigned: 'task_assigned', // REQ-STUDY-06 AC15
-  task_reminder: 'deadline', // REQ-STUDY-06 nhắc hạn
-};
 
 // What a push is about, before its text is written in the recipient's language.
 type Draft = Omit<PushPayload, 'title' | 'body'> & {
@@ -105,7 +96,7 @@ export class PushDispatcher extends PushService {
     type: T,
     data: NotificationData<T>,
   ) {
-    const pushType = ITEM_PUSH[type];
+    const pushType = NOTIFICATION_PUSH[type];
     if (!pushType) return;
     // A reminder has no actor: nobody to be blocked by.
     const actor = (data as { actor_id?: string }).actor_id;

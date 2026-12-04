@@ -7,7 +7,9 @@ import {
   ReportReviewedData,
   ReportsPendingData,
 } from '../safety/report.contract.js';
+import { MessageAuthor } from '../messages/message.contract.js';
 import { SnowflakeId } from '../snowflake.js';
+import { type PushType } from './push.contract.js';
 import {
   TaskAssignedData,
   TaskReminderData,
@@ -111,7 +113,6 @@ const NotificationOf = <T extends NotificationType>(type: T) =>
     data: NotificationData[type],
   });
 
-// P4-B1.1 (#187) adds the resolved actor and source for the inbox list.
 export type Notification = {
   [T in NotificationType]: z.infer<typeof NotificationBase> & {
     type: T;
@@ -129,3 +130,97 @@ export const Notification = z.discriminatedUnion(
 
 export const NotificationDeleted = z.object({ ids: z.array(SnowflakeId) });
 export type NotificationDeleted = z.infer<typeof NotificationDeleted>;
+
+// REQ-NOTIF-02 / spec 06 › Push: the push an item sends; null = inbox only. missed_call: the
+// ringing push was the alert (SRS NOTIF-02 lists no missed-call push, chốt 04/12/2026).
+export const NOTIFICATION_PUSH = {
+  mention: 'mention',
+  reply: 'reply',
+  friend_request: 'friend_request',
+  friend_accepted: null,
+  task_assigned: 'task_assigned',
+  task_reminder: 'deadline',
+  task_unassigned: null,
+  missed_call: null,
+  owner_transferred: 'owner_transferred',
+  moderation: null,
+  report_reviewed: null, // REQ-NOTIF-05 AC12
+  reports_pending: null,
+  profile_reset: null,
+  server_removed: null,
+} as const satisfies Record<NotificationType, PushType | null>;
+
+export const NotificationRoutes = {
+  // SRS 5.3 Notify · bearer · GET ListNotificationsQuery → NotificationPage
+  list: '/users/@me/notifications',
+  // POST MarkNotificationsReadRequest → 204; an id that is not mine → 40401, nothing marked
+  read: '/users/@me/notifications/read',
+} as const;
+
+export const NOTIFICATION_PAGE = 30; // spec 06 S-NOTI-01: 30 items a page
+
+// before = next_cursor of the previous page.
+export const ListNotificationsQuery = z.object({
+  before: SnowflakeId.optional(),
+});
+export type ListNotificationsQuery = z.infer<typeof ListNotificationsQuery>;
+
+// What the row shows, read when listed (NFR-I18N-04): names, the message as it reads now.
+const InboxSource = z.object({
+  // Who the title names: data.actor_id, or report_reviewed's subject. Deleted: names null.
+  actor: MessageAuthor.nullable(),
+  server: z.object({ id: SnowflakeId, name: z.string() }).nullable(),
+  // dm: a DM (missed_call, report_reviewed "Tin nhắn riêng"), name null.
+  channel: z
+    .object({
+      id: SnowflakeId,
+      name: z.string().nullable(),
+      type: z.enum(['text', 'voice', 'dm']),
+    })
+    .nullable(),
+  role_name: z.string().nullable(), // mention via @role: "{Tên} nhắc tới @{role}"
+  // mention / reply: the message now, mentions written "@Tên"; null once it is gone (AC11).
+  preview: z
+    .object({ text: z.string(), images: z.number().int().nonnegative() })
+    .nullable(),
+  // friend_request: accepted → "Bạn và {Tên} đã là bạn bè"; declined / cancelled → no item.
+  friend: z
+    .object({
+      state: z.enum(['pending', 'accepted']),
+      message: z.string().nullable(), // REQ-FRIEND-01 request message, gone once accepted
+    })
+    .nullable(),
+});
+
+export type InboxItem = Notification & z.infer<typeof InboxSource>;
+export const InboxItem = z.discriminatedUnion(
+  'type',
+  NotificationType.options.map((type) =>
+    NotificationOf(type).extend(InboxSource.shape),
+  ) as unknown as [
+    ReturnType<typeof NotificationOf>,
+    ...ReturnType<typeof NotificationOf>[],
+  ],
+) as unknown as z.ZodType<InboxItem>;
+
+// Newest first. Hidden items (REQ-NOTIF-05 "Gỡ khi nguồn biến mất") are neither listed nor
+// counted; a page may hold fewer than 30 then. next_cursor null = end-of-list.
+export const NotificationPage = z.object({
+  items: z.array(InboxItem),
+  next_cursor: SnowflakeId.nullable(),
+  unread_count: z.number().int().nonnegative(), // badge of the tab (C-03)
+});
+export type NotificationPage = z.infer<typeof NotificationPage>;
+
+// AC7: all = mine up to before_id (the newest item the app has); a later item stays unread.
+export const MarkNotificationsReadRequest = z.union([
+  z.object({ ids: z.array(SnowflakeId).min(1).max(100) }).strict(),
+  z.object({ all: z.literal(true), before_id: SnowflakeId }).strict(),
+]);
+export type MarkNotificationsReadRequest = z.infer<
+  typeof MarkNotificationsReadRequest
+>;
+
+// SRS 5.4: the same body, to every session of the user (AC2, AC5 sends ids).
+export const NotificationRead = MarkNotificationsReadRequest;
+export type NotificationRead = MarkNotificationsReadRequest;

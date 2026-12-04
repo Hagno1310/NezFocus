@@ -2,10 +2,18 @@ import { describe, expect, it } from 'vitest';
 import { GatewayOp } from '../gateway/gateway.contract.js';
 import { parseDispatch } from '../gateway/events.contract.js';
 import {
+  InboxItem,
+  ListNotificationsQuery,
+  MarkNotificationsReadRequest,
   Notification,
+  NOTIFICATION_PAGE,
+  NOTIFICATION_PUSH,
   NotificationData,
+  NotificationPage,
+  NotificationRoutes,
   NotificationType,
 } from './notification.contract.js';
+import { PushType } from './push.contract.js';
 
 const ids = {
   actor_id: '11',
@@ -83,23 +91,7 @@ describe('notification data (REQ-NOTIF-05)', () => {
     ).toEqual({ ...base, type: 'friend_accepted', data: { actor_id: '11' } });
   });
 
-  it('NOTIFICATION_CREATE / NOTIFICATION_DELETE are gateway events (SRS 5.4)', () => {
-    const notification = {
-      id: '1',
-      type: 'reply',
-      data: ids,
-      task_id: null,
-      read: false,
-      created_at: '2026-11-13T10:00:00.000Z',
-    };
-    expect(
-      parseDispatch({
-        op: GatewayOp.DISPATCH,
-        t: 'NOTIFICATION_CREATE',
-        s: 1,
-        d: notification,
-      }),
-    ).toEqual({ t: 'NOTIFICATION_CREATE', s: 1, d: notification });
+  it('NOTIFICATION_DELETE is a gateway event (SRS 5.4)', () => {
     expect(
       parseDispatch({
         op: GatewayOp.DISPATCH,
@@ -108,5 +100,131 @@ describe('notification data (REQ-NOTIF-05)', () => {
         d: { ids: ['1'] },
       }),
     ).toEqual({ t: 'NOTIFICATION_DELETE', s: 2, d: { ids: ['1'] } });
+  });
+});
+
+describe('inbox contract (P4-B1.1 #187)', () => {
+  const author = {
+    id: '11',
+    username: 'binh.tran',
+    display_name: 'Bình',
+    avatar: null,
+  };
+  const item = {
+    id: '9',
+    type: 'mention',
+    data: { ...ids, via: 'user' },
+    task_id: null,
+    read: false,
+    created_at: '2026-10-18T13:10:00.000Z',
+    actor: author,
+    server: { id: '22', name: 'Ôn thi Giải tích 2' },
+    channel: { id: '33', name: 'hoi-dap', type: 'text' },
+    role_name: null,
+    preview: { text: '@An tối nay 20:30 vào Phòng học', images: 0 },
+    friend: null,
+  };
+
+  it('an inbox item is the stored item plus what the row shows', () => {
+    expect(InboxItem.parse(item)).toEqual(item);
+    const { preview: _, ...noPreview } = item;
+    expect(() => InboxItem.parse(noPreview)).toThrow();
+    // A deleted account keeps its id, names null (C-31 `deleted-actor`).
+    const gone = { ...author, username: null, display_name: null };
+    expect(InboxItem.parse({ ...item, actor: gone }).actor).toEqual(gone);
+    expect(() =>
+      InboxItem.parse({ ...item, type: 'reply', data: { actor_id: '11' } }),
+    ).toThrow();
+  });
+
+  it('a friend request item says whether it was accepted', () => {
+    const request = {
+      ...item,
+      type: 'friend_request',
+      data: { actor_id: '11' },
+      server: null,
+      channel: null,
+      preview: null,
+      friend: { state: 'pending', message: 'Mình là Giang lớp K22' },
+    };
+    expect(InboxItem.parse(request).friend?.state).toBe('pending');
+    expect(() =>
+      InboxItem.parse({
+        ...request,
+        friend: { state: 'declined', message: null },
+      }),
+    ).toThrow();
+  });
+
+  it('a page: newest first, a cursor, the unread count of what is visible', () => {
+    expect(NOTIFICATION_PAGE).toBe(30);
+    expect(ListNotificationsQuery.parse({})).toEqual({});
+    expect(ListNotificationsQuery.parse({ before: '9' })).toEqual({
+      before: '9',
+    });
+    expect(() => ListNotificationsQuery.parse({ before: 'x' })).toThrow();
+    const page = { items: [item], next_cursor: null, unread_count: 4 };
+    expect(NotificationPage.parse(page)).toEqual(page);
+    expect(() =>
+      NotificationPage.parse({ ...page, unread_count: -1 }),
+    ).toThrow();
+  });
+
+  it('marking read takes ids, or all up to before_id (AC7)', () => {
+    expect(MarkNotificationsReadRequest.parse({ ids: ['1', '2'] })).toEqual({
+      ids: ['1', '2'],
+    });
+    expect(
+      MarkNotificationsReadRequest.parse({ all: true, before_id: '9' }),
+    ).toEqual({ all: true, before_id: '9' });
+    expect(() => MarkNotificationsReadRequest.parse({ ids: [] })).toThrow();
+    expect(() => MarkNotificationsReadRequest.parse({ all: true })).toThrow();
+    expect(() =>
+      MarkNotificationsReadRequest.parse({
+        ids: ['1'],
+        all: true,
+        before_id: '9',
+      }),
+    ).toThrow();
+    expect(NotificationRoutes).toEqual({
+      list: '/users/@me/notifications',
+      read: '/users/@me/notifications/read',
+    });
+  });
+
+  it('NOTIFICATION_CREATE carries the inbox item, NOTIFICATION_READ the read', () => {
+    expect(
+      parseDispatch({
+        op: GatewayOp.DISPATCH,
+        t: 'NOTIFICATION_CREATE',
+        s: 1,
+        d: item,
+      }),
+    ).toEqual({ t: 'NOTIFICATION_CREATE', s: 1, d: item });
+    for (const d of [{ ids: ['9'] }, { all: true, before_id: '9' }])
+      expect(
+        parseDispatch({
+          op: GatewayOp.DISPATCH,
+          t: 'NOTIFICATION_READ',
+          s: 2,
+          d,
+        }),
+      ).toEqual({ t: 'NOTIFICATION_READ', s: 2, d });
+  });
+
+  it('which types push (REQ-NOTIF-02, spec 06 Push)', () => {
+    expect(Object.keys(NOTIFICATION_PUSH)).toEqual(NotificationType.options);
+    expect(
+      Object.entries(NOTIFICATION_PUSH).filter(([, push]) => push !== null),
+    ).toEqual([
+      ['mention', 'mention'],
+      ['reply', 'reply'],
+      ['friend_request', 'friend_request'],
+      ['task_assigned', 'task_assigned'],
+      ['task_reminder', 'deadline'],
+      ['owner_transferred', 'owner_transferred'],
+    ]);
+    for (const push of Object.values(NOTIFICATION_PUSH))
+      if (push) expect(PushType.options).toContain(push);
   });
 });

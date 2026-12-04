@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, sql, type SQL } from 'drizzle-orm';
+import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
 import { DB, type Db } from '../../db/db.module.js';
 import { notifications, type NotificationRow } from './notifications.schema.js';
 
@@ -23,6 +23,29 @@ export class NotificationsRepository {
       .onConflictDoNothing()
       .returning();
     return created;
+  }
+
+  // REQ-NOTIF-05 AC5: the unread mention / reply items of messages up to upTo in the channel.
+  async markReadByMessage(
+    userId: bigint,
+    channelId: bigint,
+    upTo: bigint,
+    at: Date,
+  ) {
+    const rows = await this.db
+      .update(notifications)
+      .set({ readAt: at })
+      .where(
+        and(
+          eq(notifications.userId, userId),
+          isNull(notifications.readAt),
+          sql`${notifications.type} IN ('mention', 'reply')`,
+          sql`${notifications.data}->>'channel_id' = ${String(channelId)}`,
+          sql`(${notifications.data}->>'message_id')::bigint <= ${upTo}`,
+        ),
+      )
+      .returning({ id: notifications.id });
+    return rows.map((r) => r.id);
   }
 
   deleteBySource(source: NotificationSource) {

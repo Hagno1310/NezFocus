@@ -2,8 +2,9 @@ import { z } from 'zod';
 import { Call } from '../calls/call.contract.js';
 import { UserSettings } from '../account/settings.contract.js';
 import {
-  Notification,
+  InboxItem,
   NotificationDeleted,
+  NotificationRead,
 } from '../notifications/notification.contract.js';
 import { CurrentUser } from '../auth/auth.contract.js';
 import {
@@ -118,7 +119,8 @@ export const DispatchEvents = {
   RELATIONSHIP_ADD: Relationship, // REQ-FRIEND-01..03: to every session of the user whose list changed
   RELATIONSHIP_REMOVE: RelationshipRemove, // decline: only the decliner (FRIEND-02 AC3); block: as an unfriend for the blocked
   TYPING_START: TypingStart, // REQ-MSG-06: to sessions SUBSCRIBEd to the server that can view the channel, not the typer
-  NOTIFICATION_CREATE: Notification, // REQ-NOTIF-05: to every session of the recipient
+  NOTIFICATION_CREATE: InboxItem, // REQ-NOTIF-05: to every session of the recipient, row ready to show
+  NOTIFICATION_READ: NotificationRead, // REQ-NOTIF-05 AC2 / AC5: to every session of the user
   NOTIFICATION_DELETE: NotificationDeleted, // REQ-NOTIF-05: its source is gone (message, task, friend request)
   VOICE_STATE_UPDATE: VoiceState, // REQ-VC-01: to who can view the channel; the leaver's own copy has `reason`
   // REQ-DMVC-01, SRS 7.5.3: to every session of both sides. CREATE when it starts ringing (not

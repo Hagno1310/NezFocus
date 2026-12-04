@@ -108,7 +108,9 @@ describe('InboxService (REQ-NOTIF-05)', () => {
     const { inbox } = setup(rows);
     const page = await inbox.page(AN);
     expect(page.items).toHaveLength(20);
-    expect(page.items.every((i) => i.data.channel_id === '4')).toBe(true);
+    expect(
+      page.items.every((i) => i.type === 'reply' && i.data.channel_id === '4'),
+    ).toBe(true);
     expect(page.next_cursor).toBeNull();
     expect(page.unread_count).toBe(20);
   });

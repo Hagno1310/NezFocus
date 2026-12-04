@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import {
   NotificationData,
-  type Notification,
+  type InboxItem,
   type NotificationType,
 } from '@nezfocus/shared';
 import { Clock } from '../../common/clock.js';
@@ -34,6 +34,13 @@ export abstract class NotificationService {
   ): Promise<bigint | null>;
   // Source gone (message / task deleted, request declined or cancelled) → NOTIFICATION_DELETE.
   abstract deleteBySource(source: NotificationSource): Promise<void>;
+  // REQ-NOTIF-05 AC5: I read up to upToMessageId in the channel (MESSAGE_ACK, CHANNEL_READ) →
+  // my mention / reply items there turn read, NOTIFICATION_READ {ids}. Never the other way (CR-21).
+  abstract markReadByMessage(
+    userId: bigint,
+    channelId: bigint,
+    upToMessageId: bigint,
+  ): Promise<void>;
 }
 
 @Injectable()
@@ -68,11 +75,7 @@ export class DbNotificationService extends NotificationService {
       readAt: opts.read ? this.clock.now() : null,
     });
     if (!row) return null;
-    await this.events.toUser(
-      userId,
-      'NOTIFICATION_CREATE',
-      toNotification(row),
-    );
+    await this.events.toUser(userId, 'NOTIFICATION_CREATE', toInboxItem(row));
     // Not awaited: a friend request's 201 does not wait for FCM; forItem never throws.
     void this.push.forItem(userId, row.id, type, parsed as NotificationData<T>);
     return row.id;
@@ -85,9 +88,27 @@ export class DbNotificationService extends NotificationService {
     for (const [userId, ids] of byUser)
       await this.events.toUser(userId, 'NOTIFICATION_DELETE', { ids });
   }
+
+  async markReadByMessage(
+    userId: bigint,
+    channelId: bigint,
+    upToMessageId: bigint,
+  ) {
+    const ids = await this.repo.markReadByMessage(
+      userId,
+      channelId,
+      upToMessageId,
+      this.clock.now(),
+    );
+    if (ids.length)
+      await this.events.toUser(userId, 'NOTIFICATION_READ', {
+        ids: ids.map(String),
+      });
+  }
 }
 
-const toNotification = (row: NotificationRow) =>
+// ponytail: P4-B1.2 (#188) dựng actor / server / kênh / preview như danh sách trước khi gửi.
+const toInboxItem = (row: NotificationRow) =>
   ({
     id: String(row.id),
     type: row.type,
@@ -95,4 +116,10 @@ const toNotification = (row: NotificationRow) =>
     task_id: row.taskId === null ? null : String(row.taskId),
     read: row.readAt !== null,
     created_at: row.createdAt.toISOString(),
-  }) as Notification;
+    actor: null,
+    server: null,
+    channel: null,
+    role_name: null,
+    preview: null,
+    friend: null,
+  }) as InboxItem;

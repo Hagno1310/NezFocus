@@ -76,6 +76,22 @@ describe('push text (REQ-NOTIF-02, SRS 5.6 CR-28 #36)', () => {
     });
   });
 
+  it('owner_transferred auto (SAFE-02 AC3, spec 06 04/12/2026): no former Owner named', () => {
+    const subject = {
+      type: 'owner_transferred' as const,
+      actor: 'Khánh',
+      server: 'Chợ tài liệu K22',
+      auto: true,
+    };
+    expect(pushText(subject, 'vi')).toEqual({
+      title: 'Bạn đã trở thành Owner của Chợ tài liệu K22',
+      body: 'Chợ tài liệu K22',
+    });
+    expect(pushText(subject, 'en').title).toBe(
+      'You are now the Owner of Chợ tài liệu K22',
+    );
+  });
+
   it('owner_transferred (SRV-05, spec 06): the item sentence, the server as body', () => {
     const subject = {
       type: 'owner_transferred' as const,

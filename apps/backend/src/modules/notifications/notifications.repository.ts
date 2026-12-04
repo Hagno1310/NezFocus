@@ -1,5 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { and, eq, isNull, sql, type SQL } from 'drizzle-orm';
+import {
+  and,
+  desc,
+  eq,
+  inArray,
+  isNull,
+  lt,
+  lte,
+  sql,
+  type SQL,
+} from 'drizzle-orm';
 import { DB, type Db } from '../../db/db.module.js';
 import { notifications, type NotificationRow } from './notifications.schema.js';
 
@@ -23,6 +33,77 @@ export class NotificationsRepository {
       .onConflictDoNothing()
       .returning();
     return created;
+  }
+
+  // Newest first; before = an id of the previous page.
+  page(userId: bigint, before: bigint | undefined, limit: number) {
+    return this.db
+      .select()
+      .from(notifications)
+      .where(
+        and(
+          eq(notifications.userId, userId),
+          before === undefined ? undefined : lt(notifications.id, before),
+        ),
+      )
+      .orderBy(desc(notifications.id))
+      .limit(limit);
+  }
+
+  unread(userId: bigint) {
+    return this.db
+      .select()
+      .from(notifications)
+      .where(
+        and(eq(notifications.userId, userId), isNull(notifications.readAt)),
+      );
+  }
+
+  // How many of ids are userId's.
+  async owned(userId: bigint, ids: bigint[]) {
+    const rows = await this.db
+      .select({ id: notifications.id })
+      .from(notifications)
+      .where(
+        and(eq(notifications.userId, userId), inArray(notifications.id, ids)),
+      );
+    return rows.length;
+  }
+
+  async markRead(userId: bigint, ids: bigint[], at: Date) {
+    await this.db
+      .update(notifications)
+      .set({ readAt: at })
+      .where(
+        and(
+          eq(notifications.userId, userId),
+          inArray(notifications.id, ids),
+          isNull(notifications.readAt),
+        ),
+      );
+  }
+
+  // REQ-NOTIF-05 AC7: up to beforeId only; an item that arrived meanwhile stays unread.
+  async markAllRead(userId: bigint, beforeId: bigint, at: Date) {
+    await this.db
+      .update(notifications)
+      .set({ readAt: at })
+      .where(
+        and(
+          eq(notifications.userId, userId),
+          lte(notifications.id, beforeId),
+          isNull(notifications.readAt),
+        ),
+      );
+  }
+
+  // REQ-NOTIF-05 "Lưu giữ": items older than cutoff.
+  async purgeBefore(cutoff: Date) {
+    const gone = await this.db
+      .delete(notifications)
+      .where(lt(notifications.createdAt, cutoff))
+      .returning({ id: notifications.id });
+    return gone.length;
   }
 
   // REQ-NOTIF-05 AC5: the unread mention / reply items of messages up to upTo in the channel.

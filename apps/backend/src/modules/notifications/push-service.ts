@@ -160,7 +160,8 @@ export class PushDispatcher extends PushService {
         };
       }
       if (pushType === 'owner_transferred') {
-        const { server_id } = data as NotificationData<'owner_transferred'>;
+        const { server_id, auto } =
+          data as NotificationData<'owner_transferred'>;
         const server = await this.content.serverName(server_id);
         if (!server) return null;
         return {
@@ -172,6 +173,7 @@ export class PushDispatcher extends PushService {
             type: 'owner_transferred',
             actor: await this.name(actorId),
             server,
+            auto,
           },
         };
       }

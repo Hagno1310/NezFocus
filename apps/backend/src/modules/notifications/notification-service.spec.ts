@@ -3,6 +3,7 @@ import type { NotificationsRepository } from './notifications.repository.js';
 import type { EventPublisher } from '../gateway/event-publisher.js';
 import type { SnowflakeGenerator } from '../../common/snowflake.js';
 import { DbNotificationService } from './notification-service.js';
+import type { InboxService } from './inbox.js';
 import type { PushDispatcher } from './push-service.js';
 
 const NOW = new Date('2026-11-13T10:00:00.000Z');
@@ -68,6 +69,16 @@ function setup(existing: NotificationRow[] = []) {
       forItem: async (userId: bigint, itemId: bigint, type: string) =>
         void pushed.push({ userId, itemId, type }),
     } as unknown as PushDispatcher,
+    // InboxService.items is tested on its own (inbox.e2e-spec): here the row's own fields.
+    {
+      items: async (_: bigint, list: NotificationRow[]) =>
+        list.map((r) => ({
+          id: String(r.id),
+          type: r.type,
+          task_id: r.taskId === null ? null : String(r.taskId),
+          read: r.readAt !== null,
+        })),
+    } as unknown as InboxService,
   );
   return { service, rows, sent, pushed };
 }
@@ -91,20 +102,7 @@ describe('NotificationService.create (REQ-NOTIF-05)', () => {
       {
         userId: AN,
         t: 'NOTIFICATION_CREATE',
-        d: {
-          id: '100',
-          type: 'reply',
-          data: reply,
-          task_id: null,
-          read: false,
-          created_at: NOW.toISOString(),
-          actor: null,
-          server: null,
-          channel: null,
-          role_name: null,
-          preview: null,
-          friend: null,
-        },
+        d: { id: '100', type: 'reply', task_id: null, read: false },
       },
     ]);
   });

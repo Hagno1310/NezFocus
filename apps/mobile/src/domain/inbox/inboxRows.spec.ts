@@ -1,0 +1,54 @@
+import type { InboxItem } from '@nezfocus/shared';
+import { describe, expect, it } from 'vitest';
+import { absoluteDate, inboxRows, sentAt } from './inboxRows';
+
+const TZ = 'Asia/Ho_Chi_Minh';
+const at = (local: string) => new Date(`${local}+07:00`).toISOString();
+const NOW = new Date(at('2026-10-18T20:12:00')); // spec 06: Chủ Nhật 18/10/2026 20:12
+
+describe('inbox times (spec 06 › Thời gian)', () => {
+  it('today and yesterday HH:mm, earlier dd/MM, another year dd/MM/yyyy', () => {
+    expect(sentAt(at('2026-10-18T20:10:00'), NOW, TZ)).toBe('20:10');
+    expect(sentAt(at('2026-10-17T21:40:00'), NOW, TZ)).toBe('21:40');
+    expect(sentAt(at('2026-10-16T21:59:00'), NOW, TZ)).toBe('16/10');
+    expect(sentAt(at('2025-12-28T09:00:00'), NOW, TZ)).toBe('28/12/2025');
+  });
+
+  it('groups HÔM NAY / HÔM QUA / TRƯỚC ĐÓ in the user time zone; past midnight they move', () => {
+    const item = (id: string, local: string) =>
+      ({ id, created_at: at(local) }) as InboxItem;
+    const items = [
+      item('3', '2026-10-18T19:00:00'),
+      item('2', '2026-10-17T23:00:00'),
+      item('1', '2026-10-16T15:40:00'),
+    ];
+    const shape = (now: Date) =>
+      inboxRows(items, now, TZ).map((r) =>
+        r.kind === 'group' ? r.group : r.time,
+      );
+    expect(shape(NOW)).toEqual([
+      'today',
+      '19:00',
+      'yesterday',
+      '23:00',
+      'earlier',
+      '16/10',
+    ]);
+    expect(shape(new Date(at('2026-10-19T00:00:00')))).toEqual([
+      'yesterday',
+      '19:00',
+      'earlier',
+      '17/10',
+      '16/10',
+    ]);
+  });
+
+  it('dates inside an item: "18/10 · 21:00", the year when another', () => {
+    expect(absoluteDate(at('2026-10-18T21:00:00'), NOW, TZ)).toBe(
+      '18/10 · 21:00',
+    );
+    expect(absoluteDate(at('2027-01-05T09:00:00'), NOW, TZ)).toBe(
+      '05/01/2027 · 09:00',
+    );
+  });
+});

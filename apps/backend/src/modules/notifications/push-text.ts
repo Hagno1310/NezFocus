@@ -27,7 +27,8 @@ export type PushSubject =
       username: string;
       note: string | null;
     }
-  | { type: 'owner_transferred'; actor: string; server: string }
+  // auto: the former Owner was locked for good (REQ-SAFE-02 AC3); not named.
+  | { type: 'owner_transferred'; actor: string; server: string; auto?: boolean }
   // REQ-STUDY-06 AC15; due: dueText of the deadline when assigned, null = none.
   | { type: 'task_assigned'; actor: string; task: string; due: string | null }
   // REQ-STUDY-06 nhắc hạn; unassigned: to the creator, nobody left on it.
@@ -51,6 +52,7 @@ const TEXT = {
     friendRequest: (a: string) => `${a} muốn kết bạn`,
     ownerTransferred: (a: string, s: string) =>
       `${a} đã chuyển quyền Owner của ${s} cho bạn`,
+    ownerAuto: (s: string) => `Bạn đã trở thành Owner của ${s}`,
     image: 'Đã gửi ảnh',
     unknown: 'Không rõ',
     // S-CALL-02 `notification`: "Chi · Cuộc gọi thoại đến" · "Nghe máy sẽ rời {phòng}".
@@ -72,6 +74,7 @@ const TEXT = {
     friendRequest: (a: string) => `${a} wants to be friends`,
     ownerTransferred: (a: string, s: string) =>
       `${a} made you the Owner of ${s}`,
+    ownerAuto: (s: string) => `You are now the Owner of ${s}`,
     image: 'Sent an image',
     unknown: 'Unknown',
     call: (a: string, video: boolean) =>
@@ -116,7 +119,9 @@ export function pushText(subject: PushSubject, locale: Locale) {
     // Spec 06 `owner_transferred`: the item's sentence; its source line is the server.
     case 'owner_transferred':
       return {
-        title: t.ownerTransferred(subject.actor, subject.server),
+        title: subject.auto
+          ? t.ownerAuto(subject.server)
+          : t.ownerTransferred(subject.actor, subject.server),
         body: subject.server,
       };
     case 'call':
@@ -165,12 +170,8 @@ export function dueText(iso: string, now: Date, timeZone: string) {
 
 const TOKEN = /<@(\d{1,20})>|<@&(\d{1,20})>|<#(\d{1,20})>/g;
 
-export function messageBody(
-  content: string,
-  images: number,
-  names: PushNames,
-  locale: Locale,
-) {
+// Mentions written as "@Tên" / "#kênh", cut to BODY_MAX; the inbox preview is the same text.
+export function mentionText(content: string, names: PushNames, locale: Locale) {
   const unknown = TEXT[locale].unknown;
   const text = content
     .replace(TOKEN, (_, user?: string, role?: string, channel?: string) => {
@@ -179,9 +180,18 @@ export function messageBody(
       return `#${names.channels.get(channel ?? '') ?? unknown}`;
     })
     .trim();
-  if (!text) return images ? TEXT[locale].image : '';
   const chars = [...text]; // code points: an emoji is never cut in half
   return chars.length <= BODY_MAX
     ? text
     : chars.slice(0, BODY_MAX - 1).join('') + '…';
+}
+
+export function messageBody(
+  content: string,
+  images: number,
+  names: PushNames,
+  locale: Locale,
+) {
+  const text = mentionText(content, names, locale);
+  return text || (images ? TEXT[locale].image : '');
 }

@@ -117,7 +117,7 @@ import { useLinkChips } from '../hooks/useLinkChips';
 import { useMessageJump } from '../hooks/useMessageJump';
 import { useMessageActions } from '../hooks/useMessageActions';
 import { MessageSheets } from './MessageSheets';
-import { useChannelReading } from '../hooks/useChannelReading';
+import { type HostView, useChannelReading } from '../hooks/useChannelReading';
 import { useChatMentions } from '../hooks/useChatMentions';
 import { useChatClock } from '../hooks/useChatClock';
 import { useSendMessage } from '../hooks/useSendMessage';
@@ -216,6 +216,8 @@ export function ChatView({
 
   // Newest row seen while at the bottom; null = at the bottom now.
   const [leftAt, setLeftAt] = useState<string | null>(null);
+  const lineView = useRef<HostView>(null);
+  const listView = useRef<HostView>(null);
   const reading = useChannelReading({
     channelId,
     items: view.items,
@@ -224,6 +226,8 @@ export function ChatView({
     reachedStart: view.reachedStart,
     loadOlder: view.loadOlder,
     atBottom: leftAt === null,
+    lineView,
+    listView,
   });
 
   // The launch splash holds until a chat has its first page.
@@ -668,7 +672,11 @@ export function ChatView({
       case 'day':
         return <DateDivider label={dayText(t, row.day)} />;
       case 'new':
-        return <DateDivider label={t('chat.newLine')} tone="danger" />;
+        return (
+          <View ref={lineView} collapsable={false}>
+            <DateDivider label={t('chat.newLine')} tone="danger" />
+          </View>
+        );
       case 'message':
         return bubble(row);
       case 'blocked':
@@ -955,7 +963,7 @@ export function ChatView({
           onMarkRead={reading.markRead}
         />
       )}
-      <View style={styles.flex}>
+      <View ref={listView} style={styles.flex}>
         {body}
         {leftAt !== null && (
           <View style={styles.pill} pointerEvents="box-none">

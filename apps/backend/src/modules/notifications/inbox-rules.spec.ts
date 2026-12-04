@@ -179,6 +179,16 @@ describe('inbox: hidden when the source is gone (REQ-NOTIF-05, spec 06 › Chố
       actor: '11',
       member: '22',
     });
+    // auto (CR-29): actor_id is the locked former Owner, who caused nothing; a block does not hide it.
+    expect(
+      inboxNeeds(
+        row('owner_transferred', {
+          actor_id: '11',
+          server_id: '22',
+          auto: true,
+        }),
+      ),
+    ).toEqual({ member: '22' });
     expect(
       inboxNeeds(
         row('moderation', {

@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   applyCreate,
   applyDelete,
+  applyFriend,
   applyRead,
   inboxItems,
   type InboxData,
@@ -78,5 +79,20 @@ describe('inbox cache (REQ-NOTIF-05, S-NOTI-01)', () => {
     const { data: after } = applyDelete(d, ['30', '20']);
     expect(reads(after)).toEqual(['10•']);
     expect(unread(after)).toBe(1);
+  });
+
+  it('a request accepted here or elsewhere: the row turns to "đã là bạn bè", the note goes', () => {
+    const request = (id: string, from: string) =>
+      ({
+        ...item(id),
+        type: 'friend_request',
+        data: { actor_id: from },
+        friend: { state: 'pending', message: 'Mình là Giang' },
+      }) as InboxItem;
+    const d = data([[request('30', '7'), request('20', '8')]], 2);
+    const [a, b] = inboxItems(applyFriend(d, '7'));
+    expect(a!.friend).toEqual({ state: 'accepted', message: null });
+    expect(b!.friend).toEqual({ state: 'pending', message: 'Mình là Giang' });
+    expect(applyFriend(d, '9')).toBe(d);
   });
 });

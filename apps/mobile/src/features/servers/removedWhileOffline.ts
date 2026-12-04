@@ -29,3 +29,9 @@ export async function toastRemovedWhileOffline(
     action: { label: i18n.t('servers.removed.view'), onPress: onView },
   });
 }
+
+// A kick / ban that arrived while connected was told by S-HOME-EDGE `removed` (P4-B1.4 #190).
+export async function noteRemovalTold(ids: readonly string[]) {
+  const told = (await localKv.get<string[]>(TOLD_KEY)) ?? [];
+  await localKv.set(TOLD_KEY, [...new Set([...told, ...ids])]);
+}

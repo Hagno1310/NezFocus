@@ -6,6 +6,7 @@ import {
   FlatList,
   RefreshControl,
   StyleSheet,
+  useWindowDimensions,
   View,
   type NativeScrollEvent,
   type NativeSyntheticEvent,
@@ -28,12 +29,16 @@ import { useOnline } from '../../gateway/hooks/useOnline';
 import { openNotificationSettings } from '../../me/hooks/useSettings';
 import { useNotificationAccess } from '../../study/hooks/useSoloAlerts';
 import { InboxItemRow } from '../components/InboxItemRow';
+import { openDmWith } from '../../dm/openDm';
 import { useInboxActions, useInboxQuery } from '../hooks/useInbox';
+import { inboxTop } from '../inboxTop';
+import type { InboxNavigation } from '../openInboxItem';
 
 const SKELETON_ROWS = 6; // `loading`
 const MORE_SKELETON_ROWS = 2; // next page on its way
 const AT_TOP = 48; // px: closer than this counts as "at the top" for `new-arrived`
 const CLOUD_OFF = 56; // `error`: icon `cloud-off` 56
+const LARGE_TEXT = 1.5; // `large-text` (200%): "Đọc hết" and ⚙ go to a line of their own
 
 const GROUP_LABEL = {
   today: 'inbox.today',
@@ -45,20 +50,22 @@ const newer = (a: string, b: string) => BigInt(a) > BigInt(b);
 
 // S-NOTI-01. Opening the tab marks nothing; a tap marks that item and opens where it points.
 export function InboxScreen({
-  onOpen,
+  nav,
   onOpenSettings,
 }: {
-  onOpen?: (item: InboxItem) => void;
+  nav: InboxNavigation;
   onOpenSettings: () => void;
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { top } = useSafeAreaInsets();
+  const { fontScale } = useWindowDimensions();
   const online = useOnline();
   const access = useNotificationAccess()?.access;
   const { now, timeZone } = useChatClock();
   const query = useInboxQuery();
-  const { markRead, readAll } = useInboxActions();
+  const { open, readAll, answer } = useInboxActions(nav);
+  const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
   const list = useRef<FlatList>(null);
   const scrolledDown = useRef(false);
@@ -89,22 +96,73 @@ export function InboxScreen({
     setFresh(0);
     list.current?.scrollToOffset({ offset: 0, animated: true });
   };
+  useEffect(
+    () =>
+      inboxTop.subscribe(() => {
+        setFresh(0);
+        list.current?.scrollToOffset({ offset: 0, animated: false });
+      }),
+    [],
+  );
 
   const refresh = () => {
     setRefreshing(true);
     void query.refetch().finally(() => setRefreshing(false));
   };
 
-  const open = (item: InboxItem) => {
-    markRead(item);
-    onOpen?.(item);
+  const reply = (item: InboxItem, yes: boolean) => {
+    if (busy.has(item.id)) return;
+    const mark = (on: boolean) =>
+      setBusy((b) => {
+        const next = new Set(b);
+        if (on) next.add(item.id);
+        else next.delete(item.id);
+        return next;
+      });
+    mark(true);
+    void answer(item, yes).finally(() => mark(false));
   };
 
-  const header = (
-    <View style={[styles.header, { paddingTop: top + space[2] }]}>
-      <Text variant="title-1" accessibilityRole="header" style={styles.flex}>
-        {t('inbox.title')}
-      </Text>
+  // C-31 buttons: answer a request; "Nhắn tin" once friends (FRIEND-01 / 02, CR-21 #6).
+  const buttons = (item: InboxItem) => {
+    const pending =
+      item.type === 'friend_request' && item.friend?.state !== 'accepted';
+    const friends =
+      item.type === 'friend_accepted' ||
+      (item.type === 'friend_request' && item.friend?.state === 'accepted');
+    if (pending)
+      return (
+        <>
+          <Button
+            size="S"
+            label={t('inbox.accept')}
+            disabled={!online}
+            loading={busy.has(item.id)}
+            onPress={() => reply(item, true)}
+          />
+          <Button
+            size="S"
+            variant="secondary"
+            label={t('inbox.decline')}
+            disabled={!online || busy.has(item.id)}
+            onPress={() => reply(item, false)}
+          />
+        </>
+      );
+    if (friends)
+      return (
+        <Button
+          size="S"
+          variant="secondary"
+          label={t('inbox.message')}
+          onPress={() => openDmWith(item.data.actor_id, nav.showHome)}
+        />
+      );
+    return undefined;
+  };
+
+  const actions = (
+    <>
       {!!items?.length && unread > 0 && (
         <Button
           variant="text"
@@ -118,8 +176,25 @@ export function InboxScreen({
         label={t('inbox.settings')}
         onPress={onOpenSettings}
       />
-    </View>
+    </>
   );
+  const title = (
+    <Text variant="title-1" accessibilityRole="header" style={styles.flex}>
+      {t('inbox.title')}
+    </Text>
+  );
+  const header =
+    fontScale >= LARGE_TEXT ? (
+      <View style={[styles.headerStacked, { paddingTop: top + space[2] }]}>
+        {title}
+        <View style={styles.headerActions}>{actions}</View>
+      </View>
+    ) : (
+      <View style={[styles.header, { paddingTop: top + space[2] }]}>
+        {title}
+        {actions}
+      </View>
+    );
 
   const banners = !online ? (
     <>
@@ -242,7 +317,16 @@ export function InboxScreen({
                 now={nowDate}
                 timeZone={timeZone}
                 onPress={() => open(row.item)}
-              />
+                note={
+                  !online &&
+                  row.item.type === 'friend_request' &&
+                  row.item.friend?.state !== 'accepted'
+                    ? t('inbox.offlineInvite')
+                    : undefined
+                }
+              >
+                {buttons(row.item)}
+              </InboxItemRow>
             </Animated.View>
           )
         }
@@ -289,6 +373,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
     paddingBottom: space[2],
     minHeight: size.header,
+  },
+  headerStacked: {
+    paddingHorizontal: space[3],
+    paddingBottom: space[2],
+    gap: space[1],
+  },
+  headerActions: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    gap: space[2],
   },
   reason: {
     flexDirection: 'row',

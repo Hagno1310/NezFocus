@@ -38,6 +38,7 @@ export function InboxItemRow({
   now,
   timeZone,
   onPress,
+  note,
   children,
 }: {
   item: InboxItem;
@@ -45,6 +46,7 @@ export function InboxItemRow({
   now: Date;
   timeZone: string;
   onPress: () => void;
+  note?: string;
   children?: ReactNode;
 }) {
   const { t } = useTranslation();
@@ -60,6 +62,8 @@ export function InboxItemRow({
               uri: v.person?.avatar?.['128'],
               deleted: !v.person?.display_name && !v.person?.username,
               icon: ICONS[v.icon],
+              // 06 › Màu ngữ nghĩa: `danger` only for the missed-call mark.
+              iconColor: v.icon === 'phone-missed' ? 'danger' : undefined,
             }
           : { kind: 'system', icon: ICONS[v.icon] }
       }
@@ -70,6 +74,7 @@ export function InboxItemRow({
       unread={!item.read}
       unreadLabel={t('inbox.unread')}
       onPress={onPress}
+      note={note}
     >
       {children}
     </NotificationRow>

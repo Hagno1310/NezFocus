@@ -94,3 +94,19 @@ export function applyDelete(d: InboxData, ids: string[]): Applied {
     complete: hit.length === gone.size,
   };
 }
+
+// Spec 06 › Luật hộp thư: a request accepted (here, or on another device via RELATIONSHIP_ADD)
+// turns the row into "Bạn và {Tên} đã là bạn bè"; the note is gone with the request.
+export function applyFriend(d: InboxData, userId: string): InboxData {
+  const hit = (i: InboxItem) =>
+    i.type === 'friend_request' &&
+    i.data.actor_id === userId &&
+    i.friend?.state === 'pending';
+  if (!inboxItems(d).some(hit)) return d;
+  return rebuild(
+    d,
+    (i) =>
+      hit(i) ? { ...i, friend: { state: 'accepted', message: null } } : i,
+    0,
+  );
+}

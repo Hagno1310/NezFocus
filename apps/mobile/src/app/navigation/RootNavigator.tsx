@@ -129,6 +129,7 @@ import { taskNav, type TaskNavRequest } from '../../domain/tasks/taskNav';
 import { useMyTasksBadge } from '../../features/tasks/hooks/useMyTasks';
 import { MyTasksScreen } from '../../features/tasks/screens/MyTasksScreen';
 import { useInboxBadge } from '../../features/inbox/hooks/useInbox';
+import { requestInboxTop } from '../../features/inbox/inboxTop';
 import { InboxScreen } from '../../features/inbox/screens/InboxScreen';
 import { TaskDetailScreen } from '../../features/tasks/screens/TaskDetailScreen';
 import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
@@ -1179,7 +1180,28 @@ function MainTabs() {
   const solo = useSolo();
   const home = useUnreadTotals().home;
   const tasksBadge = useMyTasksBadge();
-  const inboxBadge = useInboxBadge();
+  const nav = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+  const toHome = () =>
+    nav.navigate('Main', { screen: 'Home', params: { screen: 'HomeRoot' } });
+  const toHomeScreen = (params: NavigatorScreenParams<HomeParamList>) =>
+    nav.navigate('Main', { screen: 'Home', params });
+  // REQ-ROLE-05 AC7 "Xem": the tab at the top of its list, nothing marked read.
+  const inboxBadge = useInboxBadge(() => {
+    nav.navigate('Main', { screen: 'Inbox' });
+    requestInboxTop();
+  });
+  const inboxNav = {
+    showHome: toHome,
+    openReports: (serverId: string) =>
+      toHomeScreen({
+        screen: 'ServerReports',
+        params: { serverId, tab: 'open' },
+      }),
+    openServerSettings: (serverId: string) =>
+      toHomeScreen({ screen: 'ServerSettings', params: { serverId } }),
+    openEditProfile: () =>
+      nav.navigate('Main', { screen: 'Me', params: { screen: 'EditProfile' } }),
+  };
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
   const tabs = {
@@ -1207,9 +1229,7 @@ function MainTabs() {
         }),
       )
     : [];
-  const nav = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
-  const toHome = () =>
-    nav.navigate('Main', { screen: 'Home', params: { screen: 'HomeRoot' } });
+
   return (
     <>
       {/* REQ-ROLE-05: kicked / banned while the app is open, over every tab. */}
@@ -1271,6 +1291,7 @@ function MainTabs() {
         >
           {() => (
             <InboxScreen
+              nav={inboxNav}
               onOpenSettings={() =>
                 nav.navigate('Main', {
                   screen: 'Me',

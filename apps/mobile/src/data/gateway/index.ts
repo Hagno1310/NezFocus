@@ -8,6 +8,7 @@ import { isFakeArea, pickRepository } from '../fake';
 import { fakeIncomingMessage } from '../messages/FakeMessageRepository';
 import { fakeServerRepository } from '../servers/FakeServerRepository';
 import { fakeFriendRepository } from '../friends/FakeFriendRepository';
+import { fakeInboxArrival } from '../inbox/FakeInboxRepository';
 import { AN, createFakeGatewayClient } from './FakeGatewayClient';
 import { createGatewayClient, type GatewaySocket } from './RemoteGatewayClient';
 
@@ -105,6 +106,26 @@ const fake = createFakeGatewayClient(
           },
           { after: 8000, t: 'MESSAGE_CREATE' as const, d: incoming },
         ]
+      : []),
+    // P4-B1.3 (S-NOTI-01 `new-arrived`): with `inbox` faked, Bình mentions An, then An reads
+    // it on another phone, then the message is deleted (NOTIFICATION_*).
+    ...(isFakeArea('inbox')
+      ? (() => {
+          const item = fakeInboxArrival();
+          return [
+            { after: 12_000, t: 'NOTIFICATION_CREATE' as const, d: item },
+            {
+              after: 30_000,
+              t: 'NOTIFICATION_READ' as const,
+              d: { ids: [item.id] },
+            },
+            {
+              after: 45_000,
+              t: 'NOTIFICATION_DELETE' as const,
+              d: { ids: [item.id] },
+            },
+          ];
+        })()
       : []),
   ],
   () => (isFakeArea('servers') ? fakeServerRepository.summaries() : []),

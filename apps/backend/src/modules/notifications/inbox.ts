@@ -18,14 +18,14 @@ import {
   PermissionService,
   type PermissionScope,
 } from '../permissions/permission.service.js';
+import { ChannelTypeCode } from '../servers/servers.schema.js';
 import { SettingsService } from '../users/settings.service.js';
-import { inboxNeeds, isVisible, type Seen } from './inbox-rules.js';
+import { inboxNeeds, isVisible, str, type Seen } from './inbox-rules.js';
 import { InboxSourcesRepository } from './inbox-sources.repository.js';
 import { NotificationsRepository } from './notifications.repository.js';
 import type { NotificationRow } from './notifications.schema.js';
 import { mentionText } from './push-text.js';
 
-const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
 const defined = <T>(v: T | undefined): v is T => v !== undefined;
 
 // Who the title names (spec 06 › Nội dung chữ): report_reviewed names the reported person.
@@ -39,9 +39,10 @@ const gone = (id: string): MessageAuthor => ({
   avatar: null,
 });
 
-// SRS 8.2 channels.type: 2 voice, 3 / 4 DM, else text.
+// SRS 8.2 channels.type: Group DM (4) reads as a DM too.
+const isDm = (type: number) => type >= ChannelTypeCode.dm;
 const channelKind = (type: number) =>
-  type === 2 ? 'voice' : type >= 3 ? 'dm' : 'text';
+  type === ChannelTypeCode.voice ? 'voice' : isDm(type) ? 'dm' : 'text';
 
 // REQ-NOTIF-05: the inbox as the user may see it now. Owner: notifications (B).
 @Injectable()
@@ -122,7 +123,8 @@ export class InboxService {
         this.sources.roles(data('role_id')),
         this.sources.messages(messageIds),
         this.sources.friendships(userId, requests),
-        this.settings.get(userId),
+        // Only previews need the locale; a user without settings still gets the item.
+        messageIds.length ? this.settings.get(userId).catch(() => null) : null,
       ]);
     // People named in the title, and in the previews' mentions ("@An …").
     const tokens = [...texts.values()].map((m) => parseMentions(m.content));
@@ -177,7 +179,7 @@ export class InboxService {
           channelId && channel
             ? {
                 id: channelId,
-                name: channel.type >= 3 ? null : channel.name,
+                name: isDm(channel.type) ? null : channel.name,
                 type: channelKind(channel.type),
               }
             : null,
@@ -188,7 +190,11 @@ export class InboxService {
         preview:
           (r.type === 'mention' || r.type === 'reply') && message
             ? {
-                text: mentionText(message.content, names, settings.locale),
+                text: mentionText(
+                  message.content,
+                  names,
+                  settings?.locale ?? 'vi',
+                ),
                 images: message.images,
               }
             : null,

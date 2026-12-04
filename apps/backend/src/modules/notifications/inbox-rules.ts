@@ -14,7 +14,7 @@ export type Needs = {
 };
 
 type Row = { type: string; data: Record<string, unknown> };
-const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
+export const str = (v: unknown) => (typeof v === 'string' ? v : undefined);
 
 // REQ-NOTIF-05 "Gỡ khi nguồn biến mất", read at list time (spec 06 › Chốt khi làm code).
 export function inboxNeeds({ type, data }: Row): Needs {
@@ -28,7 +28,10 @@ export function inboxNeeds({ type, data }: Row): Needs {
     case 'reports_pending':
       return { manage: str(data.server_id) };
     case 'owner_transferred':
-      return withActor({ member: str(data.server_id) });
+      // auto (CR-29): actor_id is the locked former Owner, not someone who acted.
+      return data.auto
+        ? { member: str(data.server_id) }
+        : withActor({ member: str(data.server_id) });
     case 'report_reviewed':
       if (data.target_type === 'server' || !data.server_id) return {};
       return data.target_type === 'message'

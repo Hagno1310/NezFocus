@@ -72,7 +72,8 @@
     "test:cov": "vitest run --coverage",
     "db:generate": "drizzle-kit generate",
     "start:go": "expo start --go",
-    "build:dev": "npx eas-cli@latest build --profile development --platform android"
+    "build:dev": "npx eas-cli@latest build --profile development --platform android",
+    "build:preview": "npx eas-cli@latest build --profile preview --platform android --no-wait"
   },
   "private": true
 }

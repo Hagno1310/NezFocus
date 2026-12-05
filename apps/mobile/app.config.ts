@@ -4,6 +4,21 @@ import type { ExpoConfig } from 'expo/config';
 // DEC-02 / ADR-02: dev build + CNG. android/ is generated — configure native here or via plugins/.
 // Android only (SRS v1.3, DEC-30).
 
+// SRS 9.6 pilot build (P4-B2.1): release builds refuse cleartext http, so a preview without the EAS variable would ship calling localhost.
+const easProfile =
+  process.env.EAS_BUILD === 'true' ? process.env.EAS_BUILD_PROFILE : undefined;
+if (
+  easProfile &&
+  easProfile !== 'development' &&
+  !process.env.EXPO_PUBLIC_API_URL?.startsWith('https://')
+) {
+  throw new Error(
+    `EXPO_PUBLIC_API_URL must be an https URL for the "${easProfile}" build. Set it once: ` +
+      `npx eas-cli env:create --environment ${easProfile} --name EXPO_PUBLIC_API_URL ` +
+      '--value https://<API_DOMAIN>/api/v1 --visibility plaintext (docs/getting-started.md 9.6).',
+  );
+}
+
 // DESIGN.md › Typography: weights in use. One family per font so `fontWeight` picks the face;
 // the family names must match `fontFamily` in src/shared/theme/tokens.ts.
 const googleFont = (

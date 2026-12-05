@@ -224,6 +224,6 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - Cần trước: P0-5, P3-B5
   - Trong lúc làm: P4-B1.4 chờ P4-A1.5 (Hiếu); P4-B1.4 chờ P3-A5.3 (Hiếu)
   - [x] mốc **P4-B1.1** [#187](https://github.com/Hagno1310/NezFocus/issues/187) Hợp đồng Hộp thư trong shared · hợp đồng · người kia chờ: P4-A4 (Hiếu)
-- [ ] **P4-B2** [#37](https://github.com/Hagno1310/NezFocus/issues/37) Bản preview, crash report, checklist phát hành, chạy pilot
+- [ ] **P4-B2** [#37](https://github.com/Hagno1310/NezFocus/issues/37) Bản preview, checklist phát hành, chạy pilot
   - Cần trước: P3-B3, P3-B4, P3-B5
   - Trong lúc làm: P4-B2.2 chờ P2-A3 (Hiếu); P4-B2.3 chờ P3-A4.4 (Hiếu); P4-B2.4 chờ P4-A2 (Hiếu); P4-B2.4 chờ P4-A4.8 (Hiếu); P4-B2.4 chờ P1-A6 (Hiếu)

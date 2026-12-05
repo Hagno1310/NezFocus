@@ -45,7 +45,7 @@ Thuật ngữ chính xác của từng khái niệm: [`GLOSSARY.md`](../GLOSSARY
    | ------------------------------------------------------------ | -------- |
    | Verification rate (tỉ lệ xác thực email)                     | ≥ 70%    |
    | Activation (≥ 15 focused minutes trong 24h sau khi xác thực) | ≥ 50%    |
-   | Crash-free sessions                                          | ≥ 99%    |
+   | Crash-free sessions (v1.x, CR-31: MVP không đo)              | —        |
 
 3. Mọi REQ trong MVP đạt Acceptance Criteria; CI xanh.
 

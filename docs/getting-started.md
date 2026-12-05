@@ -424,7 +424,7 @@ Build mất khoảng 10–20 phút, chưa tính hàng đợi của tài khoản 
 
 Bản preview là APK release (không phải dev client): JS nằm sẵn trong APK, không cần Metro, gọi backend pilot. Dùng cho pilot (P4-B2.4) và để thử những ca dev client làm sai (vd chạm push khi app vừa bị vuốt tắt).
 
-1. **Một lần, khi backend pilot đã chạy** (deploy: P4-B2.3 #193): đặt URL API cho môi trường `preview` của EAS. Phải là `https`: bản release không gọi được `http`, và build sẽ dừng ở bước đọc `app.config.ts` nếu thiếu.
+1. **Một lần, khi backend pilot đã chạy** (deploy: P4-B2.3 #193): đặt URL API cho môi trường `preview` của EAS. Phải là `https`: bản release không gọi được `http`, và nếu thiếu thì build trên máy EAS dừng ở bước đọc `app.config.ts` (sau thời gian chờ hàng đợi; lỗi xem ở trang build).
 
    ```powershell
    cd apps/mobile
@@ -434,5 +434,5 @@ Bản preview là APK release (không phải dev client): JS nằm sẵn trong A
    `GOOGLE_SERVICES_JSON` (push) đã có ở cả ba môi trường. Profile `production` (AAB) cũng cần `EXPO_PUBLIC_API_URL` ở môi trường `production`.
 
 2. **Build:** `pnpm --filter mobile build:preview`. Lệnh in link build trên EAS rồi trả máy ngay; APK có sau khoảng 10–20 phút ở trang [EAS builds](https://expo.dev/accounts/hagnovn/projects/nezfocus/builds) (bản _preview_).
-3. **Phiên bản:** EAS tự tăng `versionCode` mỗi lần build preview / production. Khi phát cho người pilot một bản có thay đổi người dùng thấy được, tăng `version` trong `apps/mobile/app.config.ts` (`0.1.0` → `0.2.0`) trong PR đó.
+3. **Phiên bản:** EAS tự tăng `versionCode` mỗi lần build preview / production. Khi phát cho người pilot một bản có thay đổi người dùng thấy được, tăng `version` trong `apps/mobile/app.config.ts` (`0.1.0` → `0.2.0`) trong PR đó. `version` là số hiện ở màn Cá nhân và app gửi lên trong header `X-Client-Version` (NFR-MOB-12, bắt cập nhật bản cũ).
 4. **Cài:** gửi link APK. Preview và dev client cùng package `app.nezfocus`, nên cài preview sẽ thay dev client trên máy đó. Muốn code tiếp thì cài lại dev client. APK dev client cũ có `versionCode` thấp hơn bản preview nên Android không cho cài đè: gỡ app trước (mất phiên đăng nhập trên máy), hoặc build dev client mới (`build:dev`, nhận `versionCode` hiện tại).

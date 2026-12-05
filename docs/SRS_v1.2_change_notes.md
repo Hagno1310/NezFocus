@@ -700,3 +700,17 @@ Bối cảnh: #213 (P1-B5) đặt ngưỡng NFR-MAINT-02 trên CI. Đo trên `ma
 Số đo lúc chốt: backend 92,6% (Permission 100%, Study 96,7%), shared Permission 100%, mobile `domain` 93,9% (Study 96,3%).
 
 Kéo theo ngoài SRS: CI chạy `pnpm test:cov` thay `test:e2e`; cách chạy ở máy ghi ở `docs/getting-started.md` mục 3.4.
+
+## 36. CR-31 — bỏ công cụ crash report khỏi MVP (chốt 05/12/2026, **đã áp vào SRS v1.14 ngày 05/12/2026**)
+
+Bối cảnh: #191 (P4-B2.1) gộp bản EAS preview với Sentry. Người làm chốt ngày 05/12/2026 bỏ Sentry khỏi kế hoạch đồ án. Không có công cụ crash report thì không đo được crash-free sessions và ANR, nên hai chỉ số này chuyển v1.x cùng công cụ, thay vì tự dựng bộ đếm (không bắt được crash native và ANR) hay đưa bản preview lên Google Play (ngoài phạm vi).
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | NFR-OBS-03 (Sentry, source map) chuyển **v1.x** | SRS 6.5, 7.x (sơ đồ, thư viện mobile, Observability) |
+| 2 | KPI Crash-free sessions và phần đo của NFR-MOB-08 (crash-free, ANR) chuyển **v1.x**; các KPI còn lại của 2.7 vẫn đo từ CSDL | SRS 2.7, NFR-MOB-08 |
+| 3 | Bỏ dòng "Sentry nhận được crash từ bản release" khỏi checklist 9.6 | SRS 9.6 |
+
+Lỗi ở pilot thu qua phản hồi người dùng và hàng đợi báo cáo trên web quản trị; báo cáo đồ án ghi rõ là không đo crash-free tự động.
+
+Kéo theo ngoài SRS: #191 chỉ còn bản EAS preview (không thêm thư viện native, không cần build lại dev client); sửa theo #37, #193, #194, #185, #186.

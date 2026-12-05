@@ -4,7 +4,7 @@ import type { ExpoConfig } from 'expo/config';
 // DEC-02 / ADR-02: dev build + CNG. android/ is generated — configure native here or via plugins/.
 // Android only (SRS v1.3, DEC-30).
 
-// #191: release builds refuse cleartext http, so a preview without the EAS variable would ship calling localhost.
+// SRS 9.6 pilot build (P4-B2.1): release builds refuse cleartext http, so a preview without the EAS variable would ship calling localhost.
 const easProfile =
   process.env.EAS_BUILD === 'true' ? process.env.EAS_BUILD_PROFILE : undefined;
 if (

@@ -1528,6 +1528,7 @@ export const en: Strings = {
       focusWith: '{{n}} people focusing with you',
       waitingWith: '{{n}} people waiting with you',
       focusing: '{{n}} people focusing',
+      nobody: 'Nobody in the room yet',
       shortBreak: 'The room is on a short break',
       longBreak: 'The room is on a long break',
       alone: 'You are studying alone in this room',

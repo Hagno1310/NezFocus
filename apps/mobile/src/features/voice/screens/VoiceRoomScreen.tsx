@@ -937,7 +937,12 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   // Board: Mic · Camera · Rời phòng spread with half a gap at the ends.
-  controls: { flexDirection: 'row', justifyContent: 'space-around' },
+  // Stretch so slim controls split the full width evenly (UI review 07/12/2026).
+  controls: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignSelf: 'stretch',
+  },
   // CR-22 #4: Mic · Camera, then "Vào phòng" takes the rest, its top on the discs' top + 4.
   preview: { flexDirection: 'row', gap: space[3] },
   toggles: { flexDirection: 'row', gap: space[2] },

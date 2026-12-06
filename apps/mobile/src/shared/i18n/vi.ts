@@ -1543,6 +1543,7 @@ export const vi = {
       focusWith: '{{n}} người đang Tập trung cùng bạn',
       waitingWith: '{{n}} người đang chờ cùng bạn',
       focusing: '{{n}} người đang Tập trung',
+      nobody: 'Chưa có ai trong phòng',
       shortBreak: 'Cả phòng đang nghỉ ngắn',
       longBreak: 'Cả phòng đang nghỉ dài',
       alone: 'Bạn đang học một mình trong phòng này',

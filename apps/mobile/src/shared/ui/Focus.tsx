@@ -335,7 +335,12 @@ export function RoomControl({
         narrow && { width: size.control },
         // UI review 07/12/2026: share the row instead of a fixed 64, so labels stay on one line
         // where the screen is wide enough; 2 lines remain the fallback at 360.
-        slim && { flex: 1, width: undefined, minWidth: size.controlMain },
+        slim && {
+          flex: 1,
+          flexBasis: 0,
+          width: undefined,
+          minWidth: size.controlMain,
+        },
       ]}
     >
       {({ pressed }) => (

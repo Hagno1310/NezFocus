@@ -392,6 +392,12 @@ Frame nằm trong nhóm "04 · Tab Học — Edge case", tên `S-STUDY-EDGE · <
 | S-STUDY-02 dòng "{N} bạn đang học lúc này" | Avatar chồng cỡ 24 (frame vẽ 22); 3 avatar đầu theo thứ tự của sheet |
 | S-STUDY-02 `friends-sheet` | Đầu sheet có số ("6 bạn") bên phải; nút "Vào" cỡ S (40) theo spec (frame vẽ M); hàng dùng `PhaseBadge` màu như frame |
 
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-STUDY-01 khối "Tuần này": số phút của tuần ghi kèm "tuần này" ("{4} giờ {35} phút tuần này"), để không bị đọc nhầm là phút hôm nay khi đứng cạnh "{6} ngày liên tiếp".
+- S-STUDY-01 hàng phòng: khi user ở phòng đó và không có ai khác, dòng người ghi "Chỉ có bạn · {Server}" thay cho "0 người · {Server}".
+- S-STUDY-03 lưới 4 tuần: có tiêu đề nhóm "4 TUẦN GẦN NHẤT" (`label`, chữ hoa, `text-secondary`) ở trên và chú thích dưới lưới: ô `primary` "Đủ 15 phút" · ô viền `border-input` "Chưa đủ" (ô 16 × 12, `label`). Lưới không có nhãn thì người dùng không đọc được.
+
 ## Câu hỏi còn mở
 
 Không còn.

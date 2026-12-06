@@ -463,6 +463,14 @@ REQ-VC-03, DEC-11; component `StageView` (C-19, P3). Vị trí nút Chia sẻ tr
 - (29/11/2026, đồng bộ frame) Sheet tổng kết (`host-stopped`, `ended-self-host`, `ended-focus-off`, `host-stopped · too-short`): Runtime 120; dòng lý do `body` (16), `text-secondary`.
 - (29/11/2026, đồng bộ frame) `other-device`: dialog không có câu thân; hai nút xếp dọc, rộng hết dialog: "Vào lại ở đây" (`primary`) ở trên, "Đóng" ở dưới.
 
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-ROOM-01 `not-joined`, phòng **không có ai**: vùng ô thay bằng `EmptyState · inline` "Chưa có ai trong phòng" · "Vào phòng trước, bạn bè sẽ thấy và vào học cùng." (không mascot). Thanh "Chưa có phiên học · vào phòng để bắt đầu" và hàng đáy giữ nguyên.
+- S-ROOM-01 lưới ô (C-18): ô thu nhỏ theo chiều cao còn lại (tỉ lệ 3:4 giữ nguyên, canh giữa) để tên trên ô và nút "Mời vào phòng" luôn thấy được mà không cuộn. Trước đây một ô rộng hết khung cao hơn vùng nội dung trên điện thoại 393 dp.
+- S-ROOM-02 hàng nút Host (5 nút): các nút chia đều bề ngang hàng thay cho rộng cố định 64; nhãn vẫn được xuống 2 dòng khi thiếu chỗ (360). Đĩa 56 nằm trong khung cao 64 như nút chính, để mọi nhãn cùng một hàng. Áp dụng cả hàng nút S-STUDY-02.
+- S-ROOM-09 `denied` trong phòng: dưới dòng "Bạn sẽ không được báo khi chuyển pha" có `Button · text · S` "Bật thông báo" → cài đặt hệ thống (cùng lối ra với banner ở S-STUDY-02).
+- S-ROOM-03: khi chỉ có một người trong phòng, câu ghi chú là "Chỉ có bạn trong phòng. Bạn sẽ là người điều khiển." thay cho "Cả 1 người trong phòng sẽ cùng nhịp…".
+
 ## Câu hỏi còn mở
 
 Không còn. Đã chốt 16/10/2026 và ghi vào REQ-VC-01: chạm kênh voice mở xem trước (`not-joined`) với nút "Vào phòng"; bật camera lần đầu mỗi phiên đăng nhập có bước xem trước (`camera-self-preview`; từ v1.9 bật Camera ở màn xem trước cũng là bước này).

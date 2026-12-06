@@ -126,6 +126,7 @@ export const vi = {
       peopleFriends: '{{friends}} và {{n}} người · {{server}}',
       friendsOnly: '{{friends}} · {{server}}',
       people: '{{n}} người · {{server}}',
+      peopleAlone: 'Chỉ có bạn · {{server}}',
       allEndedTitle: 'Không còn phòng nào đang học',
       allEndedBody:
         'Các phiên học vừa kết thúc. Bạn có thể học một mình hoặc bắt đầu phiên học trong một Phòng học.',
@@ -135,6 +136,7 @@ export const vi = {
         'Phiên học vừa kết thúc lúc {{time}} · bạn vẫn đang học một mình',
       lostAccess: 'Bạn không còn quyền vào {{name}}',
       week: 'Tuần này',
+      weekTotal: '{{d}} tuần này',
       neverTitle: 'Chưa có phút học nào',
       neverBody: 'Học 15 phút để bắt đầu chuỗi ngày đầu tiên.',
       neverStart: 'Bắt đầu Tập trung 25 phút',
@@ -150,6 +152,9 @@ export const vi = {
       longest: 'Dài nhất: {{days}} ngày',
       milestone: '{{days}} ngày liên tiếp — giữ nhịp tốt lắm',
       thisWeek: 'TUẦN NÀY',
+      fourWeeks: '4 TUẦN GẦN NHẤT',
+      legendReached: 'Đủ 15 phút',
+      legendBelow: 'Chưa đủ',
       weekTitle: 'TUẦN {{range}}',
       monthTitle: 'THÁNG {{month}}',
       diff: {
@@ -1648,6 +1653,7 @@ export const vi = {
     start: {
       title: 'Bắt đầu phiên học',
       note: 'Cả {{n}} người trong phòng sẽ cùng nhịp. Bạn sẽ là người điều khiển.',
+      noteAlone: 'Chỉ có bạn trong phòng. Bạn sẽ là người điều khiển.',
       roomDefault: 'Nghỉ dài: tắt · Cấu hình mặc định của phòng',
       action: 'Bắt đầu cho cả phòng',
     },
@@ -1736,6 +1742,8 @@ export const vi = {
     you: 'Bạn',
     noSession: 'Chưa có phiên học',
     noSessionJoin: 'Chưa có phiên học · vào phòng để bắt đầu',
+    emptyTitle: 'Chưa có ai trong phòng',
+    emptyBody: 'Vào phòng trước, bạn bè sẽ thấy và vào học cùng.',
     managersOnly: 'Chưa có phiên học · chỉ người quản lý bắt đầu được',
     startSession: 'Bắt đầu phiên học',
     offline: 'Cần kết nối mạng để vào phòng',

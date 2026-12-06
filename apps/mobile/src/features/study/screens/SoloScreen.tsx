@@ -220,6 +220,7 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
       <View style={styles.controls}>
         {status !== 'waiting' && (
           <RoomControl
+            mainRow
             icon={SkipForward}
             label={t('study.skip')}
             onPress={() => act({ action: 'skip' })}
@@ -237,6 +238,7 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
         )}
         {/* STUDY-10 AC6: stop without asking. */}
         <RoomControl
+          mainRow
           icon={Square}
           label={t('study.stop')}
           onPress={() => act({ action: 'stop' })}

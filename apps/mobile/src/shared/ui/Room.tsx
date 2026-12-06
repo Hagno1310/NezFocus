@@ -357,7 +357,12 @@ const styles = StyleSheet.create({
   name: { flex: 1 },
   // DESIGN.md › speaking-ring on a video tile: a 2 border.
   ring: { borderRadius: radius.button, borderWidth: size.strokeThick },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: space[2],
+  },
   seat: { width: SEAT, height: SEAT },
   // DESIGN.md › speaking-ring: a 2 gap around the avatar.
   seatRing: {

@@ -129,8 +129,11 @@ export function useActiveRooms() {
         text: roomListLabel(t, timer),
         mine: r.mine,
         friends: named,
+        // r.people excludes me: alone in my own room reads "Chỉ có bạn", not "0 người".
         line: !named.length
-          ? t('study.home.people', { n: r.people, server: serverName })
+          ? r.mine && !r.people
+            ? t('study.home.peopleAlone', { server: serverName })
+            : t('study.home.people', { n: r.people, server: serverName })
           : rest > 0
             ? t('study.home.peopleFriends', {
                 friends: friendsText,

@@ -131,6 +131,7 @@ export const en: Strings = {
       peopleFriends: '{{friends}} and {{n}} others · {{server}}',
       friendsOnly: '{{friends}} · {{server}}',
       people: '{{n}} people · {{server}}',
+      peopleAlone: 'Just you · {{server}}',
       allEndedTitle: 'No room is studying now',
       allEndedBody:
         'The sessions just ended. You can study solo or start a session in a Study Room.',
@@ -140,6 +141,7 @@ export const en: Strings = {
         'The session just ended at {{time}} · you are still studying solo',
       lostAccess: 'You can no longer join {{name}}',
       week: 'This week',
+      weekTotal: '{{d}} this week',
       neverTitle: 'No study minutes yet',
       neverBody: 'Study 15 minutes to start your first streak.',
       neverStart: 'Start a 25-minute focus',
@@ -155,6 +157,9 @@ export const en: Strings = {
       longest: 'Longest: {{days}} days',
       milestone: '{{days}} days in a row — great rhythm',
       thisWeek: 'THIS WEEK',
+      fourWeeks: 'LAST 4 WEEKS',
+      legendReached: '15 min reached',
+      legendBelow: 'Not yet',
       weekTitle: 'WEEK {{range}}',
       monthTitle: 'MONTH {{month}}',
       diff: {
@@ -1633,6 +1638,7 @@ export const en: Strings = {
     start: {
       title: 'Start a study session',
       note: 'All {{n}} people in the room will keep the same rhythm. You will be in control.',
+      noteAlone: 'Only you are in the room. You will be in control.',
       roomDefault: 'Long break: off · Room default',
       action: 'Start for the room',
     },
@@ -1718,6 +1724,8 @@ export const en: Strings = {
     you: 'You',
     noSession: 'No study session yet',
     noSessionJoin: 'No study session yet · join the room to start one',
+    emptyTitle: 'Nobody in the room yet',
+    emptyBody: 'Join first, your friends will see it and join you.',
     managersOnly: 'No study session yet · only managers can start one',
     startSession: 'Start study session',
     offline: 'You need a connection to join the room',

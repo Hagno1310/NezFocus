@@ -16,6 +16,7 @@ import type { TFunction } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Linking,
   ScrollView,
   StyleSheet,
   View,
@@ -372,11 +373,20 @@ export function RoomSessionBody({
 function AlertNotice() {
   const { t } = useTranslation();
   const access = useNotificationAccess();
+  // UI review 07/12/2026: same way out as the Solo banner, not a dead-end line.
   if (access?.access === 'denied')
     return (
-      <Text variant="label" color="text-secondary" style={styles.center}>
-        {t('study.alerts.roomDenied')}
-      </Text>
+      <View style={styles.notice}>
+        <Text variant="label" color="text-secondary" style={styles.center}>
+          {t('study.alerts.roomDenied')}
+        </Text>
+        <Button
+          variant="text"
+          size="S"
+          label={t('study.alerts.enable')}
+          onPress={() => void Linking.openSettings()}
+        />
+      </View>
     );
   if (access?.access !== 'granted' || access.exactAlarm) return null;
   return (

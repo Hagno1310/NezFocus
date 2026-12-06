@@ -141,7 +141,12 @@ export function CycleSheet({
     >
       <View style={styles.body}>
         <Text variant="body" color="text-secondary">
-          {t(TEXT[mode].note, { n: people })}
+          {t(
+            mode === 'room' && (people ?? 0) <= 1
+              ? 'room.start.noteAlone'
+              : TEXT[mode].note,
+            { n: people },
+          )}
         </Text>
         <SegmentedControl
           segments={[

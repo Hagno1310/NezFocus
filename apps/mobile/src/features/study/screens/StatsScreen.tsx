@@ -357,8 +357,17 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
   // Weeks not loaded yet (or offline) are left out rather than hiding the grid.
   const loaded = [...weeks, last].filter((w) => !!w);
   if (!loaded.length) return null;
+  const swatch = (reached: boolean) => [
+    styles.legendCell,
+    reached
+      ? { backgroundColor: colors.primary }
+      : { borderWidth: size.hairline, borderColor: colors['border-input'] },
+  ];
   return (
     <View style={styles.grid}>
+      <Text variant="label" color="text-secondary">
+        {t('study.stats.fourWeeks')}
+      </Text>
       {loaded.map((w) => (
         <View key={w.from} style={styles.gridRow}>
           {weekCells(w.days, today).map((c) => (
@@ -382,6 +391,17 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
           ))}
         </View>
       ))}
+      {/* Without a key the grid reads as empty boxes (UI review 07/12/2026). */}
+      <View style={styles.legend}>
+        <View style={swatch(true)} />
+        <Text variant="label" color="text-secondary">
+          {t('study.stats.legendReached')}
+        </Text>
+        <View style={[swatch(false), { marginLeft: space[3] }]} />
+        <Text variant="label" color="text-secondary">
+          {t('study.stats.legendBelow')}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -504,5 +524,7 @@ const styles = StyleSheet.create({
   grid: { gap: GRID_GAP },
   gridRow: { flexDirection: 'row', gap: GRID_GAP },
   gridCell: { flex: 1, height: 28, borderRadius: radius.input },
+  legend: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  legendCell: { width: 16, height: 12, borderRadius: radius.input },
   historyError: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
 });

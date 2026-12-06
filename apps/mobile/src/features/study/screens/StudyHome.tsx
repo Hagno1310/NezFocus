@@ -364,7 +364,11 @@ function WeekBlock({
         <StatText
           text={`${stats.current_streak_days} ${t('study.streakUnit')}`}
         />
-        <StatText text={minutesText(t, stats.total_minutes)} />
+        <StatText
+          text={t('study.home.weekTotal', {
+            d: minutesText(t, stats.total_minutes),
+          })}
+        />
       </View>
       {/* STUDY-03 AC2 streak-zero: "0" plus a neutral line, no mascot. */}
       {!stats.current_streak_days && (

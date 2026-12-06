@@ -61,7 +61,7 @@ import { Button } from '../../../shared/ui/Button';
 import { channelKind } from '../../../domain/servers/channels';
 import { useShareRoom } from '../hooks/useShareRoom';
 import { ChannelHeader } from '../../../shared/ui/Chat';
-import { SystemBanner } from '../../../shared/ui/Feedback';
+import { EmptyState, SystemBanner } from '../../../shared/ui/Feedback';
 import {
   RoomControl,
   phaseRoomColor,
@@ -149,6 +149,7 @@ export function VoiceRoomScreen({
     room.perms,
   );
   const [starting, setStarting] = useState(false);
+  const [gridHeight, setGridHeight] = useState(0);
   const [controlling, setControlling] = useState(false);
   const [editing, setEditing] = useState(false);
   // S-ROOM-05: `stop`, or leaving / switching as the Host of the running session; S-ROOM-06 and
@@ -454,7 +455,21 @@ export function VoiceRoomScreen({
     );
   };
 
-  const tileWidth = gridTileWidth(width - BODY_X * 2, room.tiles.length);
+  // Tiles shrink to fit the space above the bar, so "Bạn" and "Mời vào phòng" never need a scroll
+  // (UI review 07/12/2026: one 4:3 tile at full width was taller than the room on a phone).
+  const showInvite = joined && channelKind(channel) === 'study-room';
+  const rows = Math.ceil(room.tiles.length / (room.tiles.length === 1 ? 1 : 2));
+  const fitWidth = gridHeight
+    ? ((gridHeight -
+        (showInvite ? size.touch + space[1] : 0) -
+        space[2] * rows) /
+        Math.max(rows, 1)) *
+      0.75
+    : Infinity;
+  const tileWidth = Math.max(
+    0,
+    Math.min(gridTileWidth(width - BODY_X * 2, room.tiles.length), fitWidth),
+  );
   const banner = !joined ? (
     layout.access === 'offline' && <SystemBanner kind="offline" />
   ) : // S-ROOM-02 `syncing`: the Gateway gone counts too, not only the network or LiveKit.
@@ -521,7 +536,17 @@ export function VoiceRoomScreen({
           />
         ) : (
           <>
-            <ScrollView contentContainerStyle={styles.grid}>
+            <ScrollView
+              contentContainerStyle={styles.grid}
+              onLayout={(e) => setGridHeight(e.nativeEvent.layout.height)}
+            >
+              {/* UI review 07/12/2026: an empty preview was a blank area with no hint. */}
+              {!joined && !room.tiles.length && (
+                <EmptyState
+                  title={t('voice.emptyTitle')}
+                  body={t('voice.emptyBody')}
+                />
+              )}
               <VideoGrid>
                 {room.tiles.map((tile) => (
                   <ParticipantTile
@@ -546,7 +571,7 @@ export function VoiceRoomScreen({
                 ))}
               </VideoGrid>
               {/* S-ROOM-01: "Mời vào phòng" right under the tiles, once in a Study Room (STUDY-16). */}
-              {joined && channelKind(channel) === 'study-room' && (
+              {showInvite && (
                 <Button
                   variant="text"
                   size="S"

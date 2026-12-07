@@ -158,6 +158,7 @@ export function Composer({
             multiline
             // Stops the keyboard suggesting saved passwords.
             importantForAutofill="no"
+            autoComplete="off"
             accessibilityLabel={
               a11yCounter ? `${placeholder}, ${a11yCounter}` : placeholder
             }

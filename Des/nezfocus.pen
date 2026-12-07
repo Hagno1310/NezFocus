@@ -26767,8 +26767,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -27235,8 +27240,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -27703,8 +27713,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -28203,8 +28218,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -28714,8 +28734,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -29220,8 +29245,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -29731,8 +29761,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -30235,8 +30270,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -30703,8 +30743,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -31184,8 +31229,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -31760,8 +31810,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -32275,8 +32330,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -32791,8 +32851,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -33312,8 +33377,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -33785,8 +33855,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -34310,8 +34385,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -34821,8 +34901,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -35337,8 +35422,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -35851,8 +35941,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -36365,8 +36460,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -36664,6 +36764,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -37030,8 +37131,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -37304,8 +37410,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -37622,8 +37733,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -37945,8 +38061,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -38276,8 +38397,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -76626,8 +76752,13 @@
                   "name": "Ctl Rời phòng",
                   "width": 68,
                   "descendants": {
+                    "d7xjf": {
+                      "fill": "$danger",
+                      "stroke": "$danger"
+                    },
                     "iLiSU": {
-                      "icon": "log-out"
+                      "icon": "log-out",
+                      "fill": "$bg"
                     },
                     "E2Dei": {
                       "content": "Rời phòng",
@@ -84411,6 +84542,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -328523,8 +328655,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -328846,8 +328983,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -329350,8 +329492,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 64,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -370128,7 +370275,7 @@
           "id": "i7k3L",
           "x": 940,
           "y": 9656,
-          "name": "S-ROOM-01 · camera-on-before-join",
+          "name": "S-ROOM-01 · camera-on-before-join (bỏ — camera chỉ bật sau khi vào)",
           "theme": {
             "mode": "dark"
           },
@@ -370350,6 +370497,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "d7xjf": {
                               "fill": "$surface-3"
@@ -370758,6 +370906,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -371311,8 +371460,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -616430,6 +616584,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -616725,6 +616880,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -617020,6 +617176,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -617388,8 +617545,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -617645,6 +617807,7 @@
                           "ref": "J5hIh",
                           "name": "Preview Camera",
                           "width": 56,
+                          "enabled": false,
                           "descendants": {
                             "iLiSU": {
                               "icon": "video-off"
@@ -632226,8 +632389,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"
@@ -632760,8 +632928,13 @@
                       "name": "Ctl Rời phòng",
                       "width": 68,
                       "descendants": {
+                        "d7xjf": {
+                          "fill": "$danger",
+                          "stroke": "$danger"
+                        },
                         "iLiSU": {
-                          "icon": "log-out"
+                          "icon": "log-out",
+                          "fill": "$bg"
                         },
                         "E2Dei": {
                           "content": "Rời phòng"

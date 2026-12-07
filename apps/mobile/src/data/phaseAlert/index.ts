@@ -23,6 +23,10 @@ const device: PhaseAlertDevice = native
     }
   : fallback;
 
+// DESIGN.md › Âm thanh: feedback sounds, silent (no fallback) where the native side lacks them.
+export type Effect = 'session_complete' | 'task_done';
+export const playEffect = (name: Effect) => native?.playEffect?.(name);
+
 // SRS 3.3: the one function for a phase change in the foreground (Solo, Room Session P3-B3.4
 // #148) and S-ME-05 "Nghe thử". Reads "Luôn phát âm báo chuyển pha" from the settings.
 export const playPhaseAlert = () =>

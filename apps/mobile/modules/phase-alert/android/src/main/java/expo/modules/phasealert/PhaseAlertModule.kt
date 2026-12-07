@@ -22,6 +22,7 @@ class PhaseAlertModule : Module() {
     get() = appContext.reactContext ?: throw Exceptions.ReactContextLost()
 
   private var ringtone: Ringtone? = null
+  private var effect: Ringtone? = null
 
   override fun definition() = ModuleDefinition {
     Name("PhaseAlert")
@@ -54,6 +55,25 @@ class PhaseAlertModule : Module() {
 
     // Silenced and the switch off: no sound, but the vibration the phone allows (SRS 3.3 Haptics).
     Function("vibrate") { vibrate() }
+
+    // DESIGN.md › Âm thanh: short feedback sounds (session_complete, task_done); never through silent.
+    Function("playEffect") { name: String ->
+      val audio = context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
+      if (audio.ringerMode != AudioManager.RINGER_MODE_NORMAL) return@Function
+      val id = context.resources.getIdentifier(name, "raw", context.packageName)
+      if (id == 0) return@Function
+      effect?.stop()
+      effect = RingtoneManager.getRingtone(
+        context,
+        Uri.parse("android.resource://${context.packageName}/$id"),
+      )?.apply {
+        audioAttributes = AudioAttributes.Builder()
+          .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+          .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+          .build()
+        play()
+      }
+    }
   }
 
   // The phone's default sound only in a dev client built before res/raw/phase_alert.

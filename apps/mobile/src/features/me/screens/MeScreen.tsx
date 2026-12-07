@@ -94,6 +94,7 @@ export function MeScreen({
               backgroundColor: pressed
                 ? colors['surface-2']
                 : colors['surface-1'],
+              borderColor: colors.border,
             },
           ]}
         >
@@ -261,6 +262,8 @@ const styles = StyleSheet.create({
     gap: space[3],
     padding: space[3],
     borderRadius: radius.button,
+    // Same card as the Solo block and Thống kê: surface-1 with a hairline edge.
+    borderWidth: size.hairline,
     minHeight: size.settingsRow,
   },
   cardText: { flex: 1, gap: space[1] / 2 },

@@ -18,6 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { useStudyStats } from '../hooks/useStudyStats';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
+import { playEffect } from '../../../data/phaseAlert';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { enterRoom } from '../../../domain/voice/voiceView';
 import {
@@ -292,6 +293,10 @@ function Ended({
   const streak = useStudyStats('week').data?.current_streak_days;
   const tooShort = kind === 'too-short';
   const hours = Math.floor(minutes / 60);
+  // DESIGN.md › Âm thanh: one warm sound when a summary with focused time shows.
+  useEffect(() => {
+    if (kind === 'summary') playEffect('session_complete');
+  }, [kind]);
   const title =
     kind === 'expired'
       ? t('study.ended.expired')

@@ -634059,6 +634059,268 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "byy73",
+          "x": 3760,
+          "y": 9656,
+          "name": "S-ROOM-01 · study-room-alone",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "aqaoo",
+              "type": "ref",
+              "ref": "TflF2",
+              "name": "Status bar"
+            },
+            {
+              "id": "eB2Dz",
+              "type": "ref",
+              "ref": "RBLGf",
+              "name": "Channel header",
+              "descendants": {
+                "tHM8u": {
+                  "icon": "lamp-desk"
+                },
+                "MW3Av": {
+                  "content": "Phòng học im lặng"
+                },
+                "VKl3d": {
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "woe36",
+              "name": "Room body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                16,
+                16
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "MZFxN",
+                  "name": "Top",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "justifyContent": "center",
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "vJXVU",
+                      "name": "VideoGrid voice",
+                      "clip": true,
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "PoTlN",
+                          "name": "Row",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "XHpzB",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile An (bạn)",
+                              "width": 215,
+                              "height": 287,
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false,
+                                  "width": 215,
+                                  "height": 287
+                                },
+                                "q2U5rl": {
+                                  "id": "OvUSC",
+                                  "type": "ref",
+                                  "ref": "lgt64",
+                                  "name": "PTV avatar self",
+                                  "width": 96,
+                                  "height": 96,
+                                  "x": 59.5,
+                                  "y": 79.5,
+                                  "descendants": {
+                                    "DhLwC": {
+                                      "fontSize": "$type-title-2"
+                                    }
+                                  }
+                                },
+                                "wh0JM": {
+                                  "width": 215,
+                                  "y": 255
+                                },
+                                "fEVHA": {
+                                  "content": "Bạn"
+                                },
+                                "C84EF": {
+                                  "icon": "mic-off",
+                                  "x": 193
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "id": "thZoP",
+                      "type": "ref",
+                      "ref": "uk1hW",
+                      "name": "Btn Mời vào phòng",
+                      "height": 32,
+                      "descendants": {
+                        "SmVFT": {
+                          "enabled": true,
+                          "width": 16,
+                          "height": 16,
+                          "icon": "user-plus"
+                        },
+                        "ZWy2C": {
+                          "content": "Mời vào phòng",
+                          "fontSize": "$type-body-sm"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "p9mhyq",
+                  "name": "Start block",
+                  "width": "fill_container",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "ZsBVd",
+                      "name": "Start title",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Chưa có phiên học",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-text",
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "600"
+                    },
+                    {
+                      "id": "CZOgn",
+                      "type": "ref",
+                      "ref": "bcqud",
+                      "name": "Start btn",
+                      "height": 40,
+                      "descendants": {
+                        "hOEYm": {
+                          "content": "Bắt đầu phiên học",
+                          "fontSize": "$type-body"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "GxHQw",
+                  "name": "Controls",
+                  "width": "fill_container",
+                  "justifyContent": "space_around",
+                  "children": [
+                    {
+                      "id": "O6xKh",
+                      "type": "ref",
+                      "ref": "J5hIh",
+                      "name": "Ctl Mic",
+                      "width": 68,
+                      "descendants": {
+                        "iLiSU": {
+                          "icon": "mic-off"
+                        },
+                        "E2Dei": {
+                          "content": "Mic"
+                        }
+                      }
+                    },
+                    {
+                      "id": "ZwoUW",
+                      "type": "ref",
+                      "ref": "J5hIh",
+                      "name": "Ctl Camera",
+                      "width": 68,
+                      "descendants": {
+                        "iLiSU": {
+                          "icon": "video-off"
+                        },
+                        "E2Dei": {
+                          "content": "Camera"
+                        }
+                      }
+                    },
+                    {
+                      "id": "scr7b",
+                      "type": "ref",
+                      "ref": "J5hIh",
+                      "name": "Ctl Rời phòng",
+                      "width": 68,
+                      "descendants": {
+                        "iLiSU": {
+                          "icon": "log-out"
+                        },
+                        "E2Dei": {
+                          "content": "Rời phòng"
+                        }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "z6Yy6l",
+              "type": "ref",
+              "ref": "LSkxx",
+              "name": "Tab bar",
+              "width": "fill_container",
+              "descendants": {
+                "VLvYr/F6Snt": {
+                  "fill": "$primary"
+                },
+                "VLvYr/QaBZO": {
+                  "fill": "$primary",
+                  "fontWeight": "600"
+                }
+              }
+            }
+          ]
         }
       ]
     }

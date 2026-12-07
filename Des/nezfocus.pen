@@ -44998,8 +44998,13 @@
                   "id": "bnREQ",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -45045,36 +45050,57 @@
                           "id": "zaW1J",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "QLVrN",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "cRVxd",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "iCBkf",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "JnMNq",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "q4fzA",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "QLVrN",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "iCBkf",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "q4fzA",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -45158,8 +45184,8 @@
                       "id": "jhmqA",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -45595,7 +45621,7 @@
                                   ],
                                   "id": "iYZmc",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -45633,7 +45659,7 @@
                                   ],
                                   "id": "j3rJN",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -45671,7 +45697,7 @@
                                   ],
                                   "id": "jUDsL",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -45709,7 +45735,7 @@
                                   ],
                                   "id": "z5ANJ",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -45747,7 +45773,7 @@
                                   ],
                                   "id": "o3sWLB",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -45808,15 +45834,20 @@
                           "type": "frame",
                           "id": "bswpr",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "bpD13",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "uFYwx",
@@ -70526,6 +70557,155 @@
               "children": [
                 {
                   "type": "frame",
+                  "id": "T2knu",
+                  "name": "Card streak",
+                  "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "MP5hz",
+                      "name": "Streak + today",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "L27LfB",
+                          "name": "Streak",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "G1TDLx",
+                              "name": "Streak row",
+                              "gap": 8,
+                              "alignItems": "end",
+                              "children": [
+                                {
+                                  "id": "S2E5Ig",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 24,
+                                  "height": 24
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Ak451",
+                                  "name": "N",
+                                  "fill": "$text-primary",
+                                  "content": "6",
+                                  "lineHeight": 1.25,
+                                  "fontFamily": "$font-numeric",
+                                  "fontSize": "$type-stat",
+                                  "fontWeight": "600"
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "w3epb",
+                                  "name": "U",
+                                  "fill": "$text-secondary",
+                                  "content": "ngày liên tiếp",
+                                  "lineHeight": 1.7,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-body",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "text",
+                              "id": "n4j7N0",
+                              "name": "Longest",
+                              "fill": "$text-secondary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "Dài nhất: 14 ngày",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "id": "zpTGx",
+                          "type": "ref",
+                          "ref": "q8Y11f",
+                          "name": "TodayProgress",
+                          "width": "fill_container",
+                          "descendants": {
+                            "hCIe0": {
+                              "content": "45"
+                            },
+                            "viOQZ": {
+                              "content": " phút · đã đủ 15 phút"
+                            },
+                            "ES3p0": {
+                              "width": 358
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "NrenW",
+                      "name": "All time",
+                      "alignItems": "end",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "EuBu9",
+                          "name": "All time txt",
+                          "fill": "$text-primary",
+                          "content": "Từ trước tới nay ",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-body",
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Sdtms",
+                          "name": "All time num",
+                          "fill": "$text-primary",
+                          "content": "86",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-numeric",
+                          "fontSize": "$type-numeric-inline",
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "text",
+                          "id": "FSMw6",
+                          "name": "All time txt",
+                          "fill": "$text-primary",
+                          "content": " giờ",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-body",
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "id": "yin3D",
                   "name": "Period mode",
                   "width": "fill_container",
@@ -70622,44 +70802,50 @@
                 },
                 {
                   "type": "frame",
-                  "id": "MP5hz",
-                  "name": "Streak + today",
+                  "id": "OWwa0",
+                  "name": "Card period",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
-                  "gap": 8,
+                  "gap": 16,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "L27LfB",
-                      "name": "Streak",
+                      "id": "PRcNQ",
+                      "name": "Period numbers",
                       "width": "fill_container",
                       "layout": "vertical",
                       "gap": 4,
                       "children": [
                         {
+                          "type": "text",
+                          "id": "pd7R0",
+                          "name": "Group title",
+                          "fill": "$text-secondary",
+                          "content": "TUẦN NÀY",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-label",
+                          "fontWeight": "600",
+                          "letterSpacing": 0.5
+                        },
+                        {
                           "type": "frame",
-                          "id": "G1TDLx",
-                          "name": "Streak row",
-                          "gap": 8,
+                          "id": "sjOoc",
+                          "name": "Total",
+                          "gap": 6,
                           "alignItems": "end",
                           "children": [
                             {
-                              "id": "S2E5Ig",
-                              "type": "ref",
-                              "ref": "d1xN38",
-                              "variant": {
-                                "level": "1"
-                              },
-                              "name": "StreakFlame",
-                              "width": 24,
-                              "height": 24
-                            },
-                            {
                               "type": "text",
-                              "id": "Ak451",
-                              "name": "N",
+                              "id": "e1jKh",
+                              "name": "Number",
                               "fill": "$text-primary",
-                              "content": "6",
+                              "content": "4",
                               "lineHeight": 1.25,
                               "fontFamily": "$font-numeric",
                               "fontSize": "$type-stat",
@@ -70667,10 +70853,32 @@
                             },
                             {
                               "type": "text",
-                              "id": "w3epb",
-                              "name": "U",
+                              "id": "lMkI0",
+                              "name": "Unit",
                               "fill": "$text-secondary",
-                              "content": "ngày liên tiếp",
+                              "content": "giờ",
+                              "lineHeight": 1.7,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-body",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "ZnIOc",
+                              "name": "Number",
+                              "fill": "$text-primary",
+                              "content": "35",
+                              "lineHeight": 1.25,
+                              "fontFamily": "$font-numeric",
+                              "fontSize": "$type-stat",
+                              "fontWeight": "600"
+                            },
+                            {
+                              "type": "text",
+                              "id": "f7uOT",
+                              "name": "Unit",
+                              "fill": "$text-secondary",
+                              "content": "phút",
                               "lineHeight": 1.7,
                               "fontFamily": "$font-text",
                               "fontSize": "$type-body",
@@ -70679,1024 +70887,1816 @@
                           ]
                         },
                         {
-                          "type": "text",
-                          "id": "n4j7N0",
-                          "name": "Longest",
-                          "fill": "$text-secondary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "Dài nhất: 14 ngày",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "id": "zpTGx",
-                      "type": "ref",
-                      "ref": "q8Y11f",
-                      "name": "TodayProgress",
-                      "width": "fill_container",
-                      "descendants": {
-                        "hCIe0": {
-                          "content": "45"
-                        },
-                        "viOQZ": {
-                          "content": " phút · đã đủ 15 phút"
-                        },
-                        "ES3p0": {
-                          "width": 358
-                        }
-                      }
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "PRcNQ",
-                  "name": "Period numbers",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 4,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "pd7R0",
-                      "name": "Group title",
-                      "fill": "$text-secondary",
-                      "content": "TUẦN NÀY",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-text",
-                      "fontSize": "$type-label",
-                      "fontWeight": "600",
-                      "letterSpacing": 0.5
-                    },
-                    {
-                      "type": "frame",
-                      "id": "sjOoc",
-                      "name": "Total",
-                      "gap": 6,
-                      "alignItems": "end",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "e1jKh",
-                          "name": "Number",
-                          "fill": "$text-primary",
-                          "content": "4",
-                          "lineHeight": 1.25,
-                          "fontFamily": "$font-numeric",
-                          "fontSize": "$type-stat",
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "lMkI0",
-                          "name": "Unit",
-                          "fill": "$text-secondary",
-                          "content": "giờ",
-                          "lineHeight": 1.7,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "ZnIOc",
-                          "name": "Number",
-                          "fill": "$text-primary",
-                          "content": "35",
-                          "lineHeight": 1.25,
-                          "fontFamily": "$font-numeric",
-                          "fontSize": "$type-stat",
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "f7uOT",
-                          "name": "Unit",
-                          "fill": "$text-secondary",
-                          "content": "phút",
-                          "lineHeight": 1.7,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "S9FU0k",
-                      "name": "Compare",
-                      "alignItems": "end",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "d3QybI",
-                          "name": "Compare txt",
-                          "fill": "$text-secondary",
-                          "content": "+",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "M4mc5k",
-                          "name": "Compare num",
-                          "fill": "$text-secondary",
-                          "content": "2",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-numeric",
-                          "fontSize": "$type-numeric-inline",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "v4yy1",
-                          "name": "Compare txt",
-                          "fill": "$text-secondary",
-                          "content": " giờ ",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "q85cI",
-                          "name": "Compare num",
-                          "fill": "$text-secondary",
-                          "content": "40",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-numeric",
-                          "fontSize": "$type-numeric-inline",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "DBRxl",
-                          "name": "Compare txt",
-                          "fill": "$text-secondary",
-                          "content": " phút so với tuần trước",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "nNNsy",
-                      "name": "Average",
-                      "alignItems": "end",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "XSfId",
-                          "name": "Average txt",
-                          "fill": "$text-secondary",
-                          "content": "Trung bình ",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "Z3gW81",
-                          "name": "Average num",
-                          "fill": "$text-secondary",
-                          "content": "39",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-numeric",
-                          "fontSize": "$type-numeric-inline",
-                          "fontWeight": "500"
-                        },
-                        {
-                          "type": "text",
-                          "id": "w6bAfB",
-                          "name": "Average txt",
-                          "fill": "$text-secondary",
-                          "content": " phút / ngày",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "500"
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "u9L0sh",
-                  "name": "Week block",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 8,
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "HbBxf",
-                      "name": "Week chart wrap",
-                      "width": "fill_container",
-                      "height": 96,
-                      "gap": 6,
-                      "children": [
-                        {
                           "type": "frame",
-                          "id": "JBzsS",
-                          "name": "Chart",
-                          "width": "fill_container",
-                          "height": "fill_container",
-                          "gap": 8,
+                          "id": "S9FU0k",
+                          "name": "Compare",
                           "alignItems": "end",
                           "children": [
                             {
-                              "type": "frame",
-                              "id": "QGub0",
-                              "layoutPosition": "absolute",
-                              "x": 0,
-                              "y": 62,
-                              "name": "Line 15",
-                              "clip": true,
-                              "width": 305,
-                              "height": 1,
-                              "gap": 3,
-                              "children": [
-                                {
-                                  "type": "rectangle",
-                                  "id": "wGkkP",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "AkvSG",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "LwY1n",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "oQ3n5",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "u7HET",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "A2nJ6",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "puuvj",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "bKTl6",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "kntBN",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "y5ouhx",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Cqzmy",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "FxaXm",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "uWC1D",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "eZ9YH",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "LYSBr",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "I3pkW",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "k8bIwB",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "cIALI",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "xL09Y",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "E2Cqw1",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "e2tIGS",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "aBnZ5",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "a1bsw",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "qFmUA",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "l1QdL",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "oX41Y",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "RdHnR",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "OAcIX",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "YWFSA",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "prI9m",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Fq6yh",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "LjqzS",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "CeXpq",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "bT0DK",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "bkpGN",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "JDjcu",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "s0NIQ",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "wVsYg",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "tgpOg",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "cy6U4",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "M9ZnbZ",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "yrolu",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "Kg8zw",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "id": "v9KFT9",
-                                  "name": "Dash",
-                                  "fill": "$border-input",
-                                  "width": 4,
-                                  "height": 1
-                                }
-                              ]
+                              "type": "text",
+                              "id": "d3QybI",
+                              "name": "Compare txt",
+                              "fill": "$text-secondary",
+                              "content": "+",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
                             },
                             {
+                              "type": "text",
+                              "id": "M4mc5k",
+                              "name": "Compare num",
+                              "fill": "$text-secondary",
+                              "content": "2",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-numeric",
+                              "fontSize": "$type-numeric-inline",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "v4yy1",
+                              "name": "Compare txt",
+                              "fill": "$text-secondary",
+                              "content": " giờ ",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "q85cI",
+                              "name": "Compare num",
+                              "fill": "$text-secondary",
+                              "content": "40",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-numeric",
+                              "fontSize": "$type-numeric-inline",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "DBRxl",
+                              "name": "Compare txt",
+                              "fill": "$text-secondary",
+                              "content": " phút so với tuần trước",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "nNNsy",
+                          "name": "Average",
+                          "alignItems": "end",
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "XSfId",
+                              "name": "Average txt",
+                              "fill": "$text-secondary",
+                              "content": "Trung bình ",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "Z3gW81",
+                              "name": "Average num",
+                              "fill": "$text-secondary",
+                              "content": "39",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-numeric",
+                              "fontSize": "$type-numeric-inline",
+                              "fontWeight": "500"
+                            },
+                            {
+                              "type": "text",
+                              "id": "w6bAfB",
+                              "name": "Average txt",
+                              "fill": "$text-secondary",
+                              "content": " phút / ngày",
+                              "lineHeight": 1.45,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "500"
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "u9L0sh",
+                      "name": "Week block",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "HbBxf",
+                          "name": "Week chart wrap",
+                          "width": "fill_container",
+                          "layout": "vertical",
+                          "gap": 4,
+                          "children": [
+                            {
                               "type": "frame",
-                              "id": "R6cChn",
-                              "name": "Col T2",
+                              "id": "JBzsS",
+                              "name": "Chart",
                               "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
+                              "height": 96,
+                              "gap": 8,
+                              "alignItems": "end",
                               "children": [
                                 {
                                   "type": "frame",
-                                  "id": "jowJz",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
+                                  "id": "QGub0",
+                                  "layoutPosition": "absolute",
+                                  "x": 0,
+                                  "y": 62,
+                                  "name": "Line 15",
+                                  "clip": true,
+                                  "width": 305,
+                                  "height": 1,
+                                  "gap": 3,
                                   "children": [
                                     {
+                                      "type": "rectangle",
+                                      "id": "wGkkP",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "AkvSG",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "LwY1n",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "oQ3n5",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "u7HET",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "A2nJ6",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "puuvj",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "bKTl6",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "kntBN",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "y5ouhx",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "Cqzmy",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "FxaXm",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "uWC1D",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "eZ9YH",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "LYSBr",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "I3pkW",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "k8bIwB",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "cIALI",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "xL09Y",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "E2Cqw1",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "e2tIGS",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "aBnZ5",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "a1bsw",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "qFmUA",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "l1QdL",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "oX41Y",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "RdHnR",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "OAcIX",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "YWFSA",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "prI9m",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "Fq6yh",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "LjqzS",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "CeXpq",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "bT0DK",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "bkpGN",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "JDjcu",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "s0NIQ",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "wVsYg",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "tgpOg",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "cy6U4",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "M9ZnbZ",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "yrolu",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "Kg8zw",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "id": "v9KFT9",
+                                      "name": "Dash",
+                                      "fill": "$border-input",
+                                      "width": 4,
+                                      "height": 1
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "R6cChn",
+                                  "name": "Col T2",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "jowJz",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "p6CZW",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "0",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "HjUOg",
+                                      "name": "Bar",
+                                      "fill": "$border",
+                                      "width": "fill_container",
+                                      "height": 4
+                                    },
+                                    {
                                       "type": "text",
-                                      "id": "p6CZW",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "0",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
+                                      "id": "XKz0u",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T2",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
                                       "fontWeight": "500"
                                     }
                                   ]
                                 },
                                 {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "HjUOg",
-                                  "name": "Bar",
-                                  "fill": "$border",
+                                  "type": "frame",
+                                  "id": "u3lrJ",
+                                  "name": "Col T3",
                                   "width": "fill_container",
-                                  "height": 4
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "Glw3s",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "vJMMG",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "50",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "gfcwL",
+                                      "name": "Bar",
+                                      "fill": "$bar-reached",
+                                      "width": "fill_container",
+                                      "height": 43
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "OgqxM",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T3",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "VRg0T",
+                                  "name": "Col T4",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "vTYrr",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "dUezu",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "40",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "a3oZl",
+                                      "name": "Bar",
+                                      "fill": "$bar-reached",
+                                      "width": "fill_container",
+                                      "height": 35
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "jFjN6",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T4",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "WTB5O",
+                                  "name": "Col T5",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "bZCvK",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "t4cmdo",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "35",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "xBr0o",
+                                      "name": "Bar",
+                                      "fill": "$bar-reached",
+                                      "width": "fill_container",
+                                      "height": 30
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Lbu2b",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T5",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "krNfa",
+                                  "name": "Col T6",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "YIeu6",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "Y2150",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "60",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "PUtEQ",
+                                      "name": "Bar",
+                                      "fill": "$bar-reached",
+                                      "width": "fill_container",
+                                      "height": 52
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "S02SER",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T6",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "IS81H",
+                                  "name": "Col T7",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "X1hqhO",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "QXSmW",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "45",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "JF97P",
+                                      "name": "Bar",
+                                      "fill": "$bar-reached",
+                                      "width": "fill_container",
+                                      "height": 39
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "eg7LE",
+                                      "name": "D",
+                                      "fill": "$text-tertiary",
+                                      "content": "T7",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
+                                },
+                                {
+                                  "type": "frame",
+                                  "id": "ntrEv",
+                                  "name": "Col CN",
+                                  "width": "fill_container",
+                                  "height": "fill_container",
+                                  "layout": "vertical",
+                                  "gap": 4,
+                                  "justifyContent": "end",
+                                  "alignItems": "center",
+                                  "children": [
+                                    {
+                                      "type": "frame",
+                                      "id": "lFGK7",
+                                      "name": "Val wrap",
+                                      "fill": "$bg",
+                                      "padding": [
+                                        0,
+                                        2
+                                      ],
+                                      "children": [
+                                        {
+                                          "type": "text",
+                                          "id": "W26cb0",
+                                          "name": "Val",
+                                          "fill": "$text-secondary",
+                                          "content": "45",
+                                          "fontFamily": "$font-numeric",
+                                          "fontSize": "$type-tab",
+                                          "fontWeight": "500"
+                                        }
+                                      ]
+                                    },
+                                    {
+                                      "type": "rectangle",
+                                      "cornerRadius": [
+                                        4,
+                                        4,
+                                        0,
+                                        0
+                                      ],
+                                      "id": "qUivx",
+                                      "name": "Bar",
+                                      "fill": "$primary",
+                                      "width": "fill_container",
+                                      "height": 39
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "X0QujD",
+                                      "name": "D",
+                                      "fill": "$text-primary",
+                                      "content": "CN",
+                                      "lineHeight": 1.3,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-label",
+                                      "fontWeight": "700"
+                                    }
+                                  ]
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "TNo6U",
+                              "name": "Line label",
+                              "gap": 4,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "U1QUa",
+                                  "name": "Line key dash",
+                                  "fill": "$border-input",
+                                  "content": "- -",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
                                 },
                                 {
                                   "type": "text",
-                                  "id": "XKz0u",
-                                  "name": "D",
+                                  "id": "utT5i",
+                                  "name": "Line label text",
                                   "fill": "$text-tertiary",
-                                  "content": "T2",
+                                  "content": "15 phút",
                                   "lineHeight": 1.3,
                                   "fontFamily": "$font-text",
                                   "fontSize": "$type-label",
                                   "fontWeight": "500"
                                 }
                               ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "text",
+                          "id": "C7hkpf",
+                          "name": "Split",
+                          "fill": "$text-secondary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "Phòng học 3 giờ 20 phút · Một mình 1 giờ 15 phút",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-label",
+                          "fontWeight": "500"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "PTQV6",
+                  "name": "Card four weeks",
+                  "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "layout": "vertical",
+                  "gap": 16,
+                  "padding": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "wLzqU",
+                      "name": "Four weeks",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "gap": 6,
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "oF5Cg",
+                          "name": "Four weeks title",
+                          "fill": "$text-secondary",
+                          "content": "4 TUẦN GẦN NHẤT",
+                          "lineHeight": 1.4,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-label",
+                          "fontWeight": "500"
+                        },
+                        {
+                          "type": "frame",
+                          "id": "mHOXn",
+                          "name": "Weekday head",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "text",
+                              "id": "dyGeo",
+                              "name": "Day T2",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "T2",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
                             },
                             {
-                              "type": "frame",
-                              "id": "u3lrJ",
-                              "name": "Col T3",
+                              "type": "text",
+                              "id": "buYtv",
+                              "name": "Day T3",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
                               "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
+                              "content": "T3",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "i4znmG",
+                              "name": "Day T4",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "T4",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "vEAyC",
+                              "name": "Day T5",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "T5",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "pOtdR",
+                              "name": "Day T6",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "T6",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "gcdnE",
+                              "name": "Day T7",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "T7",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "text",
+                              "id": "dHJDz",
+                              "name": "Day CN",
+                              "fill": "$text-tertiary",
+                              "textGrowth": "fixed-width",
+                              "width": "fill_container",
+                              "content": "CN",
+                              "textAlign": "center",
+                              "fontFamily": "Inter",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "C1ip7",
+                          "name": "Week row 0",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "fzqct",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
                               "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "frame",
-                                  "id": "Glw3s",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "vJMMG",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "50",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "gfcwL",
-                                  "name": "Bar",
-                                  "fill": "$surface-3",
-                                  "width": "fill_container",
-                                  "height": 43
-                                },
-                                {
                                   "type": "text",
-                                  "id": "OgqxM",
-                                  "name": "D",
-                                  "fill": "$text-tertiary",
-                                  "content": "T3",
-                                  "lineHeight": 1.3,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-label",
-                                  "fontWeight": "500"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "VRg0T",
-                              "name": "Col T4",
-                              "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "vTYrr",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "dUezu",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "40",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "a3oZl",
-                                  "name": "Bar",
-                                  "fill": "$surface-3",
-                                  "width": "fill_container",
-                                  "height": 35
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "jFjN6",
-                                  "name": "D",
-                                  "fill": "$text-tertiary",
-                                  "content": "T4",
-                                  "lineHeight": 1.3,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-label",
-                                  "fontWeight": "500"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "WTB5O",
-                              "name": "Col T5",
-                              "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "bZCvK",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "t4cmdo",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "35",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "xBr0o",
-                                  "name": "Bar",
-                                  "fill": "$surface-3",
-                                  "width": "fill_container",
-                                  "height": 30
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "Lbu2b",
-                                  "name": "D",
-                                  "fill": "$text-tertiary",
-                                  "content": "T5",
-                                  "lineHeight": 1.3,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-label",
-                                  "fontWeight": "500"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "krNfa",
-                              "name": "Col T6",
-                              "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "YIeu6",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "Y2150",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "60",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "PUtEQ",
-                                  "name": "Bar",
-                                  "fill": "$surface-3",
-                                  "width": "fill_container",
-                                  "height": 52
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "S02SER",
-                                  "name": "D",
-                                  "fill": "$text-tertiary",
-                                  "content": "T6",
-                                  "lineHeight": 1.3,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-label",
-                                  "fontWeight": "500"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "IS81H",
-                              "name": "Col T7",
-                              "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "X1hqhO",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "QXSmW",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "45",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "JF97P",
-                                  "name": "Bar",
-                                  "fill": "$surface-3",
-                                  "width": "fill_container",
-                                  "height": 39
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "eg7LE",
-                                  "name": "D",
-                                  "fill": "$text-tertiary",
-                                  "content": "T7",
-                                  "lineHeight": 1.3,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-label",
-                                  "fontWeight": "500"
-                                }
-                              ]
-                            },
-                            {
-                              "type": "frame",
-                              "id": "ntrEv",
-                              "name": "Col CN",
-                              "width": "fill_container",
-                              "height": "fill_container",
-                              "layout": "vertical",
-                              "gap": 4,
-                              "justifyContent": "end",
-                              "alignItems": "center",
-                              "children": [
-                                {
-                                  "type": "frame",
-                                  "id": "lFGK7",
-                                  "name": "Val wrap",
-                                  "fill": "$bg",
-                                  "padding": [
-                                    0,
-                                    2
-                                  ],
-                                  "children": [
-                                    {
-                                      "type": "text",
-                                      "id": "W26cb0",
-                                      "name": "Val",
-                                      "fill": "$text-secondary",
-                                      "content": "45",
-                                      "fontFamily": "$font-numeric",
-                                      "fontSize": "$type-tab",
-                                      "fontWeight": "500"
-                                    }
-                                  ]
-                                },
-                                {
-                                  "type": "rectangle",
-                                  "cornerRadius": [
-                                    4,
-                                    4,
-                                    0,
-                                    0
-                                  ],
-                                  "id": "qUivx",
-                                  "name": "Bar",
-                                  "fill": "$primary",
-                                  "width": "fill_container",
-                                  "height": 39
-                                },
-                                {
-                                  "type": "text",
-                                  "id": "X0QujD",
-                                  "name": "D",
+                                  "id": "BLaCi",
+                                  "name": "Day number",
                                   "fill": "$text-primary",
-                                  "content": "CN",
-                                  "lineHeight": 1.3,
+                                  "content": "21",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "uiagm",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "LrgIx",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "22",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "b3dGc6",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "LfAXS",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "23",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "wAWv1",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "uKXHw",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "24",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "lwJ3E",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "G6CbG",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "25",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k4IPI",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "A8Pdvn",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "26",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "KQwh6",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "z7AOj",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "27",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "QPILy",
+                          "name": "Week row 1",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "hFbFe",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "HIOKW",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "28",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "bvUIk",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T3qRXL",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "29",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZKDri",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "t9Uqf",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "30",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "EcoxH",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "H0th3J",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "1",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Ypiqd",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "k2OEs",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "2",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gtLB0",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "rI2VS",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "3",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "ZerCT",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GpDzW",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "4",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "L1f0vf",
+                          "name": "Week row 2",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "o7xv2",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "GMHSB",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "5",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "jJ9I3",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "TYiTs",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "6",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "nRSjd",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "p0lJYy",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "7",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "Q7co0u",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "gN4a0",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "8",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "F3OQiW",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "SWseL",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "9",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "LgOSH",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ZmR6D",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "10",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "X4cuF6",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FdZiT",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "11",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "ctXMT",
+                          "name": "Week row 3",
+                          "width": "fill_container",
+                          "gap": 6,
+                          "children": [
+                            {
+                              "type": "frame",
+                              "id": "D5AGkq",
+                              "name": "Day not",
+                              "width": "fill_container",
+                              "height": 28,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "pEmac",
+                                  "name": "Day number",
+                                  "fill": "$text-tertiary",
+                                  "content": "12",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "X7PJv",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "Ssn65",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "13",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "gosaS",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "hHIfz",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "14",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "fT7az",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "zZbi4",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "15",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YmdUm",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "D4nfT",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "16",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "HJOkY",
+                              "name": "Day qualified",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input",
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "m2ACZX",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "17",
+                                  "lineHeight": 1.4,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "500"
+                                }
+                              ]
+                            },
+                            {
+                              "type": "frame",
+                              "id": "w5aOO4",
+                              "name": "Day qualified · today",
+                              "width": "fill_container",
+                              "height": 28,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$text-primary",
+                              "strokeWidth": 2,
+                              "justifyContent": "center",
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "NiBUa",
+                                  "name": "Day number",
+                                  "fill": "$text-primary",
+                                  "content": "18",
+                                  "lineHeight": 1.4,
                                   "fontFamily": "$font-text",
                                   "fontSize": "$type-label",
                                   "fontWeight": "700"
@@ -71707,626 +72707,240 @@
                         },
                         {
                           "type": "frame",
-                          "id": "TNo6U",
-                          "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            54,
-                            0,
-                            0,
-                            0
-                          ],
+                          "id": "QQCUi",
+                          "name": "Legend",
+                          "width": "fill_container",
+                          "gap": 8,
+                          "alignItems": "center",
                           "children": [
                             {
+                              "type": "frame",
+                              "id": "s865S",
+                              "name": "Swatch below",
+                              "width": 16,
+                              "height": 12,
+                              "cornerRadius": "$radius-input",
+                              "stroke": "$border-input",
+                              "strokeWidth": 1
+                            },
+                            {
                               "type": "text",
-                              "id": "utT5i",
-                              "name": "Line label text",
-                              "fill": "$text-tertiary",
-                              "content": "15 phút",
-                              "lineHeight": 1.3,
+                              "id": "v2pHU",
+                              "name": "Legend below",
+                              "fill": "$text-secondary",
+                              "content": "Chưa đủ 15 phút",
+                              "lineHeight": 1.4,
                               "fontFamily": "$font-text",
                               "fontSize": "$type-label",
-                              "fontWeight": "500"
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "k7jBz",
+                              "name": "Legend gap",
+                              "width": 8,
+                              "height": 1
+                            },
+                            {
+                              "type": "text",
+                              "id": "anAfQ",
+                              "name": "Legend less",
+                              "fill": "$text-secondary",
+                              "content": "Ít",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "itG0k",
+                              "name": "Swatch level",
+                              "width": 16,
+                              "height": 12,
+                              "fill": "$heat-1",
+                              "cornerRadius": "$radius-input"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "PKQvr",
+                              "name": "Swatch level",
+                              "width": 16,
+                              "height": 12,
+                              "fill": "$heat-2",
+                              "cornerRadius": "$radius-input"
+                            },
+                            {
+                              "type": "frame",
+                              "id": "YQNjs",
+                              "name": "Swatch level",
+                              "width": 16,
+                              "height": 12,
+                              "fill": "$primary",
+                              "cornerRadius": "$radius-input"
+                            },
+                            {
+                              "type": "text",
+                              "id": "wC7dP",
+                              "name": "Legend more",
+                              "fill": "$text-secondary",
+                              "content": "Nhiều",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
                             }
                           ]
                         }
                       ]
-                    },
-                    {
-                      "type": "text",
-                      "id": "C7hkpf",
-                      "name": "Split",
-                      "fill": "$text-secondary",
-                      "textGrowth": "fixed-width",
-                      "width": "fill_container",
-                      "content": "Phòng học 3 giờ 20 phút · Một mình 1 giờ 15 phút",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-text",
-                      "fontSize": "$type-label",
-                      "fontWeight": "500"
                     }
                   ]
                 },
                 {
                   "type": "frame",
-                  "id": "wLzqU",
-                  "name": "Four weeks",
+                  "id": "FOgYQ",
+                  "name": "Card history",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
-                  "gap": 6,
+                  "gap": 16,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
-                      "id": "mHOXn",
-                      "name": "Weekday head",
+                      "id": "VMgCW",
+                      "name": "History",
                       "width": "fill_container",
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "text",
-                          "id": "dyGeo",
-                          "name": "Day T2",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "T2",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
+                          "id": "fGUQ0",
+                          "name": "History title",
+                          "fill": "$text-secondary",
+                          "content": "LỊCH SỬ PHIÊN",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
                           "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "fontWeight": "600",
+                          "letterSpacing": 0.5
                         },
                         {
-                          "type": "text",
-                          "id": "buYtv",
-                          "name": "Day T3",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
+                          "id": "E3casm",
+                          "type": "ref",
+                          "ref": "zfGlZ",
+                          "name": "SessionRow",
                           "width": "fill_container",
-                          "content": "T3",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "descendants": {
+                            "nD87d": {
+                              "icon": "lamp-desk"
+                            },
+                            "OVhkl": {
+                              "content": "Phòng học im lặ…"
+                            },
+                            "dU3aJ": {
+                              "enabled": true
+                            },
+                            "D5X5E": {
+                              "content": "31"
+                            },
+                            "F8Q39C": {
+                              "content": "CN 18/10 · 21:11 – bây giờ"
+                            }
+                          }
                         },
                         {
-                          "type": "text",
-                          "id": "i4znmG",
-                          "name": "Day T4",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
+                          "id": "Nfhp5",
+                          "type": "ref",
+                          "ref": "zfGlZ",
+                          "name": "SessionRow",
                           "width": "fill_container",
-                          "content": "T4",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "descendants": {
+                            "nD87d": {
+                              "icon": "timer"
+                            },
+                            "OVhkl": {
+                              "content": "Học một mình"
+                            },
+                            "D5X5E": {
+                              "content": "14"
+                            },
+                            "F8Q39C": {
+                              "content": "CN 18/10 · 15:20 – 15:34"
+                            }
+                          }
                         },
                         {
-                          "type": "text",
-                          "id": "vEAyC",
-                          "name": "Day T5",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
+                          "id": "trOdv",
+                          "type": "ref",
+                          "ref": "zfGlZ",
+                          "name": "SessionRow",
                           "width": "fill_container",
-                          "content": "T5",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "descendants": {
+                            "nD87d": {
+                              "icon": "lamp-desk"
+                            },
+                            "OVhkl": {
+                              "content": "Phòng học im lặng · Ôn thi Giải…"
+                            },
+                            "D5X5E": {
+                              "content": "45"
+                            },
+                            "F8Q39C": {
+                              "content": "T7 17/10 · 20:00 – 20:50"
+                            }
+                          }
                         },
                         {
-                          "type": "text",
-                          "id": "pOtdR",
-                          "name": "Day T6",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
+                          "id": "LFFSR",
+                          "type": "ref",
+                          "ref": "zfGlZ",
+                          "name": "SessionRow",
                           "width": "fill_container",
-                          "content": "T6",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "descendants": {
+                            "nD87d": {
+                              "icon": "lamp-desk"
+                            },
+                            "OVhkl": {
+                              "content": "Phòng thảo luận nhóm · Nhóm đồ…"
+                            },
+                            "D5X5E": {
+                              "content": "1"
+                            },
+                            "BEiGB": {
+                              "content": " giờ"
+                            },
+                            "F8Q39C": {
+                              "content": "T6 16/10 · 19:30 – 20:40"
+                            }
+                          }
                         },
                         {
-                          "type": "text",
-                          "id": "gcdnE",
-                          "name": "Day T7",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
+                          "id": "BPAxW",
+                          "type": "ref",
+                          "ref": "zfGlZ",
+                          "name": "SessionRow",
                           "width": "fill_container",
-                          "content": "T7",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
-                        },
-                        {
-                          "type": "text",
-                          "id": "dHJDz",
-                          "name": "Day CN",
-                          "fill": "$text-tertiary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "CN",
-                          "textAlign": "center",
-                          "fontFamily": "Inter",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
+                          "descendants": {
+                            "nD87d": {
+                              "icon": "timer"
+                            },
+                            "OVhkl": {
+                              "content": "Học một mình"
+                            },
+                            "D5X5E": {
+                              "content": "35"
+                            },
+                            "F8Q39C": {
+                              "content": "T5 15/10 · 20:00 – 20:35"
+                            }
+                          }
                         }
                       ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "C1ip7",
-                      "name": "Week row 0",
-                      "width": "fill_container",
-                      "gap": 6,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "fzqct",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "uiagm",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "b3dGc6",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "wAWv1",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "lwJ3E",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "k4IPI",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "KQwh6",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "QPILy",
-                      "name": "Week row 1",
-                      "width": "fill_container",
-                      "gap": 6,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "hFbFe",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "bvUIk",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "ZKDri",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "EcoxH",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "Ypiqd",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "gtLB0",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "ZerCT",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "L1f0vf",
-                      "name": "Week row 2",
-                      "width": "fill_container",
-                      "gap": 6,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "o7xv2",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "jJ9I3",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "nRSjd",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "Q7co0u",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "F3OQiW",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "LgOSH",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "X4cuF6",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "ctXMT",
-                      "name": "Week row 3",
-                      "width": "fill_container",
-                      "gap": 6,
-                      "children": [
-                        {
-                          "type": "frame",
-                          "id": "D5AGkq",
-                          "name": "Day not",
-                          "width": "fill_container",
-                          "height": 28,
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$border-input",
-                          "strokeWidth": 1
-                        },
-                        {
-                          "type": "frame",
-                          "id": "X7PJv",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "gosaS",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "fT7az",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "YmdUm",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "HJOkY",
-                          "name": "Day qualified",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input"
-                        },
-                        {
-                          "type": "frame",
-                          "id": "w5aOO4",
-                          "name": "Day qualified · today",
-                          "width": "fill_container",
-                          "height": 28,
-                          "fill": "$primary",
-                          "cornerRadius": "$radius-input",
-                          "stroke": "$text-primary",
-                          "strokeWidth": 2
-                        }
-                      ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "NrenW",
-                  "name": "All time",
-                  "alignItems": "end",
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "EuBu9",
-                      "name": "All time txt",
-                      "fill": "$text-primary",
-                      "content": "Từ trước tới nay ",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-text",
-                      "fontSize": "$type-body",
-                      "fontWeight": "500"
-                    },
-                    {
-                      "type": "text",
-                      "id": "Sdtms",
-                      "name": "All time num",
-                      "fill": "$text-primary",
-                      "content": "86",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-numeric",
-                      "fontSize": "$type-numeric-inline",
-                      "fontWeight": "500"
-                    },
-                    {
-                      "type": "text",
-                      "id": "FSMw6",
-                      "name": "All time txt",
-                      "fill": "$text-primary",
-                      "content": " giờ",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-text",
-                      "fontSize": "$type-body",
-                      "fontWeight": "500"
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "VMgCW",
-                  "name": "History",
-                  "width": "fill_container",
-                  "layout": "vertical",
-                  "gap": 4,
-                  "children": [
-                    {
-                      "type": "text",
-                      "id": "fGUQ0",
-                      "name": "History title",
-                      "fill": "$text-secondary",
-                      "content": "LỊCH SỬ PHIÊN",
-                      "lineHeight": 1.45,
-                      "fontFamily": "$font-text",
-                      "fontSize": "$type-label",
-                      "fontWeight": "600",
-                      "letterSpacing": 0.5
-                    },
-                    {
-                      "id": "E3casm",
-                      "type": "ref",
-                      "ref": "zfGlZ",
-                      "name": "SessionRow",
-                      "width": "fill_container",
-                      "descendants": {
-                        "nD87d": {
-                          "icon": "lamp-desk"
-                        },
-                        "OVhkl": {
-                          "content": "Phòng học im lặ…"
-                        },
-                        "dU3aJ": {
-                          "enabled": true
-                        },
-                        "D5X5E": {
-                          "content": "31"
-                        },
-                        "F8Q39C": {
-                          "content": "CN 18/10 · 21:11 – bây giờ"
-                        }
-                      }
-                    },
-                    {
-                      "id": "Nfhp5",
-                      "type": "ref",
-                      "ref": "zfGlZ",
-                      "name": "SessionRow",
-                      "width": "fill_container",
-                      "descendants": {
-                        "nD87d": {
-                          "icon": "timer"
-                        },
-                        "OVhkl": {
-                          "content": "Học một mình"
-                        },
-                        "D5X5E": {
-                          "content": "14"
-                        },
-                        "F8Q39C": {
-                          "content": "CN 18/10 · 15:20 – 15:34"
-                        }
-                      }
-                    },
-                    {
-                      "id": "trOdv",
-                      "type": "ref",
-                      "ref": "zfGlZ",
-                      "name": "SessionRow",
-                      "width": "fill_container",
-                      "descendants": {
-                        "nD87d": {
-                          "icon": "lamp-desk"
-                        },
-                        "OVhkl": {
-                          "content": "Phòng học im lặng · Ôn thi Giải…"
-                        },
-                        "D5X5E": {
-                          "content": "45"
-                        },
-                        "F8Q39C": {
-                          "content": "T7 17/10 · 20:00 – 20:50"
-                        }
-                      }
-                    },
-                    {
-                      "id": "LFFSR",
-                      "type": "ref",
-                      "ref": "zfGlZ",
-                      "name": "SessionRow",
-                      "width": "fill_container",
-                      "descendants": {
-                        "nD87d": {
-                          "icon": "lamp-desk"
-                        },
-                        "OVhkl": {
-                          "content": "Phòng thảo luận nhóm · Nhóm đồ…"
-                        },
-                        "D5X5E": {
-                          "content": "1"
-                        },
-                        "BEiGB": {
-                          "content": " giờ"
-                        },
-                        "F8Q39C": {
-                          "content": "T6 16/10 · 19:30 – 20:40"
-                        }
-                      }
-                    },
-                    {
-                      "id": "BPAxW",
-                      "type": "ref",
-                      "ref": "zfGlZ",
-                      "name": "SessionRow",
-                      "width": "fill_container",
-                      "descendants": {
-                        "nD87d": {
-                          "icon": "timer"
-                        },
-                        "OVhkl": {
-                          "content": "Học một mình"
-                        },
-                        "D5X5E": {
-                          "content": "35"
-                        },
-                        "F8Q39C": {
-                          "content": "T5 15/10 · 20:00 – 20:35"
-                        }
-                      }
                     }
                   ]
                 }
@@ -635574,6 +636188,57 @@
         },
         {
           "value": "#646F98",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "heat-1": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#3A64CC59",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#6EA6FB59",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "heat-2": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#3A64CCA6",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#6EA6FBA6",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "bar-reached": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#3A64CC73",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#6EA6FB73",
           "theme": {
             "mode": "dark"
           }

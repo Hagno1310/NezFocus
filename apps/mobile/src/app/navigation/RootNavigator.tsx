@@ -136,6 +136,7 @@ import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
 import { TaskHistoryScreen } from '../../features/tasks/screens/TaskHistoryScreen';
 import { TaskLinkRoute } from './TaskLinkRoute';
 import { openVoice } from '../../domain/voice/voiceView';
+import { playEffect } from '../../data/phaseAlert';
 // Metro folds __DEV__ before collecting dependencies, so release bundles leave the gallery out.
 const UiGallery: ComponentType | null = __DEV__
   ? (require('../dev/UiGallery') as typeof import('../dev/UiGallery')).UiGallery
@@ -1220,6 +1221,15 @@ function MainTabs() {
   const badgeToggle = __DEV__
     ? [{ label: 'Badge mẫu', onPress: () => setSampleBadges((b) => !b) }]
     : [];
+  // Dev: play each feedback sound on demand (DESIGN.md › Âm thanh), to check them by ear.
+  const soundActions = __DEV__
+    ? (
+        ['room_join', 'room_leave', 'task_done', 'session_complete'] as const
+      ).map((name) => ({
+        label: `Âm: ${name}`,
+        onPress: () => playEffect(name),
+      }))
+    : [];
   // Dev: the Fake cannot end a session, so these stand in for 40100 / 40103 / Gateway 4004.
   const endedActions = __DEV__
     ? (['password_reset', 'revoked', 'reuse_detected', 'expired'] as const).map(
@@ -1308,7 +1318,14 @@ function MainTabs() {
           {() => (
             <MeTab
               devActions={
-                __DEV__ ? [...gallery, ...badgeToggle, ...endedActions] : []
+                __DEV__
+                  ? [
+                      ...gallery,
+                      ...badgeToggle,
+                      ...soundActions,
+                      ...endedActions,
+                    ]
+                  : []
               }
             />
           )}

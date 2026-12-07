@@ -448,6 +448,8 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 - **Thời lượng:** micro 120ms · short 200ms · medium 320ms · long 1200ms (chỉ cho chuyển pha).
 - **Lò xo `snap`:** chỉ cho vật được kéo rồi thả (ô camera, ô nổi cuộc gọi): lò xo damping 30, stiffness 220, nối tiếp vận tốc lúc thả tay, không nảy (chốt 01/12/2026, thử máy). Giảm chuyển động: nhảy thẳng vào góc, không crossfade.
 - **Giảm chuyển động:** mọi chuyển động thành crossfade 200ms; vẫn rung và vẫn thông báo bằng lời.
+- **Đổi tab** (07/12/2026, thử máy): màn mới trượt nhẹ vào kèm mờ dần (`shift` của bottom-tabs, `short` 200ms, ease-out); Giảm chuyển động: chỉ mờ dần.
+- **Nhấn nút** (07/12/2026): `Button` primary / secondary / danger thu về 97% khi đang nhấn (không lò xo, không nảy); nút `text` chỉ đổi nền như cũ.
 - **Khoảnh khắc được dàn dựng — "Cả phòng thở ra":** lúc 00:00, theo cùng timestamp của backend cho mọi máy: vòng khép lại → nền phòng crossfade sang màu pha mới trong 1200ms → nhãn pha trượt lên 8 và nhường chỗ nhãn mới → avatar quanh vòng "thở" lần lượt cách nhau 40ms theo thứ tự vào phòng → một nhịp rung. Chữ số đồng hồ không có hiệu ứng.
 
 ## Âm thanh

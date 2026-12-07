@@ -74,7 +74,9 @@ import { SessionsScreen } from '../../features/me/screens/SessionsScreen';
 import { useMeSync } from '../../features/me/hooks/useMe';
 import { Button } from '../../shared/ui/Button';
 import { StyleSheet, View } from 'react-native';
-import { space } from '../../shared/theme';
+import { motion, space } from '../../shared/theme';
+import { Easing } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import {
   homeStore,
   openChannel,
@@ -1172,6 +1174,7 @@ function Welcome({
 
 function MainTabs() {
   const { t } = useTranslation();
+  const reducedMotion = useReducedMotion();
   const gallery = useGalleryAction();
   // Dev only: sample badges for comparing with the C-03 board (Tasks, Inbox: P4).
   const [sampleBadges, setSampleBadges] = useState(false);
@@ -1277,6 +1280,14 @@ function MainTabs() {
       <ReportSheetHost />
       {/* CR-15: Back at the root of any other tab returns to Home, keeping that tab's state. */}
       <Tab.Navigator
+        // DESIGN.md › Motion (07/12/2026): tabs shift in gently; Reduce motion keeps a fade.
+        screenOptions={{
+          animation: reducedMotion ? 'fade' : 'shift',
+          transitionSpec: {
+            animation: 'timing',
+            config: { duration: motion.short, easing: Easing.out(Easing.ease) },
+          },
+        }}
         backBehavior="firstRoute"
         tabBar={(props) => <MainTabBar {...props} tabs={tabs} />}
       >

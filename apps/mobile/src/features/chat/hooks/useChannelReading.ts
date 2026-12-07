@@ -3,6 +3,7 @@ import {
   type RefObject,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -257,7 +258,12 @@ export function useChannelReading({
     },
     [acks, channelId, settled, markLine],
   );
-  // FlatList `viewabilityConfigCallbackPairs`, which must never change after mount.
+  // FlatList `viewabilityConfigCallbackPairs`, which must never change after mount: the
+  // pairs are made once and call the latest `onViewable` through a ref.
+  const viewable = useRef(onViewable);
+  useLayoutEffect(() => {
+    viewable.current = onViewable;
+  });
   const viewPairs = useMemo(
     () => [
       {
@@ -266,7 +272,7 @@ export function useChannelReading({
           viewableItems,
         }: {
           viewableItems: { item: ChatRow }[];
-        }) => onViewable(viewableItems, true),
+        }) => viewable.current(viewableItems, true),
       },
       {
         viewabilityConfig: { viewAreaCoveragePercentThreshold: 100 },
@@ -274,10 +280,10 @@ export function useChannelReading({
           viewableItems,
         }: {
           viewableItems: { item: ChatRow }[];
-        }) => onViewable(viewableItems, false),
+        }) => viewable.current(viewableItems, false),
       },
     ],
-    [onViewable],
+    [],
   );
 
   const unreadCount = newFrom

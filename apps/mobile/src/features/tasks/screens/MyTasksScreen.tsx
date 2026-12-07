@@ -294,7 +294,10 @@ export function MyTasksScreen({
 
   if (nothingAtAll && !searching)
     return screen(
-      <InlineEmpty title={t('tasks.empty')} body={t('tasks.mineEmptyBody')} />,
+      // S-TASK-01 `empty`: in the middle of the list area (frame), not under the title.
+      <View style={styles.middle}>
+        <InlineEmpty title={t('tasks.empty')} body={t('tasks.mineEmptyBody')} />
+      </View>,
     );
 
   const isSearch = q !== '';
@@ -519,6 +522,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
   },
   center: { textAlign: 'center' },
+  middle: { flex: 1, justifyContent: 'center' },
   loading: { paddingHorizontal: space[3], gap: space[3], paddingTop: space[3] },
   skeletonRow: { flexDirection: 'row', gap: space[2] + space[1] },
   skeletonGap: { height: space[2] },

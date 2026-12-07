@@ -8588,7 +8588,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -8648,7 +8650,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Lưới",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Lưới",
@@ -8687,7 +8691,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Thành viên",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Thành viên",
@@ -8747,11 +8753,13 @@
                               "ref": "ZqZlU",
                               "name": "Seg Thành viên",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
                               "padding": [
                                 0,
                                 8
                               ],
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "fill": "$text-primary",
@@ -8828,7 +8836,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -8921,7 +8931,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Vòng",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Vòng",
@@ -23733,7 +23745,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -23793,7 +23807,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Lưới",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Lưới",
@@ -23832,7 +23848,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Thành viên",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Thành viên",
@@ -23892,11 +23910,13 @@
                               "ref": "ZqZlU",
                               "name": "Seg Thành viên",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
                               "padding": [
                                 0,
                                 8
                               ],
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "fill": "$text-primary",
@@ -23973,7 +23993,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -24066,7 +24088,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Vòng",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Vòng",
@@ -26398,7 +26422,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -26908,7 +26934,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -27381,7 +27409,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -27874,7 +27904,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -28367,7 +28399,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -28875,7 +28909,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -29386,7 +29422,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -29902,7 +29940,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -30411,7 +30451,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -30884,7 +30926,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -31390,7 +31434,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -31951,7 +31997,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -32483,7 +32531,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Lưới",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Lưới",
@@ -33007,7 +33057,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -33518,7 +33570,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -34016,7 +34070,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -34534,7 +34590,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -35054,7 +35112,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Lưới",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Lưới",
@@ -35563,7 +35623,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -36082,7 +36144,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -39258,7 +39322,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg 25/5",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "25/5",
@@ -39773,7 +39839,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Tùy chỉnh",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tùy chỉnh",
@@ -40343,7 +40411,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Tùy chỉnh",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tùy chỉnh",
@@ -40900,7 +40970,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg 25/5",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "25/5",
@@ -41079,7 +41151,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -41476,7 +41550,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -42214,7 +42290,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -42965,7 +43043,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -70462,7 +70542,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -72335,7 +72417,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -74227,7 +74311,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -74433,7 +74519,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -76305,7 +76393,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -77233,7 +77323,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Tùy chỉnh",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tùy chỉnh",
@@ -78668,7 +78760,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -79493,7 +79587,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -79832,7 +79928,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -80332,7 +80430,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -80827,7 +80927,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -88431,7 +88533,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Tùy chỉnh",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tùy chỉnh",
@@ -89009,7 +89113,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg 25/5",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "25/5",
@@ -96172,7 +96278,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -98145,7 +98253,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -99849,7 +99959,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -108934,7 +109046,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -109403,7 +109517,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -110124,7 +110240,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -110696,7 +110814,9 @@
                                   "name": "Seg English",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "English",
@@ -111169,7 +111289,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -115549,7 +115671,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -139243,7 +139367,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Thành viên",
@@ -139927,7 +140053,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -140674,7 +140802,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -140993,7 +141123,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -141315,7 +141447,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Ghim",
@@ -141799,7 +141933,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Ghim",
@@ -142056,7 +142192,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Thành viên",
@@ -142588,7 +142726,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -143174,7 +143314,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Thành viên",
@@ -143858,7 +144000,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -159193,7 +159337,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -160673,7 +160819,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Thành viên",
@@ -171063,7 +171211,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Thành viên",
@@ -178788,7 +178938,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -179456,7 +179608,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -180693,7 +180847,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -182303,7 +182459,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -183366,7 +183524,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -184065,7 +184225,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -184722,7 +184884,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -191930,7 +192094,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -193616,7 +193782,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -194080,7 +194248,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang làm",
@@ -195478,7 +195648,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Cần làm",
@@ -209960,7 +210132,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -210384,7 +210558,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -210929,7 +211105,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -211266,7 +211444,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đã chặn",
@@ -211504,7 +211684,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -211782,7 +211964,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -211998,7 +212182,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -212231,7 +212417,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -212797,7 +212985,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -213305,7 +213495,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -213830,7 +214022,9 @@
                             0,
                             2
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -214382,7 +214576,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -214934,7 +215130,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -215487,7 +215685,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -216185,7 +216385,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -232030,7 +232232,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực t…",
@@ -235818,8 +236022,10 @@
                                   "name": "Tri Default",
                                   "width": 40,
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
                                   "cornerRadius": "$radius-badge",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "justifyContent": "center",
                                   "alignItems": "center",
                                   "children": [
@@ -255961,7 +256167,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -256592,7 +256800,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -281271,7 +281481,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -281591,7 +281803,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -281926,7 +282140,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg English",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "English",
@@ -282257,7 +282473,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -282894,7 +283112,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -283317,7 +283537,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -283691,7 +283913,9 @@
                               "ref": "ZqZlU",
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -303224,7 +303448,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ · 2",
@@ -303558,7 +303784,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -305111,7 +305339,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đã xử lý",
@@ -305723,7 +305953,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ · 2",
@@ -329123,7 +329355,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -329976,7 +330210,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Tùy chỉnh",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tùy chỉnh",
@@ -371099,7 +371335,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -372617,7 +372855,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg 25/5",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "25/5",
@@ -377388,7 +377628,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -377991,7 +378233,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -385075,7 +385319,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -385951,7 +386197,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -405528,7 +405776,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -406841,7 +407091,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -407366,7 +407618,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -407835,7 +408089,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Vòng",
@@ -414156,7 +414412,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -416028,7 +416286,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -417865,7 +418125,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tháng",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tháng",
@@ -419269,7 +419531,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tháng",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tháng",
@@ -420674,7 +420938,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tháng",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tháng",
@@ -422067,7 +422333,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -423951,7 +424219,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -425757,7 +426027,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -427857,7 +428129,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -429590,7 +429864,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -431712,7 +431988,9 @@
                       "ref": "ZqZlU",
                       "name": "Seg Tuần",
                       "width": "fill_container",
-                      "fill": "$surface-1",
+                      "fill": "$segment-thumb",
+                      "stroke": "$segment-thumb-edge",
+                      "strokeWidth": 1,
                       "descendants": {
                         "jo8Bf": {
                           "content": "Tuần",
@@ -434491,7 +434769,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -436054,7 +436334,9 @@
                                 0,
                                 8
                               ],
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Việc",
@@ -437527,7 +437809,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -437856,7 +438140,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -438137,7 +438423,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -439421,7 +439709,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -439975,7 +440265,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -440669,7 +440961,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -441363,7 +441657,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -442044,7 +442340,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -442723,7 +443021,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -443417,7 +443717,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Trực tuyến",
@@ -444018,7 +444320,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đang chờ",
@@ -444428,7 +444732,9 @@
                             0,
                             4
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Tất cả",
@@ -448756,7 +449062,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -449164,7 +449472,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -450223,7 +450533,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -450691,7 +451003,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -451131,7 +451445,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -451624,7 +451940,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -452299,7 +452617,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -452867,7 +453187,9 @@
                               "name": "Seg Tiếng Việt",
                               "width": "fill_container",
                               "height": 52,
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "content": "Tiếng Việt",
@@ -453382,7 +453704,9 @@
                                   "name": "Seg Tiếng Việt",
                                   "width": "fill_container",
                                   "height": 32,
-                                  "fill": "$surface-1",
+                                  "fill": "$segment-thumb",
+                                  "stroke": "$segment-thumb-edge",
+                                  "strokeWidth": 1,
                                   "descendants": {
                                     "jo8Bf": {
                                       "content": "Tiếng Việt",
@@ -530634,7 +530958,9 @@
                             0,
                             8
                           ],
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đã xử lý",
@@ -614319,11 +614645,13 @@
                               "name": "Seg Ghim",
                               "width": "fill_container",
                               "height": 36,
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
                               "padding": [
                                 0,
                                 8
                               ],
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "fill": "$text-primary",
@@ -618103,7 +618431,7 @@
                           "id": "Eb0nj",
                           "type": "ref",
                           "ref": "ZqZlU",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "name": "Seg Task",
                           "width": "fill_container",
                           "height": 36,
@@ -618111,6 +618439,8 @@
                             0,
                             8
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "content": "Đã xử lý",
@@ -618518,11 +618848,13 @@
                           "name": "Seg Thành viên",
                           "width": "fill_container",
                           "height": 36,
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "padding": [
                             0,
                             8
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -620270,11 +620602,13 @@
                           "name": "Seg Tất cả",
                           "width": "fill_container",
                           "height": 36,
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "padding": [
                             0,
                             4
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -620542,11 +620876,13 @@
                           "name": "Seg Đã chặn",
                           "width": "fill_container",
                           "height": 36,
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "padding": [
                             0,
                             4
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -621765,11 +622101,13 @@
                           "name": "Seg Online",
                           "width": "fill_container",
                           "height": 36,
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "padding": [
                             0,
                             4
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -629044,7 +629382,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -629653,7 +629993,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -630268,7 +630610,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -630733,11 +631077,13 @@
                           "name": "Seg Đang chờ",
                           "width": "fit_content",
                           "height": 48,
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
                           "padding": [
                             0,
                             4
                           ],
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -631100,7 +631446,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -631662,7 +632010,9 @@
                           "ref": "ZqZlU",
                           "name": "Seg Vòng",
                           "width": "fill_container",
-                          "fill": "$surface-1",
+                          "fill": "$segment-thumb",
+                          "stroke": "$segment-thumb-edge",
+                          "strokeWidth": 1,
                           "descendants": {
                             "jo8Bf": {
                               "fill": "$text-primary",
@@ -632270,11 +632620,13 @@
                               "name": "Seg Task",
                               "width": "fill_container",
                               "height": 36,
-                              "fill": "$surface-1",
+                              "fill": "$segment-thumb",
                               "padding": [
                                 0,
                                 8
                               ],
+                              "stroke": "$segment-thumb-edge",
+                              "strokeWidth": 1,
                               "descendants": {
                                 "jo8Bf": {
                                   "fill": "$text-primary",
@@ -635188,6 +635540,40 @@
         },
         {
           "value": "#6EA6FB00",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "segment-thumb": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#262F52",
+          "theme": {
+            "mode": "dark"
+          }
+        }
+      ]
+    },
+    "segment-thumb-edge": {
+      "type": "color",
+      "value": [
+        {
+          "value": "#FFFFFF00",
+          "theme": {
+            "mode": "light"
+          }
+        },
+        {
+          "value": "#646F98",
           "theme": {
             "mode": "dark"
           }

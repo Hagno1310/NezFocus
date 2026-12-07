@@ -943,8 +943,8 @@ export const en: Strings = {
     failed: 'Couldn’t do that. Check your connection and try again.',
   },
   me: {
-    streak_one: '🔥 {{count}} day',
-    streak_other: '🔥 {{count}} days',
+    streak_one: '{{count}} day',
+    streak_other: '{{count}} days',
     openProfile: 'Edit profile',
     status: {
       online: 'Online',

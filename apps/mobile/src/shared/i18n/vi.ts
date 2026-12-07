@@ -942,8 +942,8 @@ export const vi = {
     failed: 'Chưa thực hiện được. Kiểm tra kết nối rồi thử lại.',
   },
   me: {
-    streak_one: '🔥 {{count}} ngày',
-    streak_other: '🔥 {{count}} ngày',
+    streak_one: '{{count}} ngày',
+    streak_other: '{{count}} ngày',
     openProfile: 'Sửa hồ sơ',
     status: {
       online: 'Trực tuyến',

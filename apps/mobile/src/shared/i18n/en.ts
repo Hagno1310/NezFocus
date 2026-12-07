@@ -1005,7 +1005,7 @@ export const en: Strings = {
     hidePreview: 'Hide message preview',
     hidePreviewHint: 'Notifications only say "You have a new message"',
     phaseSound: 'Always play the phase sound',
-    phaseSoundHint: 'Even when the phone is on silent\nor Do Not Disturb',
+    phaseSoundHint: 'Even when the phone is on silent or Do Not Disturb',
     testSound: 'Play sample',
     testSoundSilent: 'Your phone is on silent, so the sound will not play',
     soundAndVibration: 'Sound and vibration',

@@ -1001,7 +1001,7 @@ export const vi = {
     hidePreview: 'Ẩn nội dung xem trước',
     hidePreviewHint: 'Thông báo chỉ hiện "Bạn có tin nhắn mới"',
     phaseSound: 'Luôn phát âm báo chuyển pha',
-    phaseSoundHint: 'Kể cả khi máy đang im lặng\nhoặc Không làm phiền',
+    phaseSoundHint: 'Kể cả khi máy đang im lặng hoặc Không làm phiền',
     testSound: 'Nghe thử',
     testSoundSilent: 'Máy đang im lặng nên âm báo sẽ không kêu',
     soundAndVibration: 'Âm thanh và rung',

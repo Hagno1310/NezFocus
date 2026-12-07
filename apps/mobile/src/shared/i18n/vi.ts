@@ -1256,7 +1256,7 @@ export const vi = {
     // REQ-MSG-11, C-10 › Tin hệ thống
     memberJoin: '{{name}} đã tham gia server',
     // S-HOME-08: a Room Session's lines in its room's chat (DEC-35)
-    sessionStarted: '{{name}} đã bắt đầu phiên học · {{cycle}}',
+    sessionStarted: '{{name}} đã bắt đầu phiên học · chu kỳ {{cycle}}',
     sessionEnded: 'Phiên học đã kết thúc · {{duration}}',
     pin: 'Ghim tin nhắn',
     unpin: 'Bỏ ghim',

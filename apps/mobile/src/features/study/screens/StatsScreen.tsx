@@ -520,7 +520,13 @@ const SkeletonRows = () => (
 const GRID_GAP = 6;
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  content: { padding: space[3], gap: space[4] },
+  // Frame S-STUDY-03 › Body: 8 on top, 16 at the sides and between blocks.
+  content: {
+    paddingTop: space[2],
+    paddingHorizontal: space[3],
+    paddingBottom: space[3],
+    gap: space[3],
+  },
   picker: { flexDirection: 'row', alignItems: 'center' },
   pickerLabel: { flex: 1, textAlign: 'center' },
   group: { gap: space[2] },

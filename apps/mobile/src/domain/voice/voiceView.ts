@@ -71,11 +71,14 @@ export const closeRoomChat = () =>
 
 // Left the room: back to the channel before, but left from its chat the chat stays
 // (S-HOME-08 › Chốt khi làm code #8, `not-in-room`).
+// Leaving keeps you on the room (its preview, or its chat), like Discord.
 export function leftRoom() {
   const { chat, backToChat } = voiceView.getState();
-  if (chat || backToChat)
-    voiceView.setState({ chat: true, backToChat: false, intent: null });
-  else closeVoice();
+  voiceView.setState({
+    chat: chat || backToChat,
+    backToChat: false,
+    intent: null,
+  });
 }
 
 // "Ở lại" / dismiss on the room screen's question.

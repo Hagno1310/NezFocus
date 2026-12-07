@@ -68,6 +68,23 @@ export function inboxRows(items: InboxItem[], now: Date, timeZone: string) {
   return rows;
 }
 
+// Spec 06 › Dữ liệu nhất quán: the badge counts unread rows, so unread calls merged into a row
+// that is already unread don't count again.
+export function unreadRows(
+  unreadItems: number,
+  items: InboxItem[],
+  now: Date,
+  timeZone: string,
+) {
+  let merged = 0;
+  for (const row of inboxRows(items, now, timeZone)) {
+    if (row.kind !== 'item') continue;
+    const n = [row.item, ...row.also].filter((i) => !i.read).length;
+    if (n > 1) merged += n - 1;
+  }
+  return Math.max(0, unreadItems - merged);
+}
+
 // Spec 06 › Ngày giờ trong nội dung: "18/10 · 21:00", "05/01/2027 · 09:00" (another year).
 export function absoluteDate(iso: string, now: Date, timeZone: string) {
   const at = localTime(iso, timeZone);

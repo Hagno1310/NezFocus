@@ -20,7 +20,7 @@ import {
   ListChecks,
   Timer,
 } from 'lucide-react-native';
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import {
@@ -239,7 +239,7 @@ type TabParamList = {
   Home: NavigatorScreenParams<HomeParamList> | undefined;
   Study: NavigatorScreenParams<StudyParamList> | undefined;
   Tasks: NavigatorScreenParams<TasksParamList> | undefined;
-  Inbox: undefined;
+  Inbox: NavigatorScreenParams<TasksParamList> | undefined;
   Me: NavigatorScreenParams<MeParamList> | undefined;
 };
 
@@ -286,22 +286,35 @@ function afterTaskSaved(navigation: TaskStackNav, task: { id: string }) {
 // The Việc tab (P4-A1.6 #167): S-TASK-01 and the task screens opened from it.
 function TasksTab() {
   return (
+    <TaskScreensTab
+      root={(navigation) => (
+        <MyTasksScreen
+          onOpen={(task) =>
+            navigation.navigate('TaskDetail', { taskId: task.id })
+          }
+          onEdit={(task) =>
+            navigation.navigate('TaskForm', {
+              serverId: task.server_id,
+              channelId: task.channel_id,
+              taskId: task.id,
+            })
+          }
+        />
+      )}
+    />
+  );
+}
+
+// Spec 05: S-TASK-02/03 keep the TabBar of the tab they open in (Việc, or Thông báo from 06).
+function TaskScreensTab({
+  root,
+}: {
+  root: (navigation: NativeStackNavigationProp<TasksParamList>) => ReactNode;
+}) {
+  return (
     <TasksStack.Navigator screenOptions={{ headerShown: false }}>
       <TasksStack.Screen name="TasksRoot">
-        {({ navigation }) => (
-          <MyTasksScreen
-            onOpen={(task) =>
-              navigation.navigate('TaskDetail', { taskId: task.id })
-            }
-            onEdit={(task) =>
-              navigation.navigate('TaskForm', {
-                serverId: task.server_id,
-                channelId: task.channel_id,
-                taskId: task.id,
-              })
-            }
-          />
-        )}
+        {({ navigation }) => root(navigation)}
       </TasksStack.Screen>
       <TasksStack.Screen name="TaskDetail">
         {({ navigation, route }) => (
@@ -1210,6 +1223,11 @@ function MainTabs() {
       toHomeScreen({ screen: 'ServerSettings', params: { serverId } }),
     openEditProfile: () =>
       nav.navigate('Main', { screen: 'Me', params: { screen: 'EditProfile' } }),
+    openTask: (taskId: string) =>
+      nav.navigate('Main', {
+        screen: 'Inbox',
+        params: { screen: 'TaskDetail', params: { taskId } },
+      }),
   };
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
@@ -1316,14 +1334,18 @@ function MainTabs() {
           options={{ title: t('tabs.inbox'), headerShown: false }}
         >
           {() => (
-            <InboxScreen
-              nav={inboxNav}
-              onOpenSettings={() =>
-                nav.navigate('Main', {
-                  screen: 'Me',
-                  params: { screen: 'Notifications' },
-                })
-              }
+            <TaskScreensTab
+              root={() => (
+                <InboxScreen
+                  nav={inboxNav}
+                  onOpenSettings={() =>
+                    nav.navigate('Main', {
+                      screen: 'Me',
+                      params: { screen: 'Notifications' },
+                    })
+                  }
+                />
+              )}
             />
           )}
         </Tab.Screen>

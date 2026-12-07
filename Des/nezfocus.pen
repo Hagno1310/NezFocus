@@ -614032,6 +614032,22 @@
               "children": [
                 {
                   "type": "frame",
+                  "id": "DsFVT",
+                  "layoutPosition": "absolute",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Art (Waypoint Atlas)",
+                  "width": 390,
+                  "height": 128,
+                  "fill": {
+                    "type": "image",
+                    "enabled": true,
+                    "url": "assets/profile-bg/profile-bg-1-dark@3x.png",
+                    "mode": "cover"
+                  }
+                },
+                {
+                  "type": "frame",
                   "id": "RX95B",
                   "x": 0,
                   "y": 0,
@@ -614084,10 +614100,203 @@
               "fill": "$text-secondary",
               "textGrowth": "fixed-width",
               "width": 390,
-              "content": "Banner đầu sheet hồ sơ: cao 128, bo trên 24; nền $profile-bg-1…6 theo id người dùng (id mod 6), tài khoản đã xóa $surface-3. ⋯ ở góc trên phải (cách mép 12): tròn 36 nền $scrim, icon 20 $text-primary, vùng chạm 48. Đèn bàn (layer Lamp, tắt mặc định): chỉ bật khi người đó đang học và pha đang chạy; radial màu pha (đục 22% sáng / 35% tối; $profile-glow = phase-focus), tâm 82% / 0. Avatar 96 viền 6 $surface-1, tâm ở mép dưới; đang học thì trong viền có vòng 2 màu pha.",
+              "content": "Banner đầu sheet hồ sơ: cao 128, bo trên 24; nền $profile-bg-1…6 theo id người dùng (id mod 6), tài khoản đã xóa $surface-3. ⋯ ở góc trên phải (cách mép 12): tròn 36 nền $scrim, icon 20 $text-primary, vùng chạm 48. Đèn bàn (layer Lamp, tắt mặc định): chỉ bật khi người đó đang học và pha đang chạy; radial màu pha (đục 22% sáng / 35% tối; $profile-glow = phase-focus), tâm 82% / 0. Avatar 96 viền 6 $surface-1, tâm ở mép dưới; đang học thì trong viền có vòng 2 màu pha.\n(07/12/2026) Lớp ảnh \"Waypoint Atlas\": bản đồ màn chơi pixel cùng tông nền (đồi bậc thang, đường chấm, checkpoint, ô đích), ảnh Des/assets/profile-bg/profile-bg-{1..6}-{dark|light}@3x.png theo tông và theme; góc dưới trái trống cho avatar. Tài khoản đã xóa: không ảnh.",
               "fontFamily": "$font-text",
               "fontSize": 13,
               "fontWeight": "normal"
+            },
+            {
+              "type": "frame",
+              "id": "PgpI8",
+              "name": "Art samples · 6 tông × tối / sáng",
+              "layout": "vertical",
+              "gap": 8,
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "J9NSvc",
+                  "name": "Samples dark",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "BUDBQ",
+                      "name": "profile-bg-1 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-1-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "ZVY9H",
+                      "name": "profile-bg-2 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-2-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "JZdS4",
+                      "name": "profile-bg-3 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-3-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "R7iir",
+                      "name": "profile-bg-4 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-4-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "IE0Zj",
+                      "name": "profile-bg-5 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-5-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "D6CTvE",
+                      "name": "profile-bg-6 · dark",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-6-dark@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "cdOKy",
+                  "name": "Samples light",
+                  "gap": 8,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Z6foL",
+                      "name": "profile-bg-1 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-1-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rjEzB",
+                      "name": "profile-bg-2 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-2-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rvWS7",
+                      "name": "profile-bg-3 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-3-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "v5F7T",
+                      "name": "profile-bg-4 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-4-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Fz3Qy",
+                      "name": "profile-bg-5 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-5-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    },
+                    {
+                      "type": "frame",
+                      "id": "Rm6Hg",
+                      "name": "profile-bg-6 · light",
+                      "width": 195,
+                      "height": 64,
+                      "fill": {
+                        "type": "image",
+                        "enabled": true,
+                        "url": "assets/profile-bg/profile-bg-6-light@3x.png",
+                        "mode": "cover"
+                      },
+                      "cornerRadius": 8
+                    }
+                  ]
+                }
+              ]
             }
           ]
         },

@@ -22,7 +22,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import {
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -34,6 +33,8 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+// Gesture-handler's Pressable: the plain one lost its press here before release.
+import { Pressable as TilePressable } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { voiceSession } from '../../../data/voice';
@@ -558,18 +559,18 @@ export function VoiceRoomScreen({
               )}
               <VideoGrid>
                 {shownTiles.map((tile) => (
-                  <Pressable
+                  <TilePressable
                     key={tile.userId}
                     accessibilityRole="button"
                     accessibilityLabel={tile.name}
                     accessibilityHint={t(
                       focusedTile ? 'voice.unfocusTile' : 'voice.focusTile',
                     )}
-                    onPress={() =>
+                    onPress={() => {
                       setFocusedId((f) =>
                         f === tile.userId ? null : tile.userId,
-                      )
-                    }
+                      );
+                    }}
                   >
                     <ParticipantTile
                       name={tile.name}
@@ -598,7 +599,7 @@ export function VoiceRoomScreen({
                         ) : undefined
                       }
                     />
-                  </Pressable>
+                  </TilePressable>
                 ))}
               </VideoGrid>
               {/* S-ROOM-01: "Mời vào phòng" right under the tiles, once in a Study Room (STUDY-16). */}

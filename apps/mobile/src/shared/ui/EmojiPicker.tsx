@@ -82,6 +82,7 @@ export function EmojiPicker({
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('smileys');
   const list = useRef<SectionList<string[], Section>>(null);
+  const target = useRef(-1);
   const lang = i18n.language.startsWith('en') ? 'en' : 'vi';
 
   const sections = useMemo((): Section[] => {
@@ -119,16 +120,18 @@ export function EmojiPicker({
     ];
   }, [query, lang, recent, t]);
 
+  const scrollTo = (sectionIndex: number) =>
+    list.current?.scrollToLocation({
+      sectionIndex,
+      itemIndex: 0,
+      viewOffset: 0,
+      animated: false,
+    });
   const jump = (key: string) => {
     setActive(key);
     const at = sections.findIndex((s) => s.key === key);
-    if (at >= 0)
-      list.current?.scrollToLocation({
-        sectionIndex: at,
-        itemIndex: 0,
-        viewOffset: 0,
-        animated: false,
-      });
+    target.current = at;
+    if (at >= 0) scrollTo(at);
   };
 
   const close = () => {
@@ -154,6 +157,16 @@ export function EmojiPicker({
             keyboardShouldPersistTaps="handled"
             stickySectionHeadersEnabled={false}
             initialNumToRender={12}
+            // A category below the rendered rows: scroll near it so it renders, then jump again.
+            onScrollToIndexFailed={(info) => {
+              list.current?.getScrollResponder()?.scrollTo({
+                y: info.averageItemLength * info.index,
+                animated: false,
+              });
+              setTimeout(() => {
+                if (target.current >= 0) scrollTo(target.current);
+              }, 50);
+            }}
             renderSectionHeader={({ section }) => (
               <Text
                 variant="label"

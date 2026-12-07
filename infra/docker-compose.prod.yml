@@ -118,6 +118,10 @@ services:
           port_range_start: 50000
           port_range_end: 50200
           use_external_ip: true
+        # Speaking ring (REQ-VC-02): as livekit.dev.yaml, 200 ms without smoothing.
+        audio:
+          update_interval: 200
+          smooth_intervals: 1
         turn:
           enabled: true
           domain: ${TURN_DOMAIN}

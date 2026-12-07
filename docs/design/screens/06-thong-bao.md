@@ -216,7 +216,7 @@ Frame nằm trong nhóm "06 · Thông báo — Edge case", tên `S-NOTI-EDGE · 
 
 ## Chốt 07/12/2026 (đánh giá UI trên máy Poco, chủ dự án duyệt)
 
-- `missed_call` liền nhau trong danh sách, **cùng người gọi, cùng loại** (thoại / video) và **cùng nhóm ngày**, gộp thành một hàng: "{N} cuộc gọi nhỡ từ {Tên}", giờ của cuộc mới nhất, chấm chưa đọc khi còn ít nhất một cuộc chưa đọc. Chạm hàng → mở DM như cũ và đánh dấu đọc cả nhóm. Khác người, khác loại hoặc có thông báo khác xen giữa thì không gộp.
+- `missed_call` liền nhau trong danh sách, **cùng người gọi, cùng loại** (thoại / video) và **cùng nhóm ngày**, gộp thành một hàng: "{N} cuộc gọi nhỡ từ {Tên}", giờ của cuộc mới nhất, chấm chưa đọc khi còn ít nhất một cuộc chưa đọc. Chạm hàng → mở DM như cũ và đánh dấu đọc cả nhóm. Khác người, khác loại hoặc có thông báo khác xen giữa thì không gộp. Badge tab đếm **hàng** chưa đọc: hàng gộp có nhiều cuộc chưa đọc chỉ tính 1 (thử máy 07/12/2026: ba cuộc nhỡ của Bình, hai cuộc chưa đọc, badge từng ghi 4 trong khi chỉ có 3 hàng có chấm).
 
 ## Câu hỏi còn mở
 

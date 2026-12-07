@@ -1,6 +1,6 @@
 import type { InboxItem } from '@nezfocus/shared';
 import { describe, expect, it } from 'vitest';
-import { absoluteDate, inboxRows, sentAt } from './inboxRows';
+import { absoluteDate, inboxRows, sentAt, unreadRows } from './inboxRows';
 
 const TZ = 'Asia/Ho_Chi_Minh';
 const at = (local: string) => new Date(`${local}+07:00`).toISOString();
@@ -70,6 +70,25 @@ describe('inbox times (spec 06 › Thời gian)', () => {
         r.kind === 'group' ? r.group : `${r.key}+${r.also.length}`,
       ),
     ).toEqual(['today', '6+2', '3+0', '2+0', 'yesterday', '1+0']);
+  });
+
+  it('the badge counts unread rows: a merged row with 2 unread calls counts once', () => {
+    const call = (id: string, local: string, read: boolean) =>
+      ({
+        id,
+        type: 'missed_call',
+        read,
+        created_at: at(local),
+        data: { actor_id: 'binh', has_video: false },
+      }) as unknown as InboxItem;
+    const items = [
+      call('3', '2026-10-18T19:02:00', false),
+      call('2', '2026-10-18T19:01:00', true),
+      call('1', '2026-10-18T19:00:00', false),
+    ];
+    // 2 unread task reminders on a later page + the 2 unread calls above
+    expect(unreadRows(4, items, NOW, TZ)).toBe(3);
+    expect(unreadRows(1, [items[1]!, items[0]!], NOW, TZ)).toBe(1);
   });
 
   it('dates inside an item: "18/10 · 21:00", the year when another', () => {

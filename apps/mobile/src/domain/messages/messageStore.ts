@@ -385,12 +385,15 @@ export function createMessageStore(deps: MessageStoreDeps) {
           views: { ...s.views, [channelId]: emptyView(serverId) },
         }));
       await local.touchChannel(channelId, serverId, deps.now());
-      await local.prune(KEEP_PER_CHANNEL, MAX_CACHED_CHANNELS, channelId);
       await refresh(channelId);
       const empty = !state.getState().views[channelId]?.items.length;
       patchView(channelId, { loading: empty });
       await fetchNewer(channelId);
       patchView(channelId, { loading: false });
+      // Trimming walks every cached channel: after the messages show, never before.
+      void local
+        .prune(KEEP_PER_CHANNEL, MAX_CACHED_CHANNELS, channelId)
+        .catch(() => {});
     },
 
     async loadOlder(channelId: string) {

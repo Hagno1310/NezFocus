@@ -1,6 +1,7 @@
 import { RefreshCw } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+import { Pressable } from 'react-native-gesture-handler';
 import { radius, size, space, useTheme } from '../theme';
 import { Icon } from './Icon';
 

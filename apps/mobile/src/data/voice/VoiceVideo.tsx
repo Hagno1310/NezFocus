@@ -2,12 +2,19 @@ import { VideoView } from '@livekit/react-native';
 import {
   RoomEvent,
   Track,
+  TrackEvent,
   createLocalVideoTrack,
   type LocalVideoTrack,
   type Room,
   type VideoTrack,
 } from 'livekit-client';
-import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useReducer,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { useStore } from 'zustand';
 import { voiceStore } from '../../domain/voice/voiceSession';
@@ -72,13 +79,25 @@ export function ParticipantVideo({
   call?: { source: RoomSource; link: string };
 }) {
   const track = useCameraTrack(userId, call);
+  // Flipping restarts the same track: redraw so the mirror follows the camera.
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    if (!mirror || !track) return;
+    track.on(TrackEvent.Restarted, redraw);
+    return () => {
+      track.off(TrackEvent.Restarted, redraw);
+    };
+  }, [track, mirror]);
   if (!track) return null;
+  // Back camera is never mirrored.
+  const back =
+    (track as LocalVideoTrack).constraints?.facingMode === 'environment';
   return (
     <VideoView
       videoTrack={track}
       style={StyleSheet.absoluteFill}
       objectFit="cover"
-      mirror={mirror}
+      mirror={mirror && !back}
       zOrder={zOrder}
     />
   );

@@ -82,7 +82,8 @@ export function EmojiPicker({
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('smileys');
   const list = useRef<SectionList<string[], Section>>(null);
-  const target = useRef(-1);
+  // Rows are CELL high; a header's height follows the font scale, so it is measured once.
+  const [headerHeight, setHeaderHeight] = useState(32);
   const lang = i18n.language.startsWith('en') ? 'en' : 'vi';
 
   const sections = useMemo((): Section[] => {
@@ -120,18 +121,32 @@ export function EmojiPicker({
     ];
   }, [query, lang, recent, t]);
 
-  const scrollTo = (sectionIndex: number) =>
-    list.current?.scrollToLocation({
-      sectionIndex,
-      itemIndex: 0,
-      viewOffset: 0,
-      animated: false,
-    });
+  // SectionList's flat index: per section a header, its rows, then an (empty) footer.
+  const layout = useMemo(() => {
+    const out: { length: number; offset: number }[] = [];
+    let offset = 0;
+    for (const s of sections) {
+      out.push({ length: headerHeight, offset });
+      offset += headerHeight;
+      for (let i = 0; i < s.data.length; i++) {
+        out.push({ length: CELL, offset });
+        offset += CELL;
+      }
+      out.push({ length: 0, offset });
+    }
+    return out;
+  }, [sections, headerHeight]);
+
   const jump = (key: string) => {
     setActive(key);
     const at = sections.findIndex((s) => s.key === key);
-    target.current = at;
-    if (at >= 0) scrollTo(at);
+    if (at >= 0)
+      list.current?.scrollToLocation({
+        sectionIndex: at,
+        itemIndex: 0,
+        viewOffset: 0,
+        animated: false,
+      });
   };
 
   const close = () => {
@@ -157,18 +172,18 @@ export function EmojiPicker({
             keyboardShouldPersistTaps="handled"
             stickySectionHeadersEnabled={false}
             initialNumToRender={12}
-            // A category below the rendered rows: scroll near it so it renders, then jump again.
-            onScrollToIndexFailed={(info) => {
-              list.current?.getScrollResponder()?.scrollTo({
-                y: info.averageItemLength * info.index,
-                animated: false,
-              });
-              setTimeout(() => {
-                if (target.current >= 0) scrollTo(target.current);
-              }, 50);
-            }}
+            // Known heights let a category jump reach rows not rendered yet.
+            getItemLayout={(_, index) => ({
+              length: layout[index]?.length ?? CELL,
+              offset: layout[index]?.offset ?? 0,
+              index,
+            })}
             renderSectionHeader={({ section }) => (
               <Text
+                onLayout={(e) => {
+                  const h = Math.round(e.nativeEvent.layout.height);
+                  if (h !== headerHeight) setHeaderHeight(h);
+                }}
                 variant="label"
                 weight="600"
                 color="text-tertiary"

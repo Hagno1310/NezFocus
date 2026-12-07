@@ -398,7 +398,7 @@ Frame nằm trong nhóm "04 · Tab Học — Edge case", tên `S-STUDY-EDGE · <
 - S-STUDY-01 hàng phòng: khi user ở phòng đó và không có ai khác, dòng người ghi "Chỉ có bạn · {Server}" thay cho "0 người · {Server}".
 - S-STUDY-01 hàng phòng: phòng đang có phiên mà không còn ai (và user không ở đó) ghi "Chưa có ai · {Server}", không bao giờ "0 người".
 - Tiến độ hôm nay (S-STUDY-01, S-STUDY-03): từ 60 phút trở lên ghi giờ và phút như tổng tuần ("Hôm nay {11} giờ {3} phút · đã đủ 15 phút"), không ghi "663 phút". Dưới 60 phút giữ đúng câu của SRS REQ-STUDY-03 AC6.
-- (đánh giá thiết kế, chủ dự án duyệt) S-STUDY-03 số trên cột: dưới 60 phút ghi phút ("45"), từ 60 phút ghi "11g28" / "2g" (một dòng, căn giữa trên cột, được tràn ra hai bên) — thay luật "số trên cột luôn là phút". Lưới 4 tuần có hàng nhãn T2 … CN (`label` `text-tertiary`) ngay trên hàng ô đầu. Dòng "Trung bình … / ngày" ẩn khi hôm nay là ngày đầu của kỳ (trung bình bằng tổng).
+- (đánh giá thiết kế, chủ dự án duyệt) S-STUDY-03 số trên cột tối đa 4 ký tự để luôn nằm trong cột kể cả khi các ngày kề nhau đều có số: dưới 60 phút ghi phút ("45"), dưới 10 giờ ghi giờ lẻ một chữ số ("1,5g", "9,9g"), từ 10 giờ ghi giờ tròn ("11g") — thay luật "số trên cột luôn là phút"; số đầy đủ ở dòng tổng phía trên. Lưới 4 tuần có hàng nhãn T2 … CN (`label` `text-tertiary`) ngay trên hàng ô đầu. Dòng "Trung bình … / ngày" ẩn khi hôm nay là ngày đầu của kỳ (trung bình bằng tổng).
 - S-STUDY-03 lưới 4 tuần: có tiêu đề nhóm "4 TUẦN GẦN NHẤT" (`label`, chữ hoa, `text-secondary`) ở trên và chú thích dưới lưới: ô `primary` "Đủ 15 phút" · ô viền `border-input` "Chưa đủ" (ô 16 × 12, `label`). Lưới không có nhãn thì người dùng không đọc được.
 
 ## Câu hỏi còn mở

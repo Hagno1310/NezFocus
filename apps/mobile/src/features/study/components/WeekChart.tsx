@@ -84,8 +84,7 @@ export function WeekChart({
                       color="text-secondary"
                       maxFontSizeMultiplier={fontScale.narrowLabel}
                       numberOfLines={1}
-                      // "11g28" is wider than a bar: one line, centred over it, spilling evenly.
-                      style={[styles.number, { backgroundColor: colors.bg }]}
+                      style={{ backgroundColor: colors.bg }}
                     >
                       {barLabel(b.minutes)}
                     </Text>
@@ -133,7 +132,6 @@ export function WeekChart({
 }
 
 const styles = StyleSheet.create({
-  number: { width: 56, textAlign: 'center', alignSelf: 'center' },
   bars: {
     flexDirection: 'row',
     gap: space[2],

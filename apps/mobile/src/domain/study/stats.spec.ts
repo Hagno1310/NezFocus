@@ -252,15 +252,22 @@ describe('choosing a period (S-STUDY-03)', () => {
     ]);
   });
 
-  it('bar label: minutes under an hour, 11g28 / 2g from one hour', () => {
-    expect([0, 45, 59, 60, 65, 688].map(barLabel)).toEqual([
+  it('bar label: minutes, then tenths of an hour, then whole hours; never over 4 chars', () => {
+    const minutes = [0, 45, 59, 60, 90, 125, 594, 597, 688, 1440];
+    expect(minutes.map(barLabel)).toEqual([
       '0',
       '45',
       '59',
       '1g',
-      '1g05',
-      '11g28',
+      '1,5g',
+      '2,1g',
+      '9,9g',
+      '10g',
+      '11g',
+      '24g',
     ]);
+    for (let m = 0; m <= 1440; m++)
+      expect(barLabel(m).length).toBeLessThanOrEqual(4);
   });
 
   it('milestones 7 / 30 / 100', () => {

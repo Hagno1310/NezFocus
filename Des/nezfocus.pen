@@ -10892,6 +10892,11 @@
                           "name": "Home indicator area",
                           "width": "fill_container",
                           "height": 24,
+                          "fill": "$surface-2",
+                          "stroke": "$border",
+                          "strokeWidth": {
+                            "top": 1
+                          },
                           "justifyContent": "center",
                           "alignItems": "center",
                           "children": [
@@ -103352,10 +103357,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -103369,10 +103381,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -103386,10 +103405,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -103403,10 +103429,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -103420,10 +103453,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -103437,10 +103477,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -103646,10 +103693,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -103663,10 +103717,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -103680,10 +103741,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -103697,10 +103765,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -103714,10 +103789,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -103731,10 +103813,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -103918,10 +104007,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -103935,10 +104031,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -103952,10 +104055,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -103969,10 +104079,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -103986,10 +104103,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -104003,10 +104127,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -104193,10 +104324,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -104210,10 +104348,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -104227,10 +104372,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -104244,10 +104396,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -104261,10 +104420,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -104278,10 +104444,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -117044,12 +117217,112 @@
                         },
                         {
                           "type": "frame",
+                          "id": "ulCaP",
+                          "name": "Emoji categories",
+                          "width": "fill_container",
+                          "fill": "$surface-2",
+                          "stroke": "$border",
+                          "strokeWidth": {
+                            "bottom": 1
+                          },
+                          "padding": [
+                            4,
+                            16
+                          ],
+                          "justifyContent": "space_between",
+                          "children": [
+                            {
+                              "type": "icon",
+                              "id": "cT0q4",
+                              "name": "Cat clock",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "history",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "lbu3P",
+                              "name": "Cat smile",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "smile",
+                              "library": "lucide",
+                              "fill": "$primary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "NF9qc",
+                              "name": "Cat cat",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "cat",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "vyKUn",
+                              "name": "Cat apple",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "apple",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "a3vcs",
+                              "name": "Cat volleyball",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "volleyball",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "QkewH",
+                              "name": "Cat car",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "car",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "dnxO7",
+                              "name": "Cat lightbulb",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "lightbulb",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
+                              "type": "icon",
+                              "id": "F5Dk5",
+                              "name": "Cat heart",
+                              "width": 20,
+                              "height": 20,
+                              "icon": "heart",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
                           "id": "lS3aX",
                           "name": "Emoji grid",
                           "width": "fill_container",
                           "layout": "vertical",
                           "gap": 4,
                           "padding": [
+                            4,
+                            12,
                             0,
                             12
                           ],
@@ -117854,105 +118127,6 @@
                               "fontWeight": "normal"
                             }
                           ]
-                        },
-                        {
-                          "type": "frame",
-                          "id": "ulCaP",
-                          "name": "Emoji categories",
-                          "width": "fill_container",
-                          "stroke": "$border",
-                          "strokeWidth": {
-                            "top": 1
-                          },
-                          "padding": [
-                            8,
-                            16,
-                            0,
-                            16
-                          ],
-                          "justifyContent": "space_between",
-                          "children": [
-                            {
-                              "type": "icon",
-                              "id": "cT0q4",
-                              "name": "Cat clock",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "history",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "lbu3P",
-                              "name": "Cat smile",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "smile",
-                              "library": "lucide",
-                              "fill": "$primary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "NF9qc",
-                              "name": "Cat cat",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "cat",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "vyKUn",
-                              "name": "Cat apple",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "apple",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "a3vcs",
-                              "name": "Cat volleyball",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "volleyball",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "QkewH",
-                              "name": "Cat car",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "car",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "dnxO7",
-                              "name": "Cat lightbulb",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "lightbulb",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "F5Dk5",
-                              "name": "Cat heart",
-                              "width": 20,
-                              "height": 20,
-                              "icon": "heart",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
-                            }
-                          ]
                         }
                       ]
                     }
@@ -117986,6 +118160,9 @@
                         "y7fTEs/K57FJ": {
                           "content": "tim",
                           "fill": "$text-primary"
+                        },
+                        "ulCaP": {
+                          "enabled": false
                         },
                         "cVNT0": {
                           "content": "KẾT QUẢ"
@@ -118025,9 +118202,6 @@
                         },
                         "wKDKA": {
                           "enabled": false
-                        },
-                        "ulCaP": {
-                          "enabled": false
                         }
                       }
                     }
@@ -118062,14 +118236,14 @@
                           "content": "xyzw",
                           "fill": "$text-primary"
                         },
+                        "ulCaP": {
+                          "enabled": false
+                        },
                         "lS3aX": {
                           "enabled": false
                         },
                         "ksH9w": {
                           "enabled": true
-                        },
-                        "ulCaP": {
-                          "enabled": false
                         }
                       }
                     }
@@ -147582,12 +147756,112 @@
                 },
                 {
                   "type": "frame",
+                  "id": "Zvlw1",
+                  "name": "Emoji categories",
+                  "width": "fill_container",
+                  "fill": "$surface-2",
+                  "stroke": "$border",
+                  "strokeWidth": {
+                    "bottom": 1
+                  },
+                  "padding": [
+                    4,
+                    16
+                  ],
+                  "justifyContent": "space_between",
+                  "children": [
+                    {
+                      "type": "icon",
+                      "id": "f2gcb",
+                      "name": "Cat clock",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "history",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "wO9mm",
+                      "name": "Cat smile",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "smile",
+                      "library": "lucide",
+                      "fill": "$primary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "f6VfBt",
+                      "name": "Cat cat",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "cat",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "U93lup",
+                      "name": "Cat apple",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "apple",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ebm3L",
+                      "name": "Cat volleyball",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "volleyball",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "FyapN",
+                      "name": "Cat car",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "car",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ljhD6",
+                      "name": "Cat lightbulb",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "lightbulb",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    },
+                    {
+                      "type": "icon",
+                      "id": "ooBWt",
+                      "name": "Cat heart",
+                      "width": 20,
+                      "height": 20,
+                      "icon": "heart",
+                      "library": "lucide",
+                      "fill": "$text-tertiary"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
                   "id": "wkKY2",
                   "name": "Emoji grid",
                   "width": "fill_container",
                   "layout": "vertical",
                   "gap": 4,
                   "padding": [
+                    4,
+                    12,
                     0,
                     12
                   ],
@@ -148353,105 +148627,6 @@
                           ]
                         }
                       ]
-                    }
-                  ]
-                },
-                {
-                  "type": "frame",
-                  "id": "Zvlw1",
-                  "name": "Emoji categories",
-                  "width": "fill_container",
-                  "stroke": "$border",
-                  "strokeWidth": {
-                    "top": 1
-                  },
-                  "padding": [
-                    8,
-                    16,
-                    0,
-                    16
-                  ],
-                  "justifyContent": "space_between",
-                  "children": [
-                    {
-                      "type": "icon",
-                      "id": "f2gcb",
-                      "name": "Cat clock",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "history",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "wO9mm",
-                      "name": "Cat smile",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "smile",
-                      "library": "lucide",
-                      "fill": "$primary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "f6VfBt",
-                      "name": "Cat cat",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "cat",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "U93lup",
-                      "name": "Cat apple",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "apple",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "ebm3L",
-                      "name": "Cat volleyball",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "volleyball",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "FyapN",
-                      "name": "Cat car",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "car",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "ljhD6",
-                      "name": "Cat lightbulb",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "lightbulb",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
-                    },
-                    {
-                      "type": "icon",
-                      "id": "ooBWt",
-                      "name": "Cat heart",
-                      "width": 20,
-                      "height": 20,
-                      "icon": "heart",
-                      "library": "lucide",
-                      "fill": "$text-tertiary"
                     }
                   ]
                 }
@@ -196179,7 +196354,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -197773,7 +197948,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -198458,7 +198633,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199125,7 +199300,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199574,7 +199749,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199614,7 +199789,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 15:40"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199655,7 +199830,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "15/10"
+                      "content": "15/10 · 23:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199700,7 +199875,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "14/10"
+                      "content": "14/10 · 20:30"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199745,7 +199920,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "02/10"
+                      "content": "02/10 · 19:15"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199796,7 +199971,7 @@
                       "content": "Nhắn tin"
                     },
                     "JVB1z": {
-                      "content": "28/09"
+                      "content": "28/09 · 21:05"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -199841,7 +200016,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "21/09"
+                      "content": "21/09 · 20:42"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200552,7 +200727,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200714,7 +200889,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "15/10"
+                      "content": "15/10 · 23:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200759,7 +200934,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "14/10"
+                      "content": "14/10 · 20:30"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200804,7 +200979,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "02/10"
+                      "content": "02/10 · 19:15"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200855,7 +201030,7 @@
                       "content": "Nhắn tin"
                     },
                     "JVB1z": {
-                      "content": "28/09"
+                      "content": "28/09 · 21:05"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -200900,7 +201075,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "21/09"
+                      "content": "21/09 · 20:42"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -201593,7 +201768,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -202260,7 +202435,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -203473,7 +203648,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -204121,7 +204296,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -283132,10 +283307,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -283149,10 +283331,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -283166,10 +283355,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -283183,10 +283379,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -283200,10 +283403,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -283217,10 +283427,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -351854,6 +352071,9 @@
                           "content": "tim",
                           "fill": "$text-primary"
                         },
+                        "ulCaP": {
+                          "enabled": false
+                        },
                         "cVNT0": {
                           "content": "KẾT QUẢ"
                         },
@@ -351892,9 +352112,6 @@
                         },
                         "wKDKA": {
                           "enabled": false
-                        },
-                        "ulCaP": {
-                          "enabled": false
                         }
                       }
                     }
@@ -351929,14 +352146,14 @@
                           "content": "xyzw",
                           "fill": "$text-primary"
                         },
+                        "ulCaP": {
+                          "enabled": false
+                        },
                         "lS3aX": {
                           "enabled": false
                         },
                         "ksH9w": {
                           "enabled": true
-                        },
-                        "ulCaP": {
-                          "enabled": false
                         }
                       }
                     }
@@ -438637,7 +438854,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -438888,7 +439105,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 15:40"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -453312,10 +453529,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/binh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "B"
+                              "content": "B",
+                              "enabled": false
                             }
                           }
                         },
@@ -453329,10 +453553,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/chi.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "C"
+                              "content": "C",
+                              "enabled": false
                             }
                           }
                         },
@@ -453346,10 +453577,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/dung.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "D"
+                              "content": "D",
+                              "enabled": false
                             }
                           }
                         },
@@ -453363,10 +453601,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/giang.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "G"
+                              "content": "G",
+                              "enabled": false
                             }
                           }
                         },
@@ -453380,10 +453625,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/ha.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "H"
+                              "content": "H",
+                              "enabled": false
                             }
                           }
                         },
@@ -453397,10 +453649,17 @@
                           "descendants": {
                             "LQPcv": {
                               "stroke": "$phase-focus-room",
-                              "strokeWidth": 2
+                              "strokeWidth": 2,
+                              "fill": {
+                                "type": "image",
+                                "enabled": true,
+                                "url": "assets/welcome/khanh.png",
+                                "mode": "cover"
+                              }
                             },
                             "LQPcv/L56hqK": {
-                              "content": "K"
+                              "content": "K",
+                              "enabled": false
                             }
                           }
                         }
@@ -529283,7 +529542,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -529976,7 +530235,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "19/10"
+                      "content": "19/10 · 09:12"
                     },
                     "qPvJT": {
                       "enabled": true
@@ -530018,7 +530277,7 @@
                       "enabled": false
                     },
                     "JVB1z": {
-                      "content": "16/10"
+                      "content": "16/10 · 21:59"
                     },
                     "qPvJT": {
                       "enabled": false
@@ -632080,6 +632339,428 @@
                   "fill": "$primary",
                   "fontWeight": "600"
                 }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "paVHw",
+          "x": 17040,
+          "y": 8852,
+          "name": "S-HOME-01 · emoji-panel",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "zC24q",
+              "type": "ref",
+              "ref": "TflF2",
+              "name": "Status bar",
+              "width": "fill_container",
+              "descendants": {
+                "vrS3t": {
+                  "content": "20:12"
+                }
+              }
+            },
+            {
+              "id": "EDTGE",
+              "type": "ref",
+              "ref": "RBLGf",
+              "name": "Channel header",
+              "width": "fill_container",
+              "descendants": {
+                "tHM8u": {
+                  "icon": "hash"
+                },
+                "MW3Av": {
+                  "content": "hoi-dap"
+                },
+                "p4CDu": {
+                  "enabled": true,
+                  "content": "Ôn thi Giải tích 2"
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "NP66D",
+              "name": "Messages",
+              "clip": true,
+              "width": "fill_container",
+              "height": 413,
+              "layout": "vertical",
+              "padding": [
+                0,
+                0,
+                8,
+                0
+              ],
+              "justifyContent": "end",
+              "children": [
+                {
+                  "id": "VElb9",
+                  "type": "ref",
+                  "ref": "qBHdN",
+                  "name": "Divider Hôm nay",
+                  "width": "fill_container",
+                  "descendants": {
+                    "r7vseu": {
+                      "content": "Hôm nay"
+                    }
+                  }
+                },
+                {
+                  "id": "Sf4MV",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Bình 20:02",
+                  "width": "fill_container",
+                  "descendants": {
+                    "E41Ps/L56hqK": {
+                      "content": "B"
+                    },
+                    "FkgAs": {
+                      "content": "Bình"
+                    },
+                    "GO3lS": {
+                      "content": "20:02"
+                    },
+                    "qOLHx": {
+                      "content": "Mọi người ơi, câu 3 đề giữa kỳ năm ngoái giải thế nào vậy?"
+                    }
+                  }
+                },
+                {
+                  "id": "rS5Qt",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Chi 20:04",
+                  "width": "fill_container",
+                  "descendants": {
+                    "E41Ps/L56hqK": {
+                      "content": "C"
+                    },
+                    "FkgAs": {
+                      "content": "Chi"
+                    },
+                    "GO3lS": {
+                      "content": "20:04"
+                    },
+                    "qOLHx": {
+                      "content": "Đổi sang tọa độ cực rồi tính tích phân kép là ra nhé"
+                    }
+                  }
+                },
+                {
+                  "id": "Vq3jZ",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Chi 20:04",
+                  "width": "fill_container",
+                  "padding": [
+                    1,
+                    16
+                  ],
+                  "descendants": {
+                    "E41Ps": {
+                      "height": 0,
+                      "opacity": 0
+                    },
+                    "Qr8JA": {
+                      "enabled": false
+                    },
+                    "FkgAs": {
+                      "content": "Chi"
+                    },
+                    "GO3lS": {
+                      "content": "20:04"
+                    },
+                    "qOLHx": {
+                      "enabled": false
+                    },
+                    "DQyZF": {
+                      "enabled": true
+                    }
+                  }
+                },
+                {
+                  "id": "b4sGU5",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Khánh 20:05",
+                  "width": "fill_container",
+                  "descendants": {
+                    "E41Ps/L56hqK": {
+                      "content": "K"
+                    },
+                    "FkgAs": {
+                      "content": "Khánh"
+                    },
+                    "GO3lS": {
+                      "content": "20:05"
+                    },
+                    "qOLHx": {
+                      "content": "Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình"
+                    }
+                  }
+                },
+                {
+                  "id": "hI41j",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Dũng 20:06",
+                  "width": "fill_container",
+                  "descendants": {
+                    "E41Ps/L56hqK": {
+                      "content": "D"
+                    },
+                    "IfKVs": {
+                      "enabled": true
+                    },
+                    "wfnCC": {
+                      "content": "Chi"
+                    },
+                    "J6Qw9p": {
+                      "content": "Đổi sang tọa độ cực rồi tính…"
+                    },
+                    "FkgAs": {
+                      "content": "Dũng"
+                    },
+                    "GO3lS": {
+                      "content": "20:06"
+                    },
+                    "qOLHx": {
+                      "content": "Cảm ơn Chi, mình ra 8π/3 rồi"
+                    },
+                    "TRcDO": {
+                      "enabled": true
+                    }
+                  }
+                },
+                {
+                  "id": "u29pX",
+                  "type": "ref",
+                  "ref": "Uhn2l",
+                  "name": "Divider undefined",
+                  "width": "fill_container"
+                },
+                {
+                  "id": "UQARv",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg Bình 20:10",
+                  "width": "fill_container",
+                  "fill": "$surface-1",
+                  "stroke": "$primary",
+                  "strokeWidth": {
+                    "left": 2
+                  },
+                  "descendants": {
+                    "E41Ps/L56hqK": {
+                      "content": "B"
+                    },
+                    "FkgAs": {
+                      "content": "Bình"
+                    },
+                    "GO3lS": {
+                      "content": "20:10"
+                    },
+                    "qOLHx": {
+                      "type": "frame",
+                      "id": "T15uF2",
+                      "name": "MB text rich",
+                      "width": "fill_container",
+                      "gap": 4,
+                      "children": [
+                        {
+                          "id": "sFBqZ",
+                          "type": "ref",
+                          "ref": "oRI0L",
+                          "name": "Mention",
+                          "fill": "$surface-3",
+                          "descendants": {
+                            "gZgEN": {
+                              "content": "@An"
+                            }
+                          }
+                        },
+                        {
+                          "type": "text",
+                          "id": "a0Zbh",
+                          "name": "MB text rest",
+                          "fill": "$text-primary",
+                          "textGrowth": "fixed-width",
+                          "width": "fill_container",
+                          "content": "tối nay 20:30 vào Phòng học im lặng ôn tiếp nhé",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-body",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "id": "BrKcJ",
+                  "type": "ref",
+                  "ref": "cNaUD",
+                  "name": "Msg An 20:11",
+                  "width": "fill_container",
+                  "descendants": {
+                    "E41Ps": {
+                      "fill": "$primary"
+                    },
+                    "E41Ps/L56hqK": {
+                      "fill": "$on-primary",
+                      "content": "A"
+                    },
+                    "FkgAs": {
+                      "content": "An"
+                    },
+                    "GO3lS": {
+                      "content": "20:11"
+                    },
+                    "qOLHx": {
+                      "content": "Ok, mình vào sớm giữ chỗ"
+                    }
+                  }
+                },
+                {
+                  "type": "frame",
+                  "id": "bDpUF",
+                  "name": "Typing",
+                  "width": "fill_container",
+                  "gap": 12,
+                  "padding": [
+                    4,
+                    16,
+                    0,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "czYkN",
+                      "name": "Typing dots",
+                      "width": 40,
+                      "gap": 3,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "ellipse",
+                          "id": "o6PpT",
+                          "name": "Dot",
+                          "fill": "$text-secondary",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "qrjXj",
+                          "name": "Dot",
+                          "fill": "$text-secondary",
+                          "width": 6,
+                          "height": 6
+                        },
+                        {
+                          "type": "ellipse",
+                          "id": "YTC18",
+                          "name": "Dot",
+                          "fill": "$text-secondary",
+                          "width": 6,
+                          "height": 6
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DsBEK",
+                      "name": "Typing words",
+                      "width": "fill_container",
+                      "children": [
+                        {
+                          "type": "text",
+                          "id": "x4tsl",
+                          "name": "Typing text",
+                          "fill": "$text-secondary",
+                          "content": "Chi",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-label",
+                          "fontWeight": "600"
+                        },
+                        {
+                          "type": "text",
+                          "id": "IM7h5",
+                          "name": "Typing rest",
+                          "fill": "$text-secondary",
+                          "content": " đang nhập…",
+                          "lineHeight": 1.45,
+                          "fontFamily": "$font-text",
+                          "fontSize": "$type-label",
+                          "fontWeight": "normal"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "QatPL",
+              "type": "ref",
+              "ref": "V4ZXU",
+              "name": "Composer",
+              "width": "fill_container",
+              "descendants": {
+                "wWlBr": {
+                  "content": "Nhắn #hoi-dap"
+                },
+                "N3e7j/x4lYUc": {
+                  "icon": "keyboard"
+                }
+              }
+            },
+            {
+              "id": "drRsK",
+              "type": "ref",
+              "ref": "YnojJ",
+              "name": "EmojiPicker inline",
+              "height": 255,
+              "cornerRadius": 0,
+              "effect": [],
+              "padding": 0,
+              "clip": true,
+              "descendants": {
+                "ZyQu3": {
+                  "enabled": false
+                },
+                "J2Rw9": {
+                  "enabled": false
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "yeaFn",
+              "name": "System nav band",
+              "width": "fill_container",
+              "height": 24,
+              "fill": "$surface-2",
+              "stroke": "$border",
+              "strokeWidth": {
+                "top": 1
               }
             }
           ]

@@ -55,11 +55,11 @@ describe('room chat in voiceView', () => {
     expect(voiceView.getState()).toMatchObject({ open: room, chat: true });
   });
 
-  it('left from the room screen, the room closes; staying there keeps it', () => {
+  it('left from the room screen, the room stays open on its preview', () => {
     askLeaveRoom(room);
     stayInRoom();
     expect(voiceView.getState()).toMatchObject({ open: room, chat: false });
     leftRoom();
-    expect(voiceView.getState()).toMatchObject({ open: null, chat: false });
+    expect(voiceView.getState()).toMatchObject({ open: room, chat: false });
   });
 });

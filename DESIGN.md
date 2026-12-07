@@ -454,11 +454,11 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 
 Thêm 02/12/2026 (P3-B4 #151; bàn giao từ P1-A5 #10, chốt 12/11/2026).
 
-- **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt nhẹ, dài 0,72 giây, mono 44,1 kHz, đỉnh −6 dBFS. Nguồn: "Soft Dual-Tone Notification Chime" (Turning_Pages, Pixabay), đã cắt khoảng lặng đầu và chuẩn hóa (07/12/2026, thay bản tự tổng hợp).
-- **Âm phản hồi** (07/12/2026, nguồn Pixabay, cùng chuẩn mono 44,1 kHz, đỉnh −6 dBFS), phát bằng `playEffect()`, **không** kêu khi máy để im lặng / rung và không có rung kèm:
+- **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt nhẹ, dài 0,72 giây, mono 44,1 kHz, đỉnh −1 dBFS (nén nhẹ cho dày tiếng). Nguồn: "Soft Dual-Tone Notification Chime" (Turning_Pages, Pixabay), đã cắt khoảng lặng đầu và chuẩn hóa (07/12/2026, thay bản tự tổng hợp).
+- **Âm phản hồi** (07/12/2026, nguồn Pixabay, cùng chuẩn mono 44,1 kHz, nén nhẹ, đỉnh −1 dBFS: thử máy 07/12 thấy −6 / −9 dBFS quá nhỏ), phát bằng `playEffect()`, **không** kêu khi máy để im lặng / rung và không có rung kèm:
   - `session_complete.wav` (1,8 giây, glockenspiel ấm; "Short Success Sound Glockenspiel", freesound_community): khi màn tổng kết Học một mình hiện với thời gian được tính (`summary`); không kêu khi `too-short` hay `expired`.
   - `task_done.wav` (0,4 giây, tiếng "pop" nhẹ; "soft_pop", mikeaveloo): khi đánh dấu một việc là Xong.
-  - `room_join.wav` / `room_leave.wav` (0,5 / 0,7 giây, đỉnh −9 dBFS vì kêu thường xuyên; "UI Pop-up Open", Chisper): một cặp cùng âm, bản rời phòng hạ giọng. Kêu khi mình hoặc người khác vào / rời phòng thoại hay phòng học **mình đang ngồi**, chỉ khi app đang mở; đổi mic / camera không kêu.
+  - `room_join.wav` / `room_leave.wav` (0,5 / 0,7 giây; "UI Pop-up Open", Chisper): một cặp cùng âm, bản rời phòng hạ giọng. Kêu khi mình hoặc người khác vào / rời phòng thoại hay phòng học **mình đang ngồi**, chỉ khi app đang mở; đổi mic / camera không kêu.
 - **Giấy phép:** Pixabay Content License, dùng miễn phí, không bắt buộc ghi tên tác giả; file đã được chỉnh (cắt, fade, chuẩn hóa) và chỉ nằm trong app, không phân phối riêng.
 - **Một âm cho mọi chuyển pha**, Học một mình và Phòng học như nhau; không âm riêng cho từng pha.
 - **Dùng ở hai nơi:** notification của kênh Android "Nhắc học tập" (khóa máy / app ở nền: kêu theo cài đặt kênh của Android, không vượt Không làm phiền) và âm báo khi app đang mở (`playPhaseAlert()`, S-ME-05 "Nghe thử"), kèm một nhịp rung kép 250 · 150 · 250ms.

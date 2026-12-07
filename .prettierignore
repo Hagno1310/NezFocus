@@ -18,4 +18,3 @@ apps/mobile/src/shared/emoji/emojiData.json
 # Sinh bằng apps/admin/scripts/build-tokens.mjs (test so với DESIGN.md)
 apps/admin/src/shared/theme/tokens.css
 apps/admin/src/shared/theme/tokens.ts
-apps/mobile/src/shared/emoji/emojiData.json

@@ -1716,6 +1716,8 @@ export const en: Strings = {
     modMuted: 'Muted by a moderator',
   },
   voice: {
+    focusTile: 'Tap to enlarge',
+    unfocusTile: 'Tap to see everyone',
     join: 'Join room',
     switchHere: 'Switch to this room',
     mic: 'Mic',

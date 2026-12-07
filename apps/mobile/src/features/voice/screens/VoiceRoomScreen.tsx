@@ -22,6 +22,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useIsFocused } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import {
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -38,6 +39,7 @@ import { useStore } from 'zustand';
 import { voiceSession } from '../../../data/voice';
 import { micPermission } from '../../../data/voice/micPermission';
 import { ParticipantVideo } from '../../../data/voice/VoiceVideo';
+import { FlipCameraButton } from '../../../shared/ui/FlipCameraButton';
 import type {
   JoinResult,
   VoiceTarget,
@@ -207,6 +209,7 @@ export function VoiceRoomScreen({
   });
   const media = useMediaFlow();
   // Preview Mic / Camera (CR-22 #4): joins with them as chosen here.
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const [previewMic, setPreviewMic] = useState(false);
   // `camera-self-preview`: the first Camera in a room this login, unless seen in the preview.
   const [selfPreview, setSelfPreview] = useState(false);
@@ -454,7 +457,10 @@ export function VoiceRoomScreen({
 
   // Tiles shrink to fit above the session bar, so nothing needs a scroll.
   const showInvite = joined && channelKind(channel) === 'study-room';
-  const rows = Math.ceil(room.tiles.length / (room.tiles.length === 1 ? 1 : 2));
+  // Tapping a tile shows that person alone, full size; tapping again brings the grid back.
+  const focusedTile = room.tiles.find((tile) => tile.userId === focusedId);
+  const shownTiles = focusedTile ? [focusedTile] : room.tiles;
+  const rows = Math.ceil(shownTiles.length / (shownTiles.length === 1 ? 1 : 2));
   const fitWidth = gridHeight
     ? ((gridHeight -
         (showInvite ? size.touch + space[1] : 0) -
@@ -467,8 +473,8 @@ export function VoiceRoomScreen({
     Math.min(
       gridTileWidth(
         width - BODY_X * 2,
-        room.tiles.length,
-        !!room.tiles[0]?.camera,
+        shownTiles.length,
+        !!focusedTile || !!shownTiles[0]?.camera,
       ),
       fitWidth,
     ),
@@ -551,27 +557,48 @@ export function VoiceRoomScreen({
                 />
               )}
               <VideoGrid>
-                {room.tiles.map((tile) => (
-                  <ParticipantTile
+                {shownTiles.map((tile) => (
+                  <Pressable
                     key={tile.userId}
-                    name={tile.name}
-                    avatar={tile.avatar}
-                    self={tile.self}
-                    mic={tile.mic}
-                    speaking={tile.speaking}
-                    connecting={tile.self && room.connecting}
-                    away={tile.away}
-                    poorNetwork={tile.poorNetwork}
-                    width={tileWidth}
-                    video={
-                      tile.camera ? (
-                        <ParticipantVideo
-                          userId={tile.userId}
-                          mirror={tile.self}
-                        />
-                      ) : undefined
+                    accessibilityRole="button"
+                    accessibilityLabel={tile.name}
+                    accessibilityHint={t(
+                      focusedTile ? 'voice.unfocusTile' : 'voice.focusTile',
+                    )}
+                    onPress={() =>
+                      setFocusedId((f) =>
+                        f === tile.userId ? null : tile.userId,
+                      )
                     }
-                  />
+                  >
+                    <ParticipantTile
+                      name={tile.name}
+                      avatar={tile.avatar}
+                      self={tile.self}
+                      mic={tile.mic}
+                      speaking={tile.speaking}
+                      connecting={tile.self && room.connecting}
+                      away={tile.away}
+                      poorNetwork={tile.poorNetwork}
+                      width={tileWidth}
+                      video={
+                        tile.camera ? (
+                          <>
+                            <ParticipantVideo
+                              userId={tile.userId}
+                              mirror={tile.self}
+                            />
+                            {tile.self && joined && (
+                              <FlipCameraButton
+                                onTile
+                                onPress={() => void voiceSession.flipCamera()}
+                              />
+                            )}
+                          </>
+                        ) : undefined
+                      }
+                    />
+                  </Pressable>
                 ))}
               </VideoGrid>
               {/* S-ROOM-01: "Mời vào phòng" right under the tiles, once in a Study Room (STUDY-16). */}
@@ -619,6 +646,7 @@ export function VoiceRoomScreen({
               slim={!!session}
               icon={LogOut}
               label={t('voice.leave')}
+              tone="danger"
               onPress={leave}
             />
           </View>

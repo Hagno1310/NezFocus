@@ -136,6 +136,16 @@ const cellOf = (d: StudyDay, today: string): DayCell => ({
   today: d.local_date === today,
 });
 
+// 4-week grid shade of a reached day: 1 = 15–44 min, 2 = 45–89, 3 = 90 and more.
+export const cellLevel = (minutes: number): 0 | 1 | 2 | 3 =>
+  minutes >= 90
+    ? 3
+    : minutes >= 45
+      ? 2
+      : minutes >= QUALIFIED_DAY_MINUTES
+        ? 1
+        : 0;
+
 // One row of the 4-week grid (S-STUDY-03, week view only).
 export const weekCells = (days: readonly StudyDay[], today: string) =>
   days.map((d) => cellOf(d, today));

@@ -160,7 +160,9 @@ export const en: Strings = {
       thisWeek: 'THIS WEEK',
       fourWeeks: 'LAST 4 WEEKS',
       legendReached: '15 min reached',
-      legendBelow: 'Not yet',
+      legendBelow: 'Under 15 min',
+      legendLess: 'Less',
+      legendMore: 'More',
       weekTitle: 'WEEK {{range}}',
       monthTitle: 'MONTH {{month}}',
       diff: {

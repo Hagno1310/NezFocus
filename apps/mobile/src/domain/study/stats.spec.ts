@@ -9,6 +9,7 @@ import {
   canGoForward,
   comparison,
   barLabel,
+  cellLevel,
   flameLevel,
   isMilestone,
   liveFocusSeconds,
@@ -348,5 +349,13 @@ describe('midnight (S-STUDY-03 › Qua nửa đêm)', () => {
     expect(
       msUntilMidnight(new Date('2026-10-18T16:30:15Z'), 'Asia/Ho_Chi_Minh'),
     ).toBe(29 * 60_000 + 45_000);
+  });
+});
+
+describe('cellLevel', () => {
+  it('shades reached days by how long they were', () => {
+    expect([0, 14, 15, 44, 45, 89, 90, 600].map(cellLevel)).toEqual([
+      0, 0, 1, 1, 2, 2, 3, 3,
+    ]);
   });
 });

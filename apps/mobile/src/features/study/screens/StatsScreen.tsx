@@ -24,6 +24,7 @@ import {
   canGoForward,
   comparison,
   isCurrentPeriod,
+  cellLevel,
   isMilestone,
   monthLabel,
   monthRows,
@@ -36,7 +37,13 @@ import {
 } from '../../../domain/study/stats';
 import { ConnectionBanner } from '../../gateway/components/ConnectionBanner';
 import { useOnline } from '../../gateway/hooks/useOnline';
-import { radius, size, space, useTheme } from '../../../shared/theme';
+import {
+  fontScale,
+  radius,
+  size,
+  space,
+  useTheme,
+} from '../../../shared/theme';
 import { Button, IconButton } from '../../../shared/ui/Button';
 import { EmptyState, Skeleton } from '../../../shared/ui/Feedback';
 import { Mascot } from '../../../shared/ui/Mascot';
@@ -69,6 +76,8 @@ import {
 type T = TFunction;
 
 const NBSP = String.fromCharCode(0xa0);
+// 4-week grid: reached days in three shades of `primary` (15–44, 45–89, 90+ minutes).
+const LEVEL_OPACITY = { 1: 0.35, 2: 0.65, 3: 1 } as const;
 
 // S-STUDY-03. Streak, today's progress and all-time are always the current numbers (from the
 // current week), never those of the period being viewed.
@@ -115,6 +124,19 @@ export function StatsScreen({
         onScroll={onScroll}
         scrollEventThrottle={200}
       >
+        {/* Not tied to the period below: streak, today and all-time stay on top in their own card. */}
+        {current && !never && (
+          <Block>
+            <Current stats={current} />
+            <NumberText
+              variant="body"
+              color="text-primary"
+              text={t('study.stats.allTime', {
+                d: allTimeText(t, current.all_time_minutes),
+              })}
+            />
+          </Block>
+        )}
         <SegmentedControl
           segments={[
             { key: 'week', label: t('study.stats.week') },
@@ -151,37 +173,50 @@ export function StatsScreen({
           />
         ) : (
           <>
-            {current && <Current stats={current} />}
             {p && p.from === shown?.from ? (
               <>
-                <PeriodNumbers stats={p} t={t} />
-                {view === 'week' && <FourWeeks to={p.from} today={p.today} />}
+                <Block>
+                  <PeriodNumbers stats={p} t={t} />
+                </Block>
+                {view === 'week' && (
+                  <Block>
+                    <FourWeeks to={p.from} today={p.today} />
+                  </Block>
+                )}
               </>
             ) : !online ? (
               <EmptyState title={t('study.stats.offline')} />
             ) : (
               <Skeleton width="100%" height={160} />
             )}
-            {current && (
-              <NumberText
-                variant="body"
-                color="text-primary"
-                text={t('study.stats.allTime', {
-                  d: allTimeText(t, current.all_time_minutes),
-                })}
-              />
-            )}
             {(p || online) && (
-              <History
-                history={history}
-                stats={p}
-                view={view}
-                online={online}
-              />
+              <Block>
+                <History
+                  history={history}
+                  stats={p}
+                  view={view}
+                  online={online}
+                />
+              </Block>
             )}
           </>
         )}
       </ScrollView>
+    </View>
+  );
+}
+
+// One card per topic so each number reads with the group it belongs to.
+function Block({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
+  return (
+    <View
+      style={[
+        styles.block,
+        { backgroundColor: colors['surface-1'], borderColor: colors.border },
+      ]}
+    >
+      {children}
     </View>
   );
 }
@@ -307,7 +342,12 @@ function PeriodNumbers({ stats, t }: { stats: StudyStatsResponse; t: T }) {
         />
       )}
       {v === 'week' ? (
-        <WeekChart days={stats.days} today={stats.today} showNumbers />
+        <WeekChart
+          days={stats.days}
+          today={stats.today}
+          showNumbers
+          surface="surface-1"
+        />
       ) : (
         <MonthCalendar
           title={t('study.stats.calendarTitle', {
@@ -362,12 +402,14 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
   // Weeks not loaded yet (or offline) are left out rather than hiding the grid.
   const loaded = [...weeks, last].filter((w) => !!w);
   if (!loaded.length) return null;
-  const swatch = (reached: boolean) => [
-    styles.legendCell,
-    reached
-      ? { backgroundColor: colors.primary }
-      : { borderWidth: size.hairline, borderColor: colors['border-input'] },
-  ];
+  const shade = (level: 1 | 2 | 3) => ({
+    backgroundColor: colors.primary,
+    opacity: LEVEL_OPACITY[level],
+  });
+  const outline = {
+    borderWidth: size.hairline,
+    borderColor: colors['border-input'],
+  };
   return (
     <View style={styles.grid}>
       <Text variant="label" color="text-secondary">
@@ -388,42 +430,72 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
       </View>
       {loaded.map((w) => (
         <View key={w.from} style={styles.gridRow}>
-          {weekCells(w.days, today).map((c) => (
-            <View
-              key={c.date}
-              accessible
-              accessibilityLabel={dayA11y(t, c)}
-              style={[
-                styles.gridCell,
-                c.state === 'reached' && { backgroundColor: colors.primary },
-                c.state === 'below' && {
-                  borderWidth: size.hairline,
-                  borderColor: colors['border-input'],
-                },
-              ]}
-            >
-              {/* Drawn on top so the thick border doesn't widen the cell. */}
-              {c.today && (
-                <View
-                  style={[
-                    styles.todayRing,
-                    { borderColor: colors['text-primary'] },
-                  ]}
-                />
-              )}
-            </View>
-          ))}
+          {weekCells(w.days, today).map((c) => {
+            const level = cellLevel(c.minutes);
+            return (
+              <View
+                key={c.date}
+                accessible
+                accessibilityLabel={dayA11y(t, c)}
+                style={[styles.gridCell, c.state === 'below' && outline]}
+              >
+                {c.state === 'reached' && level > 0 && (
+                  <View
+                    style={[
+                      StyleSheet.absoluteFill,
+                      styles.shade,
+                      shade(level as 1 | 2 | 3),
+                    ]}
+                  />
+                )}
+                {c.state !== 'future' && (
+                  <Text
+                    variant="label"
+                    weight={c.today ? '700' : undefined}
+                    color={
+                      level === 3
+                        ? 'on-primary'
+                        : c.state === 'reached'
+                          ? 'text-primary'
+                          : 'text-tertiary'
+                    }
+                    maxFontSizeMultiplier={fontScale.narrowLabel}
+                  >
+                    {c.day}
+                  </Text>
+                )}
+                {/* Drawn on top so the thick border doesn't widen the cell. */}
+                {c.today && (
+                  <View
+                    style={[
+                      styles.todayRing,
+                      { borderColor: colors['text-primary'] },
+                    ]}
+                  />
+                )}
+              </View>
+            );
+          })}
         </View>
       ))}
       {/* Legend for the grid. */}
       <View style={styles.legend}>
-        <View style={swatch(true)} />
-        <Text variant="label" color="text-secondary">
-          {t('study.stats.legendReached')}
-        </Text>
-        <View style={[swatch(false), { marginLeft: space[3] }]} />
+        <View style={[styles.legendCell, outline]} />
         <Text variant="label" color="text-secondary">
           {t('study.stats.legendBelow')}
+        </Text>
+        <Text
+          variant="label"
+          color="text-secondary"
+          style={{ marginLeft: space[3] }}
+        >
+          {t('study.stats.legendLess')}
+        </Text>
+        {([1, 2, 3] as const).map((l) => (
+          <View key={l} style={[styles.legendCell, styles.shade, shade(l)]} />
+        ))}
+        <Text variant="label" color="text-secondary">
+          {t('study.stats.legendMore')}
         </Text>
       </View>
     </View>
@@ -545,6 +617,12 @@ const styles = StyleSheet.create({
     paddingBottom: space[3],
     gap: space[3],
   },
+  block: {
+    borderWidth: size.hairline,
+    borderRadius: radius.button,
+    padding: space[3],
+    gap: space[3],
+  },
   picker: { flexDirection: 'row', alignItems: 'center' },
   pickerLabel: { flex: 1, textAlign: 'center' },
   group: { gap: space[2] },
@@ -553,7 +631,14 @@ const styles = StyleSheet.create({
   // Frame S-STUDY-03 › Four weeks.
   grid: { gap: GRID_GAP },
   gridRow: { flexDirection: 'row', gap: GRID_GAP },
-  gridCell: { flex: 1, height: 28, borderRadius: radius.input },
+  gridCell: {
+    flex: 1,
+    height: 28,
+    borderRadius: radius.input,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  shade: { borderRadius: radius.input },
   gridHead: { flex: 1, textAlign: 'center' },
   todayRing: {
     ...StyleSheet.absoluteFill,

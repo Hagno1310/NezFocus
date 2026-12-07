@@ -155,7 +155,9 @@ export const vi = {
       thisWeek: 'TUẦN NÀY',
       fourWeeks: '4 TUẦN GẦN NHẤT',
       legendReached: 'Đủ 15 phút',
-      legendBelow: 'Chưa đủ',
+      legendBelow: 'Chưa đủ 15 phút',
+      legendLess: 'Ít',
+      legendMore: 'Nhiều',
       weekTitle: 'TUẦN {{range}}',
       monthTitle: 'THÁNG {{month}}',
       diff: {

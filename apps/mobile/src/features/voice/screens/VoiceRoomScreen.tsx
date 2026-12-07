@@ -37,10 +37,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { voiceSession } from '../../../data/voice';
 import { micPermission } from '../../../data/voice/micPermission';
-import {
-  CameraPreview,
-  ParticipantVideo,
-} from '../../../data/voice/VoiceVideo';
+import { ParticipantVideo } from '../../../data/voice/VoiceVideo';
 import type {
   JoinResult,
   VoiceTarget,
@@ -211,7 +208,6 @@ export function VoiceRoomScreen({
   const media = useMediaFlow();
   // Preview Mic / Camera (CR-22 #4): joins with them as chosen here.
   const [previewMic, setPreviewMic] = useState(false);
-  const [previewCamera, setPreviewCamera] = useState(false);
   // `camera-self-preview`: the first Camera in a room this login, unless seen in the preview.
   const [selfPreview, setSelfPreview] = useState(false);
   const [joining, setJoining] = useState(false);
@@ -309,12 +305,11 @@ export function VoiceRoomScreen({
     setJoining(true);
     const result = await voiceSession.join(target, {
       mic: previewMic,
-      camera: previewCamera,
+      camera: false,
     });
     setJoining(false);
     if (result === 'joined') {
       setPreviewMic(false);
-      setPreviewCamera(false);
     } else tell(result, () => void join());
   };
   // "Vào lại" (left-voice-toast) and "Vào lại ở đây" (other-device): the same room, mic off.
@@ -380,17 +375,15 @@ export function VoiceRoomScreen({
     else setPreviewMic(true);
   };
 
-  const cameraOn = joined ? !!here?.camera : previewCamera;
+  const cameraOn = !!here?.camera;
   const pressCamera = async () => {
     if (cameraOn) {
-      if (joined) void voiceSession.setCamera(false);
-      else setPreviewCamera(false);
+      void voiceSession.setCamera(false);
       return;
     }
     if (!(await media.ensure('camera'))) return;
-    if (!joined) setPreviewCamera(true);
     // VC-01 AC7: seen once this login → straight on; else `camera-self-preview` first.
-    else if (room.cameraPreviewed) void voiceSession.setCamera(true);
+    if (room.cameraPreviewed) void voiceSession.setCamera(true);
     else setSelfPreview(true);
   };
 
@@ -409,7 +402,8 @@ export function VoiceRoomScreen({
           onPress={() => void pressMic()}
         />
       )}
-      {layout.camera && (
+      {/* The camera only turns on once you're in the room. */}
+      {layout.camera && joined && (
         <RoomControl
           icon={cameraOn ? Video : VideoOff}
           label={t('voice.camera')}
@@ -565,6 +559,7 @@ export function VoiceRoomScreen({
                     self={tile.self}
                     mic={tile.mic}
                     speaking={tile.speaking}
+                    connecting={tile.self && room.connecting}
                     away={tile.away}
                     poorNetwork={tile.poorNetwork}
                     width={tileWidth}
@@ -629,18 +624,6 @@ export function VoiceRoomScreen({
           </View>
         ) : layout.access === 'ok' ? (
           <View style={styles.preview}>
-            {previewCamera && (
-              // CR-22 #4: floats over the grid, 16 from the edge and the buttons, never pushes.
-              <View style={styles.selfTile}>
-                <ParticipantTile
-                  name=""
-                  self
-                  mic={null}
-                  width={size.videoTileSelf}
-                  video={<CameraPreview />}
-                />
-              </View>
-            )}
             {(layout.mic || layout.camera) && (
               <View style={styles.toggles}>{toggles}</View>
             )}
@@ -957,12 +940,6 @@ const styles = StyleSheet.create({
   // CR-22 #4: Mic · Camera, then "Vào phòng" takes the rest, its top on the discs' top + 4.
   preview: { flexDirection: 'row', gap: space[3] },
   toggles: { flexDirection: 'row', gap: space[2] },
-  selfTile: {
-    position: 'absolute',
-    right: 0,
-    bottom: '100%',
-    marginBottom: space[3],
-  },
   cta: { flex: 1, paddingTop: space[1] },
   ctaButton: { paddingHorizontal: space[2] + space[1] },
   locked: { gap: space[2] },

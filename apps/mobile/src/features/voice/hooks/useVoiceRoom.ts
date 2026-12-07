@@ -59,12 +59,14 @@ export function useVoiceRoom(
   const members = useMembers(serverId, channelId).data;
 
   const here = call?.channelId === channelId ? call : null;
-  const joined = here?.phase === 'in';
+  // In the room from the tap; audio and video connect in the background.
+  const joined = !!here;
+  const connecting = here?.phase === 'joining';
   const meId = me?.id ?? null;
 
   const room = useMemo(() => {
     const list: VoiceRoomMember[] = seatsIn(seats, channelId);
-    // My seat shows as soon as LiveKit is in, before the backend's VOICE_STATE_UPDATE.
+    // My seat shows right away, before the backend's VOICE_STATE_UPDATE.
     if (here && joined && meId && !list.some((m) => m.user_id === meId))
       list.push({
         user_id: meId,
@@ -166,6 +168,7 @@ export function useVoiceRoom(
     call,
     here,
     joined,
+    connecting,
     elsewhere: !!call && !here,
     online,
     denied,

@@ -11190,6 +11190,10 @@
                       "reusable": true,
                       "width": 390,
                       "height": 56,
+                      "stroke": "$border",
+                      "strokeWidth": {
+                        "bottom": 1
+                      },
                       "gap": 4,
                       "padding": [
                         0,

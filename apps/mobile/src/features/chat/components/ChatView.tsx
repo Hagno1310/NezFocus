@@ -122,7 +122,7 @@ import { type HostView, useChannelReading } from '../hooks/useChannelReading';
 import { useChatMentions } from '../hooks/useChatMentions';
 import { useChatClock } from '../hooks/useChatClock';
 import { useSendMessage } from '../hooks/useSendMessage';
-import { dayText, sessionValues, timeText } from '../chatText';
+import { dayText, rowTime, sessionValues, timeText } from '../chatText';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
 import { openVoice } from '../../../domain/voice/voiceView';
 
@@ -510,7 +510,7 @@ export function ChatView({
     ]
       .filter(Boolean)
       .join(', ');
-    const time = timeText(t, row.time);
+    const time = rowTime(row.time);
     const status = statusOf(row.item);
     const isFailed = status?.kind === 'failed';
     const nonce = row.item.kind === 'outbox' ? row.item.entry.nonce : null;
@@ -718,7 +718,7 @@ export function ChatView({
         parts={
           parts.length > 1 ? [parts[0] ?? '', name, parts[1] ?? ''] : parts
         }
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={
           m.type === 'channel_pinned' && !lifted
             ? {
@@ -782,7 +782,7 @@ export function ChatView({
       <SystemLine
         icon={AlarmClock}
         parts={[lead, title, ` · ${people}`]}
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={
           lifted
             ? undefined
@@ -870,7 +870,7 @@ export function ChatView({
         icon={CALL_ICONS[line.icon]}
         iconColor={line.icon === 'phone-missed' ? 'danger' : 'text-tertiary'}
         parts={['', line.caller, ` ${line.rest}`]}
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={callBack}
         accessibilityLabel={`${line.caller} ${line.rest}, ${timeText(t, row.time, true)}`}
         surface={lifted ? 'surface-2' : undefined}

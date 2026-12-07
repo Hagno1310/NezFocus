@@ -25,6 +25,10 @@ export const timeText = (t: TFunction, at: LastActive, spoken = false) =>
         })
       : t('chat.timeDate', { date: at.date, time: at.time });
 
+// Chốt 07/12/2026: a row's time is HH:mm only; the day divider above already says the day
+// (spoken labels keep the full timeText, a screen reader does not see the divider).
+export const rowTime = (at: LastActive) => at.time;
+
 // S-HOME-08: what a Room Session's line says, from its system_data (CR-24): "25/5" and
 // "1 giờ 40 phút" (said like a call's length).
 export const sessionValues = (

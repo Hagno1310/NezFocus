@@ -1012,6 +1012,8 @@ Chữ cái trong avatar 20 dùng `type-tab` (11), avatar 28 (200%) dùng `type-l
 
 ---
 
+**ChannelHeader (chốt 07/12/2026):** kẻ dưới mảnh `border`, để tin cuộn dưới header đọc là "đã cuộn" chứ không bị cắt ngang.
+
 ## C-25 · EmojiPicker (18/10/2026, area 02)
 
 **Mục đích:** chọn emoji cho reaction hoặc chèn vào tin. **Dùng ở:** S-HOME-04, `Composer`.

@@ -333,8 +333,7 @@ export function RoomControl({
       style={[
         styles.control,
         narrow && { width: size.control },
-        // UI review 07/12/2026: share the row instead of a fixed 64, so labels stay on one line
-        // where the screen is wide enough; 2 lines remain the fallback at 360.
+        // Buttons share the row so labels stay on one line when there's room.
         slim && {
           flex: 1,
           flexBasis: 0,

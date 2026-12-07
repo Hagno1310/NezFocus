@@ -94,7 +94,7 @@ export function SettingsRow({
         pressed && { backgroundColor: colors['overlay-pressed'] },
       ]}
     >
-      {/* A leading sits in the icon's slot, so every label starts on one line (S-ME-02). */}
+      {/* Leading element takes the icon's slot so labels line up. */}
       {leading ? (
         <View style={styles.leading}>{leading}</View>
       ) : (

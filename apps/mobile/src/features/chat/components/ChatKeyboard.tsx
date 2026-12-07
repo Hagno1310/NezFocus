@@ -32,16 +32,14 @@ import { EmojiGrid } from '../../../shared/ui/EmojiPicker';
 const PANEL_MIN = 240;
 const OPEN_MS = 200;
 
-// The chat lifts with the keyboard frame by frame (KeyboardAvoidingView on Android only
-// pads once the keyboard is up, so the composer jumped), and the Composer's ☺ opens
-// C-25 `inline` in the keyboard's place: picks go into the text and the panel stays.
+// Moves the chat up with the keyboard and swaps the keyboard for the emoji panel.
 export function useChatKeyboard(input: {
   current: { focus: () => void } | null;
 }) {
   const keyboard = useAnimatedKeyboard();
-  const gap = useSharedValue(0); // the chat's bottom edge → the screen's bottom edge
+  const gap = useSharedValue(0); // space between the chat and the screen bottom
   const panel = useSharedValue(0);
-  const lastKeyboard = useSharedValue(0); // as reported, the system bar included
+  const lastKeyboard = useSharedValue(0);
   const [open, setOpen] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
   const root = useRef<ComponentRef<typeof View>>(null);
@@ -51,8 +49,7 @@ export function useChatKeyboard(input: {
   useEffect(() => setInputPanelOpen(open), [open]);
   useEffect(() => () => setInputPanelOpen(false), []);
 
-  // Keyboard fully up: remember its height for the panel, and the panel gives way to it
-  // in the same frame (the keyboard already covers it).
+  // Once the keyboard is up, remember its height and close the panel.
   useAnimatedReaction(
     () => keyboard.state.get(),
     (state) => {
@@ -84,11 +81,11 @@ export function useChatKeyboard(input: {
       input.current?.focus();
       return;
     }
-    // The TabBar steps aside for the panel too, so the chat then ends at the system bar.
+    // Panel height matches the keyboard.
     const h = Math.max(PANEL_MIN, lastKeyboard.get() - bottom);
     setPanelHeight(h);
     setOpen(true);
-    // Keyboard up: it slides down behind a panel of its own height, nothing moves.
+    // Keep the composer still while the keyboard slides away.
     panel.set(Keyboard.isVisible() ? h : withTiming(h, { duration: OPEN_MS }));
     Keyboard.dismiss();
   };
@@ -140,10 +137,10 @@ export function EmojiPanel({
   onPick: (emoji: string) => void;
 }) {
   const { colors } = useTheme();
-  // The recent row is frozen while the panel is open, or it would move under the finger.
+  // Keep the recent row still while the panel is open.
   const [shown, setShown] = useState({ open: kb.open, recent });
   if (shown.open !== kb.open) setShown({ open: kb.open, recent });
-  // A pick does not re-render the grid: the latest handler is read through a ref.
+  // Stable pick handler so the grid doesn't re-render.
   const latest = useRef(onPick);
   useLayoutEffect(() => {
     latest.current = onPick;

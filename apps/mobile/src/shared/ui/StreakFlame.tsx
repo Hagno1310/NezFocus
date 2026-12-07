@@ -20,9 +20,7 @@ import { useTheme } from '../theme';
 const AnimatedPath = Animated.createAnimatedComponent(Path);
 const AnimatedCircle = Animated.createAnimatedComponent(Circle);
 
-// Per level (DESIGN.md › Colors › Lửa chuỗi): glow, body base → tip, middle, core. Orange
-// 1–6 days, red-pink 7–29, purple 30–99, blue from 100: hotter as the streak grows.
-// Saturated and the same in both themes: a flame, not a theme colour.
+// Colours per level: orange, red-pink, purple, then blue for the longest streaks.
 const LEVELS = [
   null,
   {
@@ -54,7 +52,7 @@ const LEVELS = [
 const CX = 12;
 const BASE = 22;
 
-// A flame outline: base at (CX, BASE), `w` wide, `h` tall, tip moved sideways by `tx`.
+// Flame outline path.
 function flame(w: number, h: number, tx: number) {
   'worklet';
   const tipX = CX + tx;
@@ -71,13 +69,13 @@ function flame(w: number, h: number, tx: number) {
   );
 }
 
-// Uneven waves (periods that never line up) read as fire, not as a metronome.
+// Mix of two waves so the flicker never repeats exactly.
 function wobble(t: number, a: number, b: number) {
   'worklet';
   return Math.sin(t * a) * 0.6 + Math.sin(t * b + 1.3) * 0.4;
 }
 
-// An ember: rises from the tip, drifts, shrinks and fades; `phase` staggers the three.
+// A spark that rises from the tip and fades out.
 function useEmber(time: SharedValue<number>, phase: number) {
   return useAnimatedProps(() => {
     const t = time.get();
@@ -91,9 +89,7 @@ function useEmber(time: SharedValue<number>, phase: number) {
   });
 }
 
-// The streak flame (chốt 07/12/2026): a living flame while the streak runs (tongues that
-// lick, a breathing glow, embers that rise and fade), its colour set by the level; a
-// still frame under Reduce motion; a grey, still flame at 0.
+// Animated streak flame; still with Reduce motion, grey when there's no streak.
 export function StreakFlame({
   size = 16,
   streak,

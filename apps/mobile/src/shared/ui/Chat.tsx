@@ -635,8 +635,6 @@ export function ChannelStart({
 const styles = StyleSheet.create({
   shrink: { flexShrink: 1 },
   giveWay: { flexShrink: 1000 },
-  // Chốt 07/12/2026: a hairline under the header, so messages scrolling under it read as
-  // scrolled rather than cut (like the Composer's top line).
   header: {
     flexDirection: 'row',
     alignItems: 'center',

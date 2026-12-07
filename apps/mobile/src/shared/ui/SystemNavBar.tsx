@@ -2,8 +2,7 @@ import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../theme';
 
-// Android draws edge to edge: the system navigation bar gets a band of its own over the app
-// (chốt 07/12/2026), so the TabBar or the Composer never runs into the system buttons.
+// Coloured band behind the system navigation buttons.
 export function SystemNavBar() {
   const { colors } = useTheme();
   const { bottom } = useSafeAreaInsets();

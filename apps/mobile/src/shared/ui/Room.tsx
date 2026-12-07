@@ -334,8 +334,7 @@ export function VideoGrid({ children }: { children: ReactNode }) {
   return <View style={styles.grid}>{children}</View>;
 }
 
-// C-18: one tile takes the whole width, more share two columns. Chốt 07/12/2026: alone with
-// the camera off, the tile is 60% wide (a full-width tile was mostly empty around the avatar).
+// Tile width: two columns, or one narrower tile when you're alone with the camera off.
 export const gridTileWidth = (width: number, count: number, video = true) =>
   count === 1 ? (video ? width : width * 0.6) : (width - space[2]) / 2;
 

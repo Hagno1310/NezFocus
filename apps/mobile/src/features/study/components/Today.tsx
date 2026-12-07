@@ -11,7 +11,7 @@ export function Today({ minutes }: { minutes: number }) {
     <TodayProgress
       ratio={p.ratio}
       figures={minutes >= 60 && minutes % 60 ? 2 : 1}
-      // Past 60 minutes "11 giờ 3 phút", as the week total above it (spec 04, 07/12/2026).
+      // Hours and minutes once past an hour.
       label={t(p.reached ? 'study.todayReached' : 'study.today', {
         minutes,
         time: minutesText(t, minutes),

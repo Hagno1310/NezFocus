@@ -9,14 +9,13 @@ export type InboxRow =
       key: string;
       item: InboxItem;
       time: string;
-      // Older missed calls folded into this one (chốt 07/12/2026).
+      // Older missed calls merged into this row.
       also: InboxItem[];
     };
 
 const dmy = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`;
 
-// Spec 06 › Thời gian: today and yesterday "HH:mm"; earlier "dd/MM · HH:mm" (07/12/2026, so
-// several items of one day read apart), another year "dd/MM/yyyy · HH:mm".
+// Time of an item: "HH:mm" for today and yesterday, otherwise with the date.
 export function sentAt(iso: string, now: Date, timeZone: string) {
   const at = localTime(iso, timeZone);
   const today = localTime(now.toISOString(), timeZone).date;
@@ -34,8 +33,7 @@ export function groupOf(iso: string, now: Date, timeZone: string): InboxGroup {
       : 'earlier';
 }
 
-// Chốt 07/12/2026: back-to-back missed calls from one person, of one kind, read as one row
-// ("3 cuộc gọi nhỡ từ Bình"), the newest on top.
+// Back-to-back missed calls from the same person merge into one row.
 const sameMissedCall = (a: InboxItem, b: InboxItem) =>
   a.type === 'missed_call' &&
   b.type === 'missed_call' &&

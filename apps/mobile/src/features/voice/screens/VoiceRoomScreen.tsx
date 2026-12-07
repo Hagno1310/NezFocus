@@ -458,8 +458,7 @@ export function VoiceRoomScreen({
     );
   };
 
-  // Tiles shrink to fit the space above the bar, so "Bạn" and "Mời vào phòng" never need a scroll
-  // (UI review 07/12/2026: one 4:3 tile at full width was taller than the room on a phone).
+  // Tiles shrink to fit above the session bar, so nothing needs a scroll.
   const showInvite = joined && channelKind(channel) === 'study-room';
   const rows = Math.ceil(room.tiles.length / (room.tiles.length === 1 ? 1 : 2));
   const fitWidth = gridHeight
@@ -550,7 +549,7 @@ export function VoiceRoomScreen({
               contentContainerStyle={styles.grid}
               onLayout={(e) => setGridHeight(e.nativeEvent.layout.height)}
             >
-              {/* UI review 07/12/2026: an empty preview was a blank area with no hint. */}
+              {/* Hint for an empty room. */}
               {!joined && !room.tiles.length && (
                 <EmptyState
                   title={t('voice.emptyTitle')}
@@ -936,7 +935,6 @@ const styles = StyleSheet.create({
     paddingBottom: space[3],
     gap: space[3],
   },
-  // Chốt 07/12/2026: tiles and "Mời vào phòng" sit in the middle of the room's free height.
   grid: { flexGrow: 1, justifyContent: 'center', paddingBottom: space[2] },
   invite: { alignSelf: 'center', marginTop: space[1] },
   startBar: {
@@ -950,7 +948,7 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   // Board: Mic · Camera · Rời phòng spread with half a gap at the ends.
-  // Stretch so slim controls split the full width evenly (UI review 07/12/2026).
+  // Controls share the full width evenly.
   controls: {
     flexDirection: 'row',
     justifyContent: 'space-around',

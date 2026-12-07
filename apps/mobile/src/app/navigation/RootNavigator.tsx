@@ -1285,7 +1285,7 @@ function MainTabs() {
       <ReportSheetHost />
       {/* CR-15: Back at the root of any other tab returns to Home, keeping that tab's state. */}
       <Tab.Navigator
-        // DESIGN.md › Motion (07/12/2026): tabs shift in gently; Reduce motion keeps a fade.
+        // Tabs slide in gently; only a fade with Reduce motion.
         screenOptions={{
           animation: reducedMotion ? 'fade' : 'shift',
           transitionSpec: {

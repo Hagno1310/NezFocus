@@ -332,7 +332,7 @@ function Board({
   );
 }
 
-// "ĐANG LÀM — 1"; Xong folds, its chevron after the label (S-HOME-03, chốt #32).
+// "ĐANG LÀM — 1"; Xong folds with its chevron first, like the drawer's categories and S-TASK-01.
 function GroupHead({
   label,
   group,
@@ -352,9 +352,6 @@ function GroupHead({
       onPress={onToggle}
       style={styles.head}
     >
-      <Text variant="label" weight="600" color="text-tertiary">
-        {label}
-      </Text>
       {group === 'done' && onToggle && (
         <Icon
           as={open ? ChevronDown : ChevronRight}
@@ -362,6 +359,9 @@ function GroupHead({
           color="text-tertiary"
         />
       )}
+      <Text variant="label" weight="600" color="text-tertiary">
+        {label}
+      </Text>
     </Pressable>
   );
 }

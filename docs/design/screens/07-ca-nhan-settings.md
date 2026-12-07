@@ -311,6 +311,10 @@ Frame nằm trong nhóm "07 · Cá nhân & Cài đặt — Edge case", tên `S-M
 | Đăng nhập sau khi đã quá 14 ngày chờ xóa | Tài khoản đã bị xóa hẳn: bằng mật khẩu → S-AUTH-04 `wrong-password` (`40102`), không lộ là tài khoản từng tồn tại; bằng mã OTP → tạo tài khoản mới (01 › Edge case) |
 | Hủy xóa tài khoản (khôi phục) | Server chỉ có mình được khôi phục nhưng link mời cũ **không** dùng lại được (AUTH-10 AC7); muốn mời thì tạo link mới (02 S-HOME-07) |
 
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-ME-02 hàng trạng thái: `PresenceDot` nằm giữa ô rộng bằng icon 22 của các `SettingsRow` bên dưới, để chữ "Trực tuyến" / "Vắng mặt" thẳng cột với "Tài khoản", "Quyền riêng tư"… Trước đây chữ lệch trái khoảng 8. Áp dụng mọi `SettingsRow` có `leading` thay icon.
+
 ## Câu hỏi còn mở
 
 Không còn.

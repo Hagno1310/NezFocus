@@ -966,7 +966,7 @@ Nền `surface-1`, kẻ trên `border`, hàng đệm 4 (theo master `Composer`, 
 Tệp bị chặn **trước khi vào khay** (tệp thực thi / cài đặt, media ngoài danh sách) không có dòng này mà là Toast — C-29.
 
 - Enter xuống dòng; chỉ ➤ gửi (SRS 3.4). Gửi xong: ô xóa trắng, bàn phím vẫn mở.
-- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ.
+- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ. (07/12/2026) Khi panel mở, nút `☺` thành `keyboard` ("Hiện bàn phím"); tab bar và MiniPlayer ẩn như khi có bàn phím. Composer chạy theo bàn phím từng khung hình khi bàn phím lên / xuống, không nhảy.
 - Gửi typing tối đa 1 lần / 8 giây khi đang gõ (MSG-06, DEC-33).
 - Bản nháp giữ theo kênh khi rời kênh, mất khi thoát app.
 
@@ -1021,6 +1021,11 @@ Panel cao bằng bàn phím (trong `Composer`) hoặc `BottomSheet` (reaction): 
 - Tìm **cả tiếng Việt lẫn tiếng Anh dù app đang ở ngôn ngữ nào** (tên + từ khóa CLDR của gói `emojibase-data`, bản `vi` và `en`), không phân biệt dấu ("cuoi" ra 😂, "do" ra "đỏ" và "đồ"). Thứ tự: khớp đầu tên trước, rồi khớp đầu từ khóa; ngang nhau thì kết quả khớp ngôn ngữ đang dùng đứng trước. Nhãn nhóm khi tìm: "KẾT QUẢ".
 - Nhãn nhóm viết hoa như frame, theo tên nhóm CLDR của gói: DÙNG GẦN ĐÂY · MẶT CƯỜI & CẢM XÚC · ĐỘNG VẬT & THIÊN NHIÊN · THỨC ĂN & ĐỒ UỐNG · HOẠT ĐỘNG · DU LỊCH & ĐỊA ĐIỂM · ĐỒ VẬT · KÝ HIỆU (tiếng Anh: tên nhóm `en` của gói). Thanh nhóm 8 icon theo frame: `history`, `smile`, `cat`, `apple`, `volleyball`, `car`, `lightbulb`, `heart`.
 - (29/11/2026, đồng bộ frame) Ô tìm có chữ (`search-results`, `search-empty`) thì ẩn thanh nhóm ở đáy; panel giữ nguyên chiều cao — theo code.
+
+**Chốt 07/12/2026 (thử máy Poco, user yêu cầu):**
+- **Thanh nhóm lên đầu**, ngay dưới ô tìm (sheet) hoặc ở mép trên (panel): nền `surface-2`, kẻ dưới `border`, đệm dọc 4, tách rõ khỏi lưới. Thay "thanh nhóm ở đáy".
+- **`inline`** (panel trong Composer, thay chỗ bàn phím): **không có ô tìm** (ô tìm sẽ gọi bàn phím đè lên panel). Chạm emoji → chèn vào cuối ô nhập, **panel vẫn mở** để chọn tiếp và thấy chữ đang soạn. Hàng "Dùng gần đây" đứng yên trong lúc panel mở (cập nhật ở lần mở sau), không nhảy dưới ngón tay. Back của máy đóng panel. Cao bằng bàn phím lần gần nhất (tối thiểu 240). Frame `S-HOME-01 · emoji-panel`.
+- Sheet reaction (S-HOME-04 `emoji-picker`) giữ ô tìm; chọn một emoji là thả cảm xúc và đóng sheet như cũ.
 
 **Pencil (22/10/2026):** master `EmojiPicker` trên bảng Chat (hàng EmojiPicker, dựng từ sheet của S-HOME-04 `emoji-picker`), kèm instance `search-results` ("tim") và `search-empty` (bật node ẩn `EP empty`). Frame S-HOME-04 `emoji-picker` giữ bản vẽ riêng.
 

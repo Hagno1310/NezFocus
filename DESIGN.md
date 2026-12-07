@@ -361,6 +361,7 @@ Mô phỏng mù màu (Machado 2009, mức nặng nhất, ΔE Lab): Tập trung �
 
 - **Frame:** 390 × 844 (chuẩn), kiểm thêm 360 × 800. Không có layout tablet riêng.
 - **Lề màn hình:** 16 (`space-3`). Safe area trên/dưới luôn chừa.
+- **Thanh điều hướng của máy** (Android vẽ tràn viền): dải riêng nền `surface-2`, kẻ trên `border`, phủ đúng chiều cao safe area dưới, ở mọi màn; tab bar, Composer không chạy liền vào nút hệ thống (chốt 07/12/2026).
 - **Lưới:** bội số 8. `space-1` (4) chỉ dùng cho cặp sát nhau: icon–chữ, tiêu đề–dòng phụ.
 - **Thanh cố định:** header kênh 56; tab bar 56 + safe area; mini-player 64, nằm ngay trên tab bar; server rail 72.
 - **Mật độ theo chế độ:** Operate — danh sách tràn viền, căn trái, chia dòng bằng kẻ mảnh `border`, không bọc thẻ. Experience — một cột; đồng hồ ở 1/3 trên, điều khiển ở vùng ngón cái; **chỉ ở đây được căn giữa**. Read — số lớn căn trái, biểu đồ bằng dữ liệu thật. Persuade — tiêu đề lớn căn trái, mascot lệch góc.
@@ -578,6 +579,7 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 | 28/11/2026 | Thêm cỡ icon `status` 48: `circle-check` `success` mở đầu màn xác nhận (S-MOD-02 `sent`, `sent-server`) | Frame S-MOD-02 vẽ icon 48, lớn hơn cỡ `hero` 32 sẵn có; dùng một token thay cho số gõ tay (bảng hỏi #25) |
 | 01/12/2026 | Ngoại lệ của Giảm chuyển động: ô vừa kéo thả (ô camera, ô nổi cuộc gọi) nhảy thẳng vào góc, không crossfade 200ms | Ô đã đi theo tay người dùng; crossfade từ chỗ thả sang góc chỉ thêm một lần nháy. Code review P3-B6 (#30), user chọn theo khuyến nghị |
 | 02/12/2026 | Âm báo chuyển pha riêng của NezFocus (mục Âm thanh) thay âm thông báo mặc định của máy | Âm mặc định trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có" (bàn giao P1-A5 #10, chốt 12/11/2026). User chọn làm ngay ở P3-B4 (#151); kênh "Nhắc học tập" đổi id sang `study-alerts` vì Android giữ âm đầu tiên của kênh |
+| 07/12/2026 | Vùng thanh điều hướng của máy có dải màu riêng `surface-2` + kẻ `border` (mục Layout) | Đánh giá UI 07/12/2026 trên Poco: tab bar và nút hệ thống liền một màu, khó nhận biết; user yêu cầu ngăn cách như Facebook |
 | 07/12/2026 | Âm báo chuyển pha lấy từ Pixabay thay bản tự tổng hợp; thêm âm phản hồi `session_complete`, `task_done`, `room_join` / `room_leave` (mục Âm thanh) | Đánh giá UI 07/12/2026: user yêu cầu SFX từ Pixabay cho đồng bộ cảm giác; âm phản hồi tôn trọng chế độ im lặng |
 | 03/12/2026 | Web quản trị: nút tắt = `surface-3` + chữ `text-tertiary` (ngoại lệ của luật "không đặt `text-tertiary` trên `surface-3`") | Frame S-ADM-AUTH-01 `rate-limited` vẽ vậy; điều khiển đang tắt không thuộc yêu cầu tương phản của WCAG. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |
 | 03/12/2026 | Web quản trị: bóng menu `0 4 24`, dialog `0 8 32`; dialog (C-53) có viền 1px `border` | Frame C-42 (menu tài khoản) và C-53 vẽ vậy; viền giữ mép dialog rõ trên scrim sáng. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |

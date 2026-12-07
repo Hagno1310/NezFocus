@@ -61,6 +61,7 @@ import { Avatar, Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
 import { useNow } from '../../study/hooks/useSolo';
 import { useCornerDrag } from '../hooks/useCornerDrag';
+import { useInRoom, useRoomLeave } from '../hooks/useRoomLeave';
 import { useStartCall } from '../hooks/useStartCall';
 
 // S-CALL-01 frame: avatar 96 in a 104 speaking-ring (2 wide, 2 gap), my tile 96 × 128 16 under
@@ -139,6 +140,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   );
   const now = useNow(1000);
   const starter = useStartCall();
+  const inRoom = useInRoom();
   const room = { source: callLiveKit, link: local.link };
   const peerVideo = !!useCameraTrack(peer!.id, room);
   // peer-camera-off: only after their camera was on in this call.
@@ -194,38 +196,15 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
 
   if (v.state === 'closed') return null;
   // In a room: S-ROOM-EDGE `incoming-call` sheet over the room, not the full screen (09 `in-room`).
-  if (ringing && starter.room)
+  if (ringing && inRoom)
     return (
-      <>
-        <BottomSheet visible onDismiss={() => undefined}>
-          <View style={styles.inRoom}>
-            <Avatar name={peer!.name} uri={peer!.avatar} size={56} />
-            <Text variant="title-2" style={styles.text} numberOfLines={2}>
-              {t('call.leave.calling', { name: peer!.name })}
-            </Text>
-            <Text variant="body" color="text-secondary" style={styles.text}>
-              {[
-                t('call.leave.answerLine', { room: starter.room.room }),
-                ...starter.room.parts,
-              ].join(' · ')}
-            </Text>
-            <View style={styles.inRoomButtons}>
-              <Button
-                variant="danger"
-                label={t('call.decline')}
-                style={styles.flex}
-                onPress={() => void callSession.decline()}
-              />
-              <Button
-                label={t('call.leave.answer')}
-                style={styles.flex}
-                onPress={() => void starter.answer(call!.has_video)}
-              />
-            </View>
-          </View>
-        </BottomSheet>
-        {starter.sheet(peer!.name)}
-      </>
+      <InRoomRinging
+        name={peer!.name}
+        avatar={peer!.avatar}
+        onDecline={() => void callSession.decline()}
+        onAnswer={() => void starter.answer(call!.has_video)}
+        sheet={starter.sheet(peer!.name)}
+      />
     );
   const fullVideo =
     peerVideo && (v.state === 'in-call' || v.state === 'reconnecting');
@@ -636,4 +615,55 @@ function useCameraAllowed(want: boolean) {
       .catch(() => undefined);
   }, [want]);
   return ok;
+}
+
+// S-ROOM-EDGE `incoming-call` over the room; reads the room only while it rings.
+function InRoomRinging({
+  name,
+  avatar,
+  onDecline,
+  onAnswer,
+  sheet,
+}: {
+  name: string;
+  avatar: string | null | undefined;
+  onDecline: () => void;
+  onAnswer: () => void;
+  sheet: ReactNode;
+}) {
+  const { t } = useTranslation();
+  const room = useRoomLeave();
+  if (!room) return null;
+  return (
+    <>
+      <BottomSheet visible onDismiss={() => undefined}>
+        <View style={styles.inRoom}>
+          <Avatar name={name} uri={avatar} size={56} />
+          <Text variant="title-2" style={styles.text} numberOfLines={2}>
+            {t('call.leave.calling', { name: name })}
+          </Text>
+          <Text variant="body" color="text-secondary" style={styles.text}>
+            {[
+              t('call.leave.answerLine', { room: room.room }),
+              ...room.parts,
+            ].join(' · ')}
+          </Text>
+          <View style={styles.inRoomButtons}>
+            <Button
+              variant="danger"
+              label={t('call.decline')}
+              style={styles.flex}
+              onPress={onDecline}
+            />
+            <Button
+              label={t('call.leave.answer')}
+              style={styles.flex}
+              onPress={onAnswer}
+            />
+          </View>
+        </View>
+      </BottomSheet>
+      {sheet}
+    </>
+  );
 }

@@ -6,6 +6,11 @@ rtc:
   port_range_start: 50000
   port_range_end: 50100
   use_external_ip: false
+# Speaking ring (REQ-VC-02): speakers every 200 ms, no smoothing (defaults 400 ms × 2 made the
+# ring light about 0.8 s late, thử máy 07/12/2026).
+audio:
+  update_interval: 200
+  smooth_intervals: 1
 turn:
   enabled: true
   udp_port: 3478

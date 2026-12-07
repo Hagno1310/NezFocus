@@ -82,6 +82,7 @@ export function ChannelHeader({
           minHeight: size.header + inset,
           paddingTop: inset,
           backgroundColor: colors.bg,
+          borderBottomColor: colors.border,
         },
       ]}
     >
@@ -638,6 +639,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     paddingHorizontal: space[1],
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   headerTitle: { flex: 1, paddingHorizontal: space[1] },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] + 2 },

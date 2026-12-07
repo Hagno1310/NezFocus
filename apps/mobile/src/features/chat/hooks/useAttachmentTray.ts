@@ -66,8 +66,9 @@ export function useAttachmentTray(channelId: string) {
     switch (line?.kind) {
       case undefined:
         return null;
+      // Each tile already shows its own progress ring.
       case 'progress':
-        return { text: t('chat.trayProgress', line), danger: false };
+        return null;
       case 'rejected':
         return {
           text: t('chat.trayRejected', { name: line.name }),

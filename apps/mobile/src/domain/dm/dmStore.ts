@@ -1,5 +1,6 @@
 import type { DmChannel } from '@nezfocus/shared';
 import { createStore } from 'zustand/vanilla';
+import { closeVoice } from '../voice/voiceView';
 import type { DmRepository } from './DmRepository';
 import { closeDm, emptyDms, type DmState } from './dms';
 
@@ -14,8 +15,11 @@ export const dmView = createStore<DmView>(() => ({
 
 export const showDmList = () => dmView.setState({ listShown: true });
 export const hideDmList = () => dmView.setState({ listShown: false });
-export const showDm = (channelId: string) =>
+// Also when it is the DM already under the room screen: the room must give way (CR-15).
+export const showDm = (channelId: string) => {
+  closeVoice();
   dmView.setState({ open: channelId, listShown: true });
+};
 
 const upsert = (dm: DmChannel) =>
   dmStore.setState((s) => ({ ...s, byId: { ...s.byId, [dm.id]: dm } }));

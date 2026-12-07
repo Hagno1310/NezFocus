@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Image,
   KeyboardAvoidingView,
   Modal,
   Pressable,
@@ -944,15 +945,51 @@ const styles = StyleSheet.create({
   },
 });
 
+// C-41 Background/default art: a pixel level map in each person's tone (DESIGN.md › Waypoint Atlas).
+const BANNER_ART = {
+  'profile-bg-1': {
+    dark: require('../../../assets/profile-bg/profile-bg-1-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-1-light.png'),
+  },
+  'profile-bg-2': {
+    dark: require('../../../assets/profile-bg/profile-bg-2-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-2-light.png'),
+  },
+  'profile-bg-3': {
+    dark: require('../../../assets/profile-bg/profile-bg-3-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-3-light.png'),
+  },
+  'profile-bg-4': {
+    dark: require('../../../assets/profile-bg/profile-bg-4-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-4-light.png'),
+  },
+  'profile-bg-5': {
+    dark: require('../../../assets/profile-bg/profile-bg-5-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-5-light.png'),
+  },
+  'profile-bg-6': {
+    dark: require('../../../assets/profile-bg/profile-bg-6-dark.png'),
+    light: require('../../../assets/profile-bg/profile-bg-6-light.png'),
+  },
+} as Partial<Record<ColorToken, { dark: number; light: number }>>;
+
 // C-41 Background/default: the person's tone; while they study, a desk lamp in the phase
 // colour glows from the top right (DESIGN.md: only the shared rhythm is lit).
 function Banner({ tone, lamp }: { tone: ColorToken; lamp: ColorToken | null }) {
   const { colors, scheme } = useTheme();
+  const art = BANNER_ART[tone]?.[scheme];
   return (
     <View style={styles.band} pointerEvents="none">
       <View
         style={[StyleSheet.absoluteFill, { backgroundColor: colors[tone] }]}
       />
+      {art !== undefined && (
+        <Image
+          source={art}
+          resizeMode="cover"
+          style={StyleSheet.absoluteFill}
+        />
+      )}
       {lamp && (
         <Animated.View entering={lampOn} style={StyleSheet.absoluteFill}>
           <Svg width="100%" height="100%">

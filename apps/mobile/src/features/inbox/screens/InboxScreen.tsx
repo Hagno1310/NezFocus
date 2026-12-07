@@ -67,7 +67,7 @@ export function InboxScreen({
   const access = useNotificationAccess()?.access;
   const { now, timeZone } = useChatClock();
   const query = useInboxQuery();
-  const { open, readAll, answer } = useInboxActions(nav);
+  const { open, readAll, answer, markRead } = useInboxActions(nav);
   const [busy, setBusy] = useState<ReadonlySet<string>>(new Set());
   const [refreshing, setRefreshing] = useState(false);
   const list = useRef<FlatList>(null);
@@ -315,7 +315,11 @@ export function InboxScreen({
                 time={row.time}
                 now={nowDate}
                 timeZone={timeZone}
-                onPress={() => open(row.item)}
+                also={row.also}
+                onPress={() => {
+                  open(row.item);
+                  row.also.forEach((i) => void markRead(i));
+                }}
                 note={
                   !online && pendingRequest(row.item)
                     ? t('inbox.offlineInvite')

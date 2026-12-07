@@ -3,6 +3,7 @@ import type { TFunction } from 'i18next';
 import { Circle, CircleCheck, CircleDot, RotateCcw } from 'lucide-react-native';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { playEffect } from '../../../data/phaseAlert';
 import { withStatus } from '../../../domain/tasks/taskChanges';
 import { showToast } from '../../../shared/ui/Toast';
 import { toastDuration } from '../../../shared/ui/toastQueue';
@@ -63,6 +64,7 @@ export function useTaskStatus(hold: (task: Task) => void) {
     (task: Task, next: TaskStatus, by: 'tap' | 'menu') => {
       if (next === task.status) return;
       hold(task);
+      if (next === 'done') playEffect('task_done');
       let latest = withStatus(task, next);
       showToast({
         ...toastOf(t, task.status, next, by),

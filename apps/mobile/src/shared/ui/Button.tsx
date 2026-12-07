@@ -117,6 +117,8 @@ export function Button({
           backgroundColor: pressed && !filled ? colors['surface-2'] : bg,
           alignSelf: fullWidth ? 'stretch' : 'auto',
         },
+        // Slight shrink while pressed.
+        pressed && variant !== 'text' && styles.pressedIn,
         variant === 'secondary' && {
           borderWidth: size.hairline,
           borderColor: disabled ? colors.border : colors['border-input'],
@@ -226,6 +228,7 @@ export function IconButton({
 }
 
 const styles = StyleSheet.create({
+  pressedIn: { transform: [{ scale: 0.97 }] },
   base: {
     borderRadius: radius.button,
     paddingHorizontal: space[3],

@@ -11,7 +11,8 @@ import { showToast } from '../../../shared/ui/Toast';
 import { useOnline } from '../../gateway/hooks/useOnline';
 import { MediaSheet } from '../../voice/components/MediaSheet';
 import { useMediaFlow } from '../../voice/hooks/useMediaFlow';
-import { useRoomLeave } from './useRoomLeave';
+import { voiceStore } from '../../../domain/voice/voiceSession';
+import { leaveRoomQuietly, useRoomLeave } from './useRoomLeave';
 
 // 📞 / 🎥 / "Gọi lại" / ⋯ › Gọi thoại (S-DM-02, S-DM-04): checks, then S-CALL-01 `calling`.
 // Render `sheet` where the call starts (S-MOD-05 `mic` / `mic-blocked-call` over the DM).
@@ -19,15 +20,18 @@ export function useStartCall() {
   const { t } = useTranslation();
   const online = useOnline();
   const media = useMediaFlow();
-  const room = useRoomLeave();
   // S-DM-02 `call-leave-room`: the call waiting for "Gọi và rời phòng".
-  const [pending, setPending] = useState<(() => void) | null>(null);
+  const [pending, setPending] = useState<((leave: () => void) => void) | null>(
+    null,
+  );
   const call = async (channelId: string, peer: CallPeer, video: boolean) => {
     if (callStore.getState().call) return showCall(true); // one call at a time
     // S-DM-02 `offline`: the buttons stay, the Toast says why.
     if (!online) return showToast({ message: t('call.offline') });
-    if (room) {
-      const go = () => void place(channelId, peer, video, room.leave);
+    // Read once here: subscribing would re-render every screen with 📞 while in a room.
+    if (voiceStore.getState().call?.phase === 'in') {
+      const go = (leave: () => void) =>
+        void place(channelId, peer, video, leave);
       return setPending(() => go);
     }
     return place(channelId, peer, video);
@@ -51,28 +55,22 @@ export function useStartCall() {
   // In a room, "Nghe và rời phòng" leaves it first, with no Toast (AC8).
   const answer = async (video: boolean) => {
     if (!(await media.ensure('mic'))) return;
-    room?.leave();
+    leaveRoomQuietly();
     const camera = video && (await media.ensure('camera'));
     await callSession.accept();
     if (video && !camera) await callSession.setCamera(false);
   };
   const sheet = (callee: string) => (
     <>
-      <Dialog
-        visible={!!pending && !!room}
-        title={t('call.leave.callTitle', { room: room?.room ?? '' })}
-        body={room?.parts.length ? sentence(room.parts.join(' · ')) : undefined}
-        confirm={{
-          label: t('call.leave.call'),
-          onPress: () => {
-            const go = pending;
+      {pending && (
+        <LeaveRoomDialog
+          onCall={(leave) => {
             setPending(null);
-            go?.();
-          },
-        }}
-        cancel={{ label: t('call.cancel'), onPress: () => setPending(null) }}
-        onDismiss={() => setPending(null)}
-      />
+            pending(leave);
+          }}
+          onCancel={() => setPending(null)}
+        />
+      )}
       <MediaSheet
         sheet={media.sheet}
         callee={callee}
@@ -82,7 +80,32 @@ export function useStartCall() {
       />
     </>
   );
-  return { call, answer, sheet, room };
+  return { call, answer, sheet };
+}
+
+// Mounted only while asking, so the room's minutes and host are read just then.
+function LeaveRoomDialog({
+  onCall,
+  onCancel,
+}: {
+  onCall: (leave: () => void) => void;
+  onCancel: () => void;
+}) {
+  const { t } = useTranslation();
+  const room = useRoomLeave();
+  return (
+    <Dialog
+      visible={!!room}
+      title={t('call.leave.callTitle', { room: room?.room ?? '' })}
+      body={room?.parts.length ? sentence(room.parts.join(' · ')) : undefined}
+      confirm={{
+        label: t('call.leave.call'),
+        onPress: () => room && onCall(room.leave),
+      }}
+      cancel={{ label: t('call.cancel'), onPress: onCancel }}
+      onDismiss={onCancel}
+    />
+  );
 }
 
 const sentence = (s: string) => (s.endsWith('.') ? s : `${s}.`);

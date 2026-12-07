@@ -46,7 +46,18 @@ export function availableTimeZones(): string[] {
   return FALLBACK;
 }
 
+// Android still reports some zones by their old IANA names ("Asia/Saigon" on Vietnamese phones).
+const LEGACY: Record<string, string> = {
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+  'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Katmandu': 'Asia/Kathmandu',
+  'Asia/Rangoon': 'Asia/Yangon',
+};
+export const canonicalZone = (zone: string) => LEGACY[zone] ?? zone;
+
 export const deviceTimeZone = () =>
-  getCalendars()[0]?.timeZone ??
-  Intl.DateTimeFormat().resolvedOptions().timeZone ??
-  'Asia/Ho_Chi_Minh';
+  canonicalZone(
+    getCalendars()[0]?.timeZone ??
+      Intl.DateTimeFormat().resolvedOptions().timeZone ??
+      'Asia/Ho_Chi_Minh',
+  );

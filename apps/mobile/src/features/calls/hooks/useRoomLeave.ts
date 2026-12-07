@@ -10,17 +10,38 @@ import { voiceStore } from '../../../domain/voice/voiceSession';
 import { useVoiceRoom } from '../../voice/hooks/useVoiceRoom';
 import { useNow } from '../../study/hooks/useSolo';
 import { leaveRoom } from '../../voice/leaveRoom';
+import { minutesText } from '../../study/format';
+
+// Whether I sit in a room, as a stable boolean: voiceStore changes every 200 ms in a room.
+export const useInRoom = () =>
+  useStore(voiceStore, (s) => s.call?.phase === 'in');
+
+// "Nghe và rời phòng": leave the room I sit in, read once at the tap.
+export function leaveRoomQuietly() {
+  const call = voiceStore.getState().call;
+  if (call?.phase !== 'in') return;
+  const name =
+    homeStore
+      .getState()
+      .channels[call.serverId]?.find((c) => c.id === call.channelId)?.name ??
+    '';
+  leaveRoom({ serverId: call.serverId, channelId: call.channelId }, name, {
+    quiet: true,
+  });
+}
 
 // REQ-DMVC-01 AC8: the room I sit in, what a call takes from it, and leaving it quietly.
 // null outside a room (Solo keeps running: a call does not touch it).
 export function useRoomLeave() {
   const { t } = useTranslation();
-  const call = useStore(voiceStore, (s) =>
-    s.call?.phase === 'in' ? s.call : null,
+  // Ids only: the call object is replaced on every speaking update.
+  const serverId = useStore(voiceStore, (s) =>
+    s.call?.phase === 'in' ? s.call.serverId : null,
   );
-  const target = call
-    ? { serverId: call.serverId, channelId: call.channelId }
-    : null;
+  const channelId = useStore(voiceStore, (s) =>
+    s.call?.phase === 'in' ? s.call.channelId : null,
+  );
+  const target = serverId && channelId ? { serverId, channelId } : null;
   const channel = useStore(homeStore, (s) =>
     target
       ? s.channels[target.serverId]?.find((c) => c.id === target.channelId)
@@ -56,7 +77,7 @@ export function useRoomLeave() {
       : null;
   const parts = leaveParts({ minutes, host }).map((p) =>
     p.key === 'call.leave.kept'
-      ? t(p.key, { minutes: p.minutes })
+      ? t(p.key, { time: minutesText(t, p.minutes) })
       : p.key === 'call.leave.successor'
         ? t(p.key, { name: p.name })
         : t(p.key),

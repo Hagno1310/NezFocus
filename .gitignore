@@ -64,3 +64,6 @@ desktop.ini
 
 # Ticket nháp trước khi đăng lên GitHub Issues
 .scratch/
+
+# Local logs (backend, JVM crash dumps) in one place
+logs/

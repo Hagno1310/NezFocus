@@ -296,6 +296,7 @@ export function RoomControl({
   state = 'off',
   narrow = false,
   slim = false,
+  mainRow = false,
   tone,
   onPress,
 }: {
@@ -309,6 +310,8 @@ export function RoomControl({
   narrow?: boolean;
   // S-ROOM-02 `focus-host · 360`: the 5 Host buttons are 64 wide, labels up to 2 lines.
   slim?: boolean;
+  // Shares a row with a `main` 64 disc: sits in a 64 slot so all labels line up.
+  mainRow?: boolean;
   onPress: () => void;
 }) {
   const { colors } = useTheme();
@@ -330,38 +333,47 @@ export function RoomControl({
       style={[
         styles.control,
         narrow && { width: size.control },
-        slim && { width: size.controlMain },
+        // Buttons share the row so labels stay on one line when there's room.
+        slim && {
+          flex: 1,
+          flexBasis: 0,
+          width: undefined,
+          minWidth: size.controlMain,
+        },
       ]}
     >
       {({ pressed }) => (
         <>
-          <View
-            style={[
-              styles.controlDisc,
-              {
-                width: diameter,
-                height: diameter,
-                backgroundColor: tone
-                  ? colors[tone]
-                  : main
-                    ? colors['text-primary']
-                    : colors[filled ? 'surface-3' : 'surface-2'],
-                borderColor: tone
-                  ? colors[tone]
-                  : main
-                    ? colors['text-primary']
-                    : colors.border,
-              },
-              pressed && styles.pressed,
-            ]}
-          >
-            <Icon
-              as={icon}
-              size="xl"
-              color={
-                main || tone ? 'bg' : dim ? 'text-tertiary' : 'text-primary'
-              }
-            />
+          {/* Discs sit in a 64 slot so the 56 and the main 64 share one label line. */}
+          <View style={(main || slim || mainRow) && styles.discSlot}>
+            <View
+              style={[
+                styles.controlDisc,
+                {
+                  width: diameter,
+                  height: diameter,
+                  backgroundColor: tone
+                    ? colors[tone]
+                    : main
+                      ? colors['text-primary']
+                      : colors[filled ? 'surface-3' : 'surface-2'],
+                  borderColor: tone
+                    ? colors[tone]
+                    : main
+                      ? colors['text-primary']
+                      : colors.border,
+                },
+                pressed && styles.pressed,
+              ]}
+            >
+              <Icon
+                as={icon}
+                size="xl"
+                color={
+                  main || tone ? 'bg' : dim ? 'text-tertiary' : 'text-primary'
+                }
+              />
+            </View>
           </View>
           <Text
             variant="label"
@@ -452,6 +464,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   pressed: { transform: [{ scale: 0.96 }] },
+  discSlot: { height: size.controlMain, justifyContent: 'center' },
   mini: {
     height: size.miniPlayer,
     flexDirection: 'row',

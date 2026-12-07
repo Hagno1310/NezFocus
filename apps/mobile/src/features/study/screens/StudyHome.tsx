@@ -37,6 +37,7 @@ import { roomSessionsStore } from '../../../domain/study/roomSessions';
 import { voiceStore } from '../../../domain/voice/voiceSession';
 import { Today } from '../components/Today';
 import { WeekChart } from '../components/WeekChart';
+import { StreakFlame } from '../../../shared/ui/StreakFlame';
 import {
   cycleText,
   listPhaseText,
@@ -325,6 +326,7 @@ function WeekBlock({
   onFirstFocus: () => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   if (!stats)
     return online ? (
       <View style={styles.skeletons}>
@@ -352,7 +354,11 @@ function WeekBlock({
     <Pressable
       accessibilityRole="button"
       onPress={() => onOpen(stats.today)}
-      style={styles.week}
+      // Same card as the Solo block and S-STUDY-03, so the week's numbers read as one group.
+      style={[
+        styles.week,
+        { backgroundColor: colors['surface-1'], borderColor: colors.border },
+      ]}
     >
       <View style={styles.row}>
         <Text variant="headline" style={styles.flex}>
@@ -361,17 +367,24 @@ function WeekBlock({
         <Icon as={ChevronRight} size="lg" color="text-secondary" />
       </View>
       <View style={styles.streakRow}>
+        <View style={styles.flameRow}>
+          <StreakFlame size={size.icon.xl} streak={stats.current_streak_days} />
+          <StatText
+            text={`${stats.current_streak_days} ${t('study.streakUnit')}`}
+          />
+        </View>
         <StatText
-          text={`${stats.current_streak_days} ${t('study.streakUnit')}`}
+          text={t('study.home.weekTotal', {
+            d: minutesText(t, stats.total_minutes),
+          })}
         />
-        <StatText text={minutesText(t, stats.total_minutes)} />
       </View>
       {/* STUDY-03 AC2 streak-zero: "0" plus a neutral line, no mascot. */}
       {!stats.current_streak_days && (
         <Text color="text-secondary">{t('study.streakZero')}</Text>
       )}
       <Today minutes={stats.today_minutes} />
-      <WeekChart days={stats.days} today={stats.today} />
+      <WeekChart days={stats.days} today={stats.today} surface="surface-1" />
     </Pressable>
   );
 }
@@ -405,7 +418,12 @@ const styles = StyleSheet.create({
   title: { paddingHorizontal: space[3], paddingVertical: space[2] },
   content: { padding: space[3], gap: space[3] },
   section: { gap: space[2] },
-  week: { gap: 12 },
+  week: {
+    gap: 12,
+    borderWidth: size.hairline,
+    borderRadius: radius.button,
+    padding: space[3],
+  },
   skeletons: { gap: space[2] },
   solo: {
     flexDirection: 'row',
@@ -419,6 +437,7 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   cycleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'center' },
+  flameRow: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   streakRow: {
     flexDirection: 'row',
     flexWrap: 'wrap',

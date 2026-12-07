@@ -8,6 +8,9 @@ import {
   canGoBack,
   canGoForward,
   comparison,
+  barLabel,
+  cellLevel,
+  flameLevel,
   isMilestone,
   liveFocusSeconds,
   msUntilMidnight,
@@ -244,6 +247,30 @@ describe('choosing a period (S-STUDY-03)', () => {
     );
   });
 
+  it('flame level steps up at 7 / 30 / 100', () => {
+    expect([0, 1, 6, 7, 29, 30, 99, 100, 365].map(flameLevel)).toEqual([
+      0, 1, 1, 2, 2, 3, 3, 4, 4,
+    ]);
+  });
+
+  it('bar label: minutes, then tenths of an hour, then whole hours; never over 4 chars', () => {
+    const minutes = [0, 45, 59, 60, 90, 125, 594, 597, 688, 1440];
+    expect(minutes.map(barLabel)).toEqual([
+      '0',
+      '45',
+      '59',
+      '1g',
+      '1,5g',
+      '2,1g',
+      '9,9g',
+      '10g',
+      '11g',
+      '24g',
+    ]);
+    for (let m = 0; m <= 1440; m++)
+      expect(barLabel(m).length).toBeLessThanOrEqual(4);
+  });
+
   it('milestones 7 / 30 / 100', () => {
     expect([6, 7, 30, 100, 101].map(isMilestone)).toEqual([
       false,
@@ -322,5 +349,13 @@ describe('midnight (S-STUDY-03 › Qua nửa đêm)', () => {
     expect(
       msUntilMidnight(new Date('2026-10-18T16:30:15Z'), 'Asia/Ho_Chi_Minh'),
     ).toBe(29 * 60_000 + 45_000);
+  });
+});
+
+describe('cellLevel', () => {
+  it('shades reached days by how long they were', () => {
+    expect([0, 14, 15, 44, 45, 89, 90, 600].map(cellLevel)).toEqual([
+      0, 0, 1, 1, 2, 2, 3, 3,
+    ]);
   });
 });

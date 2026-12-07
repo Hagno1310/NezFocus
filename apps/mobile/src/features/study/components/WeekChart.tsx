@@ -10,6 +10,7 @@ import {
   type ColorToken,
 } from '../../../shared/theme';
 import { Text } from '../../../shared/ui/Text';
+import { barLabel } from '../../../domain/study/stats';
 import { minutesText, weekdays, weekdaysLong } from '../format';
 
 // 04 › week-spike: the tallest column is 54; a day with minutes is at least 4; 0 is a flat 2.
@@ -17,12 +18,13 @@ const H = 54;
 const MIN = 4;
 const FLAT = 2;
 const NUMBER = 20; // room for the number above the tallest column
-const GUTTER = 64; // right margin for the "15 phút" label
-const LABEL_ROOM = 10;
+const LINE_ROOM = 2;
+const KEY = 16;
+const REACHED_OPACITY = 0.45;
 
 const tone: Record<DayTone, ColorToken> = {
   today: 'primary',
-  reached: 'surface-3',
+  reached: 'primary',
   below: 'border',
 };
 
@@ -32,27 +34,26 @@ export function WeekChart({
   days,
   today,
   showNumbers = false,
+  surface = 'bg',
 }: {
   days: readonly StudyDay[];
   today: string;
   showNumbers?: boolean;
+  surface?: ColorToken; // what the chart sits on
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
   const { bars, line } = weekChart(days, today);
   const names = weekdays(t);
   const longNames = weekdaysLong(t);
-  // Without numbers, room for the "15 phút" label when the line sits at the top (empty-week).
-  const top = showNumbers ? NUMBER : LABEL_ROOM;
+  // Without numbers, a little room so the line at the top (empty-week) is not clipped.
+  const top = showNumbers ? NUMBER : LINE_ROOM;
   const lineY = top + H - line * H;
   return (
     <View>
       <View style={{ height: top + H }}>
         {/* Drawn first so the columns and their numbers sit on top of it. */}
-        <Svg
-          style={[StyleSheet.absoluteFill, { right: GUTTER }]}
-          pointerEvents="none"
-        >
+        <Svg style={StyleSheet.absoluteFill} pointerEvents="none">
           <Line
             x1={0}
             x2="100%"
@@ -82,34 +83,38 @@ export function WeekChart({
                       variant="numeric-inline"
                       color="text-secondary"
                       maxFontSizeMultiplier={fontScale.narrowLabel}
-                      style={{ backgroundColor: colors.bg }}
+                      numberOfLines={1}
+                      style={{ backgroundColor: colors[surface] }}
                     >
-                      {b.minutes}
+                      {barLabel(b.minutes)}
                     </Text>
                   )}
+                  {/* Opaque underlay: the softened `primary` of a reached day must hide the line. */}
                   <View
                     style={[
                       styles.bar,
                       {
                         height: b.minutes ? Math.max(MIN, b.height * H) : FLAT,
-                        backgroundColor: colors[tone[b.tone]],
+                        backgroundColor: colors[surface],
                       },
                     ]}
-                  />
+                  >
+                    <View
+                      style={[
+                        StyleSheet.absoluteFill,
+                        styles.barFill,
+                        {
+                          backgroundColor: colors[tone[b.tone]],
+                          opacity: b.tone === 'reached' ? REACHED_OPACITY : 1,
+                        },
+                      ]}
+                    />
+                  </View>
                 </>
               )}
             </View>
           ))}
         </View>
-        <Text
-          variant="label"
-          color="text-tertiary"
-          numberOfLines={1}
-          maxFontSizeMultiplier={fontScale.narrowLabel}
-          style={[styles.lineLabel, { top: lineY - 10 }]}
-        >
-          {t('study.line15')}
-        </Text>
       </View>
       <View style={[styles.bars, styles.axis]}>
         {bars.map((b, i) => (
@@ -125,6 +130,27 @@ export function WeekChart({
           </Text>
         ))}
       </View>
+      {/* The dashed line's key sits under the axis, so the columns get the full width. */}
+      <View style={styles.key}>
+        <Svg width={KEY} height={2}>
+          <Line
+            x1={0}
+            x2={KEY}
+            y1={1}
+            y2={1}
+            stroke={colors['border-input']}
+            strokeWidth={1}
+            strokeDasharray="4 4"
+          />
+        </Svg>
+        <Text
+          variant="label"
+          color="text-tertiary"
+          maxFontSizeMultiplier={fontScale.narrowLabel}
+        >
+          {t('study.line15')}
+        </Text>
+      </View>
     </View>
   );
 }
@@ -133,13 +159,17 @@ const styles = StyleSheet.create({
   bars: {
     flexDirection: 'row',
     gap: space[2],
-    marginRight: GUTTER,
     height: '100%',
   },
   column: { flex: 1, alignItems: 'center', justifyContent: 'flex-end' },
   bar: { alignSelf: 'stretch', borderRadius: 2 },
-  // No fixed width: at 200% the label may reach over the line's end but stays one line (04 › large-text).
-  lineLabel: { position: 'absolute', right: 0 },
+  barFill: { borderRadius: 2 },
+  key: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[1],
+    marginTop: space[1],
+  },
   axis: { height: undefined, marginTop: space[1] },
   day: { flex: 1, textAlign: 'center' },
 });

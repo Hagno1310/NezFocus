@@ -80,7 +80,10 @@ export function RolesScreen({
       text={t('servers.roles.blocked', { name: list.blockedBy.name })}
     />
   ) : (
-    <NoteLine text={t('servers.roles.hint')} />
+    // Dragging only works after "Sắp xếp", so the line says how to get there.
+    <NoteLine
+      text={t(sorting ? 'servers.roles.hintSorting' : 'servers.roles.hint')}
+    />
   );
 
   return (

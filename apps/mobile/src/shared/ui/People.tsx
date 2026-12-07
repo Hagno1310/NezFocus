@@ -2,6 +2,7 @@ import { UserRound } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { Image, StyleSheet, View } from 'react-native';
 import Svg, { Circle, Rect } from 'react-native-svg';
+import { mediaUri } from '../../data/api/media';
 import {
   radius,
   size,
@@ -80,7 +81,11 @@ export function Avatar({
             color="text-tertiary"
           />
         ) : uri ? (
-          <Image source={{ uri }} style={{ width: s, height: s }} />
+          // Callers may pass the API's relative avatar path.
+          <Image
+            source={{ uri: mediaUri(uri) ?? undefined }}
+            style={{ width: s, height: s }}
+          />
         ) : (
           <Text
             variant={initialType[s]}

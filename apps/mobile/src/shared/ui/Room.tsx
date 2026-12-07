@@ -1,7 +1,7 @@
 import { Mic, MicOff, Video, WifiLow } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -34,6 +34,7 @@ export function ParticipantTile({
   speaking = false,
   away = false,
   poorNetwork = false,
+  connecting = false,
   video,
   width,
 }: {
@@ -44,6 +45,7 @@ export function ParticipantTile({
   speaking?: boolean;
   away?: boolean;
   poorNetwork?: boolean; // C-07 `poor-network` (REQ-VC-05)
+  connecting?: boolean; // my seat while audio and video are still connecting
   video?: ReactNode; // the camera view, already mirrored for `self`
   width: number;
 }) {
@@ -82,11 +84,23 @@ export function ParticipantTile({
         },
       ]}
     >
-      {video ?? (
-        <View style={[styles.avatarArea, { bottom: size.videoTileBar }]}>
-          <Avatar name={name} uri={avatar} size={56} self={self} />
-        </View>
-      )}
+      {/* Avatar underneath; the video covers it once frames arrive. */}
+      <View style={[styles.avatarArea, { bottom: size.videoTileBar }]}>
+        <Avatar
+          name={name}
+          uri={avatar}
+          size={width >= 200 ? 96 : 56}
+          self={self}
+        />
+        {connecting && (
+          <ActivityIndicator
+            color={colors['text-secondary']}
+            accessibilityLabel={t('call.connecting')}
+            style={styles.connecting}
+          />
+        )}
+      </View>
+      {video}
       <View style={[styles.bar, { backgroundColor: colors.scrim }]}>
         <Text
           variant="label"
@@ -329,12 +343,13 @@ export function VideoGrid({ children }: { children: ReactNode }) {
   return <View style={styles.grid}>{children}</View>;
 }
 
-// C-18: one tile takes the whole width, more share two columns.
-export const gridTileWidth = (width: number, count: number) =>
-  count === 1 ? width : (width - space[2]) / 2;
+// Tile width: two columns, or one narrower tile when you're alone with the camera off.
+export const gridTileWidth = (width: number, count: number, video = true) =>
+  count === 1 ? (video ? width : width * 0.6) : (width - space[2]) / 2;
 
 const styles = StyleSheet.create({
   tile: { borderRadius: radius.button, overflow: 'hidden' },
+  connecting: { marginTop: space[2] },
   avatarArea: {
     position: 'absolute',
     top: 0,
@@ -357,7 +372,12 @@ const styles = StyleSheet.create({
   name: { flex: 1 },
   // DESIGN.md › speaking-ring on a video tile: a 2 border.
   ring: { borderRadius: radius.button, borderWidth: size.strokeThick },
-  grid: { flexDirection: 'row', flexWrap: 'wrap', gap: space[2] },
+  grid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    justifyContent: 'center',
+    gap: space[2],
+  },
   seat: { width: SEAT, height: SEAT },
   // DESIGN.md › speaking-ring: a 2 gap around the avatar.
   seatRing: {

@@ -6,6 +6,7 @@ export type PhaseAlertNative = {
   isSilenced(): boolean;
   play(force: boolean): void;
   vibrate(): void;
+  playEffect?(name: string): void; // missing in a dev client built before it
 };
 
 export default requireOptionalNativeModule<PhaseAlertNative>('PhaseAlert');

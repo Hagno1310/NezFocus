@@ -3,9 +3,11 @@ import { LogBox } from 'react-native';
 import {
   ConnectionQuality,
   DisconnectReason,
+  LogLevel,
   Room,
   RoomEvent,
   Track,
+  setLogLevel,
   type LocalVideoTrack,
 } from 'livekit-client';
 import type {
@@ -16,6 +18,8 @@ import type {
 // SRS 5.5: the grant has canPublishData false, so LiveKit closes the publisher's data channels
 // and livekit-client logs that as an error; the room works.
 LogBox.ignoreLogs(['publisher data channel']);
+// Info level dumps WebRTC stats objects to the console every 30 s, on the JS thread.
+setLogLevel(LogLevel.warn);
 
 // Closed by the server, not the network: the Gateway brings why (CR-28 #30).
 const REMOVED = new Set<DisconnectReason | undefined>([

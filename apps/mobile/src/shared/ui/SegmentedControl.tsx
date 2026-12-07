@@ -17,6 +17,21 @@ import { Icon, type IconComponent } from './Icon';
 import { Text } from './Text';
 import { Tooltip } from './Tooltip';
 
+// The chosen item sits above the track: white on light, the lighter surface with an edge on dark.
+const THUMB = { light: 'surface-1', dark: 'surface-3' } as const;
+const thumbStyle = (
+  scheme: 'light' | 'dark',
+  colors: Record<ColorToken, string>,
+  selected: boolean,
+) => ({
+  backgroundColor: selected ? colors[THUMB[scheme]] : undefined,
+  // Every item keeps the edge width so the label does not move when the choice changes.
+  ...(scheme === 'dark' && {
+    borderWidth: 1,
+    borderColor: selected ? colors['border-input'] : 'transparent',
+  }),
+});
+
 const GAP = size.segmentInset;
 const NARROW = 380; // the 360 frames
 const slop = touchSlop(size.segment);
@@ -46,8 +61,10 @@ export function SegmentedControl<K extends string>({
   dense?: boolean; // padding 8 instead of 16: the 3 items of the drawer (frame S-HOME-03)
 }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   const [tip, setTip] = useState<K | null>(null);
+  // With a counted item the others start from their own text, so a long label is not cut.
+  const counted = segments.some((s) => s.count !== undefined);
   const { width } = useWindowDimensions();
   return (
     <View
@@ -82,13 +99,17 @@ export function SegmentedControl<K extends string>({
             style={({ pressed }) => [
               styles.segment,
               // C-20: a segment with a count is as wide as its text; the rest share the width.
-              s.count === undefined ? styles.even : styles.fit,
+              s.count !== undefined
+                ? styles.fit
+                : counted
+                  ? styles.grow
+                  : styles.even,
               dense && { paddingHorizontal: space[2] },
               // 4 items: padding 4, 2 on a 360 screen (S-DM-04, chốt 20/11/2026).
               segments.length >= 4 && {
                 paddingHorizontal: width < NARROW ? 2 : 4,
               },
-              selected && { backgroundColor: colors['surface-1'] },
+              thumbStyle(scheme, colors, selected),
               pressed &&
                 !selected && { backgroundColor: colors['overlay-pressed'] },
             ]}
@@ -146,7 +167,7 @@ export function TriState({
   allowDisabled?: boolean;
 }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { colors, scheme } = useTheme();
   return (
     <View
       accessibilityRole="radiogroup"
@@ -175,7 +196,7 @@ export function TriState({
             onPress={() => onChange(o.value)}
             style={[
               styles.triItem,
-              selected && { backgroundColor: colors['surface-1'] },
+              thumbStyle(scheme, colors, selected),
               !disabled && off && styles.dim,
             ]}
           >
@@ -208,6 +229,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.input,
   },
   even: { flex: 1, minWidth: 0 },
+  grow: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0 },
   fit: { flexShrink: 0 },
   shrink: { flexShrink: 1 },
   numeric: { fontFamily: fontFamily.numeric },

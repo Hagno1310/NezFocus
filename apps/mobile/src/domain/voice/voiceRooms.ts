@@ -20,6 +20,18 @@ export function reduceSeats(
   };
 }
 
+// DESIGN.md › Âm thanh: a seat coming into / leaving the room I sit in (not mute or camera changes).
+export function seatChange(
+  seats: VoiceSeats,
+  event: DispatchEvent,
+  myChannel: string | null,
+): 'join' | 'leave' | null {
+  if (!myChannel || event.t !== 'VOICE_STATE_UPDATE') return null;
+  const was = seats[event.d.user_id]?.channel_id === myChannel;
+  const now = event.d.channel_id === myChannel && event.d.joined_at !== null;
+  return now && !was ? 'join' : was && !now ? 'leave' : null;
+}
+
 export const seatsIn = (seats: VoiceSeats, channelId: string) =>
   Object.values(seats).filter((m) => m.channel_id === channelId);
 

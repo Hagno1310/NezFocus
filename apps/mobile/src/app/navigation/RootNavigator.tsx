@@ -20,7 +20,7 @@ import {
   ListChecks,
   Timer,
 } from 'lucide-react-native';
-import { useEffect, useState, type ComponentType } from 'react';
+import { useEffect, useState, type ComponentType, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
 import {
@@ -49,7 +49,10 @@ import { StudyHome } from '../../features/study/screens/StudyHome';
 import { useStudyStatsSync } from '../../features/study/hooks/useStudyStats';
 import { CreateServerScreen } from '../../features/servers/screens/CreateServerScreen';
 import { JoinByCodeScreen } from '../../features/servers/screens/JoinByCodeScreen';
-import { useKeyboardVisible } from '../../shared/hooks/useKeyboardVisible';
+import {
+  useInputPanelOpen,
+  useKeyboardVisible,
+} from '../../shared/hooks/useKeyboardVisible';
 import { TabBar } from '../../shared/ui/TabBar';
 import type { SignInMode } from '../../domain/auth/authFlow';
 import { CompleteAccountScreen } from '../../features/auth/screens/CompleteAccountScreen';
@@ -74,7 +77,9 @@ import { SessionsScreen } from '../../features/me/screens/SessionsScreen';
 import { useMeSync } from '../../features/me/hooks/useMe';
 import { Button } from '../../shared/ui/Button';
 import { StyleSheet, View } from 'react-native';
-import { space } from '../../shared/theme';
+import { motion, space } from '../../shared/theme';
+import { Easing } from 'react-native';
+import { useReducedMotion } from 'react-native-reanimated';
 import {
   homeStore,
   openChannel,
@@ -136,6 +141,7 @@ import { TaskFormScreen } from '../../features/tasks/screens/TaskFormScreen';
 import { TaskHistoryScreen } from '../../features/tasks/screens/TaskHistoryScreen';
 import { TaskLinkRoute } from './TaskLinkRoute';
 import { openVoice } from '../../domain/voice/voiceView';
+import { playEffect } from '../../data/phaseAlert';
 // Metro folds __DEV__ before collecting dependencies, so release bundles leave the gallery out.
 const UiGallery: ComponentType | null = __DEV__
   ? (require('../dev/UiGallery') as typeof import('../dev/UiGallery')).UiGallery
@@ -233,7 +239,7 @@ type TabParamList = {
   Home: NavigatorScreenParams<HomeParamList> | undefined;
   Study: NavigatorScreenParams<StudyParamList> | undefined;
   Tasks: NavigatorScreenParams<TasksParamList> | undefined;
-  Inbox: undefined;
+  Inbox: NavigatorScreenParams<TasksParamList> | undefined;
   Me: NavigatorScreenParams<MeParamList> | undefined;
 };
 
@@ -280,22 +286,35 @@ function afterTaskSaved(navigation: TaskStackNav, task: { id: string }) {
 // The Việc tab (P4-A1.6 #167): S-TASK-01 and the task screens opened from it.
 function TasksTab() {
   return (
+    <TaskScreensTab
+      root={(navigation) => (
+        <MyTasksScreen
+          onOpen={(task) =>
+            navigation.navigate('TaskDetail', { taskId: task.id })
+          }
+          onEdit={(task) =>
+            navigation.navigate('TaskForm', {
+              serverId: task.server_id,
+              channelId: task.channel_id,
+              taskId: task.id,
+            })
+          }
+        />
+      )}
+    />
+  );
+}
+
+// Spec 05: S-TASK-02/03 keep the TabBar of the tab they open in (Việc, or Thông báo from 06).
+function TaskScreensTab({
+  root,
+}: {
+  root: (navigation: NativeStackNavigationProp<TasksParamList>) => ReactNode;
+}) {
+  return (
     <TasksStack.Navigator screenOptions={{ headerShown: false }}>
       <TasksStack.Screen name="TasksRoot">
-        {({ navigation }) => (
-          <MyTasksScreen
-            onOpen={(task) =>
-              navigation.navigate('TaskDetail', { taskId: task.id })
-            }
-            onEdit={(task) =>
-              navigation.navigate('TaskForm', {
-                serverId: task.server_id,
-                channelId: task.channel_id,
-                taskId: task.id,
-              })
-            }
-          />
-        )}
+        {({ navigation }) => root(navigation)}
       </TasksStack.Screen>
       <TasksStack.Screen name="TaskDetail">
         {({ navigation, route }) => (
@@ -867,7 +886,9 @@ function MainTabBar({
   tabs,
   ...props
 }: BottomTabBarProps & { tabs: Parameters<typeof TabBar>[0]['tabs'] }) {
-  const keyboard = useKeyboardVisible();
+  const typing = useKeyboardVisible();
+  const panel = useInputPanelOpen();
+  const keyboard = typing || panel;
   const route = props.state.routes[props.state.index];
   const focused = route && getFocusedRouteNameFromRoute(route);
   const onSolo = route?.name === 'Study' && focused === 'Solo';
@@ -1171,6 +1192,7 @@ function Welcome({
 
 function MainTabs() {
   const { t } = useTranslation();
+  const reducedMotion = useReducedMotion();
   const gallery = useGalleryAction();
   // Dev only: sample badges for comparing with the C-03 board (Tasks, Inbox: P4).
   const [sampleBadges, setSampleBadges] = useState(false);
@@ -1201,6 +1223,11 @@ function MainTabs() {
       toHomeScreen({ screen: 'ServerSettings', params: { serverId } }),
     openEditProfile: () =>
       nav.navigate('Main', { screen: 'Me', params: { screen: 'EditProfile' } }),
+    openTask: (taskId: string) =>
+      nav.navigate('Main', {
+        screen: 'Inbox',
+        params: { screen: 'TaskDetail', params: { taskId } },
+      }),
   };
   // C-03 / SRS 3.1: dot on Học while the user is in a Focus Session.
   const studying = !!solo && !endingOf(solo);
@@ -1219,6 +1246,15 @@ function MainTabs() {
   };
   const badgeToggle = __DEV__
     ? [{ label: 'Badge mẫu', onPress: () => setSampleBadges((b) => !b) }]
+    : [];
+  // Dev: play each feedback sound on demand (DESIGN.md › Âm thanh), to check them by ear.
+  const soundActions = __DEV__
+    ? (
+        ['room_join', 'room_leave', 'task_done', 'session_complete'] as const
+      ).map((name) => ({
+        label: `Âm: ${name}`,
+        onPress: () => playEffect(name),
+      }))
     : [];
   // Dev: the Fake cannot end a session, so these stand in for 40100 / 40103 / Gateway 4004.
   const endedActions = __DEV__
@@ -1267,6 +1303,14 @@ function MainTabs() {
       <ReportSheetHost />
       {/* CR-15: Back at the root of any other tab returns to Home, keeping that tab's state. */}
       <Tab.Navigator
+        // Tabs slide in gently; only a fade with Reduce motion.
+        screenOptions={{
+          animation: reducedMotion ? 'fade' : 'shift',
+          transitionSpec: {
+            animation: 'timing',
+            config: { duration: motion.short, easing: Easing.out(Easing.ease) },
+          },
+        }}
         backBehavior="firstRoute"
         tabBar={(props) => <MainTabBar {...props} tabs={tabs} />}
       >
@@ -1290,14 +1334,18 @@ function MainTabs() {
           options={{ title: t('tabs.inbox'), headerShown: false }}
         >
           {() => (
-            <InboxScreen
-              nav={inboxNav}
-              onOpenSettings={() =>
-                nav.navigate('Main', {
-                  screen: 'Me',
-                  params: { screen: 'Notifications' },
-                })
-              }
+            <TaskScreensTab
+              root={() => (
+                <InboxScreen
+                  nav={inboxNav}
+                  onOpenSettings={() =>
+                    nav.navigate('Main', {
+                      screen: 'Me',
+                      params: { screen: 'Notifications' },
+                    })
+                  }
+                />
+              )}
             />
           )}
         </Tab.Screen>
@@ -1308,7 +1356,14 @@ function MainTabs() {
           {() => (
             <MeTab
               devActions={
-                __DEV__ ? [...gallery, ...badgeToggle, ...endedActions] : []
+                __DEV__
+                  ? [
+                      ...gallery,
+                      ...badgeToggle,
+                      ...soundActions,
+                      ...endedActions,
+                    ]
+                  : []
               }
             />
           )}

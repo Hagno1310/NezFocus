@@ -29,6 +29,7 @@ import {
 } from '../domain/session/sessionStore';
 import { loadLastMethod } from '../features/auth/authFlowStore';
 import { fontFamily, useTheme, type Theme } from '../shared/theme';
+import { SystemNavBar } from '../shared/ui/SystemNavBar';
 import { useStore } from 'zustand';
 import { Splash } from '../shared/ui/Splash';
 import { ToastHost } from '../shared/ui/Toast';
@@ -215,6 +216,7 @@ export default function App() {
           </NavigationContainer>
           <ToastHost />
           <NotificationAskHost />
+          <SystemNavBar />
           <Splash mounted={navReady} signedIn={signedIn} />
           <StatusBar style={theme.scheme === 'dark' ? 'light' : 'dark'} />
         </QueryClientProvider>

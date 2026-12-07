@@ -55,11 +55,9 @@ export function MessageSheets({
   nameOf,
   timeOf,
   textOf,
-  onInsert,
 }: {
   serverId: string | null; // null in a DM
   actions: MessageActions;
-  onInsert: (emoji: string) => void;
   sheetOf: (message: MessageResponse) => MessageSheet | null;
   nameOf: (author: MessageAuthor) => string;
   timeOf: (message: MessageResponse) => string;
@@ -141,9 +139,7 @@ export function MessageSheets({
         onPick={(e) => {
           const m = actions.picker?.message;
           actions.closePicker();
-          // C-25 from the Composer's ☺: into the text, not a reaction.
           if (m) actions.react(m, e);
-          else onInsert(e);
         }}
       />
       <Dialog

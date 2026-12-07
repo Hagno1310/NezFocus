@@ -410,7 +410,7 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 | State | Hình |
 |---|---|
 | `default` | Như trên |
-| `self` | Tên hiển thị "Bạn"; ở `ring` avatar nền `primary` khi chưa có ảnh; `video` lật gương hình của chính mình |
+| `self` | Tên hiển thị "Bạn"; ở `ring` avatar nền `primary` khi chưa có ảnh; `video` lật gương hình của chính mình khi dùng camera trước; đổi sang camera sau thì không lật |
 | `speaking` | `speaking-ring` (DESIGN.md › Components): vòng cách avatar khe 2px (`PTR speaking` trong `PT/ring`) / viền quanh ô video; hiện–mờ theo giọng nói, không nhấp nháy |
 | `away` | Mất heartbeat / mất kết nối: mờ 45% (DESIGN.md › Components); ở `list` thêm chữ "Tạm vắng" |
 | `host` | Chỉ ở `list`: nhãn "Đang điều khiển" (nhãn chờ chốt, README câu hỏi #2) |
@@ -672,9 +672,9 @@ Lưới 2 cột `ParticipantTile · video` (3:4), cách `space-2`; quá 6 ô th�
 │ ● Vòng       │ Lưới · 📹3   │   ← cao 36 (vùng chạm 48), nền surface-2, rounded.button
 └──────────────┴──────────────┘
 ```
-- Mục đang chọn: nền `surface-1`, chữ `text-primary` đậm 600; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
+- Mục đang chọn: nền `surface-1` (theme sáng) / `surface-3` kèm viền 1 `border-input` (theme tối: `surface-1` tối hơn track nên trông lõm), chữ `text-primary` đậm 600; mục khác giữ viền 1 trong suốt để chữ không xê dịch khi đổi mục; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
 - Mục có thể kèm icon 14 và số đếm (theo master `Segment/item`, 06/11/2026): thứ tự nhãn · icon · "· 3", số đếm cùng kiểu chữ với nhãn (`body-sm`).
-- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ, các mục còn lại chia đều).
+- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ; khi đó các mục còn lại cũng bắt đầu từ độ rộng chữ của mình rồi chia phần dư — 07/12/2026, chia đều cứng làm "Trực tuyến" ở S-FRIEND bị cắt "Trực tuy…" trong khi "Tất cả" còn dư chỗ).
 - Cỡ chữ 200% (chốt 20/10/2026, area 09): nhãn chỉ phóng tối đa ×1.3 (như nhãn `TabBar`, `RoomControl`), vẫn một hàng, thiếu chỗ thì cắt `…`; nhấn giữ hiện tooltip nhãn đầy đủ.
 - Accessibility: `accessibilityRole="tablist"`, mỗi mục là `tab` có `selected`.
 
@@ -886,8 +886,8 @@ Câu chữ dựng ở app **theo người xem** từ loại + tham số của ti
 |---|---|---|
 | Tham gia server | `arrow-right` | "**Dũng** đã tham gia server" (vào kênh tin chào mừng của server — 02, CR-17 #2) |
 | Ghim | `pin` | "**Chi** đã ghim một tin nhắn · **Xem**" |
-| Phiên học bắt đầu (chat của phòng) | icon pha `lamp-desk` màu `phase-focus` | "**Bình** đã bắt đầu phiên học · 25/5" |
-| Phiên học kết thúc (chat của phòng) | `square` | "Phiên học đã kết thúc · 1 giờ 40 phút" |
+| Phiên học bắt đầu (chat của phòng) | icon pha `lamp-desk` màu `phase-focus` | "**Bình** đã bắt đầu phiên học · chu kỳ 25/5" (07/12/2026: thêm "chu kỳ" — "25/5" đứng một mình đọc như ngày 25 tháng 5) |
+| Phiên học kết thúc (chat của phòng) | `circle-stop` (07/12/2026: `square` rỗng trông như checkbox chưa tick) | "Phiên học đã kết thúc · 1 giờ 40 phút" |
 | Buổi học (Study Event) kết thúc | `calendar-check` | "Buổi học đã kết thúc" |
 | Nhắc hạn việc (v1.9, CR-20 #3, #4) | `alarm-clock` | "Còn 24 giờ tới hạn: **Nộp báo cáo giữa kỳ** · bạn, Bình, Chi và 4 người khác · **Xem việc**" / "Còn 2 giờ tới hạn: …". Không ghi lại ngày giờ của hạn. Tên việc đậm 600 `text-primary`, cắt ở ranh giới từ, tối đa **60 ký tự** + "…". Tên người là **chữ thường** `text-secondary` (không phải mention, không đậm): tối đa **3**, người đang xem đứng đầu nếu được giao (ghi "bạn"), còn lại theo lúc được giao, rồi "và N người khác"; không còn người được giao nào xem được kênh → tên người tạo. "**Xem việc**" (đậm, `primary`, như "· **Xem**" của tin ghim) → S-TASK-02; chạm phần còn lại không làm gì; việc đã xóa / mất quyền → S-TASK-02 `lost-access` |
 | Cuộc gọi (DM / Group DM, v1.9, CR-25 #1, #2) | xem bảng dưới | Ghi ai gọi, theo người xem |
@@ -957,7 +957,7 @@ Nền `surface-1`, kẻ trên `border`, hàng đệm 4 (theo master `Composer`, 
 
 | Tình huống | Chữ (`label`) |
 |---|---|
-| Đang tải | "Đang tải lên 1/3" `text-secondary` |
+| Đang tải | ~~"Đang tải lên 1/3"~~ không có dòng chữ: vòng tiến độ trên từng ô đã đủ (chủ dự án yêu cầu) |
 | `40014` (ảnh) | "cong-thuc.png không phải tệp ảnh thật nên không gửi được" `danger` |
 | `40014` (loại khác) | "{tên} không đúng loại tệp nên không gửi được" `danger` |
 | `40019` | "{tên} không an toàn nên không gửi được" `danger` |
@@ -966,7 +966,7 @@ Nền `surface-1`, kẻ trên `border`, hàng đệm 4 (theo master `Composer`, 
 Tệp bị chặn **trước khi vào khay** (tệp thực thi / cài đặt, media ngoài danh sách) không có dòng này mà là Toast — C-29.
 
 - Enter xuống dòng; chỉ ➤ gửi (SRS 3.4). Gửi xong: ô xóa trắng, bàn phím vẫn mở.
-- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ.
+- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ. (07/12/2026) Khi panel mở, nút `☺` thành `keyboard` ("Hiện bàn phím"); tab bar và MiniPlayer ẩn như khi có bàn phím. Bàn phím mở theo tốc độ mặc định của máy; Composer đẩy lên khi bàn phím đã mở (chủ dự án chọn tốc độ mở bàn phím hơn là Composer bám từng khung hình).
 - Gửi typing tối đa 1 lần / 8 giây khi đang gõ (MSG-06, DEC-33).
 - Bản nháp giữ theo kênh khi rời kênh, mất khi thoát app.
 
@@ -1012,6 +1012,8 @@ Chữ cái trong avatar 20 dùng `type-tab` (11), avatar 28 (200%) dùng `type-l
 
 ---
 
+**ChannelHeader (chốt 07/12/2026):** kẻ dưới mảnh `border`, để tin cuộn dưới header đọc là "đã cuộn" chứ không bị cắt ngang.
+
 ## C-25 · EmojiPicker (18/10/2026, area 02)
 
 **Mục đích:** chọn emoji cho reaction hoặc chèn vào tin. **Dùng ở:** S-HOME-04, `Composer`.
@@ -1021,6 +1023,11 @@ Panel cao bằng bàn phím (trong `Composer`) hoặc `BottomSheet` (reaction): 
 - Tìm **cả tiếng Việt lẫn tiếng Anh dù app đang ở ngôn ngữ nào** (tên + từ khóa CLDR của gói `emojibase-data`, bản `vi` và `en`), không phân biệt dấu ("cuoi" ra 😂, "do" ra "đỏ" và "đồ"). Thứ tự: khớp đầu tên trước, rồi khớp đầu từ khóa; ngang nhau thì kết quả khớp ngôn ngữ đang dùng đứng trước. Nhãn nhóm khi tìm: "KẾT QUẢ".
 - Nhãn nhóm viết hoa như frame, theo tên nhóm CLDR của gói: DÙNG GẦN ĐÂY · MẶT CƯỜI & CẢM XÚC · ĐỘNG VẬT & THIÊN NHIÊN · THỨC ĂN & ĐỒ UỐNG · HOẠT ĐỘNG · DU LỊCH & ĐỊA ĐIỂM · ĐỒ VẬT · KÝ HIỆU (tiếng Anh: tên nhóm `en` của gói). Thanh nhóm 8 icon theo frame: `history`, `smile`, `cat`, `apple`, `volleyball`, `car`, `lightbulb`, `heart`.
 - (29/11/2026, đồng bộ frame) Ô tìm có chữ (`search-results`, `search-empty`) thì ẩn thanh nhóm ở đáy; panel giữ nguyên chiều cao — theo code.
+
+**Chốt 07/12/2026 (thử máy Poco, user yêu cầu):**
+- **Thanh nhóm lên đầu**, ngay dưới ô tìm (sheet) hoặc ở mép trên (panel): nền `surface-2`, kẻ dưới `border`, đệm dọc 4, tách rõ khỏi lưới. Thay "thanh nhóm ở đáy".
+- **`inline`** (panel trong Composer, thay chỗ bàn phím): **không có ô tìm** (ô tìm sẽ gọi bàn phím đè lên panel). Chạm emoji → chèn vào cuối ô nhập, **panel vẫn mở** để chọn tiếp và thấy chữ đang soạn. Hàng "Dùng gần đây" đứng yên trong lúc panel mở (cập nhật ở lần mở sau), không nhảy dưới ngón tay. Back của máy đóng panel. Cao bằng bàn phím lần gần nhất (tối thiểu 240). Frame `S-HOME-01 · emoji-panel`.
+- Sheet reaction (S-HOME-04 `emoji-picker`) giữ ô tìm; chọn một emoji là thả cảm xúc và đóng sheet như cũ.
 
 **Pencil (22/10/2026):** master `EmojiPicker` trên bảng Chat (hàng EmojiPicker, dựng từ sheet của S-HOME-04 `emoji-picker`), kèm instance `search-results` ("tim") và `search-empty` (bật node ẩn `EP empty`). Frame S-HOME-04 `emoji-picker` giữ bản vẽ riêng.
 

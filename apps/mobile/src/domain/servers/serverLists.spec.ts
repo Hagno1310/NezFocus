@@ -21,13 +21,17 @@ describe('S-SET-04 `invites` rows', () => {
     });
   });
 
-  it('"hết hạn sau 23 giờ" / "6 ngày" / minutes under an hour / never', () => {
+  it('"hết hạn sau 23 giờ" / nearest day / minutes under an hour / never', () => {
     const at = (ms: number) => new Date(NOW + ms).toISOString();
     expect(inviteExpiry(at(23.5 * 3600_000), NOW)).toEqual({
       unit: 'hour',
       n: 23,
     });
     expect(inviteExpiry(at(6.9 * 86_400_000), NOW)).toEqual({
+      unit: 'day',
+      n: 7,
+    });
+    expect(inviteExpiry(at(6.4 * 86_400_000), NOW)).toEqual({
       unit: 'day',
       n: 6,
     });

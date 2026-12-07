@@ -129,11 +129,15 @@ export function DeadlineSheet({
           />
         </View>
         <View style={styles.footer}>
-          <Button
-            variant="text"
-            label={t('tasks.clearDue')}
-            onPress={() => onDone(null)}
-          />
+          {/* Nothing to clear before a day is set. */}
+          {(due || draft) && (
+            <Button
+              variant="text"
+              label={t('tasks.clearDue')}
+              style={styles.clear}
+              onPress={() => onDone(null)}
+            />
+          )}
           <Button label={t('tasks.done')} onPress={() => onDone(draft)} />
         </View>
       </View>
@@ -149,7 +153,8 @@ const styles = StyleSheet.create({
   },
   footer: {
     flexDirection: 'row',
-    justifyContent: 'space-between',
+    justifyContent: 'flex-end',
     alignItems: 'center',
   },
+  clear: { marginRight: 'auto' },
 });

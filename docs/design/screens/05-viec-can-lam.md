@@ -229,7 +229,7 @@ Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành
 - Câu Lịch sử ("Bạn" / "bạn" cho người đang xem, theo Quy ước chung): "{X} đã tạo việc" · "{X} đã đổi tiêu đề thành “{mới}”" · "{X} đã sửa mô tả" · "{X} đã đặt hạn {d}" · "{X} đã đổi hạn {cũ} → {mới}" · "{X} đã bỏ hạn" · "{X} đã thêm {Y}" · "{X} đã tự nhận việc" · "{X} đã gỡ {Y}" · "{X} đã rút khỏi việc" · "{Y} đã rời server" (CR-28 #50) · "{X} đã đổi trạng thái {cũ} → {mới}". Hạn trong Lịch sử: "dd/MM" khi giờ là 23:59, ngược lại "dd/MM · HH:mm" (cả khi chỉ đổi giờ). Ngày ở năm khác ghi năm ("05/01/2025"), ở dòng ngắn lẫn tiêu đề nhóm của màn `history`.
 
 **Thêm / sửa việc (S-TASK-03)**
-- Sheet Hạn: chip sáng khi ngày đang chọn trùng ngày của chip (kể cả khi chọn bằng bộ chọn ngày); chạm chip giữ giờ đang chọn (mặc định 23:59). "Bỏ hạn" và "Xong" nằm cạnh nhau như frame.
+- Sheet Hạn: chip sáng khi ngày đang chọn trùng ngày của chip (kể cả khi chọn bằng bộ chọn ngày); chạm chip giữ giờ đang chọn (mặc định 23:59). "Bỏ hạn" và "Xong" nằm cạnh nhau như frame. (07/12/2026) Chưa có hạn (chưa lưu, chưa chọn) thì ẩn "Bỏ hạn" — không có gì để bỏ; "Xong" vẫn ở bên phải.
 - Mô tả: không đếm ký tự, chặn ở 2000; placeholder "Ghi chú cho người được giao" (theo frame).
 - Hàng chọn người cao 56 như `MemberRow · username` (frame 52 là lỗi vẽ).
 

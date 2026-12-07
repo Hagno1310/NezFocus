@@ -7,6 +7,7 @@ import { Mascot } from '../../../shared/ui/Mascot';
 import { BottomSheet } from '../../../shared/ui/Overlay';
 import { Text } from '../../../shared/ui/Text';
 import { useStudyStats } from '../hooks/useStudyStats';
+import { minutesText } from '../format';
 
 // S-ROOM-EDGE `host-stopped`, `ended-self-host`, `ended-focus-off` (CR-22): everyone's own
 // summary; under a minute shows no number and no mascot.
@@ -71,7 +72,7 @@ export function RoomSummarySheet({
           {stats && (
             <Text variant="label" color="text-secondary" style={styles.center}>
               {t('room.summary.today', {
-                minutes: stats.today_minutes,
+                time: minutesText(t, stats.today_minutes),
                 days: stats.current_streak_days,
               })}
             </Text>

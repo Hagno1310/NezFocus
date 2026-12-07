@@ -703,8 +703,7 @@ export function ChatView({
     if (m.type === 'call') return callSystemLine(row, m, lifted);
     if (m.type === 'task_reminder') return reminderLine(row, m, lifted);
     if (m.type === 'default') return null;
-    const name =
-      m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
+    const name = nameOf(m.author);
     // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem" · S-HOME-08:
     // "Bình đã bắt đầu phiên học · 25/5", "Phiên học đã kết thúc · 1 giờ 40 phút" (no name).
     const { sentence, values, icon, iconColor } = systemWording(m);
@@ -855,7 +854,7 @@ export function ChatView({
     const line = callLine(
       m.system_data,
       me?.id ?? '',
-      m.author.display_name ?? m.author.username ?? t('ui.deletedUser'),
+      nameOf(m.author),
       currentLanguage(),
     );
     const callBack =

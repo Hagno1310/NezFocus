@@ -587,7 +587,7 @@ Không áp dụng: `empty`, `os-permission`.
 ┌ Status bar ──────────────────────────────┐
 │ ‹  [lamp] Phòng học im lặng          👥  │  ChannelHeader · room-chat (back thay ≡)
 │    Chat của phòng                        │
-│ [lamp] Bình đã bắt đầu phiên học · 25/5  │  MessageBubble · system (icon pha)
+│ [lamp] Bình đã bắt đầu phiên học · chu kỳ 25/5  MessageBubble · system (icon pha)
 │   21:11                                  │
 │ (C) Chi  21:37                           │
 │     Ai có file đề cương không?           │
@@ -600,7 +600,7 @@ Không áp dụng: `empty`, `os-permission`.
 ### Trạng thái
 | State | Khác gì so với S-HOME-01 cùng tên | Chữ riêng |
 |---|---|---|
-| `default` | Header `room-chat`; có tin hệ thống phiên học; `MiniPlayer` (An đang ở phòng) | Tin hệ thống: "Bình đã bắt đầu phiên học · 25/5" · "Phiên học đã kết thúc · 1 giờ 40 phút" |
+| `default` | Header `room-chat`; có tin hệ thống phiên học; `MiniPlayer` (An đang ở phòng) | Tin hệ thống: "Bình đã bắt đầu phiên học · chu kỳ 25/5" · "Phiên học đã kết thúc · 1 giờ 40 phút" |
 | `not-in-room` | Mở từ S-ROOM-01/02 `not-joined`: không `MiniPlayer` | |
 | `empty` | Chưa có tin; frame vẽ ở "Phòng thảo luận nhóm" (phòng chưa có ai nhắn) | "Chat của Phòng thảo luận nhóm" · "Tin nhắn ở đây dành cho người trong và ngoài phòng. Thông báo phiên học cũng hiện ở đây." |
 | `forbidden` | Không có `SEND_MESSAGES` ở kênh voice | Như S-HOME-01 `forbidden` |

@@ -886,8 +886,8 @@ Câu chữ dựng ở app **theo người xem** từ loại + tham số của ti
 |---|---|---|
 | Tham gia server | `arrow-right` | "**Dũng** đã tham gia server" (vào kênh tin chào mừng của server — 02, CR-17 #2) |
 | Ghim | `pin` | "**Chi** đã ghim một tin nhắn · **Xem**" |
-| Phiên học bắt đầu (chat của phòng) | icon pha `lamp-desk` màu `phase-focus` | "**Bình** đã bắt đầu phiên học · 25/5" |
-| Phiên học kết thúc (chat của phòng) | `square` | "Phiên học đã kết thúc · 1 giờ 40 phút" |
+| Phiên học bắt đầu (chat của phòng) | icon pha `lamp-desk` màu `phase-focus` | "**Bình** đã bắt đầu phiên học · chu kỳ 25/5" (07/12/2026: thêm "chu kỳ" — "25/5" đứng một mình đọc như ngày 25 tháng 5) |
+| Phiên học kết thúc (chat của phòng) | `circle-stop` (07/12/2026: `square` rỗng trông như checkbox chưa tick) | "Phiên học đã kết thúc · 1 giờ 40 phút" |
 | Buổi học (Study Event) kết thúc | `calendar-check` | "Buổi học đã kết thúc" |
 | Nhắc hạn việc (v1.9, CR-20 #3, #4) | `alarm-clock` | "Còn 24 giờ tới hạn: **Nộp báo cáo giữa kỳ** · bạn, Bình, Chi và 4 người khác · **Xem việc**" / "Còn 2 giờ tới hạn: …". Không ghi lại ngày giờ của hạn. Tên việc đậm 600 `text-primary`, cắt ở ranh giới từ, tối đa **60 ký tự** + "…". Tên người là **chữ thường** `text-secondary` (không phải mention, không đậm): tối đa **3**, người đang xem đứng đầu nếu được giao (ghi "bạn"), còn lại theo lúc được giao, rồi "và N người khác"; không còn người được giao nào xem được kênh → tên người tạo. "**Xem việc**" (đậm, `primary`, như "· **Xem**" của tin ghim) → S-TASK-02; chạm phần còn lại không làm gì; việc đã xóa / mất quyền → S-TASK-02 `lost-access` |
 | Cuộc gọi (DM / Group DM, v1.9, CR-25 #1, #2) | xem bảng dưới | Ghi ai gọi, theo người xem |

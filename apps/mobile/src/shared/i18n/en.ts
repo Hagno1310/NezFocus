@@ -1249,7 +1249,7 @@ export const en: Strings = {
     rateLimited_other:
       'You are sending too fast · retrying in {{count}} seconds',
     memberJoin: '{{name}} joined the server',
-    sessionStarted: '{{name}} started a study session · {{cycle}}',
+    sessionStarted: '{{name}} started a study session · {{cycle}} cycle',
     sessionEnded: 'Study session ended · {{duration}}',
     pin: 'Pin message',
     unpin: 'Unpin',

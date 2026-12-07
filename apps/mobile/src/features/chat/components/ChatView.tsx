@@ -9,11 +9,11 @@ import { currentLanguage } from '../../../shared/i18n';
 import {
   AlarmClock,
   ArrowRight,
+  CircleStop,
   CloudOff,
   Pin,
   RotateCw,
   SendHorizontal,
-  Square,
   Trash2,
 } from 'lucide-react-native';
 import { phaseIcon } from '../../../shared/ui/Focus';
@@ -840,7 +840,7 @@ export function ChatView({
         return {
           sentence: 'chat.sessionEnded',
           values: sessionValues(m),
-          icon: Square,
+          icon: CircleStop,
         };
     }
   };

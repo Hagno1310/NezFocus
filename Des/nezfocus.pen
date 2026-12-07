@@ -160487,7 +160487,7 @@
                   "width": "fill_container",
                   "descendants": {
                     "YWVmJ": {
-                      "icon": "square",
+                      "icon": "circle-stop",
                       "fill": "$text-tertiary"
                     },
                     "RirdE": {
@@ -160522,7 +160522,7 @@
                       "fill": "$phase-focus"
                     },
                     "RirdE": {
-                      "content": "Bình đã bắt đầu phiên học · 25/5"
+                      "content": "Bình đã bắt đầu phiên học · chu kỳ 25/5"
                     },
                     "zWRpQ": {
                       "content": "21:11"
@@ -160726,7 +160726,7 @@
                   "width": "fill_container",
                   "descendants": {
                     "YWVmJ": {
-                      "icon": "square",
+                      "icon": "circle-stop",
                       "fill": "$text-tertiary"
                     },
                     "RirdE": {
@@ -160761,7 +160761,7 @@
                       "fill": "$phase-focus"
                     },
                     "RirdE": {
-                      "content": "Bình đã bắt đầu phiên học · 25/5"
+                      "content": "Bình đã bắt đầu phiên học · chu kỳ 25/5"
                     },
                     "zWRpQ": {
                       "content": "21:11"
@@ -161108,7 +161108,7 @@
                   "width": "fill_container",
                   "descendants": {
                     "YWVmJ": {
-                      "icon": "square",
+                      "icon": "circle-stop",
                       "fill": "$text-tertiary"
                     },
                     "RirdE": {
@@ -161143,7 +161143,7 @@
                       "fill": "$phase-focus"
                     },
                     "RirdE": {
-                      "content": "Bình đã bắt đầu phiên học · 25/5"
+                      "content": "Bình đã bắt đầu phiên học · chu kỳ 25/5"
                     },
                     "zWRpQ": {
                       "content": "21:11"
@@ -161949,7 +161949,7 @@
                   "width": "fill_container",
                   "descendants": {
                     "YWVmJ": {
-                      "icon": "square",
+                      "icon": "circle-stop",
                       "fill": "$text-tertiary"
                     },
                     "RirdE": {
@@ -161984,7 +161984,7 @@
                       "fill": "$phase-focus"
                     },
                     "RirdE": {
-                      "content": "Bình đã bắt đầu phiên học · 25/5"
+                      "content": "Bình đã bắt đầu phiên học · chu kỳ 25/5"
                     },
                     "zWRpQ": {
                       "content": "21:11"

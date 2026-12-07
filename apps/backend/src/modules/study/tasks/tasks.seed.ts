@@ -171,9 +171,12 @@ export async function seedTasks({ db, ids, now }: SeedContext) {
       if (!creator) continue;
       const due = s.due ? at(s.due) : null;
       const done = s.done ? at(s.done) : null;
-      // Made a week before it was due or done, a day ago when neither.
+      // Made a week before it was due or done, never later than a day ago.
       const start = new Date(
-        (done ?? due ?? now).getTime() - (s.due || s.done ? 7 : 1) * 86_400_000,
+        Math.min(
+          (done ?? due ?? now).getTime() - 7 * 86_400_000,
+          now.getTime() - 86_400_000,
+        ),
       );
       const id = ids.next();
       await db.insert(tasks).values({

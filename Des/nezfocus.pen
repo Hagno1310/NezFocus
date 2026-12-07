@@ -46431,8 +46431,13 @@
                   "id": "nqu6a",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -46478,36 +46483,57 @@
                           "id": "Pv2KF",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "JMer0",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "DSDC6",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "vwbpI",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "b3IwL",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "LB36Y",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "JMer0",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "vwbpI",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "LB36Y",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -46591,8 +46617,8 @@
                       "id": "DvRZx",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -47028,7 +47054,7 @@
                                   ],
                                   "id": "XgY6g",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -47066,7 +47092,7 @@
                                   ],
                                   "id": "M5FB1",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -47104,7 +47130,7 @@
                                   ],
                                   "id": "Y79iX",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -47142,7 +47168,7 @@
                                   ],
                                   "id": "q09WB",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -47180,7 +47206,7 @@
                                   ],
                                   "id": "FA7vh",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -47241,15 +47267,20 @@
                           "type": "frame",
                           "id": "a0H3e",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "M0bZo",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "S5gEE7",
@@ -47479,8 +47510,13 @@
                   "id": "kx2vL",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -47526,36 +47562,57 @@
                           "id": "RFwe9",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "jpk4N",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "oPde3",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "FxEKy",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "jSaxy",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "Ae9wv",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "jpk4N",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "FxEKy",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "Ae9wv",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -47639,8 +47696,8 @@
                       "id": "duICJ",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -48076,7 +48133,7 @@
                                   ],
                                   "id": "EbC9u",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -48114,7 +48171,7 @@
                                   ],
                                   "id": "SSLey",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -48152,7 +48209,7 @@
                                   ],
                                   "id": "fniyb",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -48190,7 +48247,7 @@
                                   ],
                                   "id": "Zu19j",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -48228,7 +48285,7 @@
                                   ],
                                   "id": "MRSqB",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -48289,15 +48346,20 @@
                           "type": "frame",
                           "id": "ZWWX8",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "iPgNZ",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "wqvlg",
@@ -48536,8 +48598,13 @@
                   "id": "Vj2C2",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -48583,36 +48650,57 @@
                           "id": "QSyKX",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "BXi22",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "yhg6I",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "jg62V",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "Q8H5P",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "SVVbQ",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "BXi22",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "jg62V",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "SVVbQ",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -48696,8 +48784,8 @@
                       "id": "IgINQ",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -49133,7 +49221,7 @@
                                   ],
                                   "id": "F94iB",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -49171,7 +49259,7 @@
                                   ],
                                   "id": "Qgenz",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -49209,7 +49297,7 @@
                                   ],
                                   "id": "VsLMZ",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -49247,7 +49335,7 @@
                                   ],
                                   "id": "YVULZ",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -49285,7 +49373,7 @@
                                   ],
                                   "id": "Ktemr",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -49346,15 +49434,20 @@
                           "type": "frame",
                           "id": "dHCKL",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "HZVjS",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "FktQl",
@@ -49711,8 +49804,13 @@
                   "id": "NsTDn",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -50339,8 +50437,13 @@
                   "id": "HltHJ",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -50386,36 +50489,57 @@
                           "id": "X1PQSe",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "o0m4X",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "YMUbQ",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "qgjyx",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "0",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "IRp4o",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "0"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "FYAdU",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "o0m4X",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "qgjyx",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "0",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "FYAdU",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -50510,8 +50634,8 @@
                       "id": "j7BXrU",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -50947,7 +51071,7 @@
                                   ],
                                   "id": "aIppm",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -50985,7 +51109,7 @@
                                   ],
                                   "id": "BleqD",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -51023,7 +51147,7 @@
                                   ],
                                   "id": "oaunb",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -51061,7 +51185,7 @@
                                   ],
                                   "id": "C1joZs",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -51160,15 +51284,20 @@
                           "type": "frame",
                           "id": "XedUL",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "RdAyL",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "FvqbW",
@@ -51736,8 +51865,13 @@
                   "id": "ro47X",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -51783,36 +51917,57 @@
                           "id": "hUGFf",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "OZhGQ",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "s3XlBh",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "q6rthV",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "M7K3DM",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "St9ab",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "OZhGQ",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "q6rthV",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "St9ab",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -51896,8 +52051,8 @@
                       "id": "pYSqy",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -52333,7 +52488,7 @@
                                   ],
                                   "id": "u4GNOA",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -52371,7 +52526,7 @@
                                   ],
                                   "id": "pfgoY",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -52409,7 +52564,7 @@
                                   ],
                                   "id": "dUsPN",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -52447,7 +52602,7 @@
                                   ],
                                   "id": "a2ItT",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -52485,7 +52640,7 @@
                                   ],
                                   "id": "jXgFS",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -52546,15 +52701,20 @@
                           "type": "frame",
                           "id": "bLTY4",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "AFHCX",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "c3iEj",
@@ -53178,8 +53338,13 @@
                   "id": "CySeu",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -53225,36 +53390,57 @@
                           "id": "v2pPIT",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "IZAKp",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "d1rzZ",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "odVtJ",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "keiQj",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "CoyTj",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "IZAKp",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "odVtJ",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "CoyTj",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -53338,8 +53524,8 @@
                       "id": "sHS3i",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -53775,7 +53961,7 @@
                                   ],
                                   "id": "s21Go",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -53813,7 +53999,7 @@
                                   ],
                                   "id": "yLugx",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -53851,7 +54037,7 @@
                                   ],
                                   "id": "SexbU",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -53889,7 +54075,7 @@
                                   ],
                                   "id": "UlYO1",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -53927,7 +54113,7 @@
                                   ],
                                   "id": "Fa52a",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -53988,15 +54174,20 @@
                           "type": "frame",
                           "id": "DuVC6",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "a5HUT",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "L7zIQ",
@@ -54334,8 +54525,13 @@
                   "id": "i4qBE",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -54657,8 +54853,13 @@
                   "id": "ouseH",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -54704,36 +54905,57 @@
                           "id": "IsNI1",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "CeLo2",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "FYq4x",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "TDACb",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "e9jzlO",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "EzBGb",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "CeLo2",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "TDACb",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "EzBGb",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -54817,8 +55039,8 @@
                       "id": "RSQYA",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -55254,7 +55476,7 @@
                                   ],
                                   "id": "kvQxG",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -55292,7 +55514,7 @@
                                   ],
                                   "id": "p7ToaX",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -55330,7 +55552,7 @@
                                   ],
                                   "id": "VfEB4",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -55368,7 +55590,7 @@
                                   ],
                                   "id": "h0e0K4",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -55406,7 +55628,7 @@
                                   ],
                                   "id": "RFZm7",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -55467,15 +55689,20 @@
                           "type": "frame",
                           "id": "opE5Z",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "nH2nw",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "e5Okc",
@@ -56056,8 +56283,13 @@
                   "id": "jYbis",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -56103,36 +56335,57 @@
                           "id": "BFpbV",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "XXTaS",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "l99hIK",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "ir5PF",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "E23TdH",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "djMQ1",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "XXTaS",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ir5PF",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "djMQ1",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -56216,8 +56469,8 @@
                       "id": "XCXer",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -56653,7 +56906,7 @@
                                   ],
                                   "id": "k8d5xv",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -56691,7 +56944,7 @@
                                   ],
                                   "id": "kW1rC",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -56729,7 +56982,7 @@
                                   ],
                                   "id": "X8mU40",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -56767,7 +57020,7 @@
                                   ],
                                   "id": "FITwx",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -56805,7 +57058,7 @@
                                   ],
                                   "id": "SJdTt",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -56866,15 +57119,20 @@
                           "type": "frame",
                           "id": "kUJdS",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "GKfvm",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "mG6Ra",
@@ -57477,8 +57735,13 @@
                   "id": "gAFoo",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -57524,36 +57787,57 @@
                           "id": "j1T4aE",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "EAaXP",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "lhrxn",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "LMAmE",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "fSXmb",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "U7teka",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "EAaXP",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "LMAmE",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "U7teka",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -57637,8 +57921,8 @@
                       "id": "ZengW",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -58074,7 +58358,7 @@
                                   ],
                                   "id": "rWKDr",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -58112,7 +58396,7 @@
                                   ],
                                   "id": "DGQYv",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -58150,7 +58434,7 @@
                                   ],
                                   "id": "JC75o",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -58188,7 +58472,7 @@
                                   ],
                                   "id": "b3yKdu",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -58226,7 +58510,7 @@
                                   ],
                                   "id": "r3Ypdp",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -58287,15 +58571,20 @@
                           "type": "frame",
                           "id": "u22C9",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "WeF0M",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "uRjzR",
@@ -58532,8 +58821,13 @@
                   "id": "axJ2i",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -58579,36 +58873,57 @@
                           "id": "I9iLx",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "G5WOd",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "UeZsB",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "lRIRE",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "H7Xbw",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "utrSk",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "G5WOd",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "lRIRE",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "utrSk",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -58692,8 +59007,8 @@
                       "id": "Dx2ll",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -59129,7 +59444,7 @@
                                   ],
                                   "id": "RdKjf",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -59167,7 +59482,7 @@
                                   ],
                                   "id": "rnYYL",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -59205,7 +59520,7 @@
                                   ],
                                   "id": "Slxr7",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -59243,7 +59558,7 @@
                                   ],
                                   "id": "zXTfn",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -59281,7 +59596,7 @@
                                   ],
                                   "id": "mRx86",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -59342,15 +59657,20 @@
                           "type": "frame",
                           "id": "iUf8s",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "c3cQu",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "jtfMV",
@@ -59707,8 +60027,13 @@
                   "id": "W2EMO",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -82921,8 +83246,13 @@
                   "id": "dUw4m",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -82968,36 +83298,57 @@
                           "id": "E4WcMb",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "P3kTk2",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "Pbq4g",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "c0OaqF",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "JeUxG",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "fffZj",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "P3kTk2",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "c0OaqF",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "fffZj",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -83081,8 +83432,8 @@
                       "id": "r2tBNr",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -83518,7 +83869,7 @@
                                   ],
                                   "id": "OXMi3",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -83556,7 +83907,7 @@
                                   ],
                                   "id": "vEmxF",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -83594,7 +83945,7 @@
                                   ],
                                   "id": "P8hbTk",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -83632,7 +83983,7 @@
                                   ],
                                   "id": "zmZoy",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -83670,7 +84021,7 @@
                                   ],
                                   "id": "wThdk",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -83731,15 +84082,20 @@
                           "type": "frame",
                           "id": "G7Xwfg",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "HM1BN",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "V5gGg",
@@ -87088,8 +87444,13 @@
                   "id": "We3wO",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -87135,36 +87496,57 @@
                           "id": "afaCV",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "evuRh",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "MMNFX",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "L1n5Rb",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "mtzdk",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "T4xjoX",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "evuRh",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "L1n5Rb",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "T4xjoX",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -87248,8 +87630,8 @@
                       "id": "ghDoD",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -87685,7 +88067,7 @@
                                   ],
                                   "id": "KKusD",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -87723,7 +88105,7 @@
                                   ],
                                   "id": "s9azwq",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -87761,7 +88143,7 @@
                                   ],
                                   "id": "qgQzm",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -87799,7 +88181,7 @@
                                   ],
                                   "id": "H0d3q",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -87837,7 +88219,7 @@
                                   ],
                                   "id": "kHNY2",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -87898,15 +88280,20 @@
                           "type": "frame",
                           "id": "X0akSN",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "xojg6",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "C9MUF",
@@ -88483,8 +88870,13 @@
                   "id": "VTUzd",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -88530,36 +88922,57 @@
                           "id": "DT9BH",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "Xrg8e",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "vyj9l",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "ACFE9",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "m9wzE",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "M8gPNA",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "Xrg8e",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ACFE9",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "M8gPNA",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -88643,8 +89056,8 @@
                       "id": "YTVWM",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -89080,7 +89493,7 @@
                                   ],
                                   "id": "J5dVxb",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -89118,7 +89531,7 @@
                                   ],
                                   "id": "w6CQk",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -89156,7 +89569,7 @@
                                   ],
                                   "id": "dq4bY",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -89194,7 +89607,7 @@
                                   ],
                                   "id": "QLxGN",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -89232,7 +89645,7 @@
                                   ],
                                   "id": "vtplj",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -89293,15 +89706,20 @@
                           "type": "frame",
                           "id": "XB6rB",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "SwkSO",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "IqyP8",
@@ -96286,8 +96704,13 @@
                   "id": "f9OdgL",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -96333,36 +96756,57 @@
                           "id": "XRSlI",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "Y4aD4",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "xAyvp",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "Kpuno",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "412",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "o9vkaI",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "4"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "yn9mY",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "Y4aD4",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "Kpuno",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "412",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "yn9mY",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -96446,8 +96890,8 @@
                       "id": "C830i7",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -96845,7 +97289,7 @@
                                   ],
                                   "id": "b3QQU",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 16
                                 },
@@ -96883,7 +97327,7 @@
                                   ],
                                   "id": "G8oq3B",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -96921,7 +97365,7 @@
                                   ],
                                   "id": "tPfRR",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -96959,7 +97403,7 @@
                                   ],
                                   "id": "UzMgo",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -96997,7 +97441,7 @@
                                   ],
                                   "id": "pvXuN",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -97035,7 +97479,7 @@
                                   ],
                                   "id": "lsvWM",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -97096,15 +97540,20 @@
                           "type": "frame",
                           "id": "i40I3",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "dQvX1",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "NyH3s",
@@ -332331,8 +332780,13 @@
                   "id": "wXFID",
                   "name": "This week",
                   "width": "fill_container",
+                  "fill": "$surface-1",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
                   "layout": "vertical",
                   "gap": 12,
+                  "padding": 16,
                   "children": [
                     {
                       "type": "frame",
@@ -332378,36 +332832,57 @@
                           "id": "d0kBaM",
                           "name": "Stats",
                           "width": "fill_container",
-                          "gap": 32,
+                          "layout": "vertical",
+                          "gap": 4,
                           "children": [
                             {
                               "type": "frame",
-                              "id": "mQkKX",
-                              "name": "Stat",
-                              "gap": 6,
-                              "alignItems": "end",
+                              "id": "d0QkV",
+                              "name": "Flame streak",
+                              "gap": 8,
+                              "alignItems": "center",
                               "children": [
                                 {
-                                  "type": "text",
-                                  "id": "ErDPZ",
-                                  "name": "Number",
-                                  "fill": "$text-primary",
-                                  "content": "6",
-                                  "lineHeight": 1.25,
-                                  "fontFamily": "$font-numeric",
-                                  "fontSize": "$type-stat",
-                                  "fontWeight": "600"
+                                  "id": "rElmw",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "Streak flame",
+                                  "width": 24,
+                                  "height": 24
                                 },
                                 {
-                                  "type": "text",
-                                  "id": "vF93B",
-                                  "name": "Unit",
-                                  "fill": "$text-secondary",
-                                  "content": "ngày liên tiếp",
-                                  "lineHeight": 1.7,
-                                  "fontFamily": "$font-text",
-                                  "fontSize": "$type-body-sm",
-                                  "fontWeight": "500"
+                                  "type": "frame",
+                                  "id": "mQkKX",
+                                  "name": "Stat",
+                                  "gap": 6,
+                                  "alignItems": "end",
+                                  "children": [
+                                    {
+                                      "type": "text",
+                                      "id": "ErDPZ",
+                                      "name": "Number",
+                                      "fill": "$text-primary",
+                                      "content": "6",
+                                      "lineHeight": 1.25,
+                                      "fontFamily": "$font-numeric",
+                                      "fontSize": "$type-stat",
+                                      "fontWeight": "600"
+                                    },
+                                    {
+                                      "type": "text",
+                                      "id": "vF93B",
+                                      "name": "Unit",
+                                      "fill": "$text-secondary",
+                                      "content": "ngày liên tiếp",
+                                      "lineHeight": 1.7,
+                                      "fontFamily": "$font-text",
+                                      "fontSize": "$type-body-sm",
+                                      "fontWeight": "500"
+                                    }
+                                  ]
                                 }
                               ]
                             },
@@ -332491,8 +332966,8 @@
                       "id": "wylNE",
                       "name": "Week chart wrap",
                       "width": "fill_container",
-                      "height": 72,
-                      "gap": 6,
+                      "layout": "vertical",
+                      "gap": 4,
                       "children": [
                         {
                           "type": "frame",
@@ -332896,7 +333371,7 @@
                                   ],
                                   "id": "mTnD6",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 40
                                 },
@@ -332934,7 +333409,7 @@
                                   ],
                                   "id": "q0ngT",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 32
                                 },
@@ -332972,7 +333447,7 @@
                                   ],
                                   "id": "jCPep",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 28
                                 },
@@ -333010,7 +333485,7 @@
                                   ],
                                   "id": "cYbxZ",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 48
                                 },
@@ -333048,7 +333523,7 @@
                                   ],
                                   "id": "G6MaO3",
                                   "name": "Bar",
-                                  "fill": "$surface-3",
+                                  "fill": "$bar-reached",
                                   "width": "fill_container",
                                   "height": 36
                                 },
@@ -333109,15 +333584,20 @@
                           "type": "frame",
                           "id": "L20am",
                           "name": "Line label",
-                          "height": "fill_container",
-                          "layout": "vertical",
-                          "padding": [
-                            31,
-                            0,
-                            0,
-                            0
-                          ],
+                          "gap": 4,
+                          "alignItems": "center",
                           "children": [
+                            {
+                              "type": "text",
+                              "id": "PQiTh",
+                              "name": "Line key dash",
+                              "fill": "$border-input",
+                              "content": "- -",
+                              "lineHeight": 1.4,
+                              "fontFamily": "$font-text",
+                              "fontSize": "$type-label",
+                              "fontWeight": "normal"
+                            },
                             {
                               "type": "text",
                               "id": "fFfU4",

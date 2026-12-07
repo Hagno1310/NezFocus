@@ -118,8 +118,7 @@ export function MyTasksScreen({
   const refresh = () => {
     setGroupNow(nowMs());
     setRefreshing(true);
-    list
-      .refresh()
+    Promise.all([all.refresh(), list.refresh()])
       .catch(() =>
         showToast({
           icon: CircleAlert,
@@ -129,6 +128,15 @@ export function MyTasksScreen({
       )
       .finally(() => setRefreshing(false));
   };
+
+  const pull = (
+    <RefreshControl
+      refreshing={refreshing}
+      onRefresh={refresh}
+      colors={[colors.primary]}
+      progressBackgroundColor={colors['surface-1']}
+    />
+  );
 
   const closeSearch = () => {
     setSearching(false);
@@ -294,9 +302,9 @@ export function MyTasksScreen({
 
   if (nothingAtAll && !searching)
     return screen(
-      <View style={styles.middle}>
+      <ScrollView contentContainerStyle={styles.middle} refreshControl={pull}>
         <InlineEmpty title={t('tasks.empty')} body={t('tasks.mineEmptyBody')} />
-      </View>,
+      </ScrollView>,
     );
 
   const isSearch = q !== '';
@@ -379,14 +387,7 @@ export function MyTasksScreen({
     <FlatList
       data={rows}
       keyboardShouldPersistTaps="handled"
-      refreshControl={
-        <RefreshControl
-          refreshing={refreshing}
-          onRefresh={refresh}
-          colors={[colors.primary]}
-          progressBackgroundColor={colors['surface-1']}
-        />
-      }
+      refreshControl={pull}
       ListHeaderComponent={
         allDone(rows) && !isSearch ? (
           <InlineEmpty
@@ -521,7 +522,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
   },
   center: { textAlign: 'center' },
-  middle: { flex: 1, justifyContent: 'center' },
+  middle: { flexGrow: 1, justifyContent: 'center' },
   loading: { paddingHorizontal: space[3], gap: space[3], paddingTop: space[3] },
   skeletonRow: { flexDirection: 'row', gap: space[2] + space[1] },
   skeletonGap: { height: space[2] },

@@ -605,8 +605,10 @@ export const en: Strings = {
       revokeTitle: 'Revoke invite {{code}}?',
       revokeBody: 'This link will stop working. People who joined stay.',
       revoked: 'Invite revoked',
-      empty: 'No active invites',
-      emptyBody: 'Invites made with “Invite” show up here.',
+      empty: 'No invite links yet',
+      emptyBody:
+        'Make a link to bring friends into the server. Links that still work stay here.',
+      create: 'Invite',
       cancel: 'Cancel',
     },
     bans: {

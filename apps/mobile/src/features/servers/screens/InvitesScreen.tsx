@@ -1,12 +1,21 @@
 import { inviteUrl, type ServerInviteList } from '@nezfocus/shared';
 import * as Clipboard from 'expo-clipboard';
-import { EllipsisVertical, Link, Link2Off } from 'lucide-react-native';
+import {
+  EllipsisVertical,
+  Link,
+  Link2Off,
+  UserPlus,
+} from 'lucide-react-native';
 import { useEffect, useEffectEvent, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FlatList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
+import {
+  inviteSheetStore,
+  openInviteSheet,
+} from '../../../domain/invites/inviteSheetStore';
 import { inviteExpiry, inviteUses } from '../../../domain/servers/serverLists';
 import { space, typography, useTheme } from '../../../shared/theme';
 import { IconButton } from '../../../shared/ui/Button';
@@ -44,6 +53,15 @@ export function InvitesScreen({
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const invites = useServerInvites(serverId);
   const revoke = useRevokeInvite(serverId);
+  // The invite sheet may have made, changed or revoked a link: reload once it closes.
+  const refetch = invites.refetch;
+  useEffect(
+    () =>
+      inviteSheetStore.subscribe((now, before) => {
+        if (before.open && !now.open) void refetch();
+      }),
+    [refetch],
+  );
   const now = useNow(60_000).getTime();
   const [menu, setMenu] = useState<Invite | null>(null);
   const [confirm, setConfirm] = useState<Invite | null>(null);
@@ -99,6 +117,13 @@ export function InvitesScreen({
         <EmptyState
           title={t('servers.invites.empty')}
           body={t('servers.invites.emptyBody')}
+          // Not a dead end: make one from here (S-HOME-07).
+          action={{
+            label: t('servers.invites.create'),
+            icon: UserPlus,
+            variant: 'secondary',
+            onPress: () => openInviteSheet(serverId),
+          }}
         />
       ) : (
         <FlatList

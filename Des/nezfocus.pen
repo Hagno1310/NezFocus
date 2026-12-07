@@ -303668,13 +303668,25 @@
                       "enabled": false
                     },
                     "KrynN": {
-                      "content": "Chưa có lời mời nào còn hiệu lực"
+                      "content": "Chưa có link mời nào"
                     },
                     "N6csD": {
-                      "content": "Lời mời tạo từ “Mời bạn” sẽ hiện ở đây."
+                      "content": "Tạo link để rủ bạn bè vào server. Link còn dùng được sẽ nằm ở đây."
                     },
                     "oVwfk": {
-                      "enabled": false
+                      "enabled": true,
+                      "fill": "#00000000",
+                      "stroke": "$border-input",
+                      "strokeWidth": 1
+                    },
+                    "oVwfk/G1jKj": {
+                      "enabled": true,
+                      "icon": "user-plus",
+                      "fill": "$primary"
+                    },
+                    "oVwfk/hOEYm": {
+                      "content": "Mời bạn",
+                      "fill": "$primary"
                     }
                   }
                 }

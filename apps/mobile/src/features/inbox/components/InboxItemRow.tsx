@@ -41,6 +41,7 @@ export function InboxItemRow({
   onPress,
   note,
   children,
+  also = [],
 }: {
   item: InboxItem;
   time: string;
@@ -49,9 +50,11 @@ export function InboxItemRow({
   onPress: () => void;
   note?: string;
   children?: ReactNode;
+  // Older missed calls folded into this row: counted, and the row unread if any is.
+  also?: InboxItem[];
 }) {
   const { t } = useTranslation();
-  const line = inboxLine(t, item, now, timeZone);
+  const line = inboxLine(t, item, now, timeZone, 1 + also.length);
   const v = line.visual;
   return (
     <NotificationRow
@@ -72,7 +75,7 @@ export function InboxItemRow({
       body={line.body}
       source={line.source}
       time={time}
-      unread={!item.read}
+      unread={!item.read || also.some((i) => !i.read)}
       unreadLabel={t('inbox.unread')}
       onPress={onPress}
       note={note}

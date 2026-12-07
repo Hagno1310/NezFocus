@@ -6,7 +6,8 @@ import {
   type StudySessionRow,
   type StudyStatsResponse,
 } from '@nezfocus/shared';
-import { ChevronLeft, ChevronRight, Flame } from 'lucide-react-native';
+import { ChevronLeft, ChevronRight } from 'lucide-react-native';
+import { StreakFlame } from '../../../shared/ui/StreakFlame';
 import type { TFunction } from 'i18next';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -38,7 +39,6 @@ import { useOnline } from '../../gateway/hooks/useOnline';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button, IconButton } from '../../../shared/ui/Button';
 import { EmptyState, Skeleton } from '../../../shared/ui/Feedback';
-import { Icon } from '../../../shared/ui/Icon';
 import { Mascot } from '../../../shared/ui/Mascot';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
@@ -245,7 +245,7 @@ function Current({ stats }: { stats: StudyStatsResponse }) {
         </View>
       )}
       <View style={styles.streak}>
-        <Icon as={Flame} size="xl" color="text-secondary" />
+        <StreakFlame size={size.icon.xl} streak={streak} />
         <StatText text={`${streak} ${t('study.streakUnit')}`} />
       </View>
       {/* STUDY-03 AC2: neutral, no mascot. Frames: plain label text; "Dài nhất: 14 ngày" never splits. */}

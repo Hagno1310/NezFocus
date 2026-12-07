@@ -6,13 +6,13 @@ import {
 } from '@react-navigation/native';
 import {
   BellOff,
-  Flame,
   Pause,
   Play,
   SkipForward,
   Smartphone,
   Square,
 } from 'lucide-react-native';
+import { StreakFlame } from '../../../shared/ui/StreakFlame';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStudyStats } from '../hooks/useStudyStats';
@@ -370,7 +370,7 @@ function Ended({
         ))}
         {!tooShort && !!streak && (
           <View style={styles.row}>
-            <Icon as={Flame} size="sm" color="text-secondary" />
+            <StreakFlame size={size.icon.sm} streak={streak} />
             <Text variant="body-sm" color="text-secondary">
               {t('study.summaryStreak', { days: streak })}
             </Text>

@@ -8,6 +8,7 @@ import {
   canGoBack,
   canGoForward,
   comparison,
+  flameLevel,
   isMilestone,
   liveFocusSeconds,
   msUntilMidnight,
@@ -242,6 +243,12 @@ describe('choosing a period (S-STUDY-03)', () => {
     expect(weekRange('2025-12-29', '2026-01-04', '2026-10-18')).toBe(
       '29/12/2025 – 04/01/2026',
     );
+  });
+
+  it('flame level steps up at 7 / 30 / 100', () => {
+    expect([0, 1, 6, 7, 29, 30, 99, 100, 365].map(flameLevel)).toEqual([
+      0, 1, 1, 2, 2, 3, 3, 4, 4,
+    ]);
   });
 
   it('milestones 7 / 30 / 100', () => {

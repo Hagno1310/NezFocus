@@ -208,6 +208,11 @@ export const monthLabel = (from: string) =>
 
 export const isMilestone = (streak: number) => [7, 30, 100].includes(streak);
 
+// The flame's level (chốt 07/12/2026): it changes colour at each milestone, 0 = unlit.
+export type FlameLevel = 0 | 1 | 2 | 3 | 4;
+export const flameLevel = (streak: number): FlameLevel =>
+  streak >= 100 ? 4 : streak >= 30 ? 3 : streak >= 7 ? 2 : streak >= 1 ? 1 : 0;
+
 // Local wall time of an instant in the user's time zone (history follows study-stats.timezone).
 const formatters = new Map<string, Intl.DateTimeFormat>();
 export function localTime(iso: string, timeZone: string) {

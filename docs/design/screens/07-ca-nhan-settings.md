@@ -212,8 +212,7 @@ Trong frame không còn hàng v1.x nào (kể cả hàng ẩn): analytics và t�
 │ Ẩn nội dung xem trước           [● ]     │  Switch
 │ Thông báo chỉ hiện "Bạn có tin nhắn mới" │
 │ Luôn phát âm báo chuyển pha     [● ]     │  Switch
-│ Kể cả khi máy đang im lặng               │
-│ hoặc Không làm phiền                     │
+│ Kể cả khi máy đang im lặng hoặc Không làm phiền │  một dòng, tự xuống dòng theo bề rộng
 │ [▶ Nghe thử]                             │  Button · text · S, icon play (v1.9, CR-24)
 │ Âm thanh và rung                       › │  mở Cài đặt Android của app
 │ Chỉnh riêng cho Tin nhắn, Cuộc gọi, Nhắc học tập trong Cài đặt của máy │

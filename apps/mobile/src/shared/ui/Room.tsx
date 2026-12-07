@@ -84,7 +84,12 @@ export function ParticipantTile({
     >
       {video ?? (
         <View style={[styles.avatarArea, { bottom: size.videoTileBar }]}>
-          <Avatar name={name} uri={avatar} size={56} self={self} />
+          <Avatar
+            name={name}
+            uri={avatar}
+            size={width >= 200 ? 96 : 56}
+            self={self}
+          />
         </View>
       )}
       <View style={[styles.bar, { backgroundColor: colors.scrim }]}>
@@ -329,9 +334,10 @@ export function VideoGrid({ children }: { children: ReactNode }) {
   return <View style={styles.grid}>{children}</View>;
 }
 
-// C-18: one tile takes the whole width, more share two columns.
-export const gridTileWidth = (width: number, count: number) =>
-  count === 1 ? width : (width - space[2]) / 2;
+// C-18: one tile takes the whole width, more share two columns. Chốt 07/12/2026: alone with
+// the camera off, the tile is 60% wide (a full-width tile was mostly empty around the avatar).
+export const gridTileWidth = (width: number, count: number, video = true) =>
+  count === 1 ? (video ? width : width * 0.6) : (width - space[2]) / 2;
 
 const styles = StyleSheet.create({
   tile: { borderRadius: radius.button, overflow: 'hidden' },

@@ -471,7 +471,14 @@ export function VoiceRoomScreen({
     : Infinity;
   const tileWidth = Math.max(
     0,
-    Math.min(gridTileWidth(width - BODY_X * 2, room.tiles.length), fitWidth),
+    Math.min(
+      gridTileWidth(
+        width - BODY_X * 2,
+        room.tiles.length,
+        !!room.tiles[0]?.camera,
+      ),
+      fitWidth,
+    ),
   );
   const banner = !joined ? (
     layout.access === 'offline' && <SystemBanner kind="offline" />
@@ -929,7 +936,8 @@ const styles = StyleSheet.create({
     paddingBottom: space[3],
     gap: space[3],
   },
-  grid: { paddingBottom: space[2] },
+  // Chốt 07/12/2026: tiles and "Mời vào phòng" sit in the middle of the room's free height.
+  grid: { flexGrow: 1, justifyContent: 'center', paddingBottom: space[2] },
   invite: { alignSelf: 'center', marginTop: space[1] },
   startBar: {
     flexDirection: 'row',

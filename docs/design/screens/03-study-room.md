@@ -469,6 +469,7 @@ REQ-VC-03, DEC-11; component `StageView` (C-19, P3). Vị trí nút Chia sẻ tr
 - S-ROOM-01 lưới ô (C-18): ô thu nhỏ theo chiều cao còn lại (tỉ lệ 3:4 giữ nguyên, canh giữa) để tên trên ô và nút "Mời vào phòng" luôn thấy được mà không cuộn. Trước đây một ô rộng hết khung cao hơn vùng nội dung trên điện thoại 393 dp.
 - S-ROOM-02 hàng nút Host (5 nút): các nút chia đều bề ngang hàng thay cho rộng cố định 64; nhãn vẫn được xuống 2 dòng khi thiếu chỗ (360). Đĩa 56 nằm trong khung cao 64 như nút chính, để mọi nhãn cùng một hàng. Áp dụng cả hàng nút S-STUDY-02.
 - S-ROOM-09 `denied` trong phòng: dưới dòng "Bạn sẽ không được báo khi chuyển pha" có `Button · text · S` "Bật thông báo" → cài đặt hệ thống (cùng lối ra với banner ở S-STUDY-02).
+- (đánh giá thiết kế, chủ dự án duyệt) Lưới ô C-18: **một người, camera tắt** → ô rộng 60% bề ngang (vẫn 3:4), avatar 96 thay 56; khi bật camera ô vẫn rộng hết. Khối ô + "Mời vào phòng" nằm giữa phần cao còn trống trên thanh phiên học (trước đây bám đầu, để trống lớn phía dưới).
 - S-ROOM-03: khi chỉ có một người trong phòng, câu ghi chú là "Chỉ có bạn trong phòng. Bạn sẽ là người điều khiển." thay cho "Cả 1 người trong phòng sẽ cùng nhịp…".
 
 ## Câu hỏi còn mở

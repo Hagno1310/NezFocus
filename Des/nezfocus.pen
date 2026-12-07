@@ -408131,874 +408131,6 @@
         },
         {
           "type": "frame",
-          "id": "j3Q4Cg",
-          "x": 3250,
-          "y": 16548,
-          "name": "S-ROOM-EDGE · left-room-toast",
-          "theme": {
-            "mode": "dark"
-          },
-          "clip": true,
-          "width": 390,
-          "height": 844,
-          "fill": "$bg",
-          "layout": "vertical",
-          "children": [
-            {
-              "id": "rAsuW",
-              "type": "ref",
-              "ref": "TflF2",
-              "name": "Status bar",
-              "width": "fill_container",
-              "descendants": {
-                "vrS3t": {
-                  "content": "21:47"
-                }
-              }
-            },
-            {
-              "id": "XEzgu",
-              "type": "ref",
-              "ref": "RBLGf",
-              "name": "Channel header",
-              "width": "fill_container",
-              "descendants": {
-                "tHM8u": {
-                  "icon": "hash"
-                },
-                "MW3Av": {
-                  "content": "hoi-dap"
-                },
-                "p4CDu": {
-                  "enabled": true,
-                  "content": "Ôn thi Giải tích 2"
-                }
-              }
-            },
-            {
-              "type": "frame",
-              "id": "cNTfZ",
-              "name": "Messages",
-              "clip": true,
-              "width": "fill_container",
-              "height": "fill_container",
-              "layout": "vertical",
-              "padding": [
-                0,
-                0,
-                8,
-                0
-              ],
-              "justifyContent": "end",
-              "children": [
-                {
-                  "id": "kMNj8",
-                  "type": "ref",
-                  "ref": "qBHdN",
-                  "name": "Divider Hôm nay",
-                  "width": "fill_container",
-                  "descendants": {
-                    "r7vseu": {
-                      "content": "Hôm nay"
-                    }
-                  }
-                },
-                {
-                  "id": "I8d1i",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Bình 20:02",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "B"
-                    },
-                    "FkgAs": {
-                      "content": "Bình"
-                    },
-                    "GO3lS": {
-                      "content": "20:02"
-                    },
-                    "qOLHx": {
-                      "content": "Mọi người ơi, câu 3 đề giữa kỳ năm ngoái giải thế nào vậy?"
-                    }
-                  }
-                },
-                {
-                  "id": "T0Pc8",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Chi 20:04",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "C"
-                    },
-                    "FkgAs": {
-                      "content": "Chi"
-                    },
-                    "GO3lS": {
-                      "content": "20:04"
-                    },
-                    "qOLHx": {
-                      "content": "Đổi sang tọa độ cực rồi tính tích phân kép là ra nhé"
-                    }
-                  }
-                },
-                {
-                  "id": "avV8t",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Chi 20:04",
-                  "width": "fill_container",
-                  "padding": [
-                    1,
-                    16
-                  ],
-                  "descendants": {
-                    "E41Ps": {
-                      "opacity": 0,
-                      "height": 0
-                    },
-                    "Qr8JA": {
-                      "enabled": false
-                    },
-                    "FkgAs": {
-                      "content": "Chi"
-                    },
-                    "GO3lS": {
-                      "content": "20:04"
-                    },
-                    "qOLHx": {
-                      "enabled": false
-                    },
-                    "DQyZF": {
-                      "enabled": true
-                    }
-                  }
-                },
-                {
-                  "id": "grRLD",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Khánh 20:05",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "K"
-                    },
-                    "FkgAs": {
-                      "content": "Khánh"
-                    },
-                    "GO3lS": {
-                      "content": "20:05"
-                    },
-                    "qOLHx": {
-                      "content": "Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình"
-                    }
-                  }
-                },
-                {
-                  "id": "antDh",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Dũng 20:06",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "D"
-                    },
-                    "IfKVs": {
-                      "enabled": true
-                    },
-                    "wfnCC": {
-                      "content": "Chi"
-                    },
-                    "J6Qw9p": {
-                      "content": "Đổi sang tọa độ cực rồi tính…"
-                    },
-                    "FkgAs": {
-                      "content": "Dũng"
-                    },
-                    "GO3lS": {
-                      "content": "20:06"
-                    },
-                    "qOLHx": {
-                      "content": "Cảm ơn Chi, mình ra 8π/3 rồi"
-                    },
-                    "TRcDO": {
-                      "enabled": true
-                    }
-                  }
-                },
-                {
-                  "id": "tnTNx",
-                  "type": "ref",
-                  "ref": "Uhn2l",
-                  "name": "Divider undefined",
-                  "width": "fill_container"
-                },
-                {
-                  "id": "u217Jq",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Bình 20:10",
-                  "width": "fill_container",
-                  "fill": "$surface-1",
-                  "stroke": "$primary",
-                  "strokeWidth": {
-                    "left": 2
-                  },
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "B"
-                    },
-                    "FkgAs": {
-                      "content": "Bình"
-                    },
-                    "GO3lS": {
-                      "content": "20:10"
-                    },
-                    "qOLHx": {
-                      "type": "frame",
-                      "id": "igKdZ",
-                      "name": "MB text rich",
-                      "width": "fill_container",
-                      "gap": 4,
-                      "children": [
-                        {
-                          "id": "Z5qziw",
-                          "type": "ref",
-                          "ref": "oRI0L",
-                          "name": "Mention",
-                          "fill": "$surface-3",
-                          "descendants": {
-                            "gZgEN": {
-                              "content": "@An"
-                            }
-                          }
-                        },
-                        {
-                          "type": "text",
-                          "id": "F5cwa",
-                          "name": "MB text rest",
-                          "fill": "$text-primary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "tối nay 20:30 vào Phòng học im lặng ôn tiếp nhé",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "id": "j8usy",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg An 20:11",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps": {
-                      "fill": "$primary"
-                    },
-                    "E41Ps/L56hqK": {
-                      "content": "A",
-                      "fill": "$on-primary"
-                    },
-                    "FkgAs": {
-                      "content": "An"
-                    },
-                    "GO3lS": {
-                      "content": "20:11"
-                    },
-                    "qOLHx": {
-                      "content": "Ok, mình vào sớm giữ chỗ"
-                    }
-                  }
-                },
-                {
-                  "type": "frame",
-                  "id": "D8Gdn",
-                  "name": "Typing",
-                  "width": "fill_container",
-                  "gap": 12,
-                  "padding": [
-                    4,
-                    16,
-                    0,
-                    16
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "EXmlr",
-                      "name": "Typing dots",
-                      "width": 40,
-                      "gap": 3,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "ellipse",
-                          "id": "szGYU",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        },
-                        {
-                          "type": "ellipse",
-                          "id": "uuzuf",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        },
-                        {
-                          "type": "ellipse",
-                          "id": "zTbOg",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "r0qZA3",
-                      "name": "Typing words",
-                      "width": "fill_container",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "UgxLP",
-                          "name": "Typing text",
-                          "fill": "$text-secondary",
-                          "content": "Chi",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "R8of2b",
-                          "name": "Typing rest",
-                          "fill": "$text-secondary",
-                          "content": " đang nhập…",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "R7z0C",
-              "type": "ref",
-              "ref": "V4ZXU",
-              "name": "Composer",
-              "width": "fill_container",
-              "descendants": {
-                "wWlBr": {
-                  "content": "Nhắn #hoi-dap"
-                }
-              }
-            },
-            {
-              "id": "C0CmA1",
-              "type": "ref",
-              "ref": "LSkxx",
-              "name": "Tab bar",
-              "width": "fill_container",
-              "descendants": {
-                "VLvYr/F6Snt": {
-                  "fill": "$primary"
-                },
-                "VLvYr/jUeQU": {
-                  "enabled": true
-                },
-                "VLvYr/jUeQU/K4BCaY": {
-                  "content": "3"
-                },
-                "VLvYr/QaBZO": {
-                  "fill": "$primary",
-                  "fontWeight": "600"
-                },
-                "VJ7c0/EmKi3": {
-                  "enabled": false
-                }
-              }
-            },
-            {
-              "id": "FjO7N",
-              "type": "ref",
-              "ref": "Racby",
-              "name": "Toast",
-              "layoutPosition": "absolute",
-              "x": 16,
-              "y": 636,
-              "descendants": {
-                "Y3FioY": {
-                  "icon": "log-out"
-                },
-                "ojXSv": {
-                  "content": "Đã rời Phòng học im lặng · 31 phút đã được tính"
-                },
-                "xz9xK": {
-                  "enabled": true,
-                  "content": "Vào lại"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "frame",
-          "id": "XcgBU",
-          "x": 3720,
-          "y": 16548,
-          "name": "S-ROOM-EDGE · left-voice-toast",
-          "theme": {
-            "mode": "dark"
-          },
-          "clip": true,
-          "width": 390,
-          "height": 844,
-          "fill": "$bg",
-          "layout": "vertical",
-          "children": [
-            {
-              "id": "NgTI1",
-              "type": "ref",
-              "ref": "TflF2",
-              "name": "Status bar",
-              "width": "fill_container",
-              "descendants": {
-                "vrS3t": {
-                  "content": "21:47"
-                }
-              }
-            },
-            {
-              "id": "hoHhG",
-              "type": "ref",
-              "ref": "RBLGf",
-              "name": "Channel header",
-              "width": "fill_container",
-              "descendants": {
-                "tHM8u": {
-                  "icon": "hash"
-                },
-                "MW3Av": {
-                  "content": "hoi-dap"
-                },
-                "p4CDu": {
-                  "enabled": true,
-                  "content": "Ôn thi Giải tích 2"
-                }
-              }
-            },
-            {
-              "type": "frame",
-              "id": "H2e2h",
-              "name": "Messages",
-              "clip": true,
-              "width": "fill_container",
-              "height": "fill_container",
-              "layout": "vertical",
-              "padding": [
-                0,
-                0,
-                8,
-                0
-              ],
-              "justifyContent": "end",
-              "children": [
-                {
-                  "id": "C6tqLo",
-                  "type": "ref",
-                  "ref": "qBHdN",
-                  "name": "Divider Hôm nay",
-                  "width": "fill_container",
-                  "descendants": {
-                    "r7vseu": {
-                      "content": "Hôm nay"
-                    }
-                  }
-                },
-                {
-                  "id": "zEUeh",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Bình 20:02",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "B"
-                    },
-                    "FkgAs": {
-                      "content": "Bình"
-                    },
-                    "GO3lS": {
-                      "content": "20:02"
-                    },
-                    "qOLHx": {
-                      "content": "Mọi người ơi, câu 3 đề giữa kỳ năm ngoái giải thế nào vậy?"
-                    }
-                  }
-                },
-                {
-                  "id": "rI7P9",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Chi 20:04",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "C"
-                    },
-                    "FkgAs": {
-                      "content": "Chi"
-                    },
-                    "GO3lS": {
-                      "content": "20:04"
-                    },
-                    "qOLHx": {
-                      "content": "Đổi sang tọa độ cực rồi tính tích phân kép là ra nhé"
-                    }
-                  }
-                },
-                {
-                  "id": "rIGWA",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Chi 20:04",
-                  "width": "fill_container",
-                  "padding": [
-                    1,
-                    16
-                  ],
-                  "descendants": {
-                    "E41Ps": {
-                      "opacity": 0,
-                      "height": 0
-                    },
-                    "Qr8JA": {
-                      "enabled": false
-                    },
-                    "FkgAs": {
-                      "content": "Chi"
-                    },
-                    "GO3lS": {
-                      "content": "20:04"
-                    },
-                    "qOLHx": {
-                      "enabled": false
-                    },
-                    "DQyZF": {
-                      "enabled": true
-                    }
-                  }
-                },
-                {
-                  "id": "e9KYG",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Khánh 20:05",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "K"
-                    },
-                    "FkgAs": {
-                      "content": "Khánh"
-                    },
-                    "GO3lS": {
-                      "content": "20:05"
-                    },
-                    "qOLHx": {
-                      "content": "Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình"
-                    }
-                  }
-                },
-                {
-                  "id": "fB5CT",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Dũng 20:06",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "D"
-                    },
-                    "IfKVs": {
-                      "enabled": true
-                    },
-                    "wfnCC": {
-                      "content": "Chi"
-                    },
-                    "J6Qw9p": {
-                      "content": "Đổi sang tọa độ cực rồi tính…"
-                    },
-                    "FkgAs": {
-                      "content": "Dũng"
-                    },
-                    "GO3lS": {
-                      "content": "20:06"
-                    },
-                    "qOLHx": {
-                      "content": "Cảm ơn Chi, mình ra 8π/3 rồi"
-                    },
-                    "TRcDO": {
-                      "enabled": true
-                    }
-                  }
-                },
-                {
-                  "id": "EEnwq",
-                  "type": "ref",
-                  "ref": "Uhn2l",
-                  "name": "Divider undefined",
-                  "width": "fill_container"
-                },
-                {
-                  "id": "smEMQ",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg Bình 20:10",
-                  "width": "fill_container",
-                  "fill": "$surface-1",
-                  "stroke": "$primary",
-                  "strokeWidth": {
-                    "left": 2
-                  },
-                  "descendants": {
-                    "E41Ps/L56hqK": {
-                      "content": "B"
-                    },
-                    "FkgAs": {
-                      "content": "Bình"
-                    },
-                    "GO3lS": {
-                      "content": "20:10"
-                    },
-                    "qOLHx": {
-                      "type": "frame",
-                      "id": "cQuZk",
-                      "name": "MB text rich",
-                      "width": "fill_container",
-                      "gap": 4,
-                      "children": [
-                        {
-                          "id": "SKCt4",
-                          "type": "ref",
-                          "ref": "oRI0L",
-                          "name": "Mention",
-                          "fill": "$surface-3",
-                          "descendants": {
-                            "gZgEN": {
-                              "content": "@An"
-                            }
-                          }
-                        },
-                        {
-                          "type": "text",
-                          "id": "s96dk",
-                          "name": "MB text rest",
-                          "fill": "$text-primary",
-                          "textGrowth": "fixed-width",
-                          "width": "fill_container",
-                          "content": "tối nay 20:30 vào Phòng học im lặng ôn tiếp nhé",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-body",
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    }
-                  }
-                },
-                {
-                  "id": "gvXxx",
-                  "type": "ref",
-                  "ref": "cNaUD",
-                  "name": "Msg An 20:11",
-                  "width": "fill_container",
-                  "descendants": {
-                    "E41Ps": {
-                      "fill": "$primary"
-                    },
-                    "E41Ps/L56hqK": {
-                      "content": "A",
-                      "fill": "$on-primary"
-                    },
-                    "FkgAs": {
-                      "content": "An"
-                    },
-                    "GO3lS": {
-                      "content": "20:11"
-                    },
-                    "qOLHx": {
-                      "content": "Ok, mình vào sớm giữ chỗ"
-                    }
-                  }
-                },
-                {
-                  "type": "frame",
-                  "id": "fFdWC",
-                  "name": "Typing",
-                  "width": "fill_container",
-                  "gap": 12,
-                  "padding": [
-                    4,
-                    16,
-                    0,
-                    16
-                  ],
-                  "alignItems": "center",
-                  "children": [
-                    {
-                      "type": "frame",
-                      "id": "SNSPU",
-                      "name": "Typing dots",
-                      "width": 40,
-                      "gap": 3,
-                      "justifyContent": "center",
-                      "alignItems": "center",
-                      "children": [
-                        {
-                          "type": "ellipse",
-                          "id": "W8PiYc",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        },
-                        {
-                          "type": "ellipse",
-                          "id": "cyfV4",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        },
-                        {
-                          "type": "ellipse",
-                          "id": "a5NaF",
-                          "name": "Dot",
-                          "fill": "$text-secondary",
-                          "width": 6,
-                          "height": 6
-                        }
-                      ]
-                    },
-                    {
-                      "type": "frame",
-                      "id": "U2baOx",
-                      "name": "Typing words",
-                      "width": "fill_container",
-                      "children": [
-                        {
-                          "type": "text",
-                          "id": "EJ8AM",
-                          "name": "Typing text",
-                          "fill": "$text-secondary",
-                          "content": "Chi",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "600"
-                        },
-                        {
-                          "type": "text",
-                          "id": "rz82L",
-                          "name": "Typing rest",
-                          "fill": "$text-secondary",
-                          "content": " đang nhập…",
-                          "lineHeight": 1.45,
-                          "fontFamily": "$font-text",
-                          "fontSize": "$type-label",
-                          "fontWeight": "normal"
-                        }
-                      ]
-                    }
-                  ]
-                }
-              ]
-            },
-            {
-              "id": "RIp69",
-              "type": "ref",
-              "ref": "V4ZXU",
-              "name": "Composer",
-              "width": "fill_container",
-              "descendants": {
-                "wWlBr": {
-                  "content": "Nhắn #hoi-dap"
-                }
-              }
-            },
-            {
-              "id": "Chxwk",
-              "type": "ref",
-              "ref": "LSkxx",
-              "name": "Tab bar",
-              "width": "fill_container",
-              "descendants": {
-                "VLvYr/F6Snt": {
-                  "fill": "$primary"
-                },
-                "VLvYr/jUeQU": {
-                  "enabled": true
-                },
-                "VLvYr/jUeQU/K4BCaY": {
-                  "content": "3"
-                },
-                "VLvYr/QaBZO": {
-                  "fill": "$primary",
-                  "fontWeight": "600"
-                },
-                "VJ7c0/EmKi3": {
-                  "enabled": false
-                }
-              }
-            },
-            {
-              "id": "C8BO6c",
-              "type": "ref",
-              "ref": "Racby",
-              "name": "Toast",
-              "layoutPosition": "absolute",
-              "x": 16,
-              "y": 656,
-              "descendants": {
-                "Y3FioY": {
-                  "icon": "log-out"
-                },
-                "ojXSv": {
-                  "content": "Đã rời Phòng thảo luận nhóm"
-                },
-                "xz9xK": {
-                  "enabled": true,
-                  "content": "Vào lại"
-                }
-              }
-            }
-          ]
-        },
-        {
-          "type": "frame",
           "id": "oJgDS",
           "x": 15160,
           "y": 8852,
@@ -634490,6 +633622,632 @@
                 "VLvYr/QaBZO": {
                   "fill": "$primary",
                   "fontWeight": "600"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "jEvEO",
+          "x": 3250,
+          "y": 16548,
+          "name": "S-ROOM-EDGE · left-room-toast",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "Ex2t4",
+              "type": "ref",
+              "ref": "TflF2",
+              "name": "Status bar"
+            },
+            {
+              "id": "APUHf",
+              "type": "ref",
+              "ref": "RBLGf",
+              "name": "Channel header",
+              "descendants": {
+                "tHM8u": {
+                  "icon": "lamp-desk"
+                },
+                "MW3Av": {
+                  "content": "Phòng học im lặng"
+                },
+                "VKl3d": {
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "GVWfp",
+              "name": "Room body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                16,
+                16
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "rsH6R",
+                  "name": "Top",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W02Fa",
+                      "name": "VideoGrid voice",
+                      "clip": true,
+                      "width": 358,
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "amITy",
+                          "name": "Row",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "S4fkVa",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Bình",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "B"
+                                },
+                                "fEVHA": {
+                                  "content": "Bình"
+                                },
+                                "C84EF": {
+                                  "enabled": true,
+                                  "icon": "mic"
+                                }
+                              }
+                            },
+                            {
+                              "id": "v4cYka",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Chi",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "C"
+                                },
+                                "fEVHA": {
+                                  "content": "Chi"
+                                },
+                                "C84EF": {
+                                  "icon": "mic-off"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "uIJJV",
+                          "name": "Row",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "r4gEL3",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Dũng",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "D"
+                                },
+                                "fEVHA": {
+                                  "content": "Dũng"
+                                },
+                                "C84EF": {
+                                  "icon": "mic-off"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Nw6CX",
+                  "name": "Start block",
+                  "width": "fill_container",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "v6zfKk",
+                      "name": "Start title",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Chưa có phiên học · vào phòng để bắt đầu",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-text",
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "uTozE",
+                  "name": "Join",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "IVpod",
+                      "name": "Preview toggles",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "FxuQb",
+                          "type": "ref",
+                          "ref": "J5hIh",
+                          "name": "Preview Mic",
+                          "width": 56,
+                          "descendants": {
+                            "iLiSU": {
+                              "icon": "mic-off"
+                            },
+                            "E2Dei": {
+                              "content": "Mic"
+                            }
+                          }
+                        },
+                        {
+                          "id": "sLBJA",
+                          "type": "ref",
+                          "ref": "J5hIh",
+                          "name": "Preview Camera",
+                          "enabled": false,
+                          "width": 56,
+                          "descendants": {
+                            "iLiSU": {
+                              "icon": "video-off"
+                            },
+                            "E2Dei": {
+                              "content": "Camera"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "hf3H8",
+                      "name": "Preview CTA wrap",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "id": "G5jjb",
+                          "type": "ref",
+                          "ref": "bcqud",
+                          "name": "Join btn",
+                          "width": "fill_container",
+                          "height": 48,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "descendants": {
+                            "hOEYm": {
+                              "content": "Vào phòng"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "vCBq3",
+              "type": "ref",
+              "ref": "LSkxx",
+              "name": "Tab bar",
+              "width": "fill_container",
+              "descendants": {
+                "VLvYr/F6Snt": {
+                  "fill": "$primary"
+                },
+                "VLvYr/QaBZO": {
+                  "fill": "$primary",
+                  "fontWeight": "600"
+                }
+              }
+            },
+            {
+              "id": "T9NEt",
+              "type": "ref",
+              "ref": "Racby",
+              "name": "Toast",
+              "layoutPosition": "absolute",
+              "x": 16,
+              "y": 104,
+              "descendants": {
+                "Y3FioY": {
+                  "icon": "log-out"
+                },
+                "ojXSv": {
+                  "content": "Đã rời Phòng học im lặng · 31 phút đã được tính"
+                },
+                "xz9xK": {
+                  "enabled": false
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "U70xF1",
+          "x": 3720,
+          "y": 16548,
+          "name": "S-ROOM-EDGE · left-voice-toast",
+          "theme": {
+            "mode": "dark"
+          },
+          "clip": true,
+          "width": 390,
+          "height": 844,
+          "fill": "$bg",
+          "layout": "vertical",
+          "children": [
+            {
+              "id": "QWVIs",
+              "type": "ref",
+              "ref": "TflF2",
+              "name": "Status bar"
+            },
+            {
+              "id": "V98Rd",
+              "type": "ref",
+              "ref": "RBLGf",
+              "name": "Channel header",
+              "descendants": {
+                "tHM8u": {
+                  "icon": "lamp-desk"
+                },
+                "MW3Av": {
+                  "content": "Phòng thảo luận nhóm"
+                },
+                "VKl3d": {
+                  "enabled": true
+                }
+              }
+            },
+            {
+              "type": "frame",
+              "id": "V56vx",
+              "name": "Room body",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                16,
+                16
+              ],
+              "justifyContent": "space_between",
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "n95Qz",
+                  "name": "Top",
+                  "width": "fill_container",
+                  "height": "fill_container",
+                  "layout": "vertical",
+                  "gap": 12,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "W5UOaT",
+                      "name": "VideoGrid voice",
+                      "clip": true,
+                      "width": 358,
+                      "height": "fill_container",
+                      "layout": "vertical",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "type": "frame",
+                          "id": "xNZGj",
+                          "name": "Row",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "S7w91",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Bình",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "B"
+                                },
+                                "fEVHA": {
+                                  "content": "Bình"
+                                },
+                                "C84EF": {
+                                  "enabled": true,
+                                  "icon": "mic"
+                                }
+                              }
+                            },
+                            {
+                              "id": "etxOD",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Chi",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "C"
+                                },
+                                "fEVHA": {
+                                  "content": "Chi"
+                                },
+                                "C84EF": {
+                                  "icon": "mic-off"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        {
+                          "type": "frame",
+                          "id": "A4w5x",
+                          "name": "Row",
+                          "gap": 8,
+                          "children": [
+                            {
+                              "id": "dpxrP",
+                              "type": "ref",
+                              "ref": "rVAIz",
+                              "name": "Tile Dũng",
+                              "descendants": {
+                                "AoZAU": {
+                                  "enabled": false
+                                },
+                                "q2U5rl": {
+                                  "enabled": true
+                                },
+                                "q2U5rl/L56hqK": {
+                                  "content": "D"
+                                },
+                                "fEVHA": {
+                                  "content": "Dũng"
+                                },
+                                "C84EF": {
+                                  "icon": "mic-off"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ZlaWe",
+                  "name": "Start block",
+                  "width": "fill_container",
+                  "cornerRadius": "$radius-button",
+                  "stroke": "$border",
+                  "strokeWidth": 1,
+                  "gap": 12,
+                  "padding": [
+                    12,
+                    16
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "O2MtRk",
+                      "name": "Start title",
+                      "fill": "$text-primary",
+                      "textGrowth": "fixed-width",
+                      "width": "fill_container",
+                      "content": "Chưa có phiên học · vào phòng để bắt đầu",
+                      "lineHeight": 1.45,
+                      "fontFamily": "$font-text",
+                      "fontSize": "$type-body-sm",
+                      "fontWeight": "600"
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "V9aDj",
+                  "name": "Join",
+                  "width": "fill_container",
+                  "gap": 16,
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "aRDIQ",
+                      "name": "Preview toggles",
+                      "gap": 8,
+                      "children": [
+                        {
+                          "id": "GucHI",
+                          "type": "ref",
+                          "ref": "J5hIh",
+                          "name": "Preview Mic",
+                          "width": 56,
+                          "descendants": {
+                            "iLiSU": {
+                              "icon": "mic-off"
+                            },
+                            "E2Dei": {
+                              "content": "Mic"
+                            }
+                          }
+                        },
+                        {
+                          "id": "hU3M6",
+                          "type": "ref",
+                          "ref": "J5hIh",
+                          "name": "Preview Camera",
+                          "enabled": false,
+                          "width": 56,
+                          "descendants": {
+                            "iLiSU": {
+                              "icon": "video-off"
+                            },
+                            "E2Dei": {
+                              "content": "Camera"
+                            }
+                          }
+                        }
+                      ]
+                    },
+                    {
+                      "type": "frame",
+                      "id": "vmFcU",
+                      "name": "Preview CTA wrap",
+                      "width": "fill_container",
+                      "layout": "vertical",
+                      "padding": [
+                        4,
+                        0,
+                        0,
+                        0
+                      ],
+                      "children": [
+                        {
+                          "id": "m32gid",
+                          "type": "ref",
+                          "ref": "bcqud",
+                          "name": "Join btn",
+                          "width": "fill_container",
+                          "height": 48,
+                          "padding": [
+                            0,
+                            12
+                          ],
+                          "descendants": {
+                            "hOEYm": {
+                              "content": "Vào phòng"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "LxmL4",
+              "type": "ref",
+              "ref": "LSkxx",
+              "name": "Tab bar",
+              "width": "fill_container",
+              "descendants": {
+                "VLvYr/F6Snt": {
+                  "fill": "$primary"
+                },
+                "VLvYr/QaBZO": {
+                  "fill": "$primary",
+                  "fontWeight": "600"
+                }
+              }
+            },
+            {
+              "id": "wURRu",
+              "type": "ref",
+              "ref": "Racby",
+              "name": "Toast",
+              "layoutPosition": "absolute",
+              "x": 16,
+              "y": 104,
+              "descendants": {
+                "Y3FioY": {
+                  "icon": "log-out"
+                },
+                "ojXSv": {
+                  "content": "Đã rời Phòng thảo luận nhóm"
+                },
+                "xz9xK": {
+                  "enabled": false
                 }
               }
             }

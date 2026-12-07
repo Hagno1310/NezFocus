@@ -81,7 +81,7 @@ Không mascot, không back, không đóng được (bắt buộc). Không áp d�
 │               (B)  (C)                   │
 │          (A)  ╭──────╮  (D)              │  FocusTimer · ring (280, như Study Room), pha Tập trung,
 │               │Runtime│                  │  không số; Runtime happy vẫy tay giữa vòng;
-│          (M)  ╰──────╯  (H)              │  6 avatar ngồi quanh (chữ cái đầu, dữ liệu mẫu)
+│          (M)  ╰──────╯  (H)              │  6 avatar ngồi quanh (ảnh minh họa, dữ liệu mẫu)
 │                                          │
 │  Không học một mình                      │  display
 │  Học cùng bạn bè theo một nhịp chung:    │  body, text-secondary
@@ -124,6 +124,7 @@ Không áp dụng: `loading` (màn hình tĩnh), `empty`, `error`, `forbidden`, 
 
 ### Chốt khi làm code
 - (29/11/2026, đồng bộ frame) 6 avatar ngồi **trên nét vòng**: tâm avatar cách tâm vòng 140 (= nửa đường kính vòng 280), cách đều 60° bắt đầu từ 12 giờ; cung tiến độ tô từ 0 đến 0.7 theo chiều kim đồng hồ từ 12 giờ (như `WelcomeScreen.tsx`). Áp cho cả 5 frame S-AUTH-01 và S-AUTH-EDGE `long-server-name`.
+- (07/12/2026, đánh giá UI) 6 avatar dùng **ảnh minh họa** thay chữ cái đầu để người mới nhận ra ngay là "người": bộ DiceBear "Lorelei" (CC0), mặt cười, nền pastel mỗi người một màu (`apps/mobile/assets/welcome/`). Frame trong `Des/nezfocus.pen` chưa vẽ lại.
 
 ---
 

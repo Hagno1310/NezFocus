@@ -208,6 +208,14 @@ export const monthLabel = (from: string) =>
 
 export const isMilestone = (streak: number) => [7, 30, 100].includes(streak);
 
+// The number over a day's bar (chốt 07/12/2026): minutes under an hour, "11g28" / "2g" from
+// one hour, so it reads like the "11 giờ 28 phút" next to it.
+export function barLabel(minutes: number) {
+  if (minutes < 60) return `${minutes}`;
+  const m = minutes % 60;
+  return `${Math.floor(minutes / 60)}g${m ? String(m).padStart(2, '0') : ''}`;
+}
+
 // The flame's level (chốt 07/12/2026): it changes colour at each milestone, 0 = unlit.
 export type FlameLevel = 0 | 1 | 2 | 3 | 4;
 export const flameLevel = (streak: number): FlameLevel =>

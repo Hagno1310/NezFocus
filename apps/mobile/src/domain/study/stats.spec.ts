@@ -8,6 +8,7 @@ import {
   canGoBack,
   canGoForward,
   comparison,
+  barLabel,
   flameLevel,
   isMilestone,
   liveFocusSeconds,
@@ -248,6 +249,17 @@ describe('choosing a period (S-STUDY-03)', () => {
   it('flame level steps up at 7 / 30 / 100', () => {
     expect([0, 1, 6, 7, 29, 30, 99, 100, 365].map(flameLevel)).toEqual([
       0, 1, 1, 2, 2, 3, 3, 4, 4,
+    ]);
+  });
+
+  it('bar label: minutes under an hour, 11g28 / 2g from one hour', () => {
+    expect([0, 45, 59, 60, 65, 688].map(barLabel)).toEqual([
+      '0',
+      '45',
+      '59',
+      '1g',
+      '1g05',
+      '11g28',
     ]);
   });
 

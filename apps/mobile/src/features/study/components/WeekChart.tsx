@@ -10,6 +10,7 @@ import {
   type ColorToken,
 } from '../../../shared/theme';
 import { Text } from '../../../shared/ui/Text';
+import { barLabel } from '../../../domain/study/stats';
 import { minutesText, weekdays, weekdaysLong } from '../format';
 
 // 04 › week-spike: the tallest column is 54; a day with minutes is at least 4; 0 is a flat 2.
@@ -82,9 +83,11 @@ export function WeekChart({
                       variant="numeric-inline"
                       color="text-secondary"
                       maxFontSizeMultiplier={fontScale.narrowLabel}
-                      style={{ backgroundColor: colors.bg }}
+                      numberOfLines={1}
+                      // "11g28" is wider than a bar: one line, centred over it, spilling evenly.
+                      style={[styles.number, { backgroundColor: colors.bg }]}
                     >
-                      {b.minutes}
+                      {barLabel(b.minutes)}
                     </Text>
                   )}
                   <View
@@ -130,6 +133,7 @@ export function WeekChart({
 }
 
 const styles = StyleSheet.create({
+  number: { width: 56, textAlign: 'center', alignSelf: 'center' },
   bars: {
     flexDirection: 'row',
     gap: space[2],

@@ -300,7 +300,12 @@ function PeriodNumbers({ stats, t }: { stats: StudyStatsResponse; t: T }) {
           {tip && <Tooltip text={t('study.stats.partial')} />}
         </Pressable>
       )}
-      <NumberText text={t('study.stats.average', { d: minutesText(t, avg) })} />
+      {/* Chốt 07/12/2026: on the first day of the period the average is the total again. */}
+      {stats.today !== stats.from && (
+        <NumberText
+          text={t('study.stats.average', { d: minutesText(t, avg) })}
+        />
+      )}
       {v === 'week' ? (
         <WeekChart days={stats.days} today={stats.today} showNumbers />
       ) : (
@@ -368,6 +373,19 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
       <Text variant="label" color="text-secondary">
         {t('study.stats.fourWeeks')}
       </Text>
+      {/* Chốt 07/12/2026: the weekday of each column, as under the week chart. */}
+      <View style={styles.gridRow}>
+        {weekdays(t).map((d) => (
+          <Text
+            key={d}
+            variant="label"
+            color="text-tertiary"
+            style={styles.gridHead}
+          >
+            {d}
+          </Text>
+        ))}
+      </View>
       {loaded.map((w) => (
         <View key={w.from} style={styles.gridRow}>
           {weekCells(w.days, today).map((c) => (
@@ -536,6 +554,7 @@ const styles = StyleSheet.create({
   grid: { gap: GRID_GAP },
   gridRow: { flexDirection: 'row', gap: GRID_GAP },
   gridCell: { flex: 1, height: 28, borderRadius: radius.input },
+  gridHead: { flex: 1, textAlign: 'center' },
   todayRing: {
     ...StyleSheet.absoluteFill,
     borderWidth: size.strokeThick,

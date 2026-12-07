@@ -63,6 +63,8 @@ export function SegmentedControl<K extends string>({
   const { t } = useTranslation();
   const { colors, scheme } = useTheme();
   const [tip, setTip] = useState<K | null>(null);
+  // With a counted item the others start from their own text, so a long label is not cut.
+  const counted = segments.some((s) => s.count !== undefined);
   const { width } = useWindowDimensions();
   return (
     <View
@@ -97,7 +99,11 @@ export function SegmentedControl<K extends string>({
             style={({ pressed }) => [
               styles.segment,
               // C-20: a segment with a count is as wide as its text; the rest share the width.
-              s.count === undefined ? styles.even : styles.fit,
+              s.count !== undefined
+                ? styles.fit
+                : counted
+                  ? styles.grow
+                  : styles.even,
               dense && { paddingHorizontal: space[2] },
               // 4 items: padding 4, 2 on a 360 screen (S-DM-04, chốt 20/11/2026).
               segments.length >= 4 && {
@@ -223,6 +229,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.input,
   },
   even: { flex: 1, minWidth: 0 },
+  grow: { flexGrow: 1, flexShrink: 1, flexBasis: 'auto', minWidth: 0 },
   fit: { flexShrink: 0 },
   shrink: { flexShrink: 1 },
   numeric: { fontFamily: fontFamily.numeric },

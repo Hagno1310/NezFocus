@@ -462,7 +462,8 @@ export const vi = {
       title: 'Vai trò',
       reorder: 'Sắp xếp',
       done: 'Xong',
-      hint: 'Vai trò cao hơn quản lý được vai trò thấp hơn. Kéo để đổi thứ tự.',
+      hint: 'Vai trò cao hơn quản lý được vai trò thấp hơn. Chạm Sắp xếp để đổi thứ tự.',
+      hintSorting: 'Kéo tay nắm để đổi thứ tự. Chạm Xong khi đã xếp.',
       blocked: 'Bạn chỉ quản lý được vai trò thấp hơn {{name}}.',
       limit:
         'Server đã có {{count}} vai trò, mức tối đa. Xóa bớt vai trò để tạo vai trò mới.',

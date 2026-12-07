@@ -466,7 +466,9 @@ export const en: Strings = {
       title: 'Roles',
       reorder: 'Reorder',
       done: 'Done',
-      hint: 'Higher roles manage lower ones. Drag to change the order.',
+      hint: 'Higher roles manage lower ones. Tap Reorder to change the order.',
+      hintSorting:
+        'Drag the handles to change the order. Tap Done when finished.',
       blocked: 'You can only manage roles below {{name}}.',
       limit:
         'This server has {{count}} roles, the maximum. Delete a role to create a new one.',

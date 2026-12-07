@@ -1212,7 +1212,6 @@ export const vi = {
       waiting: '{{name}}, sẽ tải lên khi có mạng',
       rejected: '{{name}}, bị chặn',
     },
-    trayProgress: 'Đang tải lên {{done}}/{{total}}',
     trayRejected: '{{name}} không phải tệp ảnh thật nên không gửi được',
     trayFailed: 'Tải lên thất bại · chạm để thử lại',
     trayOffline: 'Sẽ tải lên khi có mạng',

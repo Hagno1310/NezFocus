@@ -66,10 +66,12 @@ export function TodayProgress({
   label,
   a11y,
   ratio,
+  figures = 1,
 }: {
   label: string;
   a11y: string;
   ratio: number;
+  figures?: 1 | 2; // 2 when today reads "{11} giờ {28} phút"
 }) {
   const { colors } = useTheme();
   return (
@@ -80,8 +82,8 @@ export function TodayProgress({
       accessibilityValue={{ text: a11y }}
       style={styles.progress}
     >
-      {/* Frame C-37: only today's minutes is a figure, "15 phút" is the fixed goal. */}
-      <NumberText text={label} maxFigures={1} />
+      {/* Frame C-37: only today's time is a figure, "15 phút" is the fixed goal. */}
+      <NumberText text={label} maxFigures={figures} />
       <View style={[styles.track, { backgroundColor: colors['surface-2'] }]}>
         <View
           style={[

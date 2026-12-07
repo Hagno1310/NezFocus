@@ -2062,6 +2062,7 @@ export const en: Strings = {
     leftServer: '{{name}} left {{server}}',
     withdrew: '{{name}} withdrew from the task',
     missedCall: 'Missed call from {{name}}',
+    missedCalls: '{{count}} missed calls from {{name}}',
     voiceCall: 'Voice call',
     videoCall: 'Video call',
     ownerTransferred: '{{name}} made you the Owner of {{server}}',

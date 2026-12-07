@@ -239,5 +239,5 @@ export function useInboxActions(nav: InboxNavigation) {
     return true;
   };
 
-  return { open, readAll, answer };
+  return { open, readAll, answer, markRead };
 }

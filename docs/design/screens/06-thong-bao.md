@@ -214,6 +214,10 @@ Frame nằm trong nhóm "06 · Thông báo — Edge case", tên `S-NOTI-EDGE · 
 | Bấm mục của việc đã xong / đổi hạn / mình bị gỡ (v1.9 thay luật "… bị xóa giữ chữ") | Chữ trên hàng giữ nguyên lúc tạo; S-TASK-02 hiện dữ liệu hiện tại (bị gỡ: dạng người chỉ xem). Việc bị xóa: theo luật "Chạm mục của việc vừa bị xóa" |
 | Mục quá 90 ngày bị dọn khi đang mở | Không biến mất dưới tay; lần làm mới hoặc mở tab sau mới mất; `end-of-list` vẫn ghi "trong 90 ngày qua" |
 
+## Chốt 07/12/2026 (đánh giá UI trên máy Poco, chủ dự án duyệt)
+
+- `missed_call` liền nhau trong danh sách, **cùng người gọi, cùng loại** (thoại / video) và **cùng nhóm ngày**, gộp thành một hàng: "{N} cuộc gọi nhỡ từ {Tên}", giờ của cuộc mới nhất, chấm chưa đọc khi còn ít nhất một cuộc chưa đọc. Chạm hàng → mở DM như cũ và đánh dấu đọc cả nhóm. Khác người, khác loại hoặc có thông báo khác xen giữa thì không gộp.
+
 ## Câu hỏi còn mở
 
 Không còn. 19 câu chốt 20/10/2026 (chủ dự án đồng ý cả 19); hành vi mới ở `SRS_v1.2_change_notes.md` mục 10 (CR-05, đã áp vào SRS v1.6 ngày 21/10/2026). Thông báo cho người nhận quyền Owner (câu A4 ở README) để tới area 08. Thay đổi v1.9 theo CR-12, CR-17, CR-18, CR-20, CR-21, CR-25 (mục 17, 22, 23, 25, 26, 30 của cùng file), đã áp vào SRS v1.9 ngày 30/10/2026.

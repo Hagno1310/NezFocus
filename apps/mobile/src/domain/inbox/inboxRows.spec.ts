@@ -45,6 +45,33 @@ describe('inbox times (spec 06 › Thời gian)', () => {
     ]);
   });
 
+  it('folds back-to-back missed calls from one person, of one kind, in one day group', () => {
+    const call = (id: string, local: string, actor: string, video = false) =>
+      ({
+        id,
+        type: 'missed_call',
+        created_at: at(local),
+        data: { actor_id: actor, has_video: video },
+      }) as unknown as InboxItem;
+    const rows = inboxRows(
+      [
+        call('6', '2026-10-18T19:03:00', 'binh'),
+        call('5', '2026-10-18T19:02:00', 'binh'),
+        call('4', '2026-10-18T19:01:00', 'binh'),
+        call('3', '2026-10-18T19:00:00', 'binh', true),
+        call('2', '2026-10-18T18:00:00', 'chi'),
+        call('1', '2026-10-17T18:00:00', 'chi'),
+      ],
+      NOW,
+      TZ,
+    );
+    expect(
+      rows.map((r) =>
+        r.kind === 'group' ? r.group : `${r.key}+${r.also.length}`,
+      ),
+    ).toEqual(['today', '6+2', '3+0', '2+0', 'yesterday', '1+0']);
+  });
+
   it('dates inside an item: "18/10 · 21:00", the year when another', () => {
     expect(absoluteDate(at('2026-10-18T21:00:00'), NOW, TZ)).toBe(
       '18/10 · 21:00',

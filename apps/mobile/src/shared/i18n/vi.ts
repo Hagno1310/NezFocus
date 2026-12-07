@@ -2090,6 +2090,7 @@ export const vi = {
     leftServer: '{{name}} đã rời {{server}}',
     withdrew: '{{name}} đã rút khỏi việc',
     missedCall: 'Cuộc gọi nhỡ từ {{name}}',
+    missedCalls: '{{count}} cuộc gọi nhỡ từ {{name}}',
     voiceCall: 'Cuộc gọi thoại',
     videoCall: 'Cuộc gọi video',
     ownerTransferred: '{{name}} đã chuyển quyền Owner của {{server}} cho bạn',

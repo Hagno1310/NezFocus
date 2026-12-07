@@ -1209,7 +1209,6 @@ export const en: Strings = {
       waiting: '{{name}}, will upload when online',
       rejected: '{{name}}, blocked',
     },
-    trayProgress: 'Uploading {{done}}/{{total}}',
     trayRejected: "{{name}} isn't a real image, so it can't be sent",
     trayFailed: 'Upload failed · tap to retry',
     trayOffline: 'Will upload when online',

@@ -68,6 +68,7 @@ export function MeScreen({
   const [status, setStatus] = useMyStatus();
   const [picking, setPicking] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [showDev, setShowDev] = useState(false);
   const unsent = usePendingCount(confirming);
   const logOut = useLogOut();
 
@@ -174,10 +175,16 @@ export function MeScreen({
             onPress={() => setConfirming(true)}
           />
         </View>
-        <Text variant="label" color="text-tertiary" style={styles.version}>
+        {/* Dev tools stay hidden until a long press on the version, so the screen reads like the release app. */}
+        <Text
+          variant="label"
+          color="text-tertiary"
+          style={styles.version}
+          onLongPress={devActions ? () => setShowDev((v) => !v) : undefined}
+        >
           {t('me.version', { version: appVersion })}
         </Text>
-        {devActions}
+        {showDev && devActions}
       </ScrollView>
 
       <BottomSheet

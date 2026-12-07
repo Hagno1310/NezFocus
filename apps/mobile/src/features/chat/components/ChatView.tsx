@@ -1082,7 +1082,7 @@ export function ChatView({
 }
 
 // C-14 Skeleton rows of S-HOME-01 `loading`: avatar + two lines of different length.
-function SkeletonRows({ count }: { count: number }) {
+export function SkeletonRows({ count }: { count: number }) {
   return (
     <View style={styles.skeletons}>
       {Array.from({ length: count }, (_, i) => (

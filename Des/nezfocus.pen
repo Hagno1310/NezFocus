@@ -70432,14 +70432,15 @@
                           "alignItems": "end",
                           "children": [
                             {
-                              "type": "icon",
-                              "id": "S5wJs0",
-                              "name": "Flame",
+                              "id": "S2E5Ig",
+                              "type": "ref",
+                              "ref": "d1xN38",
+                              "variant": {
+                                "level": "1"
+                              },
+                              "name": "StreakFlame",
                               "width": 24,
-                              "height": 24,
-                              "icon": "flame",
-                              "library": "lucide",
-                              "fill": "$text-primary"
+                              "height": 24
                             },
                             {
                               "type": "text",
@@ -269407,17 +269408,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "W9ipj",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "XNjp9",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "iNCTs",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "oy6Dx",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "wAZSK",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -269830,17 +269860,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "LEVCD",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "AbQ0u",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "DAh1c",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "EFaCV",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Vd2z1",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -270652,17 +270711,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "z7Ojk",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "hQMdO",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "ltGeV",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "cqVRE",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "u2YZc",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -271075,17 +271163,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "N1MFb",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "N0DSSC",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "FcQq9",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "yHaT0",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "V6QSmY",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -271614,17 +271731,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "k24Mzp",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "dneEp",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "U5JQG",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "c9ubgR",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Gx0cQ",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -272038,17 +272184,46 @@
                               "fontWeight": "600"
                             },
                             {
-                              "type": "text",
-                              "id": "WKhSx",
-                              "name": "Text",
-                              "fill": "$text-secondary",
-                              "textGrowth": "fixed-width",
-                              "width": "fill_container",
-                              "content": "an.nguyen · 🔥 6 ngày",
-                              "lineHeight": 1.45,
-                              "fontFamily": "$font-text",
-                              "fontSize": "$type-label",
-                              "fontWeight": "normal"
+                              "type": "frame",
+                              "id": "E3o08P",
+                              "name": "Subline",
+                              "gap": 2,
+                              "alignItems": "center",
+                              "children": [
+                                {
+                                  "type": "text",
+                                  "id": "T4YXwU",
+                                  "name": "Username",
+                                  "fill": "$text-secondary",
+                                  "content": "an.nguyen · ",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                },
+                                {
+                                  "id": "yTYfg",
+                                  "type": "ref",
+                                  "ref": "d1xN38",
+                                  "variant": {
+                                    "level": "1"
+                                  },
+                                  "name": "StreakFlame",
+                                  "width": 18,
+                                  "height": 18
+                                },
+                                {
+                                  "type": "text",
+                                  "id": "Uaaqg",
+                                  "name": "Streak",
+                                  "fill": "$text-secondary",
+                                  "content": "6 ngày",
+                                  "lineHeight": 1.45,
+                                  "fontFamily": "$font-text",
+                                  "fontSize": "$type-label",
+                                  "fontWeight": "normal"
+                                }
+                              ]
                             }
                           ]
                         },
@@ -632778,6 +632953,396 @@
               "strokeWidth": {
                 "top": 1
               }
+            }
+          ]
+        },
+        {
+          "type": "variants",
+          "id": "d1xN38",
+          "x": 139194,
+          "y": -7252,
+          "name": "StreakFlame",
+          "reusable": {
+            "level": [
+              "1",
+              "2",
+              "3",
+              "4",
+              "0"
+            ]
+          },
+          "gap": 24,
+          "padding": 16,
+          "children": [
+            {
+              "type": "frame",
+              "id": "wWfzJ",
+              "name": "StreakFlame",
+              "reusable": {
+                "level": "1"
+              },
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "STBhE",
+                  "x": 2,
+                  "y": 5,
+                  "name": "Glow",
+                  "opacity": 0.16,
+                  "fill": "#FF6A00",
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "type": "path",
+                  "id": "ENSUl",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Body",
+                  "geometry": "M12 5c1.32 5.95 5.94 7.25 5.5 11.5 0 3.74-2.2 5.5-5.5 5.5-3.3 0-5.5-1.76-5.5-5.5-0.33-5.1 2.42-4.7 5.5-11.5z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FF5A00",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "e9pN1",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mid",
+                  "geometry": "M12.4 10.5c0.9 4.02 3.65 4.88 3.35 7.75 0 2.55-1.5 3.75-3.75 3.75-2.25 0-3.75-1.2-3.75-3.75-0.22-3.45 2.05-3.15 4.15-7.75z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FFB300",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "aBRAp",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Core",
+                  "geometry": "M12.2 15.5c0.5 2.27 2.07 2.77 1.9 4.4 0 1.43-0.84 2.1-2.1 2.1-1.26 0-2.1-0.67-2.1-2.1-0.13-1.95 1.12-1.8 2.3-4.4z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FFF4C4",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "ellipse",
+                  "id": "eEpl6",
+                  "x": 13.2,
+                  "y": 2.2,
+                  "name": "Ember",
+                  "fill": "#FFB300",
+                  "width": 1.6,
+                  "height": 1.6
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "X2Wx1b",
+              "name": "StreakFlame",
+              "reusable": {
+                "level": "2"
+              },
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "zZF6a",
+                  "x": 2,
+                  "y": 5,
+                  "name": "Glow",
+                  "opacity": 0.16,
+                  "fill": "#FF2D6F",
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "type": "path",
+                  "id": "mwXfK",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Body",
+                  "geometry": "M12 5c1.32 5.95 5.94 7.25 5.5 11.5 0 3.74-2.2 5.5-5.5 5.5-3.3 0-5.5-1.76-5.5-5.5-0.33-5.1 2.42-4.7 5.5-11.5z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#F5264D",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "LBiS7",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mid",
+                  "geometry": "M12.4 10.5c0.9 4.02 3.65 4.88 3.35 7.75 0 2.55-1.5 3.75-3.75 3.75-2.25 0-3.75-1.2-3.75-3.75-0.22-3.45 2.05-3.15 4.15-7.75z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FF8A3D",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "krOHn",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Core",
+                  "geometry": "M12.2 15.5c0.5 2.27 2.07 2.77 1.9 4.4 0 1.43-0.84 2.1-2.1 2.1-1.26 0-2.1-0.67-2.1-2.1-0.13-1.95 1.12-1.8 2.3-4.4z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FFF0D0",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "ellipse",
+                  "id": "Ct041",
+                  "x": 13.2,
+                  "y": 2.2,
+                  "name": "Ember",
+                  "fill": "#FF8A3D",
+                  "width": 1.6,
+                  "height": 1.6
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "jSBfE",
+              "name": "StreakFlame",
+              "reusable": {
+                "level": "3"
+              },
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "wn5CP",
+                  "x": 2,
+                  "y": 5,
+                  "name": "Glow",
+                  "opacity": 0.16,
+                  "fill": "#9B4DFF",
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "type": "path",
+                  "id": "zQS95",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Body",
+                  "geometry": "M12 5c1.32 5.95 5.94 7.25 5.5 11.5 0 3.74-2.2 5.5-5.5 5.5-3.3 0-5.5-1.76-5.5-5.5-0.33-5.1 2.42-4.7 5.5-11.5z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#A03EFF",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "lUmuG",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mid",
+                  "geometry": "M12.4 10.5c0.9 4.02 3.65 4.88 3.35 7.75 0 2.55-1.5 3.75-3.75 3.75-2.25 0-3.75-1.2-3.75-3.75-0.22-3.45 2.05-3.15 4.15-7.75z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FF6FD8",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "Yyqrh",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Core",
+                  "geometry": "M12.2 15.5c0.5 2.27 2.07 2.77 1.9 4.4 0 1.43-0.84 2.1-2.1 2.1-1.26 0-2.1-0.67-2.1-2.1-0.13-1.95 1.12-1.8 2.3-4.4z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#FFE8FA",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "ellipse",
+                  "id": "A1Ti0K",
+                  "x": 13.2,
+                  "y": 2.2,
+                  "name": "Ember",
+                  "fill": "#FF6FD8",
+                  "width": 1.6,
+                  "height": 1.6
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "z5VlfT",
+              "name": "StreakFlame",
+              "reusable": {
+                "level": "4"
+              },
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "ellipse",
+                  "id": "nT12d",
+                  "x": 2,
+                  "y": 5,
+                  "name": "Glow",
+                  "opacity": 0.16,
+                  "fill": "#1E90FF",
+                  "width": 20,
+                  "height": 20
+                },
+                {
+                  "type": "path",
+                  "id": "GZs0e",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Body",
+                  "geometry": "M12 5c1.32 5.95 5.94 7.25 5.5 11.5 0 3.74-2.2 5.5-5.5 5.5-3.3 0-5.5-1.76-5.5-5.5-0.33-5.1 2.42-4.7 5.5-11.5z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#1877FF",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "Cx90m",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Mid",
+                  "geometry": "M12.4 10.5c0.9 4.02 3.65 4.88 3.35 7.75 0 2.55-1.5 3.75-3.75 3.75-2.25 0-3.75-1.2-3.75-3.75-0.22-3.45 2.05-3.15 4.15-7.75z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#6FE7FF",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "path",
+                  "id": "p1G9Sg",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Core",
+                  "geometry": "M12.2 15.5c0.5 2.27 2.07 2.77 1.9 4.4 0 1.43-0.84 2.1-2.1 2.1-1.26 0-2.1-0.67-2.1-2.1-0.13-1.95 1.12-1.8 2.3-4.4z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "#F0FEFF",
+                  "width": 24,
+                  "height": 24
+                },
+                {
+                  "type": "ellipse",
+                  "id": "Wu2Cl",
+                  "x": 13.2,
+                  "y": 2.2,
+                  "name": "Ember",
+                  "fill": "#6FE7FF",
+                  "width": 1.6,
+                  "height": 1.6
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "HH8uS",
+              "name": "StreakFlame",
+              "reusable": {
+                "level": "0"
+              },
+              "width": 24,
+              "height": 24,
+              "layout": "none",
+              "children": [
+                {
+                  "type": "path",
+                  "id": "dsVuH",
+                  "x": 0,
+                  "y": 0,
+                  "name": "Body",
+                  "geometry": "M12 5c1.32 5.95 5.94 7.25 5.5 11.5 0 3.74-2.2 5.5-5.5 5.5-3.3 0-5.5-1.76-5.5-5.5-0.33-5.1 2.42-4.7 5.5-11.5z",
+                  "viewBox": [
+                    0,
+                    0,
+                    24,
+                    24
+                  ],
+                  "fill": "$text-tertiary",
+                  "width": 24,
+                  "height": 24
+                }
+              ]
             }
           ]
         }

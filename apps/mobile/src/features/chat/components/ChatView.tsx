@@ -939,7 +939,7 @@ export function ChatView({
 
   const below = leftAt === null ? 0 : newBelow(view.items, leftAt, myId);
   return (
-    <ChatKeyboardView kb={kb} style={{ backgroundColor: colors.bg }}>
+    <ChatKeyboardView style={{ backgroundColor: colors.bg }}>
       {header}
       {belowHeader}
       {reading.strip && (

@@ -5,21 +5,16 @@ import {
   useLayoutEffect,
   useRef,
   useState,
-  type ComponentRef,
   type ReactNode,
 } from 'react';
 import {
   BackHandler,
   Keyboard,
+  KeyboardAvoidingView,
   StyleSheet,
   View,
-  useWindowDimensions,
 } from 'react-native';
 import Animated, {
-  KeyboardState,
-  runOnJS,
-  useAnimatedKeyboard,
-  useAnimatedReaction,
   useAnimatedStyle,
   useSharedValue,
   withTiming,
@@ -32,35 +27,28 @@ import { EmojiGrid } from '../../../shared/ui/EmojiPicker';
 const PANEL_MIN = 240;
 const OPEN_MS = 200;
 
-// Moves the chat up with the keyboard and swaps the keyboard for the emoji panel.
+// Swaps the keyboard for the emoji panel; the keyboard itself moves the chat the default way.
 export function useChatKeyboard(input: {
   current: { focus: () => void } | null;
 }) {
-  const keyboard = useAnimatedKeyboard();
-  const gap = useSharedValue(0); // space between the chat and the screen bottom
   const panel = useSharedValue(0);
-  const lastKeyboard = useSharedValue(0);
+  const lastKeyboard = useRef(0);
   const [open, setOpen] = useState(false);
   const [panelHeight, setPanelHeight] = useState(0);
-  const root = useRef<ComponentRef<typeof View>>(null);
-  const { height: screen } = useWindowDimensions();
   const { bottom } = useSafeAreaInsets();
 
   useEffect(() => setInputPanelOpen(open), [open]);
   useEffect(() => () => setInputPanelOpen(false), []);
 
   // Once the keyboard is up, remember its height and close the panel.
-  useAnimatedReaction(
-    () => keyboard.state.get(),
-    (state) => {
-      if (state !== KeyboardState.OPEN) return;
-      lastKeyboard.set(keyboard.height.get());
-      if (panel.get() > 0) {
-        panel.set(0);
-        runOnJS(setOpen)(false);
-      }
-    },
-  );
+  useEffect(() => {
+    const sub = Keyboard.addListener('keyboardDidShow', (e) => {
+      lastKeyboard.current = e.endCoordinates.height;
+      panel.set(0);
+      setOpen(false);
+    });
+    return () => sub.remove();
+  }, [panel]);
 
   const close = () => {
     panel.set(withTiming(0, { duration: OPEN_MS }));
@@ -82,46 +70,31 @@ export function useChatKeyboard(input: {
       return;
     }
     // Panel height matches the keyboard.
-    const h = Math.max(PANEL_MIN, lastKeyboard.get() - bottom);
+    const h = Math.max(PANEL_MIN, lastKeyboard.current - bottom);
     setPanelHeight(h);
     setOpen(true);
-    // Keep the composer still while the keyboard slides away.
     panel.set(Keyboard.isVisible() ? h : withTiming(h, { duration: OPEN_MS }));
     Keyboard.dismiss();
   };
 
-  const lift = useAnimatedStyle(() => ({
-    paddingBottom: Math.max(0, keyboard.height.get() - gap.get() - panel.get()),
-  }));
   const panelStyle = useAnimatedStyle(() => ({ height: panel.get() }));
 
-  const measure = () =>
-    root.current?.measureInWindow((_x, y, _w, h) => {
-      gap.set(Math.max(0, screen - (y + h)));
-    });
-
-  return { open, toggle, close, panelHeight, panelStyle, lift, root, measure };
+  return { open, toggle, close, panelHeight, panelStyle };
 }
 
 export type ChatKeyboard = ReturnType<typeof useChatKeyboard>;
 
 export function ChatKeyboardView({
-  kb,
   style,
   children,
 }: {
-  kb: ChatKeyboard;
   style: object;
   children: ReactNode;
 }) {
   return (
-    <Animated.View
-      ref={kb.root}
-      onLayout={kb.measure}
-      style={[styles.flex, style, kb.lift]}
-    >
+    <KeyboardAvoidingView behavior="padding" style={[styles.flex, style]}>
       {children}
-    </Animated.View>
+    </KeyboardAvoidingView>
   );
 }
 

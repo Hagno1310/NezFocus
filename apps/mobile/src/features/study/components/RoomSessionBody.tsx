@@ -1,3 +1,4 @@
+import { SpeakingOf } from '../../voice/components/SpeakingOf';
 import {
   myFocusedSeconds,
   roomTimer,
@@ -262,22 +263,28 @@ export function RoomSessionBody({
           {counted && <AlertNotice />}
           <VideoGrid>
             {people.map((tile) => (
-              <ParticipantTile
-                key={tile.userId}
-                name={tile.name}
-                avatar={tile.avatar}
-                self={tile.self}
-                mic={tile.mic}
-                speaking={tile.speaking}
-                away={tile.away}
-                poorNetwork={tile.poorNetwork}
-                width={gridTileWidth(width - BODY_X * 2, people.length)}
-                video={
-                  tile.camera ? (
-                    <ParticipantVideo userId={tile.userId} mirror={tile.self} />
-                  ) : undefined
-                }
-              />
+              <SpeakingOf key={tile.userId} userId={tile.userId}>
+                {(speaking) => (
+                  <ParticipantTile
+                    name={tile.name}
+                    avatar={tile.avatar}
+                    self={tile.self}
+                    mic={tile.mic}
+                    speaking={speaking}
+                    away={tile.away}
+                    poorNetwork={tile.poorNetwork}
+                    width={gridTileWidth(width - BODY_X * 2, people.length)}
+                    video={
+                      tile.camera ? (
+                        <ParticipantVideo
+                          userId={tile.userId}
+                          mirror={tile.self}
+                        />
+                      ) : undefined
+                    }
+                  />
+                )}
+              </SpeakingOf>
             ))}
           </VideoGrid>
         </ScrollView>
@@ -320,16 +327,20 @@ export function RoomSessionBody({
                 return {
                   key: id,
                   node: (
-                    <RingSeat
-                      name={x.name}
-                      avatar={x.avatar}
-                      self={x.self}
-                      mic={x.mic}
-                      camera={x.camera}
-                      speaking={x.speaking}
-                      away={x.away}
-                      behind={behind}
-                    />
+                    <SpeakingOf userId={id}>
+                      {(speaking) => (
+                        <RingSeat
+                          name={x.name}
+                          avatar={x.avatar}
+                          self={x.self}
+                          mic={x.mic}
+                          camera={x.camera}
+                          speaking={speaking}
+                          away={x.away}
+                          behind={behind}
+                        />
+                      )}
+                    </SpeakingOf>
                   ),
                 };
               }),

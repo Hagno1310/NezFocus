@@ -41,6 +41,7 @@ import { voiceSession } from '../../../data/voice';
 import { micPermission } from '../../../data/voice/micPermission';
 import { ParticipantVideo } from '../../../data/voice/VoiceVideo';
 import { FlipCameraButton } from '../../../shared/ui/FlipCameraButton';
+import { SpeakingOf } from '../components/SpeakingOf';
 import type {
   JoinResult,
   VoiceTarget,
@@ -572,33 +573,39 @@ export function VoiceRoomScreen({
                       );
                     }}
                   >
-                    <ParticipantTile
-                      name={tile.name}
-                      avatar={tile.avatar}
-                      self={tile.self}
-                      mic={tile.mic}
-                      speaking={tile.speaking}
-                      connecting={tile.self && room.connecting}
-                      away={tile.away}
-                      poorNetwork={tile.poorNetwork}
-                      width={tileWidth}
-                      video={
-                        tile.camera ? (
-                          <>
-                            <ParticipantVideo
-                              userId={tile.userId}
-                              mirror={tile.self}
-                            />
-                            {tile.self && joined && (
-                              <FlipCameraButton
-                                onTile
-                                onPress={() => void voiceSession.flipCamera()}
-                              />
-                            )}
-                          </>
-                        ) : undefined
-                      }
-                    />
+                    <SpeakingOf userId={tile.userId}>
+                      {(speaking) => (
+                        <ParticipantTile
+                          name={tile.name}
+                          avatar={tile.avatar}
+                          self={tile.self}
+                          mic={tile.mic}
+                          speaking={speaking}
+                          connecting={tile.self && room.connecting}
+                          away={tile.away}
+                          poorNetwork={tile.poorNetwork}
+                          width={tileWidth}
+                          video={
+                            tile.camera ? (
+                              <>
+                                <ParticipantVideo
+                                  userId={tile.userId}
+                                  mirror={tile.self}
+                                />
+                                {tile.self && joined && (
+                                  <FlipCameraButton
+                                    onTile
+                                    onPress={() =>
+                                      void voiceSession.flipCamera()
+                                    }
+                                  />
+                                )}
+                              </>
+                            ) : undefined
+                          }
+                        />
+                      )}
+                    </SpeakingOf>
                   </TilePressable>
                 ))}
               </VideoGrid>

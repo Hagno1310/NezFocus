@@ -8,14 +8,13 @@ export type InboxRow =
 
 const dmy = (date: string) => `${date.slice(8, 10)}/${date.slice(5, 7)}`;
 
-// Spec 06 › Thời gian: today and yesterday "HH:mm", earlier "dd/MM", another year "dd/MM/yyyy".
+// Spec 06 › Thời gian: today and yesterday "HH:mm"; earlier "dd/MM · HH:mm" (07/12/2026, so
+// several items of one day read apart), another year "dd/MM/yyyy · HH:mm".
 export function sentAt(iso: string, now: Date, timeZone: string) {
   const at = localTime(iso, timeZone);
   const today = localTime(now.toISOString(), timeZone).date;
   if (at.date === today || at.date === addDays(today, -1)) return at.time;
-  return at.date.slice(0, 4) === today.slice(0, 4)
-    ? dmy(at.date)
-    : `${dmy(at.date)}/${at.date.slice(0, 4)}`;
+  return absoluteDate(iso, now, timeZone);
 }
 
 export function groupOf(iso: string, now: Date, timeZone: string): InboxGroup {

@@ -182,7 +182,7 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'flex-start', gap: space[2] },
   title: { flex: 1, minWidth: 0 },
   right: { alignItems: 'flex-end', gap: space[1], paddingTop: 2 },
-  // Under the time but out of the flow: a taller right column pushed the next line down.
+  // Positioned so it doesn't push the lines below down.
   dot: {
     position: 'absolute',
     top: '100%',

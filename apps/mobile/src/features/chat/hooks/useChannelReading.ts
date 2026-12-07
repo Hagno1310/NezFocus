@@ -258,8 +258,7 @@ export function useChannelReading({
     },
     [acks, channelId, settled, markLine],
   );
-  // FlatList `viewabilityConfigCallbackPairs`, which must never change after mount: the
-  // pairs are made once and call the latest `onViewable` through a ref.
+  // FlatList won't accept new viewability pairs after mount, so they call through a ref.
   const viewable = useRef(onViewable);
   useLayoutEffect(() => {
     viewable.current = onViewable;

@@ -294,7 +294,6 @@ export function MyTasksScreen({
 
   if (nothingAtAll && !searching)
     return screen(
-      // S-TASK-01 `empty`: in the middle of the list area (frame), not under the title.
       <View style={styles.middle}>
         <InlineEmpty title={t('tasks.empty')} body={t('tasks.mineEmptyBody')} />
       </View>,

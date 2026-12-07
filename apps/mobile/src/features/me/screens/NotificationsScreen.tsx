@@ -44,7 +44,7 @@ export function NotificationsScreen({ onBack }: { onBack: () => void }) {
       <ScrollView contentContainerStyle={styles.content}>
         {access === 'granted' && (
           <View style={styles.permission}>
-            {/* The icon slot and gap of a SettingsRow: the label lines up with "Âm thanh và rung". */}
+            {/* Same icon slot as a settings row so the text lines up. */}
             <View style={styles.permissionIcon}>
               <Icon as={CircleCheck} size="md" color="success" />
             </View>

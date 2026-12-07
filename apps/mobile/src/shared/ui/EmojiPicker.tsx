@@ -61,8 +61,7 @@ const rowsOf = (list: readonly string[]) => {
 
 type Section = { key: string; title: string; data: string[][] };
 
-// C-25 EmojiPicker in a sheet (S-HOME-04 `emoji-picker`): search, the category bar
-// (on top since 07/12/2026), recent, the grid by category. Emoji are the system's.
+// Emoji picker in a bottom sheet, used for reactions.
 export function EmojiPicker({
   visible,
   recent,
@@ -86,8 +85,7 @@ export function EmojiPicker({
   );
 }
 
-// C-25 body. `search` only in the sheet: the Composer's panel (C-25 `inline`) sits where
-// the keyboard would be, so a search field there would bring the keyboard back over it.
+// Category bar and emoji grid; the search field only shows in the sheet.
 export function EmojiGrid({
   recent,
   onPick,

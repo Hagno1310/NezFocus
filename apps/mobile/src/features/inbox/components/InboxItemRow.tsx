@@ -50,7 +50,7 @@ export function InboxItemRow({
   onPress: () => void;
   note?: string;
   children?: ReactNode;
-  // Older missed calls folded into this row: counted, and the row unread if any is.
+  // Older missed calls merged into this row.
   also?: InboxItem[];
 }) {
   const { t } = useTranslation();

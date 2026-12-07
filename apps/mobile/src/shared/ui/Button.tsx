@@ -117,7 +117,7 @@ export function Button({
           backgroundColor: pressed && !filled ? colors['surface-2'] : bg,
           alignSelf: fullWidth ? 'stretch' : 'auto',
         },
-        // DESIGN.md › Motion (07/12/2026): a small press-in, so a tap feels physical.
+        // Slight shrink while pressed.
         pressed && variant !== 'text' && styles.pressedIn,
         variant === 'secondary' && {
           borderWidth: size.hairline,

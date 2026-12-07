@@ -61,7 +61,7 @@ export function useMessageActions(
     [channelId, failed],
   );
 
-  // A pick from the quick row, the picker or the Composer's panel goes to the recent row.
+  // Adds an emoji to the recently used row.
   const remember = (emoji: string) => {
     const next = [emoji, ...recent.filter((e) => e !== emoji)].slice(
       0,

@@ -29,7 +29,7 @@ import { BottomFade } from '../components/BottomFade';
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
 // Frame S-AUTH-01 · default: six sample people around the ring, clockwise from 12 o'clock.
-// Spec 01 S-AUTH-01 (07/12/2026): illustrated faces read as "people" faster than initials.
+// Illustrated faces around the ring on the welcome screen.
 const PEOPLE = [
   { name: 'Bình', face: require('../../../../assets/welcome/binh.png') },
   { name: 'Chi', face: require('../../../../assets/welcome/chi.png') },

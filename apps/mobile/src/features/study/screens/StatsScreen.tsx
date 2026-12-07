@@ -300,7 +300,7 @@ function PeriodNumbers({ stats, t }: { stats: StudyStatsResponse; t: T }) {
           {tip && <Tooltip text={t('study.stats.partial')} />}
         </Pressable>
       )}
-      {/* Chốt 07/12/2026: on the first day of the period the average is the total again. */}
+      {/* On the first day the average would just repeat the total. */}
       {stats.today !== stats.from && (
         <NumberText
           text={t('study.stats.average', { d: minutesText(t, avg) })}
@@ -373,7 +373,7 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
       <Text variant="label" color="text-secondary">
         {t('study.stats.fourWeeks')}
       </Text>
-      {/* Chốt 07/12/2026: the weekday of each column, as under the week chart. */}
+      {/* Weekday labels above the grid. */}
       <View style={styles.gridRow}>
         {weekdays(t).map((d) => (
           <Text
@@ -402,7 +402,7 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
                 },
               ]}
             >
-              {/* An overlay: a thicker border would widen today's flex cell. */}
+              {/* Drawn on top so the thick border doesn't widen the cell. */}
               {c.today && (
                 <View
                   style={[
@@ -415,7 +415,7 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
           ))}
         </View>
       ))}
-      {/* Without a key the grid reads as empty boxes (UI review 07/12/2026). */}
+      {/* Legend for the grid. */}
       <View style={styles.legend}>
         <View style={swatch(true)} />
         <Text variant="label" color="text-secondary">
@@ -538,7 +538,7 @@ const SkeletonRows = () => (
 const GRID_GAP = 6;
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  // Frame S-STUDY-03 › Body: 8 on top, 16 at the sides and between blocks.
+
   content: {
     paddingTop: space[2],
     paddingHorizontal: space[3],

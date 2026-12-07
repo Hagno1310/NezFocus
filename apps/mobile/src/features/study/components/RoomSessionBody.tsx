@@ -373,7 +373,7 @@ export function RoomSessionBody({
 function AlertNotice() {
   const { t } = useTranslation();
   const access = useNotificationAccess();
-  // UI review 07/12/2026: same way out as the Solo banner, not a dead-end line.
+  // Same settings shortcut as the Solo banner.
   if (access?.access === 'denied')
     return (
       <View style={styles.notice}>
@@ -437,7 +437,7 @@ function countText(t: TFunction, c: ReturnType<typeof countLine>) {
     case 'waitingWith':
       return t('room.count.waitingWith', { n: c.n });
     case 'focusing':
-      // Preview of a room whose last person left: no "0 người" (UI review 07/12/2026).
+      // Empty room preview shows no people count.
       return c.n
         ? t('room.count.focusing', { n: c.n })
         : t('room.count.nobody');

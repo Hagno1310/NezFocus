@@ -49,7 +49,10 @@ import { StudyHome } from '../../features/study/screens/StudyHome';
 import { useStudyStatsSync } from '../../features/study/hooks/useStudyStats';
 import { CreateServerScreen } from '../../features/servers/screens/CreateServerScreen';
 import { JoinByCodeScreen } from '../../features/servers/screens/JoinByCodeScreen';
-import { useKeyboardVisible } from '../../shared/hooks/useKeyboardVisible';
+import {
+  useInputPanelOpen,
+  useKeyboardVisible,
+} from '../../shared/hooks/useKeyboardVisible';
 import { TabBar } from '../../shared/ui/TabBar';
 import type { SignInMode } from '../../domain/auth/authFlow';
 import { CompleteAccountScreen } from '../../features/auth/screens/CompleteAccountScreen';
@@ -870,7 +873,9 @@ function MainTabBar({
   tabs,
   ...props
 }: BottomTabBarProps & { tabs: Parameters<typeof TabBar>[0]['tabs'] }) {
-  const keyboard = useKeyboardVisible();
+  const typing = useKeyboardVisible();
+  const panel = useInputPanelOpen();
+  const keyboard = typing || panel;
   const route = props.state.routes[props.state.index];
   const focused = route && getFocusedRouteNameFromRoute(route);
   const onSolo = route?.name === 'Study' && focused === 'Solo';

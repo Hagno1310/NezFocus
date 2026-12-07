@@ -1,6 +1,7 @@
 import {
   Check,
   CircleAlert,
+  Keyboard,
   Plus,
   SendHorizontal,
   Smile,
@@ -42,6 +43,7 @@ export function Composer({
   onSend,
   onAttach,
   onEmoji,
+  emojiOpen,
   disabled,
   above,
   context,
@@ -56,6 +58,8 @@ export function Composer({
   // `+` → S-HOME-05 `picking` (hidden without ATTACH_FILES, C-11 `no-attach`); ☺ → EmojiPicker.
   onAttach?: () => void;
   onEmoji?: () => void;
+  // C-25 `inline` open below: ☺ becomes the keyboard key that brings typing back.
+  emojiOpen?: boolean;
   disabled?: ComposerBlock;
   // C-29 AttachmentTray over the input.
   above?: ReactNode;
@@ -152,6 +156,8 @@ export function Composer({
             placeholder={placeholder}
             placeholderTextColor={colors['text-tertiary']}
             multiline
+            // Gboard offered saved passwords on the chat box.
+            importantForAutofill="no"
             accessibilityLabel={
               a11yCounter ? `${placeholder}, ${a11yCounter}` : placeholder
             }
@@ -175,7 +181,11 @@ export function Composer({
           )}
         </View>
         {onEmoji && (
-          <IconButton icon={Smile} label={t('chat.emoji')} onPress={onEmoji} />
+          <IconButton
+            icon={emojiOpen ? Keyboard : Smile}
+            label={t(emojiOpen ? 'chat.keyboard' : 'chat.emoji')}
+            onPress={onEmoji}
+          />
         )}
         <IconButton
           icon={context?.edit ? Check : SendHorizontal}

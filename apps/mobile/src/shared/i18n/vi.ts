@@ -1235,6 +1235,7 @@ export const vi = {
         'Ảnh {{index}} trên {{count}}, {{name}}, {{sender}} gửi lúc {{time}}',
     },
     emoji: 'Chọn biểu tượng cảm xúc',
+    keyboard: 'Hiện bàn phím',
     spoiler: 'Nội dung bị ẩn, chạm để hiện',
     openChannels: 'Mở danh sách kênh',
     openMembers: 'Mở danh sách thành viên',

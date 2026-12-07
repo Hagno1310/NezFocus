@@ -1232,6 +1232,7 @@ export const en: Strings = {
         'Photo {{index}} of {{count}}, {{name}}, sent by {{sender}} at {{time}}',
     },
     emoji: 'Pick an emoji',
+    keyboard: 'Show keyboard',
     spoiler: 'Hidden text, tap to show',
     openChannels: 'Open channel list',
     openMembers: 'Open member list',

@@ -7,7 +7,7 @@ import {
 } from '../../domain/study/roomSessions';
 import { leftToast } from '../../domain/study/roomView';
 import type { VoiceTarget } from '../../domain/voice/voiceSession';
-import { leftRoom, openVoice } from '../../domain/voice/voiceView';
+import { leftRoom, openVoice, voiceView } from '../../domain/voice/voiceView';
 import { i18n } from '../../shared/i18n';
 import { showToast } from '../../shared/ui/Toast';
 import { minutesText } from '../study/format';
@@ -53,12 +53,15 @@ export function leaveRoom(
         : left.key === 'leftNone'
           ? i18n.t('room.leftNone', { name: short })
           : i18n.t('voice.left', { name: short }),
-    action: {
-      label: i18n.t('voice.rejoin'),
-      onPress: () => {
-        openVoice(target);
-        void voiceSession.join(target);
-      },
-    },
+    // On the room screen its own "Vào phòng" is right there; only the chat needs "Vào lại".
+    action: voiceView.getState().chat
+      ? {
+          label: i18n.t('voice.rejoin'),
+          onPress: () => {
+            openVoice(target);
+            void voiceSession.join(target);
+          },
+        }
+      : undefined,
   });
 }

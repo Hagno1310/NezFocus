@@ -128,6 +128,8 @@ const config: ExpoConfig = {
           './assets/sounds/phase_alert.wav',
           './assets/sounds/session_complete.wav',
           './assets/sounds/task_done.wav',
+          './assets/sounds/room_join.wav',
+          './assets/sounds/room_leave.wav',
         ],
       },
     ],

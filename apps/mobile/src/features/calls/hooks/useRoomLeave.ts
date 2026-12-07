@@ -10,6 +10,7 @@ import { voiceStore } from '../../../domain/voice/voiceSession';
 import { useVoiceRoom } from '../../voice/hooks/useVoiceRoom';
 import { useNow } from '../../study/hooks/useSolo';
 import { leaveRoom } from '../../voice/leaveRoom';
+import { minutesText } from '../../study/format';
 
 // REQ-DMVC-01 AC8: the room I sit in, what a call takes from it, and leaving it quietly.
 // null outside a room (Solo keeps running: a call does not touch it).
@@ -56,7 +57,7 @@ export function useRoomLeave() {
       : null;
   const parts = leaveParts({ minutes, host }).map((p) =>
     p.key === 'call.leave.kept'
-      ? t(p.key, { minutes: p.minutes })
+      ? t(p.key, { time: minutesText(t, p.minutes) })
       : p.key === 'call.leave.successor'
         ? t(p.key, { name: p.name })
         : t(p.key),

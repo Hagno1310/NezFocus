@@ -1604,30 +1604,29 @@ export const en: Strings = {
       focusOffBy: '{{name}} turned off the Study Room',
       minutes: 'min of focus',
       tooShort: 'Less than 1 minute in this session',
-      today: 'Today {{minutes}} min · {{days}}-day streak',
+      today: 'Today {{time}} · {{days}}-day streak',
       stay: 'Stay in room',
       leave: 'Leave room',
     },
-    endedElsewhere:
-      'The session in {{name}} has ended · {{minutes}} min counted',
-    leftMinutes: 'Left {{name}} · {{minutes}} min counted',
+    endedElsewhere: 'The session in {{name}} has ended · {{time}} counted',
+    leftMinutes: 'Left {{name}} · {{time}} counted',
     leftNone: 'Left {{name}} · no minutes counted yet',
     soloJoin: {
       title: 'Joining the room will end your solo session',
-      body: 'You studied {{minutes}} min — those minutes still count. The room is in {{phase}}, {{left}} min left.',
+      body: 'You studied {{time}} — that time still counts. The room is in {{phase}}, {{left}} min left.',
       bodyUnder:
-        'You studied {{minutes}} min — those minutes still count. The room is in {{phase}}, under 1 min left.',
+        'You studied {{time}} — that time still counts. The room is in {{phase}}, under 1 min left.',
       cancel: 'Cancel',
       confirm: 'Join room',
     },
     soloStart: {
       title: 'Starting a group session will end your solo session',
-      body: 'You studied {{minutes}} min — those minutes still count.',
+      body: 'You studied {{time}} — that time still counts.',
       cancel: 'Cancel',
       confirm: 'Start',
     },
     soloStopped:
-      'A group session started · your solo session stopped · {{minutes}} min counted',
+      'A group session started · your solo session stopped · {{time}} counted',
     minutesLeft: '{{n}} min left',
     minutesLeftUnder: 'under 1 min left',
     mini: {
@@ -1649,7 +1648,7 @@ export const en: Strings = {
     leave: {
       calling: '{{name}} is calling',
       answerLine: 'Answering will leave {{room}}',
-      kept: '{{minutes}} min studied are kept',
+      kept: '{{time}} studied is kept',
       successor: '{{name}} will run the session',
       noSuccessor: 'The session keeps running with no one to run it.',
       answer: 'Answer and leave',

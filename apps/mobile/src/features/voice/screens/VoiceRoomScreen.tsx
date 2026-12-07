@@ -113,6 +113,7 @@ import { useVoiceRoom } from '../hooks/useVoiceRoom';
 import { untilText } from '../../../domain/servers/members';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { minutesText } from '../../study/format';
 
 const BODY_X = space[3];
 // useVoiceRoom's stand-in for my seat before the backend's VOICE_STATE_UPDATE.
@@ -193,7 +194,9 @@ export function VoiceRoomScreen({
     if (soloAtStart.current !== null) {
       showToast({
         icon: LampDesk,
-        message: t('room.soloStopped', { minutes: soloAtStart.current }),
+        message: t('room.soloStopped', {
+          time: minutesText(t, soloAtStart.current),
+        }),
       });
       soloAtStart.current = null;
       return;
@@ -359,7 +362,7 @@ export function VoiceRoomScreen({
         : t(`study.phase.${timer.phase}`)
       : '';
     return t(left ? 'room.soloJoin.body' : 'room.soloJoin.bodyUnder', {
-      minutes: soloMinutes(),
+      time: minutesText(t, soloMinutes()),
       phase,
       left,
     });
@@ -752,7 +755,9 @@ export function VoiceRoomScreen({
           confirm?.kind === 'solo-join'
             ? soloJoinBody()
             : confirm?.kind === 'solo-start'
-              ? t('room.soloStart.body', { minutes: soloMinutes() })
+              ? t('room.soloStart.body', {
+                  time: minutesText(t, soloMinutes()),
+                })
               : confirm?.kind === 'stop'
                 ? t('room.confirm.stopBody')
                 : confirm?.successor

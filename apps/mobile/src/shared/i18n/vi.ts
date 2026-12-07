@@ -1619,30 +1619,29 @@ export const vi = {
       focusOffBy: '{{name}} đã tắt Phòng học',
       minutes: 'phút tập trung',
       tooShort: 'Chưa đủ 1 phút trong phiên này',
-      today: 'Hôm nay {{minutes}} phút · chuỗi {{days}} ngày',
+      today: 'Hôm nay {{time}} · chuỗi {{days}} ngày',
       stay: 'Ở lại phòng',
       leave: 'Rời phòng',
     },
-    endedElsewhere:
-      'Phiên học ở {{name}} đã kết thúc · {{minutes}} phút đã được tính',
-    leftMinutes: 'Đã rời {{name}} · {{minutes}} phút đã được tính',
+    endedElsewhere: 'Phiên học ở {{name}} đã kết thúc · {{time}} đã được tính',
+    leftMinutes: 'Đã rời {{name}} · {{time}} đã được tính',
     leftNone: 'Đã rời {{name}} · chưa có phút nào được tính',
     soloJoin: {
       title: 'Vào phòng sẽ kết thúc phiên học một mình của bạn',
-      body: 'Bạn đã học {{minutes}} phút — số phút này vẫn được tính. Phòng đang {{phase}}, còn {{left}} phút.',
+      body: 'Bạn đã học {{time}} — thời gian này vẫn được tính. Phòng đang {{phase}}, còn {{left}} phút.',
       bodyUnder:
-        'Bạn đã học {{minutes}} phút — số phút này vẫn được tính. Phòng đang {{phase}}, còn dưới 1 phút.',
+        'Bạn đã học {{time}} — thời gian này vẫn được tính. Phòng đang {{phase}}, còn dưới 1 phút.',
       cancel: 'Hủy',
       confirm: 'Vào phòng',
     },
     soloStart: {
       title: 'Bắt đầu phiên học chung sẽ kết thúc phiên học một mình của bạn',
-      body: 'Bạn đã học {{minutes}} phút — số phút này vẫn được tính.',
+      body: 'Bạn đã học {{time}} — thời gian này vẫn được tính.',
       cancel: 'Hủy',
       confirm: 'Bắt đầu',
     },
     soloStopped:
-      'Phiên học chung đã bắt đầu · học một mình đã dừng · {{minutes}} phút đã được tính',
+      'Phiên học chung đã bắt đầu · học một mình đã dừng · {{time}} đã được tính',
     minutesLeft: 'còn {{n}} phút',
     minutesLeftUnder: 'còn dưới 1 phút',
     mini: {
@@ -1665,7 +1664,7 @@ export const vi = {
     leave: {
       calling: '{{name}} đang gọi',
       answerLine: 'Nghe máy sẽ rời {{room}}',
-      kept: '{{minutes}} phút đã học được giữ',
+      kept: '{{time}} đã học được giữ',
       successor: '{{name}} sẽ điều khiển phiên học',
       noSuccessor: 'Phiên học vẫn chạy nhưng chưa có người điều khiển.',
       answer: 'Nghe và rời phòng',

@@ -349,7 +349,7 @@ Không áp dụng: `error` (dữ liệu có từ cache / `READY`), `forbidden` (
 - [ ] Hạn ở hàng việc luôn có giờ; việc Xong ghi "Xong · …", không "Quá hạn"; task quá hạn có icon + chữ "Quá hạn", không chỉ màu (C-12).
 - [ ] Ở 200%: tên thành viên cắt `…`, username xuống dòng riêng một dòng, role xuống dòng dưới tên; tiêu đề task tối đa 2 dòng.
 
-**Chốt khi code P4-A1 (#32), 02/12/2026:** `loading` của mục Việc là 4 hàng `Skeleton` như hàng task của S-TASK-01 (frame `S-HOME-03 · loading · Việc`, vẽ ở #165); tìm việc không có kết quả dùng khối `search-empty` của 05 S-TASK-01 ("Không có việc nào khớp “{từ khóa}”" · "Thử từ khóa khác."); mũi tên nhóm XONG đặt sau nhãn như frame (S-TASK-01 đặt trước nhãn).
+**Chốt khi code P4-A1 (#32), 02/12/2026:** `loading` của mục Việc là 4 hàng `Skeleton` như hàng task của S-TASK-01 (frame `S-HOME-03 · loading · Việc`, vẽ ở #165); tìm việc không có kết quả dùng khối `search-empty` của 05 S-TASK-01 ("Không có việc nào khớp “{từ khóa}”" · "Thử từ khóa khác."); mũi tên nhóm XONG đặt trước nhãn như S-TASK-01 và danh mục kênh ở drawer (07/12/2026: trước đây đặt sau nhãn, app có hai kiểu nhóm gập).
 
 **Chốt khi code P3-A2 (#22), 26/11/2026** (SRS CR-28 #28): hàng tin ghim theo frame (avatar 24, tên `body-sm` 600, giờ `label` `text-tertiary`, nội dung `body-sm` `text-secondary` tối đa 3 dòng, kẻ dưới mỗi hàng). Tin ghim chỉ có ảnh: nội dung là "Đã gửi một ảnh" (câu của S-DM-01). Tin ghim bị xóa thì rời danh sách. Bỏ ghim không tạo tin hệ thống; ghim lại tin đang ghim không tạo thêm. Chạm tin ghim → đóng drawer, nhảy tới tin, nền nhấp 1 lần như chạm dòng trả lời.
 

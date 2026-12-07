@@ -142256,6 +142256,16 @@
                           "alignItems": "center",
                           "children": [
                             {
+                              "type": "icon",
+                              "id": "P2EDB2",
+                              "name": "Group chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
                               "type": "text",
                               "id": "mHCGT",
                               "name": "Group text",
@@ -142265,16 +142275,6 @@
                               "fontFamily": "$font-text",
                               "fontSize": "$type-label",
                               "fontWeight": "600"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "P2EDB2",
-                              "name": "Group chevron",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "chevron-down",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
                             }
                           ]
                         },
@@ -146203,6 +146203,16 @@
                           "alignItems": "center",
                           "children": [
                             {
+                              "type": "icon",
+                              "id": "SPGYR",
+                              "name": "Group chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
                               "type": "text",
                               "id": "aEzUm",
                               "name": "Group text",
@@ -146212,16 +146222,6 @@
                               "fontFamily": "$font-text",
                               "fontSize": "$type-label",
                               "fontWeight": "600"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "SPGYR",
-                              "name": "Group chevron",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "chevron-down",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
                             }
                           ]
                         },
@@ -438335,6 +438335,16 @@
                           "alignItems": "center",
                           "children": [
                             {
+                              "type": "icon",
+                              "id": "bIEPi",
+                              "name": "Group chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-right",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
                               "type": "text",
                               "id": "avnvH",
                               "name": "Group text",
@@ -438344,16 +438354,6 @@
                               "fontFamily": "$font-text",
                               "fontSize": "$type-label",
                               "fontWeight": "600"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "bIEPi",
-                              "name": "Group chevron",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "chevron-down",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
                             }
                           ]
                         },
@@ -439899,6 +439899,16 @@
                           "alignItems": "center",
                           "children": [
                             {
+                              "type": "icon",
+                              "id": "Qyxdo",
+                              "name": "Group chevron",
+                              "width": 14,
+                              "height": 14,
+                              "icon": "chevron-down",
+                              "library": "lucide",
+                              "fill": "$text-tertiary"
+                            },
+                            {
                               "type": "text",
                               "id": "YtqXk",
                               "name": "Group text",
@@ -439908,16 +439918,6 @@
                               "fontFamily": "$font-text",
                               "fontSize": "$type-label",
                               "fontWeight": "600"
-                            },
-                            {
-                              "type": "icon",
-                              "id": "Qyxdo",
-                              "name": "Group chevron",
-                              "width": 14,
-                              "height": 14,
-                              "icon": "chevron-down",
-                              "library": "lucide",
-                              "fill": "$text-tertiary"
                             }
                           ]
                         },

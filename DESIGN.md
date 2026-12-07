@@ -461,7 +461,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 Thêm 02/12/2026 (P3-B4 #151; bàn giao từ P1-A5 #10, chốt 12/11/2026).
 
 - **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt nhẹ, dài 0,72 giây, mono 44,1 kHz, đỉnh −1 dBFS (nén nhẹ cho dày tiếng). Nguồn: "Soft Dual-Tone Notification Chime" (Turning_Pages, Pixabay), đã cắt khoảng lặng đầu và chuẩn hóa (07/12/2026, thay bản tự tổng hợp).
-- **Âm phản hồi** (07/12/2026, nguồn Pixabay, cùng chuẩn mono 44,1 kHz, nén nhẹ, đỉnh −1 dBFS: thử máy 07/12 thấy −6 / −9 dBFS quá nhỏ), phát bằng `playEffect()`, **không** kêu khi máy để im lặng / rung và không có rung kèm:
+- **Âm phản hồi** (07/12/2026, nguồn Pixabay, cùng chuẩn mono 44,1 kHz, nén nhẹ, đỉnh −1 dBFS: thử máy 07/12 thấy −6 / −9 dBFS quá nhỏ), phát bằng `playEffect()` qua **luồng media** (nút âm lượng trong app chỉnh được; trước 07/12/2026 là luồng hệ thống, thử máy nghe nhỏ dù đã mở hết tiếng), **không** kêu khi máy để im lặng / rung và không có rung kèm. (07/12/2026) Cả 5 file nâng lên khoảng −12 đến −14 LUFS, limiter giữ đỉnh −1 dBFS:
   - `session_complete.wav` (1,8 giây, glockenspiel ấm; "Short Success Sound Glockenspiel", freesound_community): khi màn tổng kết Học một mình hiện với thời gian được tính (`summary`); không kêu khi `too-short` hay `expired`.
   - `task_done.wav` (0,4 giây, tiếng "pop" nhẹ; "soft_pop", mikeaveloo): khi đánh dấu một việc là Xong.
   - `room_join.wav` / `room_leave.wav` (0,5 / 0,7 giây; "UI Pop-up Open", Chisper): một cặp cùng âm, bản rời phòng hạ giọng. Kêu khi mình hoặc người khác vào / rời phòng thoại hay phòng học **mình đang ngồi**, chỉ khi app đang mở; đổi mic / camera không kêu.

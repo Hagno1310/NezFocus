@@ -68,7 +68,9 @@ class PhaseAlertModule : Module() {
         Uri.parse("android.resource://${context.packageName}/$id"),
       )?.apply {
         audioAttributes = AudioAttributes.Builder()
-          .setUsage(AudioAttributes.USAGE_ASSISTANCE_SONIFICATION)
+          // Media, not the system stream: the volume keys in the app turn it up (thử máy
+          // 07/12/2026: the system stream sat at 6/15 and could not be raised from the app).
+          .setUsage(AudioAttributes.USAGE_MEDIA)
           .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
           .build()
         play()

@@ -25,6 +25,9 @@ export const timeText = (t: TFunction, at: LastActive, spoken = false) =>
         })
       : t('chat.timeDate', { date: at.date, time: at.time });
 
+// Time shown on a message row; the day divider above already shows the date.
+export const rowTime = (at: LastActive) => at.time;
+
 // S-HOME-08: what a Room Session's line says, from its system_data (CR-24): "25/5" and
 // "1 giờ 40 phút" (said like a call's length).
 export const sessionValues = (

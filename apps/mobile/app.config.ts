@@ -123,8 +123,14 @@ const config: ExpoConfig = {
       {
         icon: './assets/android-icon-monochrome.png',
         color: '#547FE4',
-        // DESIGN.md › Âm thanh: res/raw/phase_alert, the "Nhắc học tập" channel's sound.
-        sounds: ['./assets/sounds/phase_alert.wav'],
+        // DESIGN.md › Âm thanh: copied to res/raw; phase_alert is the "Nhắc học tập" channel's sound.
+        sounds: [
+          './assets/sounds/phase_alert.wav',
+          './assets/sounds/session_complete.wav',
+          './assets/sounds/task_done.wav',
+          './assets/sounds/room_join.wav',
+          './assets/sounds/room_leave.wav',
+        ],
       },
     ],
     ['expo-font', { android: { fonts } }],

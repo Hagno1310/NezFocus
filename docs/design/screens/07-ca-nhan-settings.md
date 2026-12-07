@@ -212,8 +212,7 @@ Trong frame không còn hàng v1.x nào (kể cả hàng ẩn): analytics và t�
 │ Ẩn nội dung xem trước           [● ]     │  Switch
 │ Thông báo chỉ hiện "Bạn có tin nhắn mới" │
 │ Luôn phát âm báo chuyển pha     [● ]     │  Switch
-│ Kể cả khi máy đang im lặng               │
-│ hoặc Không làm phiền                     │
+│ Kể cả khi máy đang im lặng hoặc Không làm phiền │  một dòng, tự xuống dòng theo bề rộng
 │ [▶ Nghe thử]                             │  Button · text · S, icon play (v1.9, CR-24)
 │ Âm thanh và rung                       › │  mở Cài đặt Android của app
 │ Chỉnh riêng cho Tin nhắn, Cuộc gọi, Nhắc học tập trong Cài đặt của máy │
@@ -310,6 +309,10 @@ Frame nằm trong nhóm "07 · Cá nhân & Cài đặt — Edge case", tên `S-M
 | Đổi múi giờ làm "hôm nay" nhảy ngày | Phút đã học giữ cho ngày cũ; chuỗi tính lại theo múi giờ mới từ thời điểm đổi (STUDY-03) |
 | Đăng nhập sau khi đã quá 14 ngày chờ xóa | Tài khoản đã bị xóa hẳn: bằng mật khẩu → S-AUTH-04 `wrong-password` (`40102`), không lộ là tài khoản từng tồn tại; bằng mã OTP → tạo tài khoản mới (01 › Edge case) |
 | Hủy xóa tài khoản (khôi phục) | Server chỉ có mình được khôi phục nhưng link mời cũ **không** dùng lại được (AUTH-10 AC7); muốn mời thì tạo link mới (02 S-HOME-07) |
+
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-ME-02 hàng trạng thái: `PresenceDot` nằm giữa ô rộng bằng icon 22 của các `SettingsRow` bên dưới, để chữ "Trực tuyến" / "Vắng mặt" thẳng cột với "Tài khoản", "Quyền riêng tư"… Trước đây chữ lệch trái khoảng 8. Áp dụng mọi `SettingsRow` có `leading` thay icon.
 
 ## Câu hỏi còn mở
 

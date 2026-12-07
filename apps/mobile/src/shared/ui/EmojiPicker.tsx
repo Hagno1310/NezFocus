@@ -61,8 +61,7 @@ const rowsOf = (list: readonly string[]) => {
 
 type Section = { key: string; title: string; data: string[][] };
 
-// C-25 EmojiPicker in a sheet (S-HOME-04 `emoji-picker`): search, recent, the grid by
-// category, the category bar at the bottom. Emoji are the system's.
+// Emoji picker in a bottom sheet, used for reactions.
 export function EmojiPicker({
   visible,
   recent,
@@ -76,12 +75,33 @@ export function EmojiPicker({
   onDismiss: () => void;
   lifted?: Lifted;
 }) {
+  const { height } = useWindowDimensions();
+  return (
+    <PlainSheet visible={visible} onDismiss={onDismiss} lifted={lifted}>
+      <View style={{ height: Math.min(HEIGHT, height * 0.6) }}>
+        <EmojiGrid search recent={recent} onPick={onPick} />
+      </View>
+    </PlainSheet>
+  );
+}
+
+// Category bar and emoji grid; the search field only shows in the sheet.
+export function EmojiGrid({
+  recent,
+  onPick,
+  search,
+}: {
+  recent: readonly string[];
+  onPick: (emoji: string) => void;
+  search?: boolean;
+}) {
   const { t, i18n } = useTranslation();
   const { colors } = useTheme();
-  const { height } = useWindowDimensions();
   const [query, setQuery] = useState('');
   const [active, setActive] = useState('smileys');
   const list = useRef<SectionList<string[], Section>>(null);
+  // Rows are CELL high; a header's height follows the font scale, so it is measured once.
+  const [headerHeight, setHeaderHeight] = useState(32);
   const lang = i18n.language.startsWith('en') ? 'en' : 'vi';
 
   const sections = useMemo((): Section[] => {
@@ -119,6 +139,22 @@ export function EmojiPicker({
     ];
   }, [query, lang, recent, t]);
 
+  // SectionList's flat index: per section a header, its rows, then an (empty) footer.
+  const layout = useMemo(() => {
+    const out: { length: number; offset: number }[] = [];
+    let offset = 0;
+    for (const s of sections) {
+      out.push({ length: headerHeight, offset });
+      offset += headerHeight;
+      for (let i = 0; i < s.data.length; i++) {
+        out.push({ length: CELL, offset });
+        offset += CELL;
+      }
+      out.push({ length: 0, offset });
+    }
+    return out;
+  }, [sections, headerHeight]);
+
   const jump = (key: string) => {
     setActive(key);
     const at = sections.findIndex((s) => s.key === key);
@@ -131,14 +167,9 @@ export function EmojiPicker({
       });
   };
 
-  const close = () => {
-    setQuery('');
-    onDismiss();
-  };
-
   return (
-    <PlainSheet visible={visible} onDismiss={close} lifted={lifted}>
-      <View style={{ height: Math.min(HEIGHT, height * 0.6) }}>
+    <View style={styles.flex}>
+      {search && (
         <View style={styles.search}>
           <SearchField
             value={query}
@@ -146,83 +177,101 @@ export function EmojiPicker({
             placeholder={t('chat.emojiPicker.search')}
           />
         </View>
-        {sections.length ? (
-          <SectionList
-            ref={list}
-            sections={sections}
-            keyExtractor={(row, i) => `${row[0]}-${i}`}
-            keyboardShouldPersistTaps="handled"
-            stickySectionHeadersEnabled={false}
-            initialNumToRender={12}
-            renderSectionHeader={({ section }) => (
-              <Text
-                variant="label"
-                weight="600"
-                color="text-tertiary"
-                style={styles.sectionTitle}
-              >
-                {section.title}
-              </Text>
-            )}
-            renderItem={({ item }) => (
-              <View style={styles.row}>
-                {item.map((e) => (
-                  <Pressable
-                    key={e}
-                    accessibilityRole="button"
-                    accessibilityLabel={e}
-                    hitSlop={CELL_SLOP}
-                    onPress={() => {
-                      setQuery('');
-                      onPick(e);
-                    }}
-                    style={({ pressed }) => [
-                      styles.cell,
-                      pressed && { backgroundColor: colors['surface-2'] },
-                    ]}
-                  >
-                    <RNText style={styles.emoji}>{e}</RNText>
-                  </Pressable>
-                ))}
-                {/* A short last row keeps the cells of a full one. */}
-                {Array.from({ length: COLUMNS - item.length }, (_, i) => (
-                  <View key={`gap-${i}`} style={styles.gap} />
-                ))}
-              </View>
-            )}
-            contentContainerStyle={styles.grid}
-          />
-        ) : (
-          <View style={styles.empty}>
-            <Icon as={SearchX} size="xl" color="text-tertiary" />
-            <Text color="text-secondary">{t('chat.emojiPicker.empty')}</Text>
-          </View>
-        )}
-        {!query.trim() && (
-          <View style={[styles.bar, { borderTopColor: colors.border }]}>
-            {recent.length > 0 && (
-              <CategoryButton
-                icon={History}
-                selected={active === 'recent'}
-                label={t('chat.emojiPicker.recent')}
-                onPress={() => jump('recent')}
-              />
-            )}
-            {CATEGORIES.map((c) => (
-              <CategoryButton
-                key={c.key}
-                icon={c.icon}
-                selected={active === c.key}
-                label={t(
-                  `chat.emojiPicker.${c.key}` as 'chat.emojiPicker.smileys',
-                )}
-                onPress={() => jump(c.key)}
-              />
-            ))}
-          </View>
-        )}
-      </View>
-    </PlainSheet>
+      )}
+      {!query.trim() && (
+        <View
+          style={[
+            styles.bar,
+            {
+              backgroundColor: colors['surface-2'],
+              borderBottomColor: colors.border,
+            },
+          ]}
+        >
+          {recent.length > 0 && (
+            <CategoryButton
+              icon={History}
+              selected={active === 'recent'}
+              label={t('chat.emojiPicker.recent')}
+              onPress={() => jump('recent')}
+            />
+          )}
+          {CATEGORIES.map((c) => (
+            <CategoryButton
+              key={c.key}
+              icon={c.icon}
+              selected={active === c.key}
+              label={t(
+                `chat.emojiPicker.${c.key}` as 'chat.emojiPicker.smileys',
+              )}
+              onPress={() => jump(c.key)}
+            />
+          ))}
+        </View>
+      )}
+      {sections.length ? (
+        <SectionList
+          ref={list}
+          sections={sections}
+          keyExtractor={(row, i) => `${row[0]}-${i}`}
+          keyboardShouldPersistTaps="handled"
+          stickySectionHeadersEnabled={false}
+          initialNumToRender={12}
+          // Known heights let a category jump reach rows not rendered yet.
+          getItemLayout={(_, index) => ({
+            length: layout[index]?.length ?? CELL,
+            offset: layout[index]?.offset ?? 0,
+            index,
+          })}
+          renderSectionHeader={({ section }) => (
+            <Text
+              onLayout={(e) => {
+                const h = Math.round(e.nativeEvent.layout.height);
+                if (h !== headerHeight) setHeaderHeight(h);
+              }}
+              variant="label"
+              weight="600"
+              color="text-tertiary"
+              style={styles.sectionTitle}
+            >
+              {section.title}
+            </Text>
+          )}
+          renderItem={({ item }) => (
+            <View style={styles.row}>
+              {item.map((e) => (
+                <Pressable
+                  key={e}
+                  accessibilityRole="button"
+                  accessibilityLabel={e}
+                  hitSlop={CELL_SLOP}
+                  onPress={() => {
+                    setQuery('');
+                    onPick(e);
+                  }}
+                  style={({ pressed }) => [
+                    styles.cell,
+                    pressed && { backgroundColor: colors['surface-2'] },
+                  ]}
+                >
+                  <RNText style={styles.emoji}>{e}</RNText>
+                </Pressable>
+              ))}
+              {/* A short last row keeps the cells of a full one. */}
+              {Array.from({ length: COLUMNS - item.length }, (_, i) => (
+                <View key={`gap-${i}`} style={styles.gap} />
+              ))}
+            </View>
+          )}
+          contentContainerStyle={styles.grid}
+        />
+      ) : (
+        <View style={styles.empty}>
+          <Icon as={SearchX} size="xl" color="text-tertiary" />
+          <Text color="text-secondary">{t('chat.emojiPicker.empty')}</Text>
+        </View>
+      )}
+    </View>
   );
 }
 
@@ -256,6 +305,7 @@ function CategoryButton({
 }
 
 const styles = StyleSheet.create({
+  flex: { flex: 1 },
   search: { paddingHorizontal: space[3], paddingBottom: space[2] },
   // Frame: 12 at the sides (16 less the 4 inside each cell).
   grid: { paddingHorizontal: space[3] - space[1], paddingBottom: space[2] },
@@ -280,9 +330,10 @@ const styles = StyleSheet.create({
   bar: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingTop: space[2],
+    paddingVertical: space[1],
     paddingHorizontal: space[3],
-    borderTopWidth: StyleSheet.hairlineWidth,
+    marginBottom: space[1],
+    borderBottomWidth: StyleSheet.hairlineWidth,
   },
   category: { padding: space[1] },
 });

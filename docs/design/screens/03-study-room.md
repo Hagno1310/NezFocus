@@ -463,6 +463,19 @@ REQ-VC-03, DEC-11; component `StageView` (C-19, P3). Vị trí nút Chia sẻ tr
 - (29/11/2026, đồng bộ frame) Sheet tổng kết (`host-stopped`, `ended-self-host`, `ended-focus-off`, `host-stopped · too-short`): Runtime 120; dòng lý do `body` (16), `text-secondary`.
 - (29/11/2026, đồng bộ frame) `other-device`: dialog không có câu thân; hai nút xếp dọc, rộng hết dialog: "Vào lại ở đây" (`primary`) ở trên, "Đóng" ở dưới.
 
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-ROOM-01 `not-joined`, phòng **không có ai**: vùng ô thay bằng `EmptyState · inline` "Chưa có ai trong phòng" · "Vào phòng trước, bạn bè sẽ thấy và vào học cùng." (không mascot). Thanh "Chưa có phiên học · vào phòng để bắt đầu" và hàng đáy giữ nguyên.
+- S-ROOM-01 lưới ô (C-18): ô thu nhỏ theo chiều cao còn lại (tỉ lệ 3:4 giữ nguyên, canh giữa) để tên trên ô và nút "Mời vào phòng" luôn thấy được mà không cuộn. Trước đây một ô rộng hết khung cao hơn vùng nội dung trên điện thoại 393 dp.
+- S-ROOM-02 hàng nút Host (5 nút): các nút chia đều bề ngang hàng thay cho rộng cố định 64; nhãn vẫn được xuống 2 dòng khi thiếu chỗ (360). Đĩa 56 nằm trong khung cao 64 như nút chính, để mọi nhãn cùng một hàng. Áp dụng cả hàng nút S-STUDY-02.
+- S-ROOM-09 `denied` trong phòng: dưới dòng "Bạn sẽ không được báo khi chuyển pha" có `Button · text · S` "Bật thông báo" → cài đặt hệ thống (cùng lối ra với banner ở S-STUDY-02).
+- (chủ dự án yêu cầu, tham khảo Discord) **Vào phòng ngay khi bấm**: giao diện chuyển sang trong phòng ngay (ô "Bạn" + vòng quay nhỏ dưới avatar, hàng nút trong phòng, "Rời phòng"); âm thanh / hình nối ở nền rồi ô hết vòng quay. Âm `room_join` của chính mình kêu lúc bấm, không chờ ghế từ backend; `room_leave` kêu lúc bấm Rời phòng. Thứ tự op 4 sau khi LiveKit nối (REQ-VC-01) giữ nguyên.
+- (chủ dự án yêu cầu, như Discord) **Rời phòng thì ở lại kênh phòng**: màn chuyển sang S-ROOM-01 `not-joined` (nút "Vào phòng"), drawer vẫn chọn kênh đó; Toast "Đã rời …" **không còn "Vào lại"** (nút "Vào phòng" ngay dưới; rời từ chat của phòng thì vẫn có "Vào lại"). Thay "Về màn kênh trước đó" của `left-room-toast` / `left-voice-toast` (CR-13). Rời từ chat của phòng thì vẫn ở chat.
+- (chủ dự án yêu cầu, tham khảo Discord) **Chạm một ô** → chỉ còn ô đó, rộng hết khung (kể cả camera tắt), các ô khác ẩn; chạm lại → về lưới. **Đổi camera**: khi camera của mình bật, nút tròn `refresh-cw` ở góc trên trái ô "Bạn" (cùng kiểu S-CALL-01); chạm nút chỉ đổi camera, không phóng to ô. Camera sau không lật gương. Nút **Rời phòng** dùng `tone danger` (đỏ) như nút Kết thúc cuộc gọi.
+- (chủ dự án yêu cầu) **Camera chỉ bật sau khi đã vào phòng**: màn xem trước (S-ROOM-01 `not-joined`) chỉ còn nút Mic để chọn trước; bỏ nút Camera và khung xem trước camera trước khi vào (`camera-on-before-join` không còn dùng). Ô của người bật camera mà mình chưa nhận được hình (màn xem trước) hiện avatar thay vì ô trống.
+- (đánh giá thiết kế, chủ dự án duyệt) Lưới ô C-18: **một người, camera tắt** → ô rộng 60% bề ngang (vẫn 3:4), avatar 96 thay 56; khi bật camera ô vẫn rộng hết. Khối ô + "Mời vào phòng" nằm giữa phần cao còn trống trên thanh phiên học (trước đây bám đầu, để trống lớn phía dưới).
+- S-ROOM-03: khi chỉ có một người trong phòng, câu ghi chú là "Chỉ có bạn trong phòng. Bạn sẽ là người điều khiển." thay cho "Cả 1 người trong phòng sẽ cùng nhịp…".
+
 ## Câu hỏi còn mở
 
 Không còn. Đã chốt 16/10/2026 và ghi vào REQ-VC-01: chạm kênh voice mở xem trước (`not-joined`) với nút "Vào phòng"; bật camera lần đầu mỗi phiên đăng nhập có bước xem trước (`camera-self-preview`; từ v1.9 bật Camera ở màn xem trước cũng là bước này).

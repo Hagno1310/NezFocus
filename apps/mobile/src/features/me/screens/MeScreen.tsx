@@ -27,6 +27,7 @@ import { Avatar, PresenceDot } from '../../../shared/ui/People';
 import { RadioRow } from '../../../shared/ui/RadioRow';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { SectionLabel } from '../../../shared/ui/SectionLabel';
+import { StreakFlame } from '../../../shared/ui/StreakFlame';
 import { Text } from '../../../shared/ui/Text';
 import { useLogOut } from '../../auth/hooks/useAuthActions';
 import { ConnectionBanner } from '../../gateway/components/ConnectionBanner';
@@ -68,6 +69,7 @@ export function MeScreen({
   const [status, setStatus] = useMyStatus();
   const [picking, setPicking] = useState(false);
   const [confirming, setConfirming] = useState(false);
+  const [showDev, setShowDev] = useState(false);
   const unsent = usePendingCount(confirming);
   const logOut = useLogOut();
 
@@ -92,6 +94,7 @@ export function MeScreen({
               backgroundColor: pressed
                 ? colors['surface-2']
                 : colors['surface-1'],
+              borderColor: colors.border,
             },
           ]}
         >
@@ -118,12 +121,18 @@ export function MeScreen({
               {streak !== undefined && (
                 <Pressable
                   accessibilityRole="button"
+                  accessibilityLabel={t('me.streak', { count: streak })}
                   onPress={onOpenStreak}
+                  style={styles.streak}
                   hitSlop={{
                     top: touchSlop(typography.label.lineHeight),
                     bottom: touchSlop(typography.label.lineHeight),
                   }}
                 >
+                  <StreakFlame
+                    size={typography.label.lineHeight + 2}
+                    streak={streak}
+                  />
                   <Text variant="label" color="text-secondary">
                     {t('me.streak', { count: streak }).replace(/ /g, ' ')}
                   </Text>
@@ -174,10 +183,16 @@ export function MeScreen({
             onPress={() => setConfirming(true)}
           />
         </View>
-        <Text variant="label" color="text-tertiary" style={styles.version}>
+        {/* Dev tools stay hidden until a long press on the version, so the screen reads like the release app. */}
+        <Text
+          variant="label"
+          color="text-tertiary"
+          style={styles.version}
+          onLongPress={devActions ? () => setShowDev((v) => !v) : undefined}
+        >
           {t('me.version', { version: appVersion })}
         </Text>
-        {devActions}
+        {showDev && devActions}
       </ScrollView>
 
       <BottomSheet
@@ -232,6 +247,7 @@ export function MeScreen({
 }
 
 const styles = StyleSheet.create({
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   statusList: { gap: space[1] },
   screen: { flex: 1 },
   title: { paddingHorizontal: space[3], paddingVertical: space[2] },
@@ -246,10 +262,12 @@ const styles = StyleSheet.create({
     gap: space[3],
     padding: space[3],
     borderRadius: radius.button,
+    // Same card as the Solo block and Thống kê: surface-1 with a hairline edge.
+    borderWidth: size.hairline,
     minHeight: size.settingsRow,
   },
   cardText: { flex: 1, gap: space[1] / 2 },
-  subline: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'baseline' },
+  subline: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center' },
   section: { paddingTop: space[3], paddingBottom: space[1] },
   version: { textAlign: 'center', paddingTop: space[3] },
 });

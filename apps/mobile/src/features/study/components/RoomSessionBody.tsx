@@ -1,3 +1,4 @@
+import { SpeakingOf } from '../../voice/components/SpeakingOf';
 import {
   myFocusedSeconds,
   roomTimer,
@@ -16,6 +17,7 @@ import type { TFunction } from 'i18next';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
+  Linking,
   ScrollView,
   StyleSheet,
   View,
@@ -261,22 +263,28 @@ export function RoomSessionBody({
           {counted && <AlertNotice />}
           <VideoGrid>
             {people.map((tile) => (
-              <ParticipantTile
-                key={tile.userId}
-                name={tile.name}
-                avatar={tile.avatar}
-                self={tile.self}
-                mic={tile.mic}
-                speaking={tile.speaking}
-                away={tile.away}
-                poorNetwork={tile.poorNetwork}
-                width={gridTileWidth(width - BODY_X * 2, people.length)}
-                video={
-                  tile.camera ? (
-                    <ParticipantVideo userId={tile.userId} mirror={tile.self} />
-                  ) : undefined
-                }
-              />
+              <SpeakingOf key={tile.userId} userId={tile.userId}>
+                {(speaking) => (
+                  <ParticipantTile
+                    name={tile.name}
+                    avatar={tile.avatar}
+                    self={tile.self}
+                    mic={tile.mic}
+                    speaking={speaking}
+                    away={tile.away}
+                    poorNetwork={tile.poorNetwork}
+                    width={gridTileWidth(width - BODY_X * 2, people.length)}
+                    video={
+                      tile.camera ? (
+                        <ParticipantVideo
+                          userId={tile.userId}
+                          mirror={tile.self}
+                        />
+                      ) : undefined
+                    }
+                  />
+                )}
+              </SpeakingOf>
             ))}
           </VideoGrid>
         </ScrollView>
@@ -319,16 +327,20 @@ export function RoomSessionBody({
                 return {
                   key: id,
                   node: (
-                    <RingSeat
-                      name={x.name}
-                      avatar={x.avatar}
-                      self={x.self}
-                      mic={x.mic}
-                      camera={x.camera}
-                      speaking={x.speaking}
-                      away={x.away}
-                      behind={behind}
-                    />
+                    <SpeakingOf userId={id}>
+                      {(speaking) => (
+                        <RingSeat
+                          name={x.name}
+                          avatar={x.avatar}
+                          self={x.self}
+                          mic={x.mic}
+                          camera={x.camera}
+                          speaking={speaking}
+                          away={x.away}
+                          behind={behind}
+                        />
+                      )}
+                    </SpeakingOf>
                   ),
                 };
               }),
@@ -372,11 +384,20 @@ export function RoomSessionBody({
 function AlertNotice() {
   const { t } = useTranslation();
   const access = useNotificationAccess();
+  // Same settings shortcut as the Solo banner.
   if (access?.access === 'denied')
     return (
-      <Text variant="label" color="text-secondary" style={styles.center}>
-        {t('study.alerts.roomDenied')}
-      </Text>
+      <View style={styles.notice}>
+        <Text variant="label" color="text-secondary" style={styles.center}>
+          {t('study.alerts.roomDenied')}
+        </Text>
+        <Button
+          variant="text"
+          size="S"
+          label={t('study.alerts.enable')}
+          onPress={() => void Linking.openSettings()}
+        />
+      </View>
     );
   if (access?.access !== 'granted' || access.exactAlarm) return null;
   return (
@@ -427,7 +448,10 @@ function countText(t: TFunction, c: ReturnType<typeof countLine>) {
     case 'waitingWith':
       return t('room.count.waitingWith', { n: c.n });
     case 'focusing':
-      return t('room.count.focusing', { n: c.n });
+      // Empty room preview shows no people count.
+      return c.n
+        ? t('room.count.focusing', { n: c.n })
+        : t('room.count.nobody');
     default:
       return t(`room.count.${c.key}`);
   }

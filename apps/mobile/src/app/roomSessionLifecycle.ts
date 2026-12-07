@@ -19,6 +19,7 @@ import { voiceStore } from '../domain/voice/voiceSession';
 import { alertBody } from '../features/study/alertText';
 import { i18n } from '../shared/i18n';
 import { showToast } from '../shared/ui/Toast';
+import { minutesText } from '../features/study/format';
 
 const HEARTBEAT_MS = 60_000; // REQ-STUDY-15 (2)
 const GAP_MS = 3 * 60_000; // REQ-STUDY-15 AC2: away longer than this is not counted
@@ -117,7 +118,7 @@ export function startRoomSessionLifecycle() {
         icon: TimerOff,
         message: i18n.t('room.endedElsewhere', {
           name,
-          minutes: Math.floor((e.focused_seconds ?? 0) / 60),
+          time: minutesText(i18n.t, Math.floor((e.focused_seconds ?? 0) / 60)),
         }),
       });
   });

@@ -33,14 +33,15 @@ import Animated, {
   useSharedValue,
   withTiming,
 } from 'react-native-reanimated';
+// Gesture-handler's Pressable: the plain one lost its press here before release.
+import { Pressable as TilePressable } from 'react-native-gesture-handler';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { voiceSession } from '../../../data/voice';
 import { micPermission } from '../../../data/voice/micPermission';
-import {
-  CameraPreview,
-  ParticipantVideo,
-} from '../../../data/voice/VoiceVideo';
+import { ParticipantVideo } from '../../../data/voice/VoiceVideo';
+import { FlipCameraButton } from '../../../shared/ui/FlipCameraButton';
+import { SpeakingOf } from '../components/SpeakingOf';
 import type {
   JoinResult,
   VoiceTarget,
@@ -61,7 +62,7 @@ import { Button } from '../../../shared/ui/Button';
 import { channelKind } from '../../../domain/servers/channels';
 import { useShareRoom } from '../hooks/useShareRoom';
 import { ChannelHeader } from '../../../shared/ui/Chat';
-import { SystemBanner } from '../../../shared/ui/Feedback';
+import { EmptyState, SystemBanner } from '../../../shared/ui/Feedback';
 import {
   RoomControl,
   phaseRoomColor,
@@ -113,6 +114,7 @@ import { useVoiceRoom } from '../hooks/useVoiceRoom';
 import { untilText } from '../../../domain/servers/members';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { minutesText } from '../../study/format';
 
 const BODY_X = space[3];
 // useVoiceRoom's stand-in for my seat before the backend's VOICE_STATE_UPDATE.
@@ -149,6 +151,7 @@ export function VoiceRoomScreen({
     room.perms,
   );
   const [starting, setStarting] = useState(false);
+  const [gridHeight, setGridHeight] = useState(0);
   const [controlling, setControlling] = useState(false);
   const [editing, setEditing] = useState(false);
   // S-ROOM-05: `stop`, or leaving / switching as the Host of the running session; S-ROOM-06 and
@@ -192,7 +195,9 @@ export function VoiceRoomScreen({
     if (soloAtStart.current !== null) {
       showToast({
         icon: LampDesk,
-        message: t('room.soloStopped', { minutes: soloAtStart.current }),
+        message: t('room.soloStopped', {
+          time: minutesText(t, soloAtStart.current),
+        }),
       });
       soloAtStart.current = null;
       return;
@@ -206,8 +211,8 @@ export function VoiceRoomScreen({
   });
   const media = useMediaFlow();
   // Preview Mic / Camera (CR-22 #4): joins with them as chosen here.
+  const [focusedId, setFocusedId] = useState<string | null>(null);
   const [previewMic, setPreviewMic] = useState(false);
-  const [previewCamera, setPreviewCamera] = useState(false);
   // `camera-self-preview`: the first Camera in a room this login, unless seen in the preview.
   const [selfPreview, setSelfPreview] = useState(false);
   const [joining, setJoining] = useState(false);
@@ -305,12 +310,11 @@ export function VoiceRoomScreen({
     setJoining(true);
     const result = await voiceSession.join(target, {
       mic: previewMic,
-      camera: previewCamera,
+      camera: false,
     });
     setJoining(false);
     if (result === 'joined') {
       setPreviewMic(false);
-      setPreviewCamera(false);
     } else tell(result, () => void join());
   };
   // "Vào lại" (left-voice-toast) and "Vào lại ở đây" (other-device): the same room, mic off.
@@ -358,7 +362,7 @@ export function VoiceRoomScreen({
         : t(`study.phase.${timer.phase}`)
       : '';
     return t(left ? 'room.soloJoin.body' : 'room.soloJoin.bodyUnder', {
-      minutes: soloMinutes(),
+      time: minutesText(t, soloMinutes()),
       phase,
       left,
     });
@@ -376,17 +380,15 @@ export function VoiceRoomScreen({
     else setPreviewMic(true);
   };
 
-  const cameraOn = joined ? !!here?.camera : previewCamera;
+  const cameraOn = !!here?.camera;
   const pressCamera = async () => {
     if (cameraOn) {
-      if (joined) void voiceSession.setCamera(false);
-      else setPreviewCamera(false);
+      void voiceSession.setCamera(false);
       return;
     }
     if (!(await media.ensure('camera'))) return;
-    if (!joined) setPreviewCamera(true);
     // VC-01 AC7: seen once this login → straight on; else `camera-self-preview` first.
-    else if (room.cameraPreviewed) void voiceSession.setCamera(true);
+    if (room.cameraPreviewed) void voiceSession.setCamera(true);
     else setSelfPreview(true);
   };
 
@@ -405,7 +407,8 @@ export function VoiceRoomScreen({
           onPress={() => void pressMic()}
         />
       )}
-      {layout.camera && (
+      {/* The camera only turns on once you're in the room. */}
+      {layout.camera && joined && (
         <RoomControl
           icon={cameraOn ? Video : VideoOff}
           label={t('voice.camera')}
@@ -454,7 +457,30 @@ export function VoiceRoomScreen({
     );
   };
 
-  const tileWidth = gridTileWidth(width - BODY_X * 2, room.tiles.length);
+  // Tiles shrink to fit above the session bar, so nothing needs a scroll.
+  const showInvite = joined && channelKind(channel) === 'study-room';
+  // Tapping a tile shows that person alone, full size; tapping again brings the grid back.
+  const focusedTile = room.tiles.find((tile) => tile.userId === focusedId);
+  const shownTiles = focusedTile ? [focusedTile] : room.tiles;
+  const rows = Math.ceil(shownTiles.length / (shownTiles.length === 1 ? 1 : 2));
+  const fitWidth = gridHeight
+    ? ((gridHeight -
+        (showInvite ? size.touch + space[1] : 0) -
+        space[2] * rows) /
+        Math.max(rows, 1)) *
+      0.75
+    : Infinity;
+  const tileWidth = Math.max(
+    0,
+    Math.min(
+      gridTileWidth(
+        width - BODY_X * 2,
+        shownTiles.length,
+        !!focusedTile || !!shownTiles[0]?.camera,
+      ),
+      fitWidth,
+    ),
+  );
   const banner = !joined ? (
     layout.access === 'offline' && <SystemBanner kind="offline" />
   ) : // S-ROOM-02 `syncing`: the Gateway gone counts too, not only the network or LiveKit.
@@ -521,32 +547,70 @@ export function VoiceRoomScreen({
           />
         ) : (
           <>
-            <ScrollView contentContainerStyle={styles.grid}>
+            <ScrollView
+              contentContainerStyle={styles.grid}
+              onLayout={(e) => setGridHeight(e.nativeEvent.layout.height)}
+            >
+              {/* Hint for an empty room. */}
+              {!joined && !room.tiles.length && (
+                <EmptyState
+                  title={t('voice.emptyTitle')}
+                  body={t('voice.emptyBody')}
+                />
+              )}
               <VideoGrid>
-                {room.tiles.map((tile) => (
-                  <ParticipantTile
+                {shownTiles.map((tile) => (
+                  <TilePressable
                     key={tile.userId}
-                    name={tile.name}
-                    avatar={tile.avatar}
-                    self={tile.self}
-                    mic={tile.mic}
-                    speaking={tile.speaking}
-                    away={tile.away}
-                    poorNetwork={tile.poorNetwork}
-                    width={tileWidth}
-                    video={
-                      tile.camera ? (
-                        <ParticipantVideo
-                          userId={tile.userId}
-                          mirror={tile.self}
+                    accessibilityRole="button"
+                    accessibilityLabel={tile.name}
+                    accessibilityHint={t(
+                      focusedTile ? 'voice.unfocusTile' : 'voice.focusTile',
+                    )}
+                    onPress={() => {
+                      setFocusedId((f) =>
+                        f === tile.userId ? null : tile.userId,
+                      );
+                    }}
+                  >
+                    <SpeakingOf userId={tile.userId}>
+                      {(speaking) => (
+                        <ParticipantTile
+                          name={tile.name}
+                          avatar={tile.avatar}
+                          self={tile.self}
+                          mic={tile.mic}
+                          speaking={speaking}
+                          connecting={tile.self && room.connecting}
+                          away={tile.away}
+                          poorNetwork={tile.poorNetwork}
+                          width={tileWidth}
+                          video={
+                            tile.camera ? (
+                              <>
+                                <ParticipantVideo
+                                  userId={tile.userId}
+                                  mirror={tile.self}
+                                />
+                                {tile.self && joined && (
+                                  <FlipCameraButton
+                                    onTile
+                                    onPress={() =>
+                                      void voiceSession.flipCamera()
+                                    }
+                                  />
+                                )}
+                              </>
+                            ) : undefined
+                          }
                         />
-                      ) : undefined
-                    }
-                  />
+                      )}
+                    </SpeakingOf>
+                  </TilePressable>
                 ))}
               </VideoGrid>
               {/* S-ROOM-01: "Mời vào phòng" right under the tiles, once in a Study Room (STUDY-16). */}
-              {joined && channelKind(channel) === 'study-room' && (
+              {showInvite && (
                 <Button
                   variant="text"
                   size="S"
@@ -590,23 +654,12 @@ export function VoiceRoomScreen({
               slim={!!session}
               icon={LogOut}
               label={t('voice.leave')}
+              tone="danger"
               onPress={leave}
             />
           </View>
         ) : layout.access === 'ok' ? (
           <View style={styles.preview}>
-            {previewCamera && (
-              // CR-22 #4: floats over the grid, 16 from the edge and the buttons, never pushes.
-              <View style={styles.selfTile}>
-                <ParticipantTile
-                  name=""
-                  self
-                  mic={null}
-                  width={size.videoTileSelf}
-                  video={<CameraPreview />}
-                />
-              </View>
-            )}
             {(layout.mic || layout.camera) && (
               <View style={styles.toggles}>{toggles}</View>
             )}
@@ -727,7 +780,9 @@ export function VoiceRoomScreen({
           confirm?.kind === 'solo-join'
             ? soloJoinBody()
             : confirm?.kind === 'solo-start'
-              ? t('room.soloStart.body', { minutes: soloMinutes() })
+              ? t('room.soloStart.body', {
+                  time: minutesText(t, soloMinutes()),
+                })
               : confirm?.kind === 'stop'
                 ? t('room.confirm.stopBody')
                 : confirm?.successor
@@ -899,7 +954,7 @@ const styles = StyleSheet.create({
     paddingBottom: space[3],
     gap: space[3],
   },
-  grid: { paddingBottom: space[2] },
+  grid: { flexGrow: 1, justifyContent: 'center', paddingBottom: space[2] },
   invite: { alignSelf: 'center', marginTop: space[1] },
   startBar: {
     flexDirection: 'row',
@@ -912,16 +967,15 @@ const styles = StyleSheet.create({
   },
   flex: { flex: 1 },
   // Board: Mic · Camera · Rời phòng spread with half a gap at the ends.
-  controls: { flexDirection: 'row', justifyContent: 'space-around' },
+  // Controls share the full width evenly.
+  controls: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    alignSelf: 'stretch',
+  },
   // CR-22 #4: Mic · Camera, then "Vào phòng" takes the rest, its top on the discs' top + 4.
   preview: { flexDirection: 'row', gap: space[3] },
   toggles: { flexDirection: 'row', gap: space[2] },
-  selfTile: {
-    position: 'absolute',
-    right: 0,
-    bottom: '100%',
-    marginBottom: space[3],
-  },
   cta: { flex: 1, paddingTop: space[1] },
   ctaButton: { paddingHorizontal: space[2] + space[1] },
   locked: { gap: space[2] },

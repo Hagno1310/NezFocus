@@ -9,11 +9,11 @@ import { currentLanguage } from '../../../shared/i18n';
 import {
   AlarmClock,
   ArrowRight,
+  CircleStop,
   CloudOff,
   Pin,
   RotateCw,
   SendHorizontal,
-  Square,
   Trash2,
 } from 'lucide-react-native';
 import { phaseIcon } from '../../../shared/ui/Focus';
@@ -34,7 +34,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  KeyboardAvoidingView,
   Linking,
   StyleSheet,
   TextInput,
@@ -116,12 +115,14 @@ import { useChannelMessages } from '../hooks/useChannelMessages';
 import { useLinkChips } from '../hooks/useLinkChips';
 import { useMessageJump } from '../hooks/useMessageJump';
 import { useMessageActions } from '../hooks/useMessageActions';
+import { QUICK_REACTIONS } from '../../../domain/messages/reactions';
 import { MessageSheets } from './MessageSheets';
+import { ChatKeyboardView, EmojiPanel, useChatKeyboard } from './ChatKeyboard';
 import { type HostView, useChannelReading } from '../hooks/useChannelReading';
 import { useChatMentions } from '../hooks/useChatMentions';
 import { useChatClock } from '../hooks/useChatClock';
 import { useSendMessage } from '../hooks/useSendMessage';
-import { dayText, sessionValues, timeText } from '../chatText';
+import { dayText, rowTime, sessionValues, timeText } from '../chatText';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
 import { openVoice } from '../../../domain/voice/voiceView';
 
@@ -204,6 +205,7 @@ export function ChatView({
     online,
   };
   const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const kb = useChatKeyboard(input);
 
   const draft = useStore(drafts.state, (s) => s[channelId] ?? '');
   // Gotcha: setState in onSelectionChange makes Android drop the '' after ➤ (text piles up),
@@ -508,7 +510,7 @@ export function ChatView({
     ]
       .filter(Boolean)
       .join(', ');
-    const time = timeText(t, row.time);
+    const time = rowTime(row.time);
     const status = statusOf(row.item);
     const isFailed = status?.kind === 'failed';
     const nonce = row.item.kind === 'outbox' ? row.item.entry.nonce : null;
@@ -701,8 +703,7 @@ export function ChatView({
     if (m.type === 'call') return callSystemLine(row, m, lifted);
     if (m.type === 'task_reminder') return reminderLine(row, m, lifted);
     if (m.type === 'default') return null;
-    const name =
-      m.author.display_name ?? m.author.username ?? t('ui.deletedUser');
+    const name = nameOf(m.author);
     // MSG-11: "Dũng đã tham gia server" · MSG-10: "Chi đã ghim một tin nhắn · Xem" · S-HOME-08:
     // "Bình đã bắt đầu phiên học · 25/5", "Phiên học đã kết thúc · 1 giờ 40 phút" (no name).
     const { sentence, values, icon, iconColor } = systemWording(m);
@@ -716,7 +717,7 @@ export function ChatView({
         parts={
           parts.length > 1 ? [parts[0] ?? '', name, parts[1] ?? ''] : parts
         }
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={
           m.type === 'channel_pinned' && !lifted
             ? {
@@ -780,7 +781,7 @@ export function ChatView({
       <SystemLine
         icon={AlarmClock}
         parts={[lead, title, ` · ${people}`]}
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={
           lifted
             ? undefined
@@ -839,7 +840,7 @@ export function ChatView({
         return {
           sentence: 'chat.sessionEnded',
           values: sessionValues(m),
-          icon: Square,
+          icon: CircleStop,
         };
     }
   };
@@ -853,7 +854,7 @@ export function ChatView({
     const line = callLine(
       m.system_data,
       me?.id ?? '',
-      m.author.display_name ?? m.author.username ?? t('ui.deletedUser'),
+      nameOf(m.author),
       currentLanguage(),
     );
     const callBack =
@@ -868,7 +869,7 @@ export function ChatView({
         icon={CALL_ICONS[line.icon]}
         iconColor={line.icon === 'phone-missed' ? 'danger' : 'text-tertiary'}
         parts={['', line.caller, ` ${line.rest}`]}
-        time={timeText(t, row.time)}
+        time={rowTime(row.time)}
         action={callBack}
         accessibilityLabel={`${line.caller} ${line.rest}, ${timeText(t, row.time, true)}`}
         surface={lifted ? 'surface-2' : undefined}
@@ -937,10 +938,7 @@ export function ChatView({
 
   const below = leftAt === null ? 0 : newBelow(view.items, leftAt, myId);
   return (
-    <KeyboardAvoidingView
-      behavior="padding"
-      style={[styles.flex, { backgroundColor: colors.bg }]}
-    >
+    <ChatKeyboardView style={{ backgroundColor: colors.bg }}>
       {header}
       {belowHeader}
       {reading.strip && (
@@ -991,7 +989,8 @@ export function ChatView({
             onSend={send}
             disabled={disabled}
             context={composerContext}
-            onEmoji={actions.openComposerPicker}
+            onEmoji={kb.toggle}
+            emojiOpen={kb.open}
             // C-11 `no-attach`: no ATTACH_FILES, no `+`; an edit keeps its images (MSG-05).
             onAttach={
               abilities.canAttach && !editing ? tray.openPicker : undefined
@@ -1010,6 +1009,14 @@ export function ChatView({
           />
         )}
       </View>
+      <EmojiPanel
+        kb={kb}
+        recent={actions.recent.length ? actions.recent : QUICK_REACTIONS}
+        onPick={(emoji) => {
+          actions.remember(emoji);
+          drafts.set(channelId, `${draft}${emoji}`);
+        }}
+      />
       {/* S-HOME-05 `picking`: "Ảnh" (photo picker, images only) · "Chụp ảnh" (CR-28). */}
       <PhotoSourceSheet
         visible={tray.picking}
@@ -1033,7 +1040,6 @@ export function ChatView({
             mentions.viewOf(m).label,
           )
         }
-        onInsert={(emoji) => drafts.set(channelId, `${draft}${emoji}`)}
       />
       <ActionSheet
         visible={failed !== null}
@@ -1077,12 +1083,12 @@ export function ChatView({
           },
         ]}
       />
-    </KeyboardAvoidingView>
+    </ChatKeyboardView>
   );
 }
 
 // C-14 Skeleton rows of S-HOME-01 `loading`: avatar + two lines of different length.
-function SkeletonRows({ count }: { count: number }) {
+export function SkeletonRows({ count }: { count: number }) {
   return (
     <View style={styles.skeletons}>
       {Array.from({ length: count }, (_, i) => (

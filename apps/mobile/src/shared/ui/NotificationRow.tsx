@@ -87,13 +87,18 @@ export function NotificationRow({
               variant="body-sm"
               color="text-secondary"
               numberOfLines={2}
-              style={styles.body}
+              style={[styles.body, unread && styles.besideDot]}
             >
               {body}
             </Text>
           )}
           {!!source && (
-            <Text variant="label" color="text-tertiary" numberOfLines={1}>
+            <Text
+              variant="label"
+              color="text-tertiary"
+              numberOfLines={1}
+              style={unread && styles.besideDot}
+            >
               {source}
             </Text>
           )}
@@ -177,7 +182,16 @@ const styles = StyleSheet.create({
   top: { flexDirection: 'row', alignItems: 'flex-start', gap: space[2] },
   title: { flex: 1, minWidth: 0 },
   right: { alignItems: 'flex-end', gap: space[1], paddingTop: 2 },
-  dot: { width: 8, height: 8, borderRadius: 4 },
+  // Positioned so it doesn't push the lines below down.
+  dot: {
+    position: 'absolute',
+    top: '100%',
+    marginTop: space[1],
+    width: 8,
+    height: 8,
+    borderRadius: 4,
+  },
+  besideDot: { paddingRight: space[3] },
   body: { marginTop: 2 },
   actions: {
     flexDirection: 'row',

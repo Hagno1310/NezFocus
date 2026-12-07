@@ -219,7 +219,7 @@ Lưu tổng quan xong → về danh sách + `Toast` "Đã lưu thay đổi". (09
 ```
 │ ‹  Vai trò                      Sắp xếp  │  ScreenHeader + action (text)
 │ Vai trò cao hơn quản lý được vai trò     │  label, text-secondary
-│ thấp hơn. Kéo để đổi thứ tự.             │
+│ thấp hơn. Chạm Sắp xếp để đổi thứ tự.    │
 │ 🛡 Quản trị                1 người    ›  │  SettingsRow · nav (cao nhất trên cùng)
 │ 🛡 Trưởng nhóm             2 người    ›  │
 │ 🛡 Điều phối phòng học     1 người    ›  │
@@ -260,7 +260,7 @@ Lưu tổng quan xong → về danh sách + `Toast` "Đã lưu thay đổi". (09
 | State | Khác gì | Chữ |
 |---|---|---|
 | `list` | Như bố cục (An) | — |
-| `reorder` | Chạm "Sắp xếp": hàng có tay nắm `grip-vertical`, kéo được; @everyone cố định; header đổi "Xong". (v1.9, CR-17 #10) Không ai đưa role lên ngang hoặc trên role cao nhất của mình: thả ở chỗ đó → hàng về chỗ cũ, không gọi API; backend vẫn trả `40301` (dữ liệu cũ) → `Toast` chung của mã này (10 S-MOD-04) | Thả → lưu ngay (`PATCH /roles/positions`) |
+| `reorder` | Chạm "Sắp xếp": hàng có tay nắm `grip-vertical`, kéo được; dòng gợi ý đổi thành "Kéo tay nắm để đổi thứ tự. Chạm Xong khi đã xếp." (07/12/2026: dòng mặc định "Kéo để đổi thứ tự" bảo người dùng kéo khi hàng chưa kéo được — giờ là "Chạm Sắp xếp để đổi thứ tự"); @everyone cố định; header đổi "Xong". (v1.9, CR-17 #10) Không ai đưa role lên ngang hoặc trên role cao nhất của mình: thả ở chỗ đó → hàng về chỗ cũ, không gọi API; backend vẫn trả `40301` (dữ liệu cũ) → `Toast` chung của mã này (10 S-MOD-04) | Thả → lưu ngay (`PATCH /roles/positions`) |
 | `create-sheet` | `BottomSheet` "Tạo vai trò": ô tên + nút "Tạo"; role mới đặt **ngay dưới role cao nhất của người tạo** (Owner hoặc người không có role: trên cùng), không quyền nào; tạo xong mở `edit-role`. Tên 1–100 ký tự, không trùng trong server (không phân biệt hoa thường, có phân biệt dấu), không được là `everyone` / `here` (có hoặc không `@`) — v1.9, CR-17 #10 | "Tên vai trò" · "Tạo" |
 | `create-name-taken` 🆕 | (v1.9) `create-sheet` gõ "trưởng nhóm", bấm "Tạo": ô `error`, bàn phím vẫn mở, sheet không đóng | "Đã có vai trò Trưởng nhóm" (`40001`, lỗi field `name`) |
 | `edit-role` | Như bố cục; công tắc quyền lưu ngay | — |
@@ -372,7 +372,7 @@ Mới nhất trên cùng; lời mời hết hạn, hết lượt hoặc đã thu
 |---|---|---|
 | `invites` | Như bố cục | — |
 | `invite-actions` 🆕 | (v1.9, CR-17 #13) ⋯ của `Rt4nW8eq` → `ActionSheet` có đầu: mã `Rt4nW8eq` (JetBrains Mono, `headline`) + dòng `label` `text-secondary`; hai hàng "Sao chép link" (`link`) · "Thu hồi" (`danger`, → `revoke-confirm`) | "Rt4nW8eq" · "Tạo bởi Bình (binh.tran) · 3/10 lượt" |
-| `invites-empty` | `EmptyState · inline` | "Chưa có lời mời nào còn hiệu lực" · "Lời mời tạo từ “Mời bạn” sẽ hiện ở đây." |
+| `invites-empty` | `EmptyState · inline` + `Button · secondary` "Mời bạn" → S-HOME-07 (07/12/2026: trước đây chỉ có chữ, là ngõ cụt) | "Chưa có link mời nào" · "Tạo link để rủ bạn bè vào server. Link còn dùng được sẽ nằm ở đây." |
 | `revoke-confirm` | `Dialog` | "Thu hồi lời mời k7Qm2xPa?" · "Link này sẽ không dùng được nữa. Người đã vào server vẫn ở lại." · "Hủy" / "Thu hồi" (`danger`) → `Toast` "Đã thu hồi lời mời" |
 | `bans` | Như bố cục | — |
 | `bans-empty` | `EmptyState · inline` | "Chưa cấm ai" |

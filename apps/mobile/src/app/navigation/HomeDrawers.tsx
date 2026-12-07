@@ -6,7 +6,7 @@ import {
 } from '@react-navigation/drawer';
 import { useNavigation, type ParamListBase } from '@react-navigation/native';
 import { useEffect, useState } from 'react';
-import { useWindowDimensions } from 'react-native';
+import { StyleSheet, useWindowDimensions, View } from 'react-native';
 import type {
   LegacyPanGesture,
   PanGesture,
@@ -16,6 +16,9 @@ import { useStore } from 'zustand';
 import { homeStore, openChannel } from '../../domain/servers/homeStore';
 import { chatCover } from '../../features/chat/hooks/useReadTracking';
 import { ChannelScreen } from '../../features/chat/screens/ChannelScreen';
+import { SkeletonRows } from '../../features/chat/components/ChatView';
+import { ConnectionBanner } from '../../features/gateway/components/ConnectionBanner';
+import { ChannelHeader } from '../../shared/ui/Chat';
 import { dmView } from '../../domain/dm/dmStore';
 import { DmScreen } from '../../features/dm/screens/DmScreen';
 import { voiceView } from '../../domain/voice/voiceView';
@@ -29,7 +32,6 @@ import { useTheme } from '../../shared/theme';
 import { swipeGuard } from '../../shared/ui/swipeGuard';
 import { RightDrawer } from '../../features/servers/screens/RightDrawer';
 import { drawerGesture, type DrawerSide } from './drawerGesture';
-import { Placeholder } from './Placeholder';
 
 type LeftParamList = { RightDrawerHost: undefined };
 type RightParamList = { Channel: undefined };
@@ -101,16 +103,17 @@ function ChannelHost() {
         onOpenRight={openRight}
       />
     );
+  // S-HOME-01 `loading` until READY opens a channel: same header and Skeleton rows, ≡ still works.
   return (
-    <Placeholder
-      title={t('screens.channel')}
-      actions={[
-        { label: t('placeholder.openLeft'), onPress: openLeft },
-        { label: t('placeholder.openRight'), onPress: openRight },
-      ]}
-    />
+    <View style={styles.flex}>
+      <ChannelHeader title={t('screens.channel')} onMenu={openLeft} />
+      <ConnectionBanner />
+      <SkeletonRows count={6} />
+    </View>
   );
 }
+
+const styles = StyleSheet.create({ flex: { flex: 1 } });
 
 // S-HOME-02 in the drawer: opening a text channel closes the drawer onto it.
 function LeftDrawerContent({

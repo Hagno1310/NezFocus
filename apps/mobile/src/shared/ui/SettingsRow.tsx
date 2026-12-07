@@ -94,7 +94,12 @@ export function SettingsRow({
         pressed && { backgroundColor: colors['overlay-pressed'] },
       ]}
     >
-      {leading ?? (icon && <Icon as={icon} size="lg" color={secondaryFg} />)}
+      {/* Leading element takes the icon's slot so labels line up. */}
+      {leading ? (
+        <View style={styles.leading}>{leading}</View>
+      ) : (
+        icon && <Icon as={icon} size="lg" color={secondaryFg} />
+      )}
       {/* C-15: a one-line row keeps the label whole; the value takes the rest and truncates. */}
       <View
         style={[
@@ -141,6 +146,11 @@ export function SettingsRow({
 }
 
 const styles = StyleSheet.create({
+  leading: {
+    width: size.icon.lg,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
   row: {
     minHeight: size.settingsRow,
     flexDirection: 'row',

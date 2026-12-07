@@ -18,7 +18,6 @@ import {
   serverSettingsRows,
 } from '../../domain/servers/serverAccess';
 import { sessionStore } from '../../domain/session/sessionStore';
-import { requestTaskScreen } from '../../domain/tasks/taskNav';
 import { openRoomChat } from '../../domain/voice/voiceView';
 import { i18n } from '../../shared/i18n';
 import { showToast } from '../../shared/ui/Toast';
@@ -29,6 +28,7 @@ export type InboxNavigation = {
   openReports(serverId: string): void; // S-SET-05 `pending`
   openServerSettings(serverId: string): void; // S-SET-01
   openEditProfile(): void; // S-ME-01
+  openTask(taskId: string): void; // S-TASK-02, on the Thông báo tab
 };
 
 export type OpenContext = {
@@ -131,7 +131,7 @@ export async function openInboxItem(
         drop((i) => i.task_id === target.taskId);
         return;
       }
-      requestTaskScreen({ screen: 'detail', taskId: target.taskId });
+      nav.openTask(target.taskId);
       return;
     case 'profile':
       openMemberProfile(target.userId);

@@ -136,6 +136,16 @@ const cellOf = (d: StudyDay, today: string): DayCell => ({
   today: d.local_date === today,
 });
 
+// 4-week grid shade of a reached day: 1 = 15–44 min, 2 = 45–89, 3 = 90 and more.
+export const cellLevel = (minutes: number): 0 | 1 | 2 | 3 =>
+  minutes >= 90
+    ? 3
+    : minutes >= 45
+      ? 2
+      : minutes >= QUALIFIED_DAY_MINUTES
+        ? 1
+        : 0;
+
 // One row of the 4-week grid (S-STUDY-03, week view only).
 export const weekCells = (days: readonly StudyDay[], today: string) =>
   days.map((d) => cellOf(d, today));
@@ -207,6 +217,19 @@ export const monthLabel = (from: string) =>
   `${from.slice(5, 7)}/${from.slice(0, 4)}`;
 
 export const isMilestone = (streak: number) => [7, 30, 100].includes(streak);
+
+// Short label over a bar so it fits its column: "45", "1,5g", "11g".
+export function barLabel(minutes: number) {
+  if (minutes < 60) return `${minutes}`;
+  const hours = minutes / 60;
+  if (hours >= 9.95) return `${Math.round(hours)}g`;
+  return `${(Math.round(hours * 10) / 10).toString().replace('.', ',')}g`;
+}
+
+// Flame colour level for a streak; 0 means unlit.
+export type FlameLevel = 0 | 1 | 2 | 3 | 4;
+export const flameLevel = (streak: number): FlameLevel =>
+  streak >= 100 ? 4 : streak >= 30 ? 3 : streak >= 7 ? 2 : streak >= 1 ? 1 : 0;
 
 // Local wall time of an instant in the user's time zone (history follows study-stats.timezone).
 const formatters = new Map<string, Intl.DateTimeFormat>();

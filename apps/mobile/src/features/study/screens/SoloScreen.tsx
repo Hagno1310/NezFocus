@@ -6,18 +6,19 @@ import {
 } from '@react-navigation/native';
 import {
   BellOff,
-  Flame,
   Pause,
   Play,
   SkipForward,
   Smartphone,
   Square,
 } from 'lucide-react-native';
+import { StreakFlame } from '../../../shared/ui/StreakFlame';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useStudyStats } from '../hooks/useStudyStats';
 import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
+import { playEffect } from '../../../data/phaseAlert';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { enterRoom } from '../../../domain/voice/voiceView';
 import {
@@ -220,6 +221,7 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
       <View style={styles.controls}>
         {status !== 'waiting' && (
           <RoomControl
+            mainRow
             icon={SkipForward}
             label={t('study.skip')}
             onPress={() => act({ action: 'skip' })}
@@ -237,6 +239,7 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
         )}
         {/* STUDY-10 AC6: stop without asking. */}
         <RoomControl
+          mainRow
           icon={Square}
           label={t('study.stop')}
           onPress={() => act({ action: 'stop' })}
@@ -290,6 +293,10 @@ function Ended({
   const streak = useStudyStats('week').data?.current_streak_days;
   const tooShort = kind === 'too-short';
   const hours = Math.floor(minutes / 60);
+  // DESIGN.md › Âm thanh: one warm sound when a summary with focused time shows.
+  useEffect(() => {
+    if (kind === 'summary') playEffect('session_complete');
+  }, [kind]);
   const title =
     kind === 'expired'
       ? t('study.ended.expired')
@@ -363,7 +370,7 @@ function Ended({
         ))}
         {!tooShort && !!streak && (
           <View style={styles.row}>
-            <Icon as={Flame} size="sm" color="text-secondary" />
+            <StreakFlame size={size.icon.sm} streak={streak} />
             <Text variant="body-sm" color="text-secondary">
               {t('study.summaryStreak', { days: streak })}
             </Text>

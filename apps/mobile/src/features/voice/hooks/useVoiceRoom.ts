@@ -31,7 +31,6 @@ export type RoomTile = {
   self: boolean;
   mic: 'on' | 'mod-muted' | null;
   camera: boolean;
-  speaking: boolean;
   away: boolean;
   poorNetwork: boolean;
 };
@@ -51,7 +50,6 @@ export function useVoiceRoom(
   const me = useStore(sessionStore, (s) => s.user);
   const call = useStore(voiceStore, (s) => s.call);
   const seats = useStore(voiceStore, (s) => s.seats);
-  const speaking = useStore(voiceStore, (s) => s.speaking);
   const cameraPreviewed = useStore(voiceStore, (s) => s.cameraPreviewed);
   const online = useStore(gatewayStore, (s) => s.online);
   const denied = useStore(mediaDenied);
@@ -59,12 +57,14 @@ export function useVoiceRoom(
   const members = useMembers(serverId, channelId).data;
 
   const here = call?.channelId === channelId ? call : null;
-  const joined = here?.phase === 'in';
+  // In the room from the tap; audio and video connect in the background.
+  const joined = !!here;
+  const connecting = here?.phase === 'joining';
   const meId = me?.id ?? null;
 
   const room = useMemo(() => {
     const list: VoiceRoomMember[] = seatsIn(seats, channelId);
-    // My seat shows as soon as LiveKit is in, before the backend's VOICE_STATE_UPDATE.
+    // My seat shows right away, before the backend's VOICE_STATE_UPDATE.
     if (here && joined && meId && !list.some((m) => m.user_id === meId))
       list.push({
         user_id: meId,
@@ -100,7 +100,6 @@ export function useVoiceRoom(
     () => new Map(members?.map((m) => [m.user.id, m.user])),
     [members],
   );
-  const speakingSet = useMemo(() => new Set(speaking), [speaking]);
   const poor = useStore(voiceStore, (s) => s.poor);
   const poorSet = useMemo(() => new Set(poor), [poor]);
   const tiles: RoomTile[] = next.flatMap((id) => {
@@ -118,7 +117,6 @@ export function useVoiceRoom(
         self,
         mic: seat.mod_muted ? 'mod-muted' : micOn ? 'on' : null,
         camera: self && here ? here.camera : seat.self_video,
-        speaking: speakingSet.has(id),
         away: seat.away,
         poorNetwork: poorSet.has(id),
       },
@@ -166,6 +164,7 @@ export function useVoiceRoom(
     call,
     here,
     joined,
+    connecting,
     elsewhere: !!call && !here,
     online,
     denied,

@@ -27,7 +27,9 @@ import {
   type Applied,
   type InboxData,
 } from '../../../domain/inbox/inboxCache';
+import { unreadRows } from '../../../domain/inbox/inboxRows';
 import { showToast } from '../../../shared/ui/Toast';
+import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useOnline } from '../../gateway/hooks/useOnline';
 import {
   noteRemovalTold,
@@ -158,10 +160,16 @@ export function useInboxSync(onViewRemoved: () => void) {
   return query;
 }
 
-// C-03 badge of the tab: unread items; 0 or not loaded yet → none.
+// C-03 badge of the tab: unread rows; 0 or not loaded yet → none.
 export function useInboxBadge(onViewRemoved: () => void) {
   const { data } = useInboxSync(onViewRemoved);
-  return data?.pages[0]?.unread_count || undefined;
+  const { now, timeZone } = useChatClock();
+  if (!data?.pages[0]?.unread_count) return undefined;
+  const items = inboxItems(data as InboxData);
+  return (
+    unreadRows(data.pages[0].unread_count, items, new Date(now), timeZone) ||
+    undefined
+  );
 }
 
 // REQ-NOTIF-05 AC2 / AC3: the dot goes at once; the server's NOTIFICATION_READ tells the rest.
@@ -239,5 +247,5 @@ export function useInboxActions(nav: InboxNavigation) {
     return true;
   };
 
-  return { open, readAll, answer };
+  return { open, readAll, answer, markRead };
 }

@@ -66,8 +66,8 @@ Tab Học: ai đang học, học một mình, streak và thống kê. Nửa sau 
 
 ### Biểu đồ tuần (tab Học và Thống kê)
 Không phải component dùng chung; luật thể hiện ở đây cho cả S-STUDY-01 và S-STUDY-03.
-- Cột theo ngày T2 → CN; thang cột = **max(cột cao nhất của tuần, 15 phút)** để vạch 15 phút luôn nằm trong khung (tuần toàn ngày < 15 phút: vạch ở đỉnh khung). Ngày > 0 cao tối thiểu 4. Màu cột: đủ 15 phút `surface-3`, chưa đủ hoặc 0 phút `border`, hôm nay `primary` (như `week-spike`).
-- **Vạch 15 phút (v1.9, CR-23):** ngang, gạch đứt, `border-input`, ở mức 15 phút theo cùng thang; nhãn "15 phút" (`label`, `text-tertiary`) ở đầu phải, ngoài vùng cột (biểu đồ chừa lề phải cho nhãn). Vạch vẽ **dưới** cột và số trên cột: số "14" của cột 14 phút không bị gạch đè. Ngày đạt hay chưa đọc được khi chụp đen trắng (cột cắt qua vạch).
+- Cột theo ngày T2 → CN; thang cột = **max(cột cao nhất của tuần, 15 phút)** để vạch 15 phút luôn nằm trong khung (tuần toàn ngày < 15 phút: vạch ở đỉnh khung). Ngày > 0 cao tối thiểu 4. Màu cột: đủ 15 phút `primary` mờ 45% trên lớp nền đục cùng màu chỗ đặt biểu đồ (vạch 15 phút không xuyên qua cột), chưa đủ hoặc 0 phút `border`, hôm nay `primary` đặc (07/12/2026: `surface-3` gần như không thấy trên nền tối).
+- **Vạch 15 phút (v1.9, CR-23):** ngang, gạch đứt, `border-input`, ở mức 15 phút theo cùng thang; chú thích "- - 15 phút" (đoạn gạch đứt 16 + `label` `text-tertiary`) ở dưới hàng nhãn ngày, căn trái; cột dùng hết bề ngang (07/12/2026: bỏ lề phải 64 làm cột hẹp, số "11g" bị cắt). Vạch vẽ **dưới** cột và số trên cột: số "14" của cột 14 phút không bị gạch đè. Ngày đạt hay chưa đọc được khi chụp đen trắng (cột cắt qua vạch).
 - Ngày tương lai: không cột, không số, nhãn ngày `text-tertiary` (`empty-week`).
 - (29/11/2026, đồng bộ frame) Số phút trên cột **chỉ có ở S-STUDY-03** (Thống kê); biểu đồ ở tab Học (S-STUDY-01) không có số, như frame và code (`WeekChart` `showNumbers`).
 
@@ -391,6 +391,18 @@ Frame nằm trong nhóm "04 · Tab Học — Edge case", tên `S-STUDY-EDGE · <
 | --- | --- |
 | S-STUDY-02 dòng "{N} bạn đang học lúc này" | Avatar chồng cỡ 24 (frame vẽ 22); 3 avatar đầu theo thứ tự của sheet |
 | S-STUDY-02 `friends-sheet` | Đầu sheet có số ("6 bạn") bên phải; nút "Vào" cỡ S (40) theo spec (frame vẽ M); hàng dùng `PhaseBadge` màu như frame |
+
+## Chốt 07/12/2026 (thử máy Poco, đánh giá UI, chủ dự án duyệt)
+
+- S-STUDY-01 khối "Tuần này": số phút của tuần ghi kèm "tuần này" ("{4} giờ {35} phút tuần này"), để không bị đọc nhầm là phút hôm nay khi đứng cạnh "{6} ngày liên tiếp".
+- S-STUDY-01 hàng phòng: khi user ở phòng đó và không có ai khác, dòng người ghi "Chỉ có bạn · {Server}" thay cho "0 người · {Server}".
+- S-STUDY-01 hàng phòng: phòng đang có phiên mà không còn ai (và user không ở đó) ghi "Chưa có ai · {Server}", không bao giờ "0 người".
+- Tiến độ hôm nay (S-STUDY-01, S-STUDY-03): từ 60 phút trở lên ghi giờ và phút như tổng tuần ("Hôm nay {11} giờ {3} phút · đã đủ 15 phút"), không ghi "663 phút". Dưới 60 phút giữ đúng câu của SRS REQ-STUDY-03 AC6.
+- (đánh giá thiết kế, chủ dự án duyệt) S-STUDY-03 số trên cột tối đa 4 ký tự để luôn nằm trong cột kể cả khi các ngày kề nhau đều có số: dưới 60 phút ghi phút ("45"), dưới 10 giờ ghi giờ lẻ một chữ số ("1,5g", "9,9g"), từ 10 giờ ghi giờ tròn ("11g") — thay luật "số trên cột luôn là phút"; số đầy đủ ở dòng tổng phía trên. Lưới 4 tuần có hàng nhãn T2 … CN (`label` `text-tertiary`) ngay trên hàng ô đầu. Dòng "Trung bình … / ngày" ẩn khi hôm nay là ngày đầu của kỳ (trung bình bằng tổng).
+- S-STUDY-03 lưới 4 tuần: có tiêu đề nhóm "4 TUẦN GẦN NHẤT" (`label`, chữ hoa, `text-secondary`) ở trên và chú thích dưới lưới: ô `primary` "Đủ 15 phút" · ô viền `border-input` "Chưa đủ" (ô 16 × 12, `label`). Lưới không có nhãn thì người dùng không đọc được.
+- (07/12/2026, chủ dự án thấy màn Thống kê nhiều thông tin, không rõ cái nào thuộc nhóm nào) S-STUDY-03 chia thành thẻ, mỗi thẻ một nhóm: thẻ nền `surface-1`, viền 1 `border`, bo `button`, đệm 16, khe 16 giữa các phần trong thẻ, 16 giữa các thẻ — cùng kiểu khối Học một mình, không bóng. Thứ tự: **thẻ chuỗi** (lửa + "N ngày liên tiếp", "Dài nhất", thanh Hôm nay, "Từ trước tới nay") ở trên cùng vì không đổi theo kỳ → chọn kỳ "Tuần | Tháng" + "‹ khoảng ngày ›" → **thẻ của kỳ** (tiêu đề, tổng, so sánh, trung bình, biểu đồ / lịch tháng, dòng tách Phòng học · Một mình) → **thẻ 4 tuần gần nhất** (chỉ ở Tuần) → **thẻ Lịch sử phiên**. Khối "Tuần này" ở tab Học cũng là thẻ như vậy và có lửa chuỗi trước số ngày.
+- (07/12/2026) Lưới 4 tuần: mỗi ô ghi số ngày trong tháng (`label`; hôm nay đậm 700). Ngày đủ 15 phút tô `primary` theo 3 mức: 15–44 phút mờ 35%, 45–89 phút mờ 65%, từ 90 phút đặc (chữ `on-primary`); chưa đủ 15 phút ô viền `border-input`, chữ `text-tertiary`; ngày tương lai trống. Chú thích: ô viền "Chưa đủ 15 phút" · "Ít" ▢▢▢ "Nhiều". Thay luật một màu đặc cho mọi ngày đủ 15 phút (ngày 15 phút và ngày 2,5 giờ trông như nhau).
+- **Frame (07/12/2026):** mọi frame S-STUDY-03 (kể cả Edge) đã theo bố cục thẻ, cột `bar-reached`, chú thích "- - 15 phút" dưới trục (token mới `heat-1`, `heat-2`, `bar-reached` trong file pen). Ô có số ngày và 3 mức đậm nhạt ở mọi lưới S-STUDY-03; số trên ô mức 3 (`primary`) dùng `on-primary` như app. Thẻ "Tuần này" + lửa chuỗi đã có ở mọi frame S-STUDY-01 (chuỗi 0 lửa xám, 412 ngày lửa xanh lam).
 
 ## Câu hỏi còn mở
 

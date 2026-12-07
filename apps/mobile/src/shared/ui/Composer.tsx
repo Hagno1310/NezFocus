@@ -1,6 +1,7 @@
 import {
   Check,
   CircleAlert,
+  Keyboard,
   Plus,
   SendHorizontal,
   Smile,
@@ -42,6 +43,7 @@ export function Composer({
   onSend,
   onAttach,
   onEmoji,
+  emojiOpen,
   disabled,
   above,
   context,
@@ -56,6 +58,8 @@ export function Composer({
   // `+` → S-HOME-05 `picking` (hidden without ATTACH_FILES, C-11 `no-attach`); ☺ → EmojiPicker.
   onAttach?: () => void;
   onEmoji?: () => void;
+  // Emoji panel open: the ☺ button switches back to the keyboard.
+  emojiOpen?: boolean;
   disabled?: ComposerBlock;
   // C-29 AttachmentTray over the input.
   above?: ReactNode;
@@ -152,6 +156,9 @@ export function Composer({
             placeholder={placeholder}
             placeholderTextColor={colors['text-tertiary']}
             multiline
+            // Stops the keyboard suggesting saved passwords.
+            importantForAutofill="no"
+            autoComplete="off"
             accessibilityLabel={
               a11yCounter ? `${placeholder}, ${a11yCounter}` : placeholder
             }
@@ -175,7 +182,11 @@ export function Composer({
           )}
         </View>
         {onEmoji && (
-          <IconButton icon={Smile} label={t('chat.emoji')} onPress={onEmoji} />
+          <IconButton
+            icon={emojiOpen ? Keyboard : Smile}
+            label={t(emojiOpen ? 'chat.keyboard' : 'chat.emoji')}
+            onPress={onEmoji}
+          />
         )}
         <IconButton
           icon={context?.edit ? Check : SendHorizontal}

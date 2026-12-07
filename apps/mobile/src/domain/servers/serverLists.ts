@@ -19,7 +19,8 @@ const DAY = 24 * HOUR;
 export function inviteExpiry(expiresAt: string | null, now: number) {
   if (!expiresAt) return null;
   const left = Date.parse(expiresAt) - now;
-  if (left >= DAY) return { unit: 'day' as const, n: Math.floor(left / DAY) };
+  // Nearest day: a 7-day link made minutes ago reads "7 ngày", as the invite sheet says.
+  if (left >= DAY) return { unit: 'day' as const, n: Math.round(left / DAY) };
   if (left >= HOUR)
     return { unit: 'hour' as const, n: Math.floor(left / HOUR) };
   return { unit: 'minute' as const, n: Math.max(1, Math.floor(left / 60_000)) };

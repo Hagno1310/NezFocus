@@ -1,7 +1,7 @@
 import { CircleCheck, Play, Volume2 } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
-import { space, useTheme } from '../../../shared/theme';
+import { size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
@@ -44,7 +44,10 @@ export function NotificationsScreen({ onBack }: { onBack: () => void }) {
       <ScrollView contentContainerStyle={styles.content}>
         {access === 'granted' && (
           <View style={styles.permission}>
-            <Icon as={CircleCheck} size="md" color="success" />
+            {/* Same icon slot as a settings row so the text lines up. */}
+            <View style={styles.permissionIcon}>
+              <Icon as={CircleCheck} size="md" color="success" />
+            </View>
             <Text>{t('me.notificationsOn')}</Text>
           </View>
         )}
@@ -92,9 +95,10 @@ const styles = StyleSheet.create({
   permission: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space[2],
+    gap: space[2] + space[1],
     paddingVertical: space[3],
   },
+  permissionIcon: { width: size.icon.lg, alignItems: 'center' },
   // Frame: "▶ Nghe thử" lines up with the row labels; the button's own padding sits outside.
   test: {
     alignItems: 'flex-start',

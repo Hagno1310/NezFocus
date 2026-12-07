@@ -18,3 +18,21 @@ export function useKeyboardVisible() {
   }, []);
   return visible;
 }
+
+// Whether the emoji panel is open; the tab bar hides for it like for the keyboard.
+let panelOpen = false;
+const panelListeners = new Set<(open: boolean) => void>();
+export function setInputPanelOpen(open: boolean) {
+  panelOpen = open;
+  panelListeners.forEach((l) => l(open));
+}
+export function useInputPanelOpen() {
+  const [open, setOpen] = useState(panelOpen);
+  useEffect(() => {
+    panelListeners.add(setOpen);
+    return () => {
+      panelListeners.delete(setOpen);
+    };
+  }, []);
+  return open;
+}

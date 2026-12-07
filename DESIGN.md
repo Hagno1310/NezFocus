@@ -295,6 +295,8 @@ components:
 
 **Theme:** Theme tối dẫn dắt (bối cảnh dùng buổi tối, phòng tối); theme sáng làm đầy đủ. Mặc định theo hệ thống (SRS 3.3). Theme tối giữ phân cấp bằng độ sáng tăng dần theo độ cao: `bg` → `surface-1` → `surface-2` → `surface-3`. Không dùng `#000000`, chữ chính tối đa ~15:1 (không 21:1) để tránh mỏi mắt khi dùng lâu ban đêm.
 
+**Lửa chuỗi** (`StreakFlame`, chốt 07/12/2026): ngoại lệ có chủ đích của luật trung tính — ngọn lửa ba lớp (thân gradient · giữa · lõi sáng) có quầng sáng, đổi màu theo cấp chuỗi ở các mốc 7 / 30 / 100: **1–6 ngày** cam `#FF8A00→#FF2E00` · **7–29** đỏ hồng `#FF4D3D→#E8005A` · **30–99** tím `#D64DFF→#6A2FFF` · **100+** xanh lam `#00C2FF→#2F4BFF` (lõi gần trắng). Giống nhau ở hai theme. Chuỗi 0: lửa `text-tertiary`, đứng yên. Dùng thay emoji 🔥 ở thẻ hồ sơ (S-ME-02), dòng chuỗi Thống kê (S-STUDY-03) và tổng kết Học một mình.
+
 **Trạng thái nghiệp vụ (pha):** mỗi pha luôn có đủ 4 tín hiệu — màu, icon, nhãn, kiểu nét vòng.
 
 | Pha | Màu | Nền phòng | Icon (lucide) | Nhãn | Vòng nhịp |
@@ -361,6 +363,7 @@ Mô phỏng mù màu (Machado 2009, mức nặng nhất, ΔE Lab): Tập trung �
 
 - **Frame:** 390 × 844 (chuẩn), kiểm thêm 360 × 800. Không có layout tablet riêng.
 - **Lề màn hình:** 16 (`space-3`). Safe area trên/dưới luôn chừa.
+- **Thanh điều hướng của máy** (Android vẽ tràn viền): dải riêng nền `surface-2`, kẻ trên `border`, phủ đúng chiều cao safe area dưới, ở mọi màn; tab bar, Composer không chạy liền vào nút hệ thống (chốt 07/12/2026).
 - **Lưới:** bội số 8. `space-1` (4) chỉ dùng cho cặp sát nhau: icon–chữ, tiêu đề–dòng phụ.
 - **Thanh cố định:** header kênh 56; tab bar 56 + safe area; mini-player 64, nằm ngay trên tab bar; server rail 72.
 - **Mật độ theo chế độ:** Operate — danh sách tràn viền, căn trái, chia dòng bằng kẻ mảnh `border`, không bọc thẻ. Experience — một cột; đồng hồ ở 1/3 trên, điều khiển ở vùng ngón cái; **chỉ ở đây được căn giữa**. Read — số lớn căn trái, biểu đồ bằng dữ liệu thật. Persuade — tiêu đề lớn căn trái, mascot lệch góc.
@@ -448,13 +451,21 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 - **Thời lượng:** micro 120ms · short 200ms · medium 320ms · long 1200ms (chỉ cho chuyển pha).
 - **Lò xo `snap`:** chỉ cho vật được kéo rồi thả (ô camera, ô nổi cuộc gọi): lò xo damping 30, stiffness 220, nối tiếp vận tốc lúc thả tay, không nảy (chốt 01/12/2026, thử máy). Giảm chuyển động: nhảy thẳng vào góc, không crossfade.
 - **Giảm chuyển động:** mọi chuyển động thành crossfade 200ms; vẫn rung và vẫn thông báo bằng lời.
+- **Đổi tab** (07/12/2026, thử máy): màn mới trượt nhẹ vào kèm mờ dần (`shift` của bottom-tabs, `short` 200ms, ease-out); Giảm chuyển động: chỉ mờ dần.
+- **Lửa chuỗi** (07/12/2026): lưỡi lửa uốn liên tục theo các sóng lệch nhịp, quầng sáng thở, ba đốm tàn bay lên rồi tắt — vòng lặp duy nhất chạy mãi được phép, vì nó nhỏ và là phần thưởng. Giảm chuyển động: một khung tĩnh, không tàn lửa.
+- **Nhấn nút** (07/12/2026): `Button` primary / secondary / danger thu về 97% khi đang nhấn (không lò xo, không nảy); nút `text` chỉ đổi nền như cũ.
 - **Khoảnh khắc được dàn dựng — "Cả phòng thở ra":** lúc 00:00, theo cùng timestamp của backend cho mọi máy: vòng khép lại → nền phòng crossfade sang màu pha mới trong 1200ms → nhãn pha trượt lên 8 và nhường chỗ nhãn mới → avatar quanh vòng "thở" lần lượt cách nhau 40ms theo thứ tự vào phòng → một nhịp rung. Chữ số đồng hồ không có hiệu ứng.
 
 ## Âm thanh
 
 Thêm 02/12/2026 (P3-B4 #151; bàn giao từ P1-A5 #10, chốt 12/11/2026).
 
-- **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt Mi5 → La5 (659 → 880 Hz) cách nhau 160ms, mỗi nốt vào 8ms rồi tắt dần; dài 0,95 giây, mono 44,1 kHz, đỉnh −6 dBFS. Tự tổng hợp bằng script (sóng sin và vài họa âm nhỏ), không lấy từ thư viện âm thanh nên không vướng bản quyền.
+- **Âm báo chuyển pha:** `apps/mobile/assets/sounds/phase_alert.wav`. Chuông hai nốt nhẹ, dài 0,72 giây, mono 44,1 kHz, đỉnh −1 dBFS (nén nhẹ cho dày tiếng). Nguồn: "Soft Dual-Tone Notification Chime" (Turning_Pages, Pixabay), đã cắt khoảng lặng đầu và chuẩn hóa (07/12/2026, thay bản tự tổng hợp).
+- **Âm phản hồi** (07/12/2026, nguồn Pixabay, cùng chuẩn mono 44,1 kHz, nén nhẹ, đỉnh −1 dBFS: thử máy 07/12 thấy −6 / −9 dBFS quá nhỏ), phát bằng `playEffect()` qua **luồng media** (nút âm lượng trong app chỉnh được; trước 07/12/2026 là luồng hệ thống, thử máy nghe nhỏ dù đã mở hết tiếng), **không** kêu khi máy để im lặng / rung và không có rung kèm. (07/12/2026) Cả 5 file nâng lên khoảng −12 đến −14 LUFS, limiter giữ đỉnh −1 dBFS:
+  - `session_complete.wav` (1,8 giây, glockenspiel ấm; "Short Success Sound Glockenspiel", freesound_community): khi màn tổng kết Học một mình hiện với thời gian được tính (`summary`); không kêu khi `too-short` hay `expired`.
+  - `task_done.wav` (0,4 giây, tiếng "pop" nhẹ; "soft_pop", mikeaveloo): khi đánh dấu một việc là Xong.
+  - `room_join.wav` / `room_leave.wav` (0,5 / 0,7 giây; "UI Pop-up Open", Chisper): một cặp cùng âm, bản rời phòng hạ giọng. Kêu khi mình hoặc người khác vào / rời phòng thoại hay phòng học **mình đang ngồi**, chỉ khi app đang mở; đổi mic / camera không kêu.
+- **Giấy phép:** Pixabay Content License, dùng miễn phí, không bắt buộc ghi tên tác giả; file đã được chỉnh (cắt, fade, chuẩn hóa) và chỉ nằm trong app, không phân phối riêng.
 - **Một âm cho mọi chuyển pha**, Học một mình và Phòng học như nhau; không âm riêng cho từng pha.
 - **Dùng ở hai nơi:** notification của kênh Android "Nhắc học tập" (khóa máy / app ở nền: kêu theo cài đặt kênh của Android, không vượt Không làm phiền) và âm báo khi app đang mở (`playPhaseAlert()`, S-ME-05 "Nghe thử"), kèm một nhịp rung kép 250 · 150 · 250ms.
 - **Không nên:** dùng âm thông báo mặc định của máy cho chuyển pha (trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có").
@@ -571,6 +582,10 @@ Thêm 01/11/2026 (SRS v1.10, CR-27, Mục 4.11; chế độ cập nhật của `
 | 28/11/2026 | Thêm cỡ icon `status` 48: `circle-check` `success` mở đầu màn xác nhận (S-MOD-02 `sent`, `sent-server`) | Frame S-MOD-02 vẽ icon 48, lớn hơn cỡ `hero` 32 sẵn có; dùng một token thay cho số gõ tay (bảng hỏi #25) |
 | 01/12/2026 | Ngoại lệ của Giảm chuyển động: ô vừa kéo thả (ô camera, ô nổi cuộc gọi) nhảy thẳng vào góc, không crossfade 200ms | Ô đã đi theo tay người dùng; crossfade từ chỗ thả sang góc chỉ thêm một lần nháy. Code review P3-B6 (#30), user chọn theo khuyến nghị |
 | 02/12/2026 | Âm báo chuyển pha riêng của NezFocus (mục Âm thanh) thay âm thông báo mặc định của máy | Âm mặc định trùng tin nhắn của app khác, khác nhau giữa các máy, có máy đặt "Không có" (bàn giao P1-A5 #10, chốt 12/11/2026). User chọn làm ngay ở P3-B4 (#151); kênh "Nhắc học tập" đổi id sang `study-alerts` vì Android giữ âm đầu tiên của kênh |
+| 07/12/2026 | Lửa chuỗi động có 4 cấp màu (mục Colors, Motion) thay emoji 🔥 | Đánh giá UI 07/12/2026: user muốn lửa sinh động như trong game và đổi màu theo cấp như TikTok; mốc cấp dùng lại mốc chuỗi 7 / 30 / 100 đã có |
+| 07/12/2026 | Vùng thanh điều hướng của máy có dải màu riêng `surface-2` + kẻ `border` (mục Layout) | Đánh giá UI 07/12/2026 trên Poco: tab bar và nút hệ thống liền một màu, khó nhận biết; user yêu cầu ngăn cách như Facebook |
+| 07/12/2026 | Âm báo chuyển pha lấy từ Pixabay thay bản tự tổng hợp; thêm âm phản hồi `session_complete`, `task_done`, `room_join` / `room_leave` (mục Âm thanh) | Đánh giá UI 07/12/2026: user yêu cầu SFX từ Pixabay cho đồng bộ cảm giác; âm phản hồi tôn trọng chế độ im lặng |
 | 03/12/2026 | Web quản trị: nút tắt = `surface-3` + chữ `text-tertiary` (ngoại lệ của luật "không đặt `text-tertiary` trên `surface-3`") | Frame S-ADM-AUTH-01 `rate-limited` vẽ vậy; điều khiển đang tắt không thuộc yêu cầu tương phản của WCAG. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |
 | 03/12/2026 | Web quản trị: bóng menu `0 4 24`, dialog `0 8 32`; dialog (C-53) có viền 1px `border` | Frame C-42 (menu tài khoản) và C-53 vẽ vậy; viền giữ mép dialog rõ trên scrim sáng. Bảng hỏi P4-A3 (#33), user chọn theo khuyến nghị |
 | 03/12/2026 | Mascot hàng đợi trống của web quản trị dùng ảnh tĩnh `Des/assets/runtime-neutral.webp` thay PNG từ `build/moods/` | Ảnh mascot của bản vẽ đã nằm ở `Des/assets/`; web không cần bước build Rive. Bảng hỏi bước 3 của #34 (C12), user chọn theo khuyến nghị |
+| 07/12/2026 | Nền mặc định banner hồ sơ có lớp ảnh "Waypoint Atlas": bản đồ màn chơi pixel (lưới 4dp) chỉ dùng tông `profile-bg-N` đẩy sáng / tối vài bậc — đồi bậc thang, đường chấm, checkpoint vòng vuông, ô đích đặc; 6 địa hình × 2 theme, mỗi ảnh ~3 KB | Người dùng muốn nền mặc định "game hoá chút". Giữ luật không gradient, không glow, không thêm màu: chỉ là tông nền đậm nhạt; vùng avatar để trống |

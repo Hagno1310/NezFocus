@@ -59,6 +59,7 @@ export function inboxLine(
   item: InboxItem,
   now: Date,
   timeZone: string,
+  count = 1,
 ): InboxLine {
   const name = personName(t, item.actor);
   const server = item.server?.name ?? '';
@@ -163,7 +164,10 @@ export function inboxLine(
       };
     case 'missed_call':
       return {
-        title: t('inbox.missedCall', { name }),
+        title:
+          count > 1
+            ? t('inbox.missedCalls', { name, count })
+            : t('inbox.missedCall', { name }),
         body: null,
         source: t(item.data.has_video ? 'inbox.videoCall' : 'inbox.voiceCall'),
         visual: person('phone-missed'),

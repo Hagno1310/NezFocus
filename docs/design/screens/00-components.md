@@ -957,7 +957,7 @@ Nền `surface-1`, kẻ trên `border`, hàng đệm 4 (theo master `Composer`, 
 
 | Tình huống | Chữ (`label`) |
 |---|---|
-| Đang tải | "Đang tải lên 1/3" `text-secondary` |
+| Đang tải | ~~"Đang tải lên 1/3"~~ không có dòng chữ: vòng tiến độ trên từng ô đã đủ (chủ dự án yêu cầu) |
 | `40014` (ảnh) | "cong-thuc.png không phải tệp ảnh thật nên không gửi được" `danger` |
 | `40014` (loại khác) | "{tên} không đúng loại tệp nên không gửi được" `danger` |
 | `40019` | "{tên} không an toàn nên không gửi được" `danger` |

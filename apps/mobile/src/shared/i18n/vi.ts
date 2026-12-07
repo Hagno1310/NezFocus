@@ -101,9 +101,9 @@ export const vi = {
     streakZero: 'Học 15 phút hôm nay để bắt đầu chuỗi mới',
     summaryStreak: 'Chuỗi {{days}} ngày liên tiếp',
     today: 'Hôm nay {{minutes}} / 15 phút',
-    todayReached: 'Hôm nay {{minutes}} phút · đã đủ 15 phút',
+    todayReached: 'Hôm nay {{time}} · đã đủ 15 phút',
     todayA11y: '{{minutes}} trên 15 phút',
-    todayReachedA11y: '{{minutes}} phút, đã đủ 15 phút',
+    todayReachedA11y: '{{time}}, đã đủ 15 phút',
     line15: '15 phút',
     chartA11y: '{{weekday}}, {{minutes}}',
     home: {
@@ -127,6 +127,7 @@ export const vi = {
       friendsOnly: '{{friends}} · {{server}}',
       people: '{{n}} người · {{server}}',
       peopleAlone: 'Chỉ có bạn · {{server}}',
+      peopleNone: 'Chưa có ai · {{server}}',
       allEndedTitle: 'Không còn phòng nào đang học',
       allEndedBody:
         'Các phiên học vừa kết thúc. Bạn có thể học một mình hoặc bắt đầu phiên học trong một Phòng học.',

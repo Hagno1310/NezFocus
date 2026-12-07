@@ -396,6 +396,8 @@ Frame nằm trong nhóm "04 · Tab Học — Edge case", tên `S-STUDY-EDGE · <
 
 - S-STUDY-01 khối "Tuần này": số phút của tuần ghi kèm "tuần này" ("{4} giờ {35} phút tuần này"), để không bị đọc nhầm là phút hôm nay khi đứng cạnh "{6} ngày liên tiếp".
 - S-STUDY-01 hàng phòng: khi user ở phòng đó và không có ai khác, dòng người ghi "Chỉ có bạn · {Server}" thay cho "0 người · {Server}".
+- S-STUDY-01 hàng phòng: phòng đang có phiên mà không còn ai (và user không ở đó) ghi "Chưa có ai · {Server}", không bao giờ "0 người".
+- Tiến độ hôm nay (S-STUDY-01, S-STUDY-03): từ 60 phút trở lên ghi giờ và phút như tổng tuần ("Hôm nay {11} giờ {3} phút · đã đủ 15 phút"), không ghi "663 phút". Dưới 60 phút giữ đúng câu của SRS REQ-STUDY-03 AC6.
 - S-STUDY-03 lưới 4 tuần: có tiêu đề nhóm "4 TUẦN GẦN NHẤT" (`label`, chữ hoa, `text-secondary`) ở trên và chú thích dưới lưới: ô `primary` "Đủ 15 phút" · ô viền `border-input` "Chưa đủ" (ô 16 × 12, `label`). Lưới không có nhãn thì người dùng không đọc được.
 
 ## Câu hỏi còn mở

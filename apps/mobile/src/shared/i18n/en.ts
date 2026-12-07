@@ -106,9 +106,9 @@ export const en: Strings = {
     streakZero: 'Study 15 minutes today to start a new streak',
     summaryStreak: '{{days}}-day streak',
     today: 'Today {{minutes}} / 15 min',
-    todayReached: 'Today {{minutes}} min · 15 minutes reached',
+    todayReached: 'Today {{time}} · 15 minutes reached',
     todayA11y: '{{minutes}} of 15 minutes',
-    todayReachedA11y: '{{minutes}} minutes, 15 minutes reached',
+    todayReachedA11y: '{{time}}, 15 minutes reached',
     line15: '15 min',
     chartA11y: '{{weekday}}, {{minutes}}',
     home: {
@@ -132,6 +132,7 @@ export const en: Strings = {
       friendsOnly: '{{friends}} · {{server}}',
       people: '{{n}} people · {{server}}',
       peopleAlone: 'Just you · {{server}}',
+      peopleNone: 'No one in it yet · {{server}}',
       allEndedTitle: 'No room is studying now',
       allEndedBody:
         'The sessions just ended. You can study solo or start a session in a Study Room.',

@@ -382,12 +382,18 @@ function FourWeeks({ to, today }: { to: string; today: string }) {
                   borderWidth: size.hairline,
                   borderColor: colors['border-input'],
                 },
-                c.today && {
-                  borderWidth: size.strokeThick,
-                  borderColor: colors['text-primary'],
-                },
               ]}
-            />
+            >
+              {/* An overlay: a thicker border would widen today's flex cell. */}
+              {c.today && (
+                <View
+                  style={[
+                    styles.todayRing,
+                    { borderColor: colors['text-primary'] },
+                  ]}
+                />
+              )}
+            </View>
           ))}
         </View>
       ))}
@@ -524,6 +530,11 @@ const styles = StyleSheet.create({
   grid: { gap: GRID_GAP },
   gridRow: { flexDirection: 'row', gap: GRID_GAP },
   gridCell: { flex: 1, height: 28, borderRadius: radius.input },
+  todayRing: {
+    ...StyleSheet.absoluteFill,
+    borderWidth: size.strokeThick,
+    borderRadius: radius.input,
+  },
   legend: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   legendCell: { width: 16, height: 12, borderRadius: radius.input },
   historyError: { flexDirection: 'row', alignItems: 'center', gap: space[2] },

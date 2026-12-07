@@ -603,8 +603,10 @@ export const vi = {
       revokeBody:
         'Link này sẽ không dùng được nữa. Người đã vào server vẫn ở lại.',
       revoked: 'Đã thu hồi lời mời',
-      empty: 'Chưa có lời mời nào còn hiệu lực',
-      emptyBody: 'Lời mời tạo từ “Mời bạn” sẽ hiện ở đây.',
+      empty: 'Chưa có link mời nào',
+      emptyBody:
+        'Tạo link để rủ bạn bè vào server. Link còn dùng được sẽ nằm ở đây.',
+      create: 'Mời bạn',
       cancel: 'Hủy',
     },
     bans: {

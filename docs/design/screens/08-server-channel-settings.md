@@ -372,7 +372,7 @@ Mới nhất trên cùng; lời mời hết hạn, hết lượt hoặc đã thu
 |---|---|---|
 | `invites` | Như bố cục | — |
 | `invite-actions` 🆕 | (v1.9, CR-17 #13) ⋯ của `Rt4nW8eq` → `ActionSheet` có đầu: mã `Rt4nW8eq` (JetBrains Mono, `headline`) + dòng `label` `text-secondary`; hai hàng "Sao chép link" (`link`) · "Thu hồi" (`danger`, → `revoke-confirm`) | "Rt4nW8eq" · "Tạo bởi Bình (binh.tran) · 3/10 lượt" |
-| `invites-empty` | `EmptyState · inline` | "Chưa có lời mời nào còn hiệu lực" · "Lời mời tạo từ “Mời bạn” sẽ hiện ở đây." |
+| `invites-empty` | `EmptyState · inline` + `Button · secondary` "Mời bạn" → S-HOME-07 (07/12/2026: trước đây chỉ có chữ, là ngõ cụt) | "Chưa có link mời nào" · "Tạo link để rủ bạn bè vào server. Link còn dùng được sẽ nằm ở đây." |
 | `revoke-confirm` | `Dialog` | "Thu hồi lời mời k7Qm2xPa?" · "Link này sẽ không dùng được nữa. Người đã vào server vẫn ở lại." · "Hủy" / "Thu hồi" (`danger`) → `Toast` "Đã thu hồi lời mời" |
 | `bans` | Như bố cục | — |
 | `bans-empty` | `EmptyState · inline` | "Chưa cấm ai" |

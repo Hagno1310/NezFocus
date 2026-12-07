@@ -269441,10 +269441,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -269862,10 +269864,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -270682,10 +270686,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -271103,10 +271109,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -271641,10 +271649,12 @@
                   "opacity": 0.5,
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -272062,10 +272072,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -272483,10 +272495,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [
@@ -455381,10 +455395,12 @@
                   "name": "Status row",
                   "width": "fill_container",
                   "height": 56,
-                  "gap": 12,
+                  "gap": 16,
                   "padding": [
                     0,
-                    16
+                    16,
+                    0,
+                    20
                   ],
                   "alignItems": "center",
                   "children": [

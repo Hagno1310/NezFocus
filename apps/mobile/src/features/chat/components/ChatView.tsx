@@ -34,7 +34,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  KeyboardAvoidingView,
   Linking,
   StyleSheet,
   TextInput,
@@ -116,7 +115,9 @@ import { useChannelMessages } from '../hooks/useChannelMessages';
 import { useLinkChips } from '../hooks/useLinkChips';
 import { useMessageJump } from '../hooks/useMessageJump';
 import { useMessageActions } from '../hooks/useMessageActions';
+import { QUICK_REACTIONS } from '../../../domain/messages/reactions';
 import { MessageSheets } from './MessageSheets';
+import { ChatKeyboardView, EmojiPanel, useChatKeyboard } from './ChatKeyboard';
 import { type HostView, useChannelReading } from '../hooks/useChannelReading';
 import { useChatMentions } from '../hooks/useChatMentions';
 import { useChatClock } from '../hooks/useChatClock';
@@ -204,6 +205,7 @@ export function ChatView({
     online,
   };
   const input = useRef<ComponentRef<typeof TextInput>>(null);
+  const kb = useChatKeyboard(input);
 
   const draft = useStore(drafts.state, (s) => s[channelId] ?? '');
   // Gotcha: setState in onSelectionChange makes Android drop the '' after ➤ (text piles up),
@@ -937,10 +939,7 @@ export function ChatView({
 
   const below = leftAt === null ? 0 : newBelow(view.items, leftAt, myId);
   return (
-    <KeyboardAvoidingView
-      behavior="padding"
-      style={[styles.flex, { backgroundColor: colors.bg }]}
-    >
+    <ChatKeyboardView kb={kb} style={{ backgroundColor: colors.bg }}>
       {header}
       {belowHeader}
       {reading.strip && (
@@ -991,7 +990,8 @@ export function ChatView({
             onSend={send}
             disabled={disabled}
             context={composerContext}
-            onEmoji={actions.openComposerPicker}
+            onEmoji={kb.toggle}
+            emojiOpen={kb.open}
             // C-11 `no-attach`: no ATTACH_FILES, no `+`; an edit keeps its images (MSG-05).
             onAttach={
               abilities.canAttach && !editing ? tray.openPicker : undefined
@@ -1010,6 +1010,14 @@ export function ChatView({
           />
         )}
       </View>
+      <EmojiPanel
+        kb={kb}
+        recent={actions.recent.length ? actions.recent : QUICK_REACTIONS}
+        onPick={(emoji) => {
+          actions.remember(emoji);
+          drafts.set(channelId, `${draft}${emoji}`);
+        }}
+      />
       {/* S-HOME-05 `picking`: "Ảnh" (photo picker, images only) · "Chụp ảnh" (CR-28). */}
       <PhotoSourceSheet
         visible={tray.picking}
@@ -1033,7 +1041,6 @@ export function ChatView({
             mentions.viewOf(m).label,
           )
         }
-        onInsert={(emoji) => drafts.set(channelId, `${draft}${emoji}`)}
       />
       <ActionSheet
         visible={failed !== null}
@@ -1077,7 +1084,7 @@ export function ChatView({
           },
         ]}
       />
-    </KeyboardAvoidingView>
+    </ChatKeyboardView>
   );
 }
 

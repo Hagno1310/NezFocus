@@ -7,11 +7,13 @@ const at = (local: string) => new Date(`${local}+07:00`).toISOString();
 const NOW = new Date(at('2026-10-18T20:12:00')); // spec 06: Chủ Nhật 18/10/2026 20:12
 
 describe('inbox times (spec 06 › Thời gian)', () => {
-  it('today and yesterday HH:mm, earlier dd/MM, another year dd/MM/yyyy', () => {
+  it('today and yesterday HH:mm, earlier dd/MM · HH:mm, another year with the year', () => {
     expect(sentAt(at('2026-10-18T20:10:00'), NOW, TZ)).toBe('20:10');
     expect(sentAt(at('2026-10-17T21:40:00'), NOW, TZ)).toBe('21:40');
-    expect(sentAt(at('2026-10-16T21:59:00'), NOW, TZ)).toBe('16/10');
-    expect(sentAt(at('2025-12-28T09:00:00'), NOW, TZ)).toBe('28/12/2025');
+    expect(sentAt(at('2026-10-16T21:59:00'), NOW, TZ)).toBe('16/10 · 21:59');
+    expect(sentAt(at('2025-12-28T09:00:00'), NOW, TZ)).toBe(
+      '28/12/2025 · 09:00',
+    );
   });
 
   it('groups HÔM NAY / HÔM QUA / TRƯỚC ĐÓ in the user time zone; past midnight they move', () => {
@@ -32,14 +34,14 @@ describe('inbox times (spec 06 › Thời gian)', () => {
       'yesterday',
       '23:00',
       'earlier',
-      '16/10',
+      '16/10 · 15:40',
     ]);
     expect(shape(new Date(at('2026-10-19T00:00:00')))).toEqual([
       'yesterday',
       '19:00',
       'earlier',
-      '17/10',
-      '16/10',
+      '17/10 · 23:00',
+      '16/10 · 15:40',
     ]);
   });
 

@@ -410,7 +410,7 @@ Trong phiên học, dưới chip luôn có `SegmentedControl` **"Vòng / Lưới
 | State | Hình |
 |---|---|
 | `default` | Như trên |
-| `self` | Tên hiển thị "Bạn"; ở `ring` avatar nền `primary` khi chưa có ảnh; `video` lật gương hình của chính mình |
+| `self` | Tên hiển thị "Bạn"; ở `ring` avatar nền `primary` khi chưa có ảnh; `video` lật gương hình của chính mình khi dùng camera trước; đổi sang camera sau thì không lật |
 | `speaking` | `speaking-ring` (DESIGN.md › Components): vòng cách avatar khe 2px (`PTR speaking` trong `PT/ring`) / viền quanh ô video; hiện–mờ theo giọng nói, không nhấp nháy |
 | `away` | Mất heartbeat / mất kết nối: mờ 45% (DESIGN.md › Components); ở `list` thêm chữ "Tạm vắng" |
 | `host` | Chỉ ở `list`: nhãn "Đang điều khiển" (nhãn chờ chốt, README câu hỏi #2) |

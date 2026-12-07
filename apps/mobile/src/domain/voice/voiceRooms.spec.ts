@@ -6,6 +6,7 @@ import {
   ringOrder,
   ringScale,
   ringSeats,
+  seatChange,
 } from './voiceRooms';
 
 const seat = (
@@ -138,5 +139,33 @@ describe('C-06 ring fit on a short phone', () => {
   it('stays 1 when it fits and never goes below 0.8', () => {
     expect(ringScale(500, 412, 1, 328)).toBe(1);
     expect(ringScale(200, 412, 1, 328)).toBe(0.8);
+  });
+});
+
+describe('room join / leave sound (DESIGN.md › Âm thanh)', () => {
+  const update = (user_id: string, channel_id: string | null) =>
+    ({
+      t: 'VOICE_STATE_UPDATE',
+      d: {
+        ...seat(user_id, 1),
+        channel_id,
+        joined_at: channel_id ? '2026-11-26T14:05:00.000Z' : null,
+      },
+    }) as Parameters<typeof seatChange>[1];
+  const seats = { b: seat('b', 0) };
+
+  it('someone coming into my room → join', () => {
+    expect(seatChange({}, update('b', '700'), '700')).toBe('join');
+  });
+  it('someone leaving my room → leave', () => {
+    expect(seatChange(seats, update('b', null), '700')).toBe('leave');
+    expect(seatChange(seats, update('b', '701'), '700')).toBe('leave');
+  });
+  it('a mute / camera change in my room → nothing', () => {
+    expect(seatChange(seats, update('b', '700'), '700')).toBeNull();
+  });
+  it('another room, or not in a room → nothing', () => {
+    expect(seatChange({}, update('b', '701'), '700')).toBeNull();
+    expect(seatChange({}, update('b', '700'), null)).toBeNull();
   });
 });

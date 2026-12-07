@@ -24,6 +24,12 @@ import {
 } from '../domain/voice/rejoin';
 import { voiceNotice } from '../domain/voice/voiceNotice';
 import {
+  reduceSeats,
+  seatChange,
+  type VoiceSeats,
+} from '../domain/voice/voiceRooms';
+import { playEffect } from '../data/phaseAlert';
+import {
   voiceStore,
   type VoiceCall,
   type VoiceEnd,
@@ -128,7 +134,17 @@ export function startVoiceLifecycle() {
     void rejoin();
   };
   let ready = false;
+  let seats: VoiceSeats = {};
   const stopEvents = onGatewayEvent((event) => {
+    // DESIGN.md › Âm thanh: someone (me included) coming into / leaving my room, app open only.
+    const change = seatChange(
+      seats,
+      event,
+      voiceStore.getState().call?.channelId ?? null,
+    );
+    seats = reduceSeats(seats, event);
+    if (change && AppState.currentState === 'active')
+      playEffect(change === 'join' ? 'room_join' : 'room_leave');
     voiceSession.apply(event);
     if (event.t !== 'READY') return;
     ready = true;
@@ -175,6 +191,9 @@ export function startVoiceLifecycle() {
       }, ALIVE_EVERY_MS);
     }
     if (!s.call && prev.call) {
+      // My own leave: my seat update comes after the call is gone, so seatChange misses it.
+      if (prev.call.phase === 'in' && AppState.currentState === 'active')
+        playEffect('room_leave');
       // Left for a call (reason `call`): the call keeps the service and the Gateway.
       if (callStore.getState().call?.status !== 'active') {
         backgroundService.stop();

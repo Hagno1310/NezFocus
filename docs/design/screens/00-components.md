@@ -966,7 +966,7 @@ Nền `surface-1`, kẻ trên `border`, hàng đệm 4 (theo master `Composer`, 
 Tệp bị chặn **trước khi vào khay** (tệp thực thi / cài đặt, media ngoài danh sách) không có dòng này mà là Toast — C-29.
 
 - Enter xuống dòng; chỉ ➤ gửi (SRS 3.4). Gửi xong: ô xóa trắng, bàn phím vẫn mở.
-- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ. (07/12/2026) Khi panel mở, nút `☺` thành `keyboard` ("Hiện bàn phím"); tab bar và MiniPlayer ẩn như khi có bàn phím. Composer chạy theo bàn phím từng khung hình khi bàn phím lên / xuống, không nhảy.
+- Gõ `@` hoặc `#` → `MentionSuggest` (C-27) phía trên. `☺` đổi bàn phím thành `EmojiPicker` (C-25) cùng chiều cao; chạm ô nhập trở lại bàn phím chữ. (07/12/2026) Khi panel mở, nút `☺` thành `keyboard` ("Hiện bàn phím"); tab bar và MiniPlayer ẩn như khi có bàn phím. Bàn phím mở theo tốc độ mặc định của máy; Composer đẩy lên khi bàn phím đã mở (chủ dự án chọn tốc độ mở bàn phím hơn là Composer bám từng khung hình).
 - Gửi typing tối đa 1 lần / 8 giây khi đang gõ (MSG-06, DEC-33).
 - Bản nháp giữ theo kênh khi rời kênh, mất khi thoát app.
 

@@ -672,7 +672,7 @@ Lưới 2 cột `ParticipantTile · video` (3:4), cách `space-2`; quá 6 ô th�
 │ ● Vòng       │ Lưới · 📹3   │   ← cao 36 (vùng chạm 48), nền surface-2, rounded.button
 └──────────────┴──────────────┘
 ```
-- Mục đang chọn: nền `surface-1`, chữ `text-primary` đậm 600; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
+- Mục đang chọn: nền `surface-1` (theme sáng) / `surface-3` kèm viền 1 `border-input` (theme tối: `surface-1` tối hơn track nên trông lõm), chữ `text-primary` đậm 600; mục khác giữ viền 1 trong suốt để chữ không xê dịch khi đổi mục; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
 - Mục có thể kèm icon 14 và số đếm (theo master `Segment/item`, 06/11/2026): thứ tự nhãn · icon · "· 3", số đếm cùng kiểu chữ với nhãn (`body-sm`).
 - State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ, các mục còn lại chia đều).
 - Cỡ chữ 200% (chốt 20/10/2026, area 09): nhãn chỉ phóng tối đa ×1.3 (như nhãn `TabBar`, `RoomControl`), vẫn một hàng, thiếu chỗ thì cắt `…`; nhấn giữ hiện tooltip nhãn đầy đủ.

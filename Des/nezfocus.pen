@@ -279918,10 +279918,12 @@
                   "id": "hyXA6",
                   "name": "Permission line",
                   "width": "fill_container",
-                  "gap": 8,
+                  "gap": 14,
                   "padding": [
                     12,
-                    16
+                    16,
+                    12,
+                    18
                   ],
                   "alignItems": "center",
                   "children": [
@@ -280403,10 +280405,12 @@
                   "id": "EPvV2",
                   "name": "Permission line",
                   "width": "fill_container",
-                  "gap": 8,
+                  "gap": 14,
                   "padding": [
                     12,
-                    16
+                    16,
+                    12,
+                    18
                   ],
                   "alignItems": "center",
                   "children": [
@@ -326841,10 +326845,12 @@
                   "id": "GPtXR",
                   "name": "Permission line",
                   "width": "fill_container",
-                  "gap": 8,
+                  "gap": 14,
                   "padding": [
                     12,
-                    16
+                    16,
+                    12,
+                    18
                   ],
                   "alignItems": "center",
                   "children": [
@@ -327087,10 +327093,12 @@
                   "id": "k2C73",
                   "name": "Permission line",
                   "width": "fill_container",
-                  "gap": 8,
+                  "gap": 14,
                   "padding": [
                     12,
-                    16
+                    16,
+                    12,
+                    18
                   ],
                   "alignItems": "center",
                   "children": [
@@ -455187,10 +455195,12 @@
                   "id": "UqaEm",
                   "name": "Permission line",
                   "width": "fill_container",
-                  "gap": 8,
+                  "gap": 14,
                   "padding": [
                     12,
-                    16
+                    16,
+                    12,
+                    18
                   ],
                   "alignItems": "center",
                   "children": [

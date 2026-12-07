@@ -143,7 +143,10 @@ export function startVoiceLifecycle() {
       voiceStore.getState().call?.channelId ?? null,
     );
     seats = reduceSeats(seats, event);
-    if (change && AppState.currentState === 'active')
+    const mine =
+      event.t === 'VOICE_STATE_UPDATE' &&
+      event.d.user_id === sessionStore.getState().user?.id;
+    if (change && !mine && AppState.currentState === 'active')
       playEffect(change === 'join' ? 'room_join' : 'room_leave');
     voiceSession.apply(event);
     if (event.t !== 'READY') return;
@@ -166,6 +169,13 @@ export function startVoiceLifecycle() {
     });
   const stopCall = voiceStore.subscribe((s, prev) => {
     remember();
+    // My own join sounds the moment I tap, not when the seat comes back from the server.
+    if (
+      s.call &&
+      s.call.channelId !== prev.call?.channelId &&
+      AppState.currentState === 'active'
+    )
+      playEffect('room_join');
     const now = s.call?.phase === 'in' ? s.call : null;
     const was = prev.call?.phase === 'in' ? prev.call : null;
     if (
@@ -192,8 +202,7 @@ export function startVoiceLifecycle() {
     }
     if (!s.call && prev.call) {
       // My own leave: my seat update comes after the call is gone, so seatChange misses it.
-      if (prev.call.phase === 'in' && AppState.currentState === 'active')
-        playEffect('room_leave');
+      if (AppState.currentState === 'active') playEffect('room_leave');
       // Left for a call (reason `call`): the call keeps the service and the Gateway.
       if (callStore.getState().call?.status !== 'active') {
         backgroundService.stop();

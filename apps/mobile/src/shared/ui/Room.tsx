@@ -1,7 +1,7 @@
 import { Mic, MicOff, Video, WifiLow } from 'lucide-react-native';
 import { useEffect, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, Pressable, StyleSheet, View } from 'react-native';
 import Animated, {
   useAnimatedStyle,
   useReducedMotion,
@@ -34,6 +34,7 @@ export function ParticipantTile({
   speaking = false,
   away = false,
   poorNetwork = false,
+  connecting = false,
   video,
   width,
 }: {
@@ -44,6 +45,7 @@ export function ParticipantTile({
   speaking?: boolean;
   away?: boolean;
   poorNetwork?: boolean; // C-07 `poor-network` (REQ-VC-05)
+  connecting?: boolean; // my seat while audio and video are still connecting
   video?: ReactNode; // the camera view, already mirrored for `self`
   width: number;
 }) {
@@ -82,16 +84,23 @@ export function ParticipantTile({
         },
       ]}
     >
-      {video ?? (
-        <View style={[styles.avatarArea, { bottom: size.videoTileBar }]}>
-          <Avatar
-            name={name}
-            uri={avatar}
-            size={width >= 200 ? 96 : 56}
-            self={self}
+      {/* Avatar underneath; the video covers it once frames arrive. */}
+      <View style={[styles.avatarArea, { bottom: size.videoTileBar }]}>
+        <Avatar
+          name={name}
+          uri={avatar}
+          size={width >= 200 ? 96 : 56}
+          self={self}
+        />
+        {connecting && (
+          <ActivityIndicator
+            color={colors['text-secondary']}
+            accessibilityLabel={t('call.connecting')}
+            style={styles.connecting}
           />
-        </View>
-      )}
+        )}
+      </View>
+      {video}
       <View style={[styles.bar, { backgroundColor: colors.scrim }]}>
         <Text
           variant="label"
@@ -340,6 +349,7 @@ export const gridTileWidth = (width: number, count: number, video = true) =>
 
 const styles = StyleSheet.create({
   tile: { borderRadius: radius.button, overflow: 'hidden' },
+  connecting: { marginTop: space[2] },
   avatarArea: {
     position: 'absolute',
     top: 0,

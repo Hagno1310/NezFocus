@@ -323,6 +323,8 @@ export function createVoiceSession({
     leave,
     setMic: (on: boolean) => toggle('mic', on),
     setCamera: (on: boolean) => toggle('camera', on),
+    flipCamera: () =>
+      call()?.phase === 'in' ? client.flipCamera() : Promise.resolve(),
     apply,
     signOut,
     onEnded(listener: (end: VoiceEnd) => void) {

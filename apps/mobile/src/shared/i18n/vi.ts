@@ -1734,6 +1734,8 @@ export const vi = {
     modMuted: 'Bị tắt tiếng',
   },
   voice: {
+    focusTile: 'Chạm để xem lớn',
+    unfocusTile: 'Chạm để xem cả phòng',
     join: 'Vào phòng',
     switchHere: 'Chuyển sang phòng này',
     mic: 'Mic',

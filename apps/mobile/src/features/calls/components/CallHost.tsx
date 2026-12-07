@@ -5,7 +5,6 @@ import {
   MicOff,
   Phone,
   PhoneOff,
-  RefreshCw,
   Video,
   VideoOff,
   Volume2,
@@ -56,6 +55,7 @@ import {
 import { Button, IconButton } from '../../../shared/ui/Button';
 import { BottomSheet } from '../../../shared/ui/Overlay';
 import { RoomControl } from '../../../shared/ui/Focus';
+import { FlipCameraButton } from '../../../shared/ui/FlipCameraButton';
 import { Icon } from '../../../shared/ui/Icon';
 import { Avatar, Badge } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
@@ -375,25 +375,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
     </View>
   );
 
-  // Spec 09 S-CALL-01 (chốt 01/12/2026): icon only, top-left of my tile.
   const flip = (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityLabel={t('call.flip')}
-      onPress={() => void callSession.flipCamera()}
-      style={styles.flip}
-    >
-      {({ pressed }) => (
-        <View
-          style={[
-            styles.flipDisc,
-            { backgroundColor: colors[pressed ? 'surface-3' : 'scrim'] },
-          ]}
-        >
-          <Icon as={RefreshCw} size="md" color="text-primary" />
-        </View>
-      )}
-    </Pressable>
+    <FlipCameraButton onPress={() => void callSession.flipCamera()} />
   );
 
   return (
@@ -569,19 +552,6 @@ const styles = StyleSheet.create({
   // Frame: the clock is headline 500 in Unbounded, tabular (09 › Thời gian).
   clock: { fontFamily: fontFamily.numeric, fontVariant: ['tabular-nums'] },
   line: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  flip: {
-    width: size.touch,
-    height: size.touch,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  flipDisc: {
-    width: size.tileButton,
-    height: size.tileButton,
-    borderRadius: radius.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
   // Disc 4 from the tile's corner; the tile clips the 4 of the touch area that hangs outside.
   // The disc space[1] in from the tile's corner: the 48 touch hangs out by FLIP_INSET - space[1].
   flipOnTile: {

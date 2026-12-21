@@ -14,7 +14,15 @@ export type DemoDay = {
   date: string;
   focusedMin: number; // 0 = opened the app, did not study
   soloMin: number; // the Solo part of focusedMin
+  forced: boolean; // must be a Qualified Day: the sign-up day, a regular's last week
 };
+
+// A forced day the live server already holds under 15 minutes (a short test session) gets the
+// rest as one more Solo session, or a regular's streak breaks on it. Others stay as they are.
+export const topUpSeconds = (day: DemoDay, storedSeconds: number) =>
+  day.forced && storedSeconds < QUALIFIED_DAY_MINUTES * 60
+    ? day.focusedMin * 60 - storedSeconds
+    : 0;
 
 // The demo's regulars: every day of the last week studied, so their streak shows on stage.
 const REGULARS = new Set(['an.nguyen', 'binh.tran', 'chi.le']);
@@ -62,13 +70,16 @@ export function demoDays(
       date: d,
       focusedMin,
       soloMin: Math.round(focusedMin * soloShare),
+      forced,
     });
   }
   return out;
 }
 
 // P4-B2.4 #194: weeks of history up to yesterday, so Streak, Thống kê and the admin Overview have
-// numbers on the demo server. Days already there (real use, or an earlier run) are left alone.
+// numbers on the demo server. Days already there (real use, or an earlier run) are left alone,
+// except a forced day under 15 minutes (topUpSeconds). Run it again on the defence morning to
+// fill the days since the last run.
 export async function seedDemoStudy({ db, ids, now }: SeedContext) {
   const today = localDateIn(now.getTime(), ZONE);
   const people = await db
@@ -85,6 +96,7 @@ export async function seedDemoStudy({ db, ids, now }: SeedContext) {
       ),
     );
   let added = 0;
+  let topped = 0;
   for (const p of people) {
     const createdDay = localDateIn(p.createdAt.getTime(), ZONE);
     const days = demoDays(p.username!, createdDay, today);
@@ -137,6 +149,55 @@ export async function seedDemoStudy({ db, ids, now }: SeedContext) {
             };
           }),
         );
+      const stored = await tx
+        .select({
+          d: sql<string>`${dailyStudyStats.localDate}::text`,
+          focused: dailyStudyStats.focusedSeconds,
+        })
+        .from(dailyStudyStats)
+        .where(
+          and(
+            eq(dailyStudyStats.userId, p.id),
+            inArray(
+              dailyStudyStats.localDate,
+              days.map((d) => d.date),
+            ),
+          ),
+        );
+      const storedOf = new Map(stored.map((r) => [r.d, r.focused]));
+      for (const d of studied) {
+        if (fresh.has(d.date)) continue;
+        const extra = topUpSeconds(d, storedOf.get(d.date) ?? 0);
+        if (!extra) continue;
+        await tx
+          .update(dailyStudyStats)
+          .set({
+            focusedSeconds: sql`${dailyStudyStats.focusedSeconds} + ${extra}`,
+            soloSeconds: sql`${dailyStudyStats.soloSeconds} + ${extra}`,
+          })
+          .where(
+            and(
+              eq(dailyStudyStats.userId, p.id),
+              eq(dailyStudyStats.localDate, d.date),
+            ),
+          );
+        const startedAt = new Date(`${d.date}T21:30:00+07:00`);
+        await tx.insert(soloSessions).values({
+          id: ids.next(),
+          userId: p.id,
+          focusMin: 25,
+          shortBreakMin: 5,
+          status: 'ended',
+          focusPhasesDone: Math.floor(extra / 1500),
+          phaseStartedAt: startedAt,
+          startedAt,
+          endedAt: new Date(startedAt.getTime() + extra * 1200),
+          endReason: 'stopped',
+          focusedSeconds: extra,
+          creditedDays: { [d.date]: extra },
+        });
+        topped++;
+      }
       // REQ-STUDY-03: the streak from every stored day, the user's own included.
       const qualified = await tx
         .select({ d: sql<string>`${dailyStudyStats.localDate}::text` })
@@ -160,5 +221,7 @@ export async function seedDemoStudy({ db, ids, now }: SeedContext) {
         .onConflictDoUpdate({ target: userStudyStreaks.userId, set: streak });
     });
   }
-  console.log(`study: ${added} demo days added for ${people.length} accounts`);
+  console.log(
+    `study: ${added} demo days added, ${topped} topped up to 15 min, for ${people.length} accounts`,
+  );
 }

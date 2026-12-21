@@ -1,6 +1,6 @@
 import { addDays, QUALIFIED_DAY_MINUTES } from '@nezfocus/shared';
 import { SAMPLE_USERS } from '../users/users.seed.js';
-import { demoDays } from './demo-study.seed.js';
+import { demoDays, topUpSeconds } from './demo-study.seed.js';
 import { streakRun, visibleStreak } from './streak.js';
 
 const today = '2026-12-21';
@@ -53,5 +53,22 @@ describe('demo study history (P4-B2.4 #194)', () => {
     );
     expect(backOnDay7.length).toBeGreaterThan(0);
     expect(backOnDay7.length).toBeLessThan(SAMPLE_USERS.length);
+  });
+
+  it("tops up a regular's last-week day left under 15 minutes by a test session", () => {
+    const days = demoDays('an.nguyen', '2026-11-22', today);
+    const yesterday = days.find((d) => d.date === addDays(today, -1))!;
+    expect(yesterday.forced).toBe(true);
+    expect(topUpSeconds(yesterday, 8 * 60)).toBe(
+      yesterday.focusedMin * 60 - 8 * 60,
+    );
+    expect(topUpSeconds(yesterday, 20 * 60)).toBe(0);
+  });
+
+  it('leaves days that need not count alone, however short', () => {
+    const loose = demoDays('lan.vu', '2026-11-22', today).find(
+      (d) => !d.forced,
+    )!;
+    expect(topUpSeconds(loose, 60)).toBe(0);
   });
 });

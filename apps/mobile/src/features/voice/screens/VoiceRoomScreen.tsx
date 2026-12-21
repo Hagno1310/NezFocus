@@ -392,6 +392,15 @@ export function VoiceRoomScreen({
     else setSelfPreview(true);
   };
 
+  // S-ROOM-02 › Hàng nút: Mic · Camera · (Tạm dừng · Điều khiển | Tiếp tục) · Rời phòng share
+  // the row evenly.
+  const role = session ? roomControls({ session, meId, canManage }) : null;
+  const slot =
+    (width - BODY_X * 2) /
+    ((layout.mic ? 1 : 0) +
+      (layout.camera ? 1 : 0) +
+      (role === 'host' ? 2 : role === 'resume' ? 1 : 0) +
+      1);
   const state = (denied: boolean, on: boolean): RoomControlState =>
     denied ? 'no-permission' : on ? 'on' : 'off';
   const toggles = (
@@ -403,7 +412,7 @@ export function VoiceRoomScreen({
           label={t(here?.modMuted ? 'voice.modMuted' : 'voice.mic')}
           state={here?.modMuted ? 'mod-muted' : state(room.denied.mic, micOn)}
           narrow={!joined}
-          slim={joined && !!session}
+          slim={joined && session ? slot : undefined}
           onPress={() => void pressMic()}
         />
       )}
@@ -414,7 +423,7 @@ export function VoiceRoomScreen({
           label={t('voice.camera')}
           state={state(room.denied.camera, cameraOn)}
           narrow={!joined}
-          slim={joined && !!session}
+          slim={joined && session ? slot : undefined}
           onPress={() => void pressCamera()}
         />
       )}
@@ -425,13 +434,12 @@ export function VoiceRoomScreen({
   // paused session without Host gets Tiếp tục.
   const sessionButtons = () => {
     if (!session) return null;
-    const role = roomControls({ session, meId, canManage });
     const paused = session.status === 'paused';
     if (role === 'participant') return null;
     const main = (
       <RoomControl
         main
-        slim
+        slim={slot}
         icon={paused ? Play : Pause}
         label={t(paused ? 'study.resume' : 'study.pause')}
         onPress={() =>
@@ -448,7 +456,7 @@ export function VoiceRoomScreen({
       <>
         {main}
         <RoomControl
-          slim
+          slim={slot}
           icon={SlidersHorizontal}
           label={t('room.control')}
           onPress={() => setControlling(true)}
@@ -651,7 +659,7 @@ export function VoiceRoomScreen({
             {toggles}
             {session && sessionButtons()}
             <RoomControl
-              slim={!!session}
+              slim={session ? slot : undefined}
               icon={LogOut}
               label={t('voice.leave')}
               tone="danger"
@@ -784,7 +792,11 @@ export function VoiceRoomScreen({
                   time: minutesText(t, soloMinutes()),
                 })
               : confirm?.kind === 'stop'
-                ? t('room.confirm.stopBody')
+                ? t(
+                    room.tiles.length > 1
+                      ? 'room.confirm.stopBody'
+                      : 'room.confirm.stopBodyAlone',
+                  )
                 : confirm?.successor
                   ? t('room.confirm.successor', {
                       name: room.nameOf(confirm.successor),

@@ -384,8 +384,8 @@ function Ended({
             </Text>
           </View>
         )}
-        {/* S-STUDY-EDGE too-short: text and buttons stay together mid-screen. */}
-        {tooShort && buttons}
+        {/* S-STUDY-EDGE too-short: text and buttons together mid-screen, 16 apart (thử máy 21/12/2026). */}
+        {tooShort && <View style={styles.afterNote}>{buttons}</View>}
       </ScrollView>
       {!tooShort && <View style={styles.footer}>{buttons}</View>}
     </View>
@@ -419,5 +419,6 @@ const styles = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: size.iconGap },
   center: { textAlign: 'center' },
   endButtons: { alignSelf: 'stretch', gap: space[2] },
+  afterNote: { alignSelf: 'stretch', marginTop: space[2] },
   footer: { padding: space[3] },
 });

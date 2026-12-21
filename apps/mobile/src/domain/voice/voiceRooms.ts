@@ -115,8 +115,9 @@ export function keepOrder(
   return [...(me && here.has(me) ? [me] : []), ...kept, ...added];
 }
 
-// Under 80% the ring would read as a different component: below that the body scrolls.
-const MIN_RING_SCALE = 0.8;
+// Below this the body scrolls. 0.8 left "Mời vào phòng" under the button row on a 360 × 800
+// phone with 3-button navigation and the exact-alarm notice (thử máy 21/12/2026).
+const MIN_RING_SCALE = 0.7;
 
 // C-06 on a phone shorter than the frame: the ring's scale so what is under it ends at `box`.
 // `contentH` was laid out with the ring at `measuredAt`.

@@ -136,9 +136,9 @@ describe('C-06 ring fit on a short phone', () => {
     expect(ringScale(388, 412 - 328 * (1 - k), k, 328)).toBeCloseTo(k, 6);
   });
 
-  it('stays 1 when it fits and never goes below 0.8', () => {
+  it('stays 1 when it fits and never goes below 0.7', () => {
     expect(ringScale(500, 412, 1, 328)).toBe(1);
-    expect(ringScale(200, 412, 1, 328)).toBe(0.8);
+    expect(ringScale(200, 412, 1, 328)).toBe(0.7);
   });
 });
 

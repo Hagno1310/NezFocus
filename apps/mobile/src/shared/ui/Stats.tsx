@@ -11,6 +11,7 @@ import {
   type TypeVariant,
 } from '../theme';
 import { Icon } from './Icon';
+import { statWords } from './logic';
 import { Text } from './Text';
 import { Tooltip } from './Tooltip';
 
@@ -52,7 +53,7 @@ export function NumberText({
 export function StatText({ text }: { text: string }) {
   return (
     <View accessible accessibilityLabel={text} style={styles.stat}>
-      {text.split(' ').map((w, i) => (
+      {statWords(text).map((w, i) => (
         <Text key={i} variant={isNumber(w) ? 'stat' : 'body'}>
           {w}
         </Text>

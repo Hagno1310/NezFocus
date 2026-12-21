@@ -81,3 +81,30 @@ const fold = (s: string) =>
 
 export const typedNameMatches = (typed: string, name: string) =>
   fold(typed) !== '' && fold(typed) === fold(name);
+
+// VideoGrid tiles are 3:4. Up to two rows shrink to fit `boxH` (the grid's visible height, 0 =
+// not measured yet) so a lone tile is not cut by the button row; more rows scroll.
+export const fitTileWidth = (
+  tileWidth: number,
+  count: number,
+  boxH: number,
+  gap: number,
+) => {
+  const rows = count === 1 ? 1 : Math.ceil(count / 2);
+  if (!boxH || rows > 2) return tileWidth;
+  return Math.max(
+    0,
+    Math.min(tileWidth, ((boxH - gap * (rows - 1)) / rows) * 0.75),
+  );
+};
+
+// StatText: each number alone, the words between two numbers kept together, so "11 ngày liên
+// tiếp" can only break after the number (a 360 phone split "tiếp" onto its own line).
+export const statWords = (text: string) =>
+  text.split(' ').reduce<string[]>((acc, w) => {
+    const last = acc.at(-1);
+    if (last !== undefined && !/^\d+$/.test(w) && !/^\d+$/.test(last))
+      acc[acc.length - 1] = `${last} ${w}`;
+    else acc.push(w);
+    return acc;
+  }, []);

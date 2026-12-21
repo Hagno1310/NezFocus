@@ -179,14 +179,14 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 | `host-transferred` | Bình (Host) vừa rời phòng: ghế B biến mất, 8 người còn lại chia đều lại quanh vòng; "7 người đang Tập trung cùng bạn"; `Toast` "Bạn đang điều khiển phiên học" (dưới chip) kèm hàng nút Host xuất hiện; dòng phụ "Bình đã rời phòng". Người khác nhận quyền: "Bình đang điều khiển phiên học" | STUDY-11 AC2 |
 | `full-room` | ≥ 13 người: 11 ghế + chip "+N"; dòng dưới vòng ghi số người cùng bạn (phòng 32 người → "31 người đang Tập trung cùng bạn") | 00-components › C-06 › Xếp ghế |
 | `camera-available` | C đang nói (vòng trắng quanh ghế C) và bật cả camera lẫn mic (hai chỉ báo). Chế độ Vòng, 3 người bật camera: mục Lưới hiện "Lưới · 📹3"; avatar có chỉ báo camera | Công tắc luôn có trong phiên học |
-| `grid-view` | Chế độ Lưới (bố cục thứ hai), 9 người, 3 bật camera | Lưới vẫn dùng được khi không ai bật camera |
+| `grid-view` | Chế độ Lưới (bố cục thứ hai), 9 người, 3 bật camera | Lưới vẫn dùng được khi không ai bật camera. (21/12/2026) Đồng hồ thu gọn đứng yên, chỉ các ô cuộn; tới 2 hàng ô thì ô thu nhỏ cho vừa chiều cao (không bị hàng nút cắt); một mình và tắt camera: ô hẹp 60% như trước phiên |
 | `syncing` | Mất Gateway > 3 giây: `Banner · reconnecting` dưới header; số đồng hồ `text-tertiary`; dòng chu kỳ "Đang đồng bộ lại…" | SRS 3.4, 7.3.6 |
 | `mod-muted` | Nút Mic `mod-muted`; `Toast` "Bạn đã bị người quản lý tắt mic" | REQ-VC-04 AC1 |
 | `disconnected-by-mod` (frame 08 `S-SET-EDGE · disconnected-by-mod`; (chốt 26/11/2026, P3-B1) nền frame vẽ trước CR-22, dùng hàng xem trước thường; Toast dưới header) | Bị "Ngắt khỏi phòng": ngắt voice như rời phòng (phút đã học chốt như Stop của riêng mình), về xem trước phòng `not-joined` + `Toast` "Bạn đã bị ngắt khỏi phòng"; vào lại được ngay | REQ-VC-04, CR-10 mục 3 |
 | `large-text` | Cỡ chữ ≥ 200%: giữ vòng và ghế; trong vòng chỉ còn số; nhãn pha + dòng chu kỳ dưới vòng (phóng to, xuống dòng); chip xếp dọc, chữ chip **xuống dòng, không cắt**; tên kênh cắt `…`; hàng `RoomControl` ghim ở đáy, nhãn nút ×1.3, phía trên hàng nút có dải nền `scrim` để không dòng chữ nào bị nút cắt ngang; thân màn hình cuộn | NFR-A11Y-03 |
 | `long-focus-90` | Pha Tập trung 90 phút: "87:12", cỡ `timer` 60 như thường; "Vòng 1 · nghỉ ngắn lúc 23:14" | Luôn phút:giây |
 | `long-focus-120` | Pha Tập trung 120 phút: "112:05", cỡ `timer-long` 48 **suốt cả pha** (chọn lúc pha bắt đầu); "Vòng 1 · nghỉ ngắn lúc 23:39" | Không đổi cỡ khi đếm qua 100:00 |
-| `focus-host · 360` | Khung 360 × 800: vòng giữ cỡ 280 (DESIGN.md › rhythm-ring), ghế **ngồi trên chu vi** (tâm ghế cách tâm vòng 144) để giữ lề 16; 5 nút Host rộng 64, nhãn tối đa 2 dòng | Checklist 360 |
+| `focus-host · 360` | Khung 360 × 800: vòng giữ cỡ 280 (DESIGN.md › rhythm-ring), ghế **ngồi trên chu vi** (tâm ghế cách tâm vòng 144) để giữ lề 16; 5 nút Host chia đều bề ngang hàng (≈ 65 ở 360), nhãn tối đa 2 dòng | Checklist 360 |
 | `exact-alarm-off` 🆕 | (02/12/2026, P3-B4 #151) Có quyền thông báo, thiếu quyền báo đúng giờ (Android 12+): dưới vòng dòng `label` `text-secondary` "Báo chuyển pha có thể trễ vài phút" + `Button · text · S` "Cho phép báo đúng giờ"; cụm vòng + ghế thu nhỏ để mọi dòng nằm trên hàng nút (Chỉ ghi luật › Máy thấp hơn khung) | Bấm → cài đặt "Báo thức và lời nhắc" của app; có quyền rồi thì dòng ẩn. S-ROOM-07 |
 | `notif-denied` 🆕 | (02/12/2026, P3-B4 #151) Quyền thông báo bị từ chối: dưới vòng dòng `label` `text-secondary` "Bạn sẽ không được báo khi chuyển pha", không nút | S-ROOM-09 `denied`; không hỏi lại tự động |
 
@@ -265,7 +265,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 |---|---|---|---|
 | 1 | `skip-forward` | "Bỏ qua pha" | "Sang Nghỉ ngắn ngay" / "Sang Tập trung ngay" |
 | 2 | `sliders-horizontal` | "Sửa chu kỳ" | "Áp dụng từ vòng sau" |
-| 3 | `square` (`danger`) | "Dừng phiên học" (`danger`) | "Kết thúc cho cả {N} người" |
+| 3 | `square` (`danger`) | "Dừng phiên học" (`danger`) | "Kết thúc cho cả {N} người"; một mình: "Kết thúc phiên học của bạn" (21/12/2026) |
 
 ### Trạng thái
 | State | Khác gì |
@@ -284,7 +284,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 
 | Biến thể | Tiêu đề | Nội dung | Nút |
 |---|---|---|---|
-| `stop` | "Dừng phiên học cho cả phòng ({N} người)?" | "Đồng hồ dừng cho mọi người. Mọi người vẫn ở lại phòng, phút đã học được giữ nguyên." | "Hủy" · "Dừng phiên học" (`danger`) |
+| `stop` | "Dừng phiên học cho cả phòng ({N} người)?" (một mình: "Dừng phiên học?") | "Đồng hồ dừng cho mọi người. Mọi người vẫn ở lại phòng, phút đã học được giữ nguyên." (một mình, 21/12/2026: "Đồng hồ dừng, bạn vẫn ở lại phòng. Phút đã học được giữ nguyên.") | "Hủy" · "Dừng phiên học" (`danger`) |
 | `focus-off` | "Tắt Phòng học và dừng phiên học ({N} người)?" | "Kênh sẽ thành phòng voice thường. Phút đã học được giữ nguyên." | "Hủy" · "Tắt Phòng học" (`danger`) |
 | `host-leave` 🆕 (v1.9, CR-13) | "Rời phòng?" | "Bình sẽ điều khiển phiên học." | "Ở lại" · "Rời phòng" (`primary`) |
 | `host-switch` 🆕 (v1.9, CR-22) | "Rời phòng?" | "Bình sẽ điều khiển phiên học." | "Ở lại" · "Chuyển phòng" (`primary`) |
@@ -434,7 +434,7 @@ Frame nằm trong nhóm "03 · Study Room — Edge case", tên `S-ROOM-EDGE · <
 | Tình huống | Luật |
 |---|---|
 | Học qua nửa đêm | Dòng "Bạn đã tập trung … hôm nay" về 0 lúc 00:00 theo timezone của user; phần trước 00:00 tính cho ngày cũ (STUDY-03 AC3). Phiên không bị ngắt |
-| Máy thấp hơn khung (thanh điều hướng 3 nút) (chốt 27/11/2026) | Cả cụm vòng + ghế thu nhỏ đều cho tới khi mọi dòng dưới vòng nằm trên hàng nút, nhỏ nhất 80%; thấp hơn nữa thì thân màn cuộn. Máy đủ cao giữ vòng 280 |
+| Máy thấp hơn khung (thanh điều hướng 3 nút) (chốt 27/11/2026) | Cả cụm vòng + ghế thu nhỏ đều cho tới khi mọi dòng dưới vòng nằm trên hàng nút, nhỏ nhất 70% (21/12/2026, trước là 80%: máy 360 × 800 có thanh 3 nút và dòng báo thức chính xác vẫn bị hàng nút đè "Mời vào phòng"); thấp hơn nữa thì thân màn cuộn. Máy đủ cao giữ vòng 280 |
 | Đồng hồ máy lệch | Mọi thời gian tính theo `backend_time` (7.3.6); không hiển thị gì thêm |
 | Chuyển pha khi đang offline | App tự chuyển pha theo lịch đã biết, giữ state `syncing`; khi có mạng thì đồng bộ lại, không báo thêm nếu khớp |
 | Mở lại app sau khi đã qua nhiều pha | Đồng hồ nhảy thẳng tới pha hiện tại, không có hiệu ứng "thở ra" cho các pha đã qua, không báo |

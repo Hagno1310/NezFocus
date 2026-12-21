@@ -12,6 +12,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
+import { voiceView } from '../../../domain/voice/voiceView';
 import { isUnread, unreadStore } from '../../../domain/messages/unread';
 import {
   dropTarget,
@@ -237,10 +238,13 @@ function ChannelPanel({
   const [reordering, setReordering] = useState<string | null>(null);
   const channels = useStore(homeStore, (s) => s.channels[server.id]);
   const collapsed = useStore(homeStore, (s) => s.collapsed[server.id]);
-  const open = useStore(homeStore, (s) => s.open);
+  const textOpen = useStore(homeStore, (s) => s.open);
+  // A room screen sits over the channel it was opened from: the room is the one on screen.
+  const roomOpen = useStore(voiceView, (v) => v.open);
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const unread = useStore(unreadStore);
-  const selectedId = open?.serverId === server.id ? open.channelId : null;
+  const shown = roomOpen ?? textOpen;
+  const selectedId = shown?.serverId === server.id ? shown.channelId : null;
   const sections = useMemo(
     () =>
       channels

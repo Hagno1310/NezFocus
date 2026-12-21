@@ -545,7 +545,7 @@ Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors ›
 ```
             [Runtime · neutral 96–120]   ← tùy chọn, theo DESIGN.md › Mascot
             Chưa có việc nào              ← title-2
-   Thêm việc đầu tiên để cả nhóm cùng theo dõi.   ← body, text-secondary, tối đa 2 dòng
+   Thêm việc đầu tiên để cả nhóm cùng theo dõi.   ← body, text-secondary, viết cho 2 dòng (máy hẹp xuống dòng thêm, không cắt)
             [ Thêm việc đầu tiên ]        ← Button · primary hoặc secondary
 ```
 Căn giữa (ngoại lệ có chủ đích: một khối duy nhất trên màn hình trống). Câu chữ lấy từ SRS 3.5. Biến thể `inline` (không mascot, trong một khu vực của màn hình, ví dụ "Chưa có phòng nào đang học"); (chốt 02/12/2026, #32, theo frame Việc) tiêu đề `headline`, nội dung `body-sm`.

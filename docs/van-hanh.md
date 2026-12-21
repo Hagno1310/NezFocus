@@ -27,6 +27,7 @@ Dành cho cả nhóm, kể cả người không tham gia deploy: vào server, xe
   - [7.1. DBeaver (khuyên dùng)](#vh-7-1)
   - [7.2. Không có DBeaver: `psql` trên server](#vh-7-2)
   - [7.3. Sửa dữ liệu bằng tay](#vh-7-3)
+  - [7.4. Xem file tải lên (S3)](#vh-7-4)
 - [8. Backup](#vh-8)
 - [9. Xử lý sự cố](#vh-9)
 - [10. Hạn và giới hạn cần nhớ](#vh-10)
@@ -243,6 +244,41 @@ Hầu hết việc quản lý (khóa người dùng, xóa server, xử lý báo 
 4. Bỏ Read-only của kết nối, chạy, **Commit**, rồi bật lại Read-only.
 
 Không sửa bảng `drizzle.__drizzle_migrations` và không đổi cấu trúc bảng bằng tay: đổi cấu trúc phải qua migration trong code (PR).
+
+### <a id="vh-7-4"></a>7.4. Xem file tải lên (S3)
+
+Ảnh đại diện, icon server và tệp trong tin nhắn nằm ở SeaweedFS (container `s3`), bucket `nezfocus`. Trong DB chỉ lưu đường dẫn tới file.
+
+- `public/avatars/<id tệp>/`: `128.webp`, `256.webp`, `512.webp`. Đây là ID của tệp, không phải ID người dùng; avatar mỗi lần đổi là một thư mục mới.
+- `public/server-icons/<id tệp>/`: tương tự, cho icon server.
+- `attachments/<id tệp>/`: ảnh trong tin nhắn, gồm `original.*` và `thumbnail.webp`. Riêng tư, chỉ xem được qua app.
+- `uploads/`: tệp vừa tải lên, chưa xử lý xong.
+
+Mở `https://files.nezfocus.campusgig.tech` bằng trình duyệt sẽ thấy `AccessDenied`. Như vậy là đúng: app chỉ đọc / ghi qua link có chữ ký do backend cấp, còn ai không có key thì không xem được danh sách file.
+
+**WinSCP (có giao diện):**
+
+1. New Site:
+   - File protocol: **Amazon S3**
+   - Encryption: TLS/SSL Implicit
+   - Host: `files.nezfocus.campusgig.tech`, port `443`
+2. Access key ID và Secret access key: giá trị của `S3_ACCESS_KEY` và `S3_SECRET_KEY` trong `infra/.env.prod`. Xin người giữ file này, như mật khẩu DB.
+   - Secret có thể bắt đầu bằng `-`. Đừng nhấp đúp để chọn, vì cách đó dừng ở dấu `-` hoặc `_` và chép thiếu. Bôi đen cả phần sau dấu `=`.
+   - Chép thiếu thì WinSCP báo `The request signature we calculated does not match`.
+3. Advanced → Environment → S3:
+   - Default region: `us-east-1`
+   - URL style: **Path**
+4. Save, Login.
+
+Xem file: chuột phải → **Open**, hoặc tải về (F5) rồi mở. Đừng nhấp đúp: WinSCP mở bằng trình sửa văn bản nên ảnh hiện thành ký tự lạ.
+
+**Không xóa, không đổi tên file ở đây.** DB vẫn trỏ tới đường dẫn cũ, nên app sẽ hiện ảnh vỡ. Muốn gỡ ảnh vi phạm thì dùng "Đặt lại hồ sơ" trên web quản trị.
+
+**Không có WinSCP, xem nhanh qua SSH:**
+
+```bash
+echo "fs.ls -l /buckets/nezfocus/public/avatars" | dc exec -T s3 weed shell
+```
 
 ## <a id="vh-8"></a>8. Backup
 

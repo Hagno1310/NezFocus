@@ -113,6 +113,7 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
    cp seaweedfs/s3.prod.example.json seaweedfs/s3.prod.json
    chmod 600 .env.prod seaweedfs/s3.prod.json
    echo "alias dc='docker compose -f ~/nezfocus/infra/docker-compose.prod.yml --env-file ~/nezfocus/infra/.env.prod'" >> ~/.bashrc
+   echo "alias admin-cli='dc exec backend node dist/modules/admin/cli/admin-cli.js'" >> ~/.bashrc
    ```
 
    Điền `.env.prod`: `BACKEND_IMAGE=ghcr.io/hagno1310/nezfocus-backend:latest`; các secret (`POSTGRES_PASSWORD`, `S3_SECRET_KEY`, `JWT_SECRET`, `LIVEKIT_API_SECRET`) sinh bằng `openssl rand -hex 32` (không dùng base64: `/` và `+` làm hỏng `DATABASE_URL`); SMTP, FCM. `S3_ACCESS_KEY` / `S3_SECRET_KEY` chép y hệt vào `s3.prod.json`. Không dán secret vào chat hay issue.
@@ -125,7 +126,7 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
    ```
 
 3. Chạy: `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d`. Lần đầu Caddy xin chứng chỉ cho từng tên; LiveKit có thể khởi động lại vài lần tới khi có chứng chỉ của `TURN_DOMAIN`.
-4. Tài khoản admin web: `docker compose -f docker-compose.prod.yml --env-file .env.prod exec backend node dist/modules/admin/cli/admin-cli.js`.
+4. Tài khoản admin web: `admin-cli` (mở lại shell sau bước 1 để có lệnh tắt; `docs/van-hanh.md` mục 6).
 5. Backup hằng ngày lúc 3:30 (`crontab -e` của `deploy`):
 
    ```text

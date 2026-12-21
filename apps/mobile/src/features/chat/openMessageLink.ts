@@ -20,6 +20,25 @@ import { showToast } from '../../shared/ui/Toast';
 
 export type OpenResult = 'opened' | 'not-member' | 'failed';
 
+// Opened from a link or a push on a cold start, the servers arrive with READY a moment later;
+// deciding before that called every server "chỉ dành cho thành viên" (thử máy 22/12/2026).
+const READY_WAIT_MS = 10_000;
+function homeReady() {
+  return new Promise<boolean>((resolve) => {
+    if (homeStore.getState().servers) return resolve(true);
+    const timer = setTimeout(() => {
+      unsubscribe();
+      resolve(false);
+    }, READY_WAIT_MS);
+    const unsubscribe = homeStore.subscribe((s) => {
+      if (!s.servers) return;
+      clearTimeout(timer);
+      unsubscribe();
+      resolve(true);
+    });
+  });
+}
+
 // REQ-MSG-05 CR-19 (AC8, AC9), REQ-NOTIF-02 AC3: opens a channel / DM link on the Home tab and,
 // for a message, brings it into view with `highlight`. Push (P3-B5.3 #154) calls this too.
 // `fromOutside` (App Link): a server I am not in is S-MOD-01 `members-only`, not a Toast.
@@ -37,6 +56,10 @@ export async function openMessageLink(
     });
     return 'failed' as const;
   };
+  if (!(await homeReady())) {
+    showToast({ icon: WifiOff, message: t('chat.cannotConnect') });
+    return 'failed';
+  }
   if (link.kind === 'channel') {
     const member = homeStore
       .getState()

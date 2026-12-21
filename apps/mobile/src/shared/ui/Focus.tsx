@@ -64,33 +64,24 @@ export function PhaseBadge({
   return (
     <View style={styles.badge}>
       <Icon as={icon} size={s === 'S' ? 'xs' : 'base'} color={color} />
-      <View style={styles.badgeText}>
-        <Text
-          variant={s === 'S' ? 'label' : 'body'}
-          weight="600"
-          color={color}
-          numberOfLines={1}
-          style={styles.shrink}
-        >
-          {label}
-        </Text>
+      {/* One line of nested text: separate shrinking pieces cut "Tập trung · c… 24 ph…" in the
+          drawer though the row had room (thử máy 22/12/2026). */}
+      <Text
+        variant={s === 'S' ? 'label' : 'body'}
+        weight="600"
+        color={color}
+        numberOfLines={1}
+        style={styles.shrink}
+      >
+        {label}
+        {time && ' '}
         {time && (
           <Text variant="numeric-inline" color={color}>
             {time}
           </Text>
         )}
-        {unit && (
-          <Text
-            variant={s === 'S' ? 'label' : 'body'}
-            weight="600"
-            color={color}
-            numberOfLines={1}
-            style={styles.shrink}
-          >
-            {unit}
-          </Text>
-        )}
-      </View>
+        {unit && ` ${unit}`}
+      </Text>
     </View>
   );
 }
@@ -432,12 +423,10 @@ export function MiniPlayer({
 const styles = StyleSheet.create({
   // Cut inside the parent, never past its edge (04 › large-text).
   shrink: { flexShrink: 1 },
-  badge: { flexDirection: 'row', alignItems: 'center', gap: size.iconGap },
-  // Board PB label · PB time · PB unit sit 4 apart; the icon keeps iconGap.
-  badgeText: {
+  badge: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space[1],
+    gap: size.iconGap,
     flexShrink: 1,
   },
   ring: {

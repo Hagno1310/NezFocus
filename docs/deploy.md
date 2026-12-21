@@ -51,7 +51,7 @@ Server demo của đồ án (CR-32, SRS v1.15): **một VPS** chạy cả `infra
 
 Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên panel nhà cung cấp, đăng nhập root bằng mật khẩu.
 
-1. Cập nhật, múi giờ, swap 2GB (RAM 4GB; migration hay lúc khởi động có thể vọt):
+1. Cập nhật, múi giờ, swap khoảng 2GB (RAM 4GB; migration hay lúc khởi động có thể vọt). Ảnh Ubuntu của thuevpsgiare.com đã có sẵn `/swap.img` 1,9GB và múi giờ Việt Nam: `swapon --show` có dòng thì bỏ qua hai lệnh swap.
 
    ```sh
    apt-get update && apt-get -y full-upgrade
@@ -59,6 +59,8 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
    fallocate -l 2G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
    echo '/swapfile none swap sw 0 0' >> /etc/fstab
    ```
+
+   Có `/var/run/reboot-required` (kernel mới) thì `reboot` sau khi làm xong mục 2.
 
 2. Tự cài bản vá bảo mật: `apt-get install -y unattended-upgrades && dpkg-reconfigure -f noninteractive unattended-upgrades`.
 3. User `deploy` (dùng hằng ngày thay root), mang theo key của root:

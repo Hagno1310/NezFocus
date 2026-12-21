@@ -23,7 +23,7 @@ x-backend-env: &backend-env
   S3_ACCESS_KEY: ${S3_ACCESS_KEY}
   S3_SECRET_KEY: ${S3_SECRET_KEY}
   S3_BUCKET: nezfocus
-  APP_DOWNLOAD_URL: ${APP_DOWNLOAD_URL:-https://play.google.com/store/apps/details?id=app.nezfocus}
+  APP_DOWNLOAD_URL: ${APP_DOWNLOAD_URL:-https://${APP_DOMAIN}/nezfocus.apk}
   ANDROID_CERT_SHA256: ${ANDROID_CERT_SHA256:-}
   LIVEKIT_URL: wss://${API_DOMAIN}/livekit
   LIVEKIT_API_URL: http://livekit:7880
@@ -68,6 +68,8 @@ services:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       # apps/admin/dist built on a PC (ponytail: a CI-built image once deploys are automated).
       - ./admin-dist:/srv/admin:ro
+      # The preview APK behind APP_DOWNLOAD_URL (CR-32), copied by hand like admin-dist.
+      - ./download:/srv/download:ro
       - caddy_data:/data
     depends_on: [backend]
 

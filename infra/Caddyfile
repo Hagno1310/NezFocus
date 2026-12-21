@@ -21,11 +21,22 @@
 	reverse_proxy backend:3000
 }
 
-# REQ-SRV-07 (DEC-45): the links the app opens. The backend serves /invite/<code> and
-# /.well-known/assetlinks.json at its root; the invite page loads its pictures from /api/v1 here.
+# REQ-SRV-07 (DEC-45): the links the app opens. The backend serves /invite/<code>,
+# /.well-known/assetlinks.json and the Terms / Privacy pages (NFR-PRIV-01) at its root; the invite
+# page loads its pictures from /api/v1 here.
 {$APP_DOMAIN} {
 	encode gzip
-	reverse_proxy backend:3000
+	# CR-32: no store listing, the invite page's download button (APP_DOWNLOAD_URL) gets the
+	# preview APK copied to infra/download/ (docs/van-hanh.md).
+	handle /nezfocus.apk {
+		root * /srv/download
+		header Content-Type application/vnd.android.package-archive
+		header Cache-Control no-cache
+		file_server
+	}
+	handle {
+		reverse_proxy backend:3000
+	}
 }
 
 # SRS 7.1.1 (v1.10): the admin web. Same origin as its API, or the SameSite=Strict

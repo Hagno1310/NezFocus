@@ -15,7 +15,9 @@ describe('Mời vào phòng (REQ-STUDY-16)', () => {
       },
     });
     expect(made).toEqual(['7']);
-    expect(url).toBe('https://nezfocus.app/invite/k7Qm2xPa?channel=7');
+    expect(url).toBe(
+      'https://nezfocus.campusgig.tech/invite/k7Qm2xPa?channel=7',
+    );
   });
 
   it('AC4: no CREATE_INVITE → the channel deep link, no invite made', async () => {
@@ -26,7 +28,7 @@ describe('Mời vào phòng (REQ-STUDY-16)', () => {
         throw new Error('should not be called');
       },
     });
-    expect(url).toBe('https://nezfocus.app/channels/1/7');
+    expect(url).toBe('https://nezfocus.campusgig.tech/channels/1/7');
   });
 
   it('the invite cannot be made (offline) → no link', async () => {

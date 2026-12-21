@@ -1135,7 +1135,8 @@ export const en: Strings = {
     codeLabel: 'Invite code or link',
     codePlaceholder: 'Paste or enter a code',
     paste: 'Paste',
-    codeHint: 'E.g. k7Qm2xPa or\nhttps://nezfocus.app/invite/k7Qm2xPa',
+    codeHint:
+      'E.g. k7Qm2xPa or\nhttps://nezfocus.campusgig.tech/invite/k7Qm2xPa',
     continue: 'Continue',
     badFormat:
       'An invite code has 8–10 letters and digits, or paste the whole link',

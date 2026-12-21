@@ -176,8 +176,8 @@ describe('events and links', () => {
     ).toBe('TASK_DELETE');
   });
 
-  it('links a task on nezfocus.app', () => {
-    expect(taskLink('9001')).toBe('https://nezfocus.app/tasks/9001');
+  it('links a task on nezfocus.campusgig.tech', () => {
+    expect(taskLink('9001')).toBe('https://nezfocus.campusgig.tech/tasks/9001');
   });
 
   it('says whether a channel has its Task Board on', () => {

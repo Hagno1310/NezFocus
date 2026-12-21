@@ -4,6 +4,10 @@ import type { ExpoConfig } from 'expo/config';
 // DEC-02 / ADR-02: dev build + CNG. android/ is generated — configure native here or via plugins/.
 // Android only (SRS v1.3, DEC-30).
 
+// DEC-45: APP_LINK_HOST of @nezfocus/shared (the config loader cannot import the ESM package);
+// appLinks.spec.ts keeps the two equal.
+export const appLinkHost = 'nezfocus.campusgig.tech';
+
 // SRS 9.6 pilot build (P4-B2.1): release builds refuse cleartext http, so a preview without the EAS variable would ship calling localhost.
 const easProfile =
   process.env.EAS_BUILD === 'true' ? process.env.EAS_BUILD_PROFILE : undefined;
@@ -80,17 +84,17 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: true,
     // SRS 7.3.6: phase-change notifications on time (Android 12+ asks the user; 14+ starts off).
     permissions: ['android.permission.SCHEDULE_EXACT_ALARM'],
-    // REQ-SRV-07 AC1: https://nezfocus.app/invite/<code> opens the app (verified against
+    // REQ-SRV-07 AC1: https://<APP_LINK_HOST>/invite/<code> opens the app (verified against
     // /.well-known/assetlinks.json, ANDROID_CERT_SHA256 on the backend). Dev: nezfocus://invite/<code>.
     intentFilters: [
       {
         action: 'VIEW',
         autoVerify: true,
         data: [
-          { scheme: 'https', host: 'nezfocus.app', pathPrefix: '/invite/' },
+          { scheme: 'https', host: appLinkHost, pathPrefix: '/invite/' },
           // MSG-05 CR-19: message / channel links (needs a dev client rebuild).
-          { scheme: 'https', host: 'nezfocus.app', pathPrefix: '/channels/' },
-          { scheme: 'https', host: 'nezfocus.app', pathPrefix: '/dm/' },
+          { scheme: 'https', host: appLinkHost, pathPrefix: '/channels/' },
+          { scheme: 'https', host: appLinkHost, pathPrefix: '/dm/' },
         ],
         category: ['BROWSABLE', 'DEFAULT'],
       },

@@ -8,9 +8,8 @@ import { Public } from '../auth/auth.decorators.js';
 import { assetLinks, renderInvitePage } from './invite-page.js';
 import { InvitesService } from './invites.service.js';
 
-// REQ-SRV-07, outside /api/v1 (configure-app.ts): what https://nezfocus.app serves for App
-// Links. ponytail: the domain is chosen before release, P4-B2.3 (#193): Caddy then routes
-// nezfocus.app/invite/* and /.well-known/* here; until then try the page on the API host.
+// REQ-SRV-07, outside /api/v1 (configure-app.ts): what https://APP_DOMAIN serves for App Links
+// (DEC-45; infra/Caddyfile sends that whole host here).
 @Controller()
 export class InvitePageController {
   constructor(

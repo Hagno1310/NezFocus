@@ -56,7 +56,7 @@ code{font-family:monospace;font-size:16px;color:#EEF1FA}
 <body>
 <main>
 ${body}
-<a class="button" href="${escape(opts.downloadUrl)}">Tải NezFocus trên Google Play</a>
+<a class="button" href="${escape(opts.downloadUrl)}">Tải NezFocus cho Android</a>
 <p class="small">Cài xong, mở NezFocus, chọn "Nhập mã mời" rồi bấm "Dán" với mã <code>${escape(opts.code)}</code></p>
 </main>
 </body>

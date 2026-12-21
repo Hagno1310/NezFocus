@@ -63,7 +63,7 @@ import {
 } from '../hooks/useAuthActions';
 import { useOnline } from '../hooks/useAuthForm';
 import { useAuthFlow } from '../authFlowStore';
-import { PRIVACY_URL, TERMS_URL } from '../legal';
+import { legalUrl } from '../legal';
 import { availableTimeZones, deviceTimeZone } from '../timeZoneList';
 
 const DEVICE_ZONE = deviceTimeZone();
@@ -376,7 +376,7 @@ export function CompleteAccountScreen() {
                   weight="600"
                   color="primary"
                   accessibilityRole="link"
-                  onPress={() => void Linking.openURL(TERMS_URL)}
+                  onPress={() => void Linking.openURL(legalUrl('terms', lang))}
                 >
                   {t('auth.complete.terms')}
                 </Text>
@@ -385,7 +385,9 @@ export function CompleteAccountScreen() {
                   weight="600"
                   color="primary"
                   accessibilityRole="link"
-                  onPress={() => void Linking.openURL(PRIVACY_URL)}
+                  onPress={() =>
+                    void Linking.openURL(legalUrl('privacy', lang))
+                  }
                 >
                   {t('auth.complete.privacy')}
                 </Text>

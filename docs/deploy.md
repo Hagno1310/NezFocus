@@ -125,6 +125,8 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
    scp -r apps/admin/dist/. nezfocus-vps:~/nezfocus/infra/admin-dist/
    ```
 
+   Tạo sẵn thư mục cho APK của nút tải ở trang mời (`ssh nezfocus-vps mkdir -p nezfocus/infra/download`; để Docker tự tạo thì thư mục thuộc root, `scp` sau đó bị từ chối), rồi chép APK theo `docs/van-hanh.md` mục 5.3.
+
 3. Chạy: `docker compose -f docker-compose.prod.yml --env-file .env.prod up -d`. Lần đầu Caddy xin chứng chỉ cho từng tên; LiveKit có thể khởi động lại vài lần tới khi có chứng chỉ của `TURN_DOMAIN`.
 4. Tài khoản admin web: `admin-cli` (mở lại shell sau bước 1 để có lệnh tắt; `docs/van-hanh.md` mục 6).
 5. Backup hằng ngày lúc 3:30 (`crontab -e` của `deploy`):

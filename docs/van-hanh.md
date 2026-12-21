@@ -57,14 +57,15 @@ Một VPS (thuevpsgiare.com, gói VPS NVME R2: 2 vCPU, 4GB RAM, 35GB, Ubuntu 24.
 
 Trên server, mọi thứ nằm ở `/home/deploy/nezfocus` (bản clone của repo):
 
-| Đường dẫn                      | Là gì                                         |
-| ------------------------------ | --------------------------------------------- |
-| `infra/.env.prod`              | Mọi cấu hình và mật khẩu (không có trong git) |
-| `infra/seaweedfs/s3.prod.json` | Khóa của kho tệp (không có trong git)         |
-| `infra/admin-dist/`            | Web quản trị đã build (không có trong git)    |
-| `infra/update.sh`              | Đưa bản `main` mới nhất lên (mục 5)           |
-| `infra/backup/backup.sh`       | Backup, cron chạy 3:30 sáng mỗi ngày          |
-| `/home/deploy/backups/`        | Bản backup, giữ 7 ngày                        |
+| Đường dẫn                      | Là gì                                            |
+| ------------------------------ | ------------------------------------------------ |
+| `infra/.env.prod`              | Mọi cấu hình và mật khẩu (không có trong git)    |
+| `infra/seaweedfs/s3.prod.json` | Khóa của kho tệp (không có trong git)            |
+| `infra/admin-dist/`            | Web quản trị đã build (không có trong git)       |
+| `infra/download/nezfocus.apk`  | APK cho nút tải ở trang mời (không có trong git) |
+| `infra/update.sh`              | Đưa bản `main` mới nhất lên (mục 5)              |
+| `infra/backup/backup.sh`       | Backup, cron chạy 3:30 sáng mỗi ngày             |
+| `/home/deploy/backups/`        | Bản backup, giữ 7 ngày                           |
 
 Bản gốc của `.env.prod` do Hiếu giữ (máy Hiếu và trình quản lý mật khẩu). Cần một giá trị trong đó thì hỏi trực tiếp, không gửi qua nhóm chat.
 
@@ -168,6 +169,14 @@ Không cần khởi động lại gì; tải lại trang (Ctrl+F5).
 ### <a id="vh-5-3"></a>5.3. App Android
 
 App không nằm trên server. Có thay đổi ở `apps/mobile` hay `packages/shared` thì build bản preview mới (trên máy mình): `pnpm --filter mobile build:preview`, rồi gửi link APK. Chi tiết: [`getting-started.md`](getting-started.md) mục 9.6. Đổi API theo kiểu app cũ không gọi được thì nhắc mọi người cài bản mới.
+
+Nút "Tải NezFocus cho Android" ở trang mời (người chưa cài app bấm link mời) tải `https://nezfocus.campusgig.tech/nezfocus.apk`, là file APK chép lên server. Mỗi lần có bản preview mới: mở trang build trên expo.dev, bấm **Download** để tải file `.apk` về máy, rồi ở thư mục chứa file đó:
+
+```sh
+scp <tên-file>.apk nezfocus-vps:nezfocus/infra/download/nezfocus.apk
+```
+
+Không cần khởi động lại gì. Kiểm: `curl -sI https://nezfocus.campusgig.tech/nezfocus.apk` ra `200` và `content-type: application/vnd.android.package-archive`. Chưa chép file nào thì nút tải ra trang lỗi 404.
 
 ### <a id="vh-5-4"></a>5.4. Đổi cấu hình trong `.env.prod`
 

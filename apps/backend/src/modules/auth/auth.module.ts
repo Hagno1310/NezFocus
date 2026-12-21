@@ -11,6 +11,7 @@ import { AuthGuard } from './auth.guard.js';
 import { AuthService } from './auth.service.js';
 import { EmailCodeRepository } from './email-code.repository.js';
 import { EmailCodeService } from './email-code.service.js';
+import { LegalPageController } from './legal-page.controller.js';
 import { LoginLimiter } from './login-limiter.js';
 import { SmtpMailTransport } from './mail-transport.js';
 import {
@@ -67,7 +68,7 @@ const mailProviders = [
 
 @Module({
   imports: [UsersModule],
-  controllers: [AuthController],
+  controllers: [AuthController, LegalPageController],
   providers: [
     AuthService,
     EmailCodeService,

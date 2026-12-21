@@ -50,6 +50,7 @@ import {
   FocusTimerCompact,
   phaseRoomColor,
 } from '../../../shared/ui/Focus';
+import { fitTileWidth } from '../../../shared/ui/logic';
 import { Mascot } from '../../../shared/ui/Mascot';
 import {
   ParticipantTile,
@@ -199,6 +200,14 @@ export function RoomSessionBody({
   const behind = colors[phaseRoomColor[timer.phase]];
   const radius = seatRadius(width);
   const fit = useRingFit(seatRingSide(radius));
+  const [gridBox, setGridBox] = useState(0);
+  // S-ROOM-02 Lưới: alone with the camera off gets the narrower tile, as before a session.
+  const tileWidth = fitTileWidth(
+    gridTileWidth(width - BODY_X * 2, people.length, cameras > 0),
+    people.length,
+    gridBox,
+    space[2],
+  );
 
   const header = joined && (
     <View
@@ -246,7 +255,7 @@ export function RoomSessionBody({
         />
       )}
       {grid ? (
-        <ScrollView contentContainerStyle={styles.gridBody}>
+        <>
           <FocusTimerCompact
             phase={timer.phase}
             state={paused ? 'paused' : 'running'}
@@ -261,33 +270,39 @@ export function RoomSessionBody({
             })}
           />
           {counted && <AlertNotice />}
-          <VideoGrid>
-            {people.map((tile) => (
-              <SpeakingOf key={tile.userId} userId={tile.userId}>
-                {(speaking) => (
-                  <ParticipantTile
-                    name={tile.name}
-                    avatar={tile.avatar}
-                    self={tile.self}
-                    mic={tile.mic}
-                    speaking={speaking}
-                    away={tile.away}
-                    poorNetwork={tile.poorNetwork}
-                    width={gridTileWidth(width - BODY_X * 2, people.length)}
-                    video={
-                      tile.camera ? (
-                        <ParticipantVideo
-                          userId={tile.userId}
-                          mirror={tile.self}
-                        />
-                      ) : undefined
-                    }
-                  />
-                )}
-              </SpeakingOf>
-            ))}
-          </VideoGrid>
-        </ScrollView>
+          {/* Only the tiles scroll; the clock stays put above them. */}
+          <ScrollView
+            contentContainerStyle={styles.gridBody}
+            onLayout={(e) => setGridBox(e.nativeEvent.layout.height)}
+          >
+            <VideoGrid>
+              {people.map((tile) => (
+                <SpeakingOf key={tile.userId} userId={tile.userId}>
+                  {(speaking) => (
+                    <ParticipantTile
+                      name={tile.name}
+                      avatar={tile.avatar}
+                      self={tile.self}
+                      mic={tile.mic}
+                      speaking={speaking}
+                      away={tile.away}
+                      poorNetwork={tile.poorNetwork}
+                      width={tileWidth}
+                      video={
+                        tile.camera ? (
+                          <ParticipantVideo
+                            userId={tile.userId}
+                            mirror={tile.self}
+                          />
+                        ) : undefined
+                      }
+                    />
+                  )}
+                </SpeakingOf>
+              ))}
+            </VideoGrid>
+          </ScrollView>
+        </>
       ) : (
         <ScrollView
           contentContainerStyle={styles.ringBody}
@@ -622,7 +637,7 @@ const styles = StyleSheet.create({
   top: { gap: space[2] },
   chip: { flexDirection: 'row' },
   ringBody: { alignItems: 'center', gap: space[1], paddingBottom: space[2] },
-  gridBody: { gap: space[3], paddingBottom: space[3] },
+  gridBody: { flexGrow: 1, justifyContent: 'center', paddingBottom: space[2] },
   center: { textAlign: 'center' },
   aloneInvite: { marginTop: space[1] },
   notice: { alignItems: 'center' },

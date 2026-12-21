@@ -135,11 +135,8 @@ export function EmptyState({
         {title}
       </Text>
       {body && (
-        <Text
-          color="text-secondary"
-          numberOfLines={2}
-          style={styles.centerText}
-        >
+        // Written for 2 lines at 390; narrower phones wrap instead of cutting the sentence.
+        <Text color="text-secondary" style={styles.centerText}>
           {body}
         </Text>
       )}

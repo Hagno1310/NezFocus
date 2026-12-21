@@ -295,7 +295,7 @@ export function RoomControl({
   main = false,
   state = 'off',
   narrow = false,
-  slim = false,
+  slim,
   mainRow = false,
   tone,
   onPress,
@@ -308,8 +308,10 @@ export function RoomControl({
   state?: RoomControlState;
   // Room preview row (CR-22 #4, board C-17): Mic · Camera as wide as their discs, 8 apart.
   narrow?: boolean;
-  // S-ROOM-02 `focus-host · 360`: the 5 Host buttons are 64 wide, labels up to 2 lines.
-  slim?: boolean;
+  // S-ROOM-02 `focus-host · 360`: the row's width split evenly, labels up to 2 lines. A number,
+  // not flex: on the phone flex left Mic · Camera · Rời phòng at 80 and pushed Rời phòng off
+  // screen (thử máy 21/12/2026).
+  slim?: number;
   // Shares a row with a `main` 64 disc: sits in a 64 slot so all labels line up.
   mainRow?: boolean;
   onPress: () => void;
@@ -333,19 +335,15 @@ export function RoomControl({
       style={[
         styles.control,
         narrow && { width: size.control },
-        // Buttons share the row so labels stay on one line when there's room.
-        slim && {
-          flex: 1,
-          flexBasis: 0,
-          width: undefined,
-          minWidth: size.controlMain,
-        },
+        slim !== undefined && { width: slim },
       ]}
     >
       {({ pressed }) => (
         <>
           {/* Discs sit in a 64 slot so the 56 and the main 64 share one label line. */}
-          <View style={(main || slim || mainRow) && styles.discSlot}>
+          <View
+            style={(main || slim !== undefined || mainRow) && styles.discSlot}
+          >
             <View
               style={[
                 styles.controlDisc,

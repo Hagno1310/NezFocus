@@ -1585,12 +1585,15 @@ export const en: Strings = {
       editNote: 'From the next round',
       stop: 'Stop session',
       stopNote: 'Ends it for all {{n}} people',
+      stopNoteAlone: 'Ends your session',
     },
     confirm: {
       stopTitle: 'Stop the session for the room ({{n}} people)?',
       stopTitleAlone: 'Stop the session?',
       stopBody:
         'The clock stops for everyone. Everyone stays in the room, and minutes studied are kept.',
+      stopBodyAlone:
+        'The clock stops and you stay in the room. Minutes studied are kept.',
       cancel: 'Cancel',
       stop: 'Stop session',
       leaveTitle: 'Leave the room?',

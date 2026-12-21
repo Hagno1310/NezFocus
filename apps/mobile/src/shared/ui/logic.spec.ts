@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
+  fitTileWidth,
+  statWords,
   arcDash,
   clockText,
   dialogLayout,
@@ -99,5 +101,33 @@ describe('typedNameMatches (S-MOD-03 `type-name-match`)', () => {
     expect(typedNameMatches('Đề cương', 'de cuong')).toBe(true);
     expect(typedNameMatches('Phòng học', 'Phòng học im lặng')).toBe(false);
     expect(typedNameMatches('', '')).toBe(false);
+  });
+});
+
+describe('fitTileWidth (S-ROOM-02 Lưới)', () => {
+  it('a lone tile shrinks so its 3:4 height fits the box', () => {
+    expect(fitTileWidth(328, 1, 240, 8)).toBe(180);
+  });
+
+  it('keeps the width when it already fits, or before the box is measured', () => {
+    expect(fitTileWidth(160, 4, 600, 8)).toBe(160);
+    expect(fitTileWidth(328, 1, 0, 8)).toBe(328);
+  });
+
+  it('two rows share the height; three rows and more scroll instead', () => {
+    expect(fitTileWidth(160, 4, 408, 8)).toBe(150);
+    expect(fitTileWidth(160, 6, 300, 8)).toBe(160);
+  });
+});
+
+describe('statWords (04 › Số)', () => {
+  it('keeps the unit words together, numbers alone', () => {
+    expect(statWords('11 ngày liên tiếp')).toEqual(['11', 'ngày liên tiếp']);
+    expect(statWords('1 giờ 3 phút tuần này')).toEqual([
+      '1',
+      'giờ',
+      '3',
+      'phút tuần này',
+    ]);
   });
 });

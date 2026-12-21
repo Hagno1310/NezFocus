@@ -1599,12 +1599,15 @@ export const vi = {
       editNote: 'Áp dụng từ vòng sau',
       stop: 'Dừng phiên học',
       stopNote: 'Kết thúc cho cả {{n}} người',
+      stopNoteAlone: 'Kết thúc phiên học của bạn',
     },
     confirm: {
       stopTitle: 'Dừng phiên học cho cả phòng ({{n}} người)?',
       stopTitleAlone: 'Dừng phiên học?',
       stopBody:
         'Đồng hồ dừng cho mọi người. Mọi người vẫn ở lại phòng, phút đã học được giữ nguyên.',
+      stopBodyAlone:
+        'Đồng hồ dừng, bạn vẫn ở lại phòng. Phút đã học được giữ nguyên.',
       cancel: 'Hủy',
       stop: 'Dừng phiên học',
       leaveTitle: 'Rời phòng?',

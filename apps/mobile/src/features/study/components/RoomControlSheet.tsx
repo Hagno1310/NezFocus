@@ -59,7 +59,11 @@ export function RoomControlSheet({
       <Row
         icon={Square}
         label={t('room.controls.stop')}
-        note={t('room.controls.stopNote', { n: people })}
+        note={
+          people > 1
+            ? t('room.controls.stopNote', { n: people })
+            : t('room.controls.stopNoteAlone')
+        }
         danger
         onPress={onStop}
       />

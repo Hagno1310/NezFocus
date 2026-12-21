@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { APP_LINK_HOST } from '../app-link.js';
 import { AvatarUrls } from '../auth/auth.contract.js';
 import { SnowflakeId } from '../snowflake.js';
 
@@ -18,7 +19,7 @@ export const InviteRoutes = {
 } as const;
 
 // Outside /api/v1: the page a link opens when the app is not installed (REQ-SRV-07).
-export const INVITE_LINK_HOST = 'nezfocus.app';
+export const INVITE_LINK_HOST = APP_LINK_HOST;
 export const inviteUrl = (code: string, channelId?: string) =>
   `https://${INVITE_LINK_HOST}/invite/${code}` +
   (channelId ? `?channel=${channelId}` : '');
@@ -26,8 +27,9 @@ export const inviteUrl = (code: string, channelId?: string) =>
 // REQ-SRV-03: 8–10 random letters and digits (8 base-62 characters ≈ 47.6 bits).
 export const InviteCode = z.string().regex(/^[A-Za-z0-9]{8,10}$/);
 
-const LINK =
-  /^(?:https?:\/\/)?nezfocus\.app\/invite\/([A-Za-z0-9]{8,10})\/?(?:\?(?:.*&)?channel=(\d{1,20})\b.*)?$/;
+const LINK = new RegExp(
+  `^(?:https?://)?${APP_LINK_HOST.replaceAll('.', '\\.')}/invite/([A-Za-z0-9]{8,10})/?(?:\\?(?:.*&)?channel=(\\d{1,20})\\b.*)?$`,
+);
 
 // S-HOME-06 join-by-code: a bare code, or a pasted link from which the code is taken.
 export function parseInviteInput(

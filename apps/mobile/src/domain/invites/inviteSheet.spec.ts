@@ -87,8 +87,8 @@ describe('S-HOME-07 offline cache', () => {
 
 describe('displayLink', () => {
   it('shows the link without https:// (S-HOME-07: never cut the code)', () => {
-    expect(displayLink('https://nezfocus.app/invite/k7Qm2xPa')).toBe(
-      'nezfocus.app/invite/k7Qm2xPa',
+    expect(displayLink('https://nezfocus.campusgig.tech/invite/k7Qm2xPa')).toBe(
+      'nezfocus.campusgig.tech/invite/k7Qm2xPa',
     );
   });
 });

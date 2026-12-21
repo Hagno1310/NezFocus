@@ -1134,7 +1134,8 @@ export const vi = {
     codeLabel: 'Mã hoặc link mời',
     codePlaceholder: 'Dán hoặc nhập mã',
     paste: 'Dán',
-    codeHint: 'VD: k7Qm2xPa hoặc\nhttps://nezfocus.app/invite/k7Qm2xPa',
+    codeHint:
+      'VD: k7Qm2xPa hoặc\nhttps://nezfocus.campusgig.tech/invite/k7Qm2xPa',
     continue: 'Tiếp tục',
     badFormat: 'Mã mời gồm 8–10 chữ và số, hoặc dán cả link',
     invalid:

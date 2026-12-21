@@ -79,7 +79,7 @@ describe('S-HOME-06 join-by-code: lookupInvite', () => {
           return preview;
         },
       },
-      'https://nezfocus.app/invite/Xs7Lp3Qd?channel=77',
+      'https://nezfocus.campusgig.tech/invite/Xs7Lp3Qd?channel=77',
     );
     expect(asked).toEqual(['Xs7Lp3Qd']);
     expect(result).toEqual({

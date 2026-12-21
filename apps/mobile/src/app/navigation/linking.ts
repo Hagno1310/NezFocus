@@ -1,3 +1,4 @@
+import { APP_LINK_ORIGIN } from '@nezfocus/shared';
 import type { LinkingOptions } from '@react-navigation/native';
 import type { RootStackParamList } from './RootNavigator';
 
@@ -5,7 +6,7 @@ import type { RootStackParamList } from './RootNavigator';
 // (REQ-SRV-07); /channels/… and /dm/… → the channel / DM, a message highlighted (MSG-05 CR-19);
 // /tasks/<id> → S-TASK-02.
 export const linking: LinkingOptions<RootStackParamList> = {
-  prefixes: ['https://nezfocus.app', 'nezfocus://'],
+  prefixes: [APP_LINK_ORIGIN, 'nezfocus://'],
   config: {
     screens: {
       Invite: 'invite/:code',

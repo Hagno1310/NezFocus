@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { APP_LINK_ORIGIN } from '../app-link.js';
 import { MessageAuthor } from '../messages/message.contract.js';
 import { SnowflakeId } from '../snowflake.js';
 
@@ -37,7 +38,7 @@ export type TaskStatus = z.infer<typeof TaskStatus>;
 
 // REQ-STUDY-06 v1.9: "Sao chép link việc"; the app opens it in place (CR-19).
 export const taskLink = (taskId: string) =>
-  `https://nezfocus.app/tasks/${taskId}`;
+  `${APP_LINK_ORIGIN}/tasks/${taskId}`;
 
 // Deleted account: id kept, the rest null ("Tài khoản đã bị xóa"), as MessageAuthor.
 export const TaskCreator = MessageAuthor.extend({

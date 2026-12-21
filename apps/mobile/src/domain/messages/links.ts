@@ -1,8 +1,12 @@
-import type { ChannelResponse } from '@nezfocus/shared';
+import {
+  APP_LINK_HOST,
+  APP_LINK_ORIGIN,
+  type ChannelResponse,
+} from '@nezfocus/shared';
 import { channelKind, type ChannelKind } from '../servers/channels';
 
 // REQ-MSG-05 "Link tin nhắn" (CR-19), SRS 7.3.5: the NezFocus links the app opens itself.
-const ORIGIN = 'https://nezfocus.app';
+const ORIGIN = APP_LINK_ORIGIN;
 const ID = /^\d{1,20}$/;
 
 export type NezfocusLink =
@@ -31,7 +35,7 @@ export function parseNezfocusLink(url: string): NezfocusLink | null {
   } catch {
     return null;
   }
-  if (u.protocol !== 'https:' || u.host !== 'nezfocus.app') return null;
+  if (u.protocol !== 'https:' || u.host !== APP_LINK_HOST) return null;
   const parts = u.pathname.split('/').filter(Boolean);
   if (!parts.slice(1).every((p) => ID.test(p))) return null;
   const [kind, a, b, c] = parts;
@@ -51,7 +55,7 @@ export function taskIdOfLink(url: string): string | null {
   } catch {
     return null;
   }
-  if (u.protocol !== 'https:' || u.host !== 'nezfocus.app') return null;
+  if (u.protocol !== 'https:' || u.host !== APP_LINK_HOST) return null;
   const [kind, id, ...rest] = u.pathname.split('/').filter(Boolean);
   return kind === 'tasks' && id && ID.test(id) && !rest.length ? id : null;
 }

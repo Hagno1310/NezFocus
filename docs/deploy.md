@@ -112,9 +112,10 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
    cp .env.prod.example .env.prod
    cp seaweedfs/s3.prod.example.json seaweedfs/s3.prod.json
    chmod 600 .env.prod seaweedfs/s3.prod.json
+   echo "alias dc='docker compose -f ~/nezfocus/infra/docker-compose.prod.yml --env-file ~/nezfocus/infra/.env.prod'" >> ~/.bashrc
    ```
 
-   Điền `.env.prod`: `BACKEND_IMAGE=ghcr.io/hagno1310/nezfocus-backend:latest`; các secret (`POSTGRES_PASSWORD`, `S3_SECRET_KEY`, `JWT_SECRET`, `LIVEKIT_API_SECRET`) sinh bằng `openssl rand -base64 48`; SMTP, FCM. `S3_ACCESS_KEY` / `S3_SECRET_KEY` chép y hệt vào `s3.prod.json`. Không dán secret vào chat hay issue.
+   Điền `.env.prod`: `BACKEND_IMAGE=ghcr.io/hagno1310/nezfocus-backend:latest`; các secret (`POSTGRES_PASSWORD`, `S3_SECRET_KEY`, `JWT_SECRET`, `LIVEKIT_API_SECRET`) sinh bằng `openssl rand -hex 32` (không dùng base64: `/` và `+` làm hỏng `DATABASE_URL`); SMTP, FCM. `S3_ACCESS_KEY` / `S3_SECRET_KEY` chép y hệt vào `s3.prod.json`. Không dán secret vào chat hay issue.
 
 2. Web quản trị: build ở máy mình (VPS 4GB không nên chạy `pnpm install` cả monorepo), rồi chép lên:
 
@@ -141,18 +142,9 @@ Lỡ tự khóa mình ngoài SSH thì vào bằng nút **Console** (noVNC) trên
 - `https://nezfocus.campusgig.tech/.well-known/assetlinks.json` trả JSON (có `ANDROID_CERT_SHA256` sau khi điền).
 - Trên bản preview: đăng ký (nhận email mã), gửi ảnh, vào phòng voice; chặn UDP vẫn vào được qua `turn.…:443` (`docs/getting-started.md` mục 9.4).
 
-## 5. Cập nhật bản mới
+## 5. Vận hành hằng ngày
 
-Sau khi PR merge vào `main` và CI xanh (image mới đã lên GHCR):
-
-```sh
-cd ~/nezfocus && git pull
-cd infra && docker compose -f docker-compose.prod.yml --env-file .env.prod pull backend migrate
-docker compose -f docker-compose.prod.yml --env-file .env.prod up -d
-docker image prune -f   # ổ 35GB: bỏ image cũ
-```
-
-Có thay đổi web quản trị thì build và `scp` lại `admin-dist` (bước 3.2). Đổi `Caddyfile` thì `docker compose … restart caddy`.
+Cập nhật bản mới (`infra/update.sh`), xem log, quản lý DB bằng DBeaver, cấp quyền SSH cho thành viên, xử lý sự cố: [`docs/van-hanh.md`](van-hanh.md).
 
 ## 6. Sự cố hay gặp
 

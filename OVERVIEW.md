@@ -2,14 +2,15 @@
 
 Đọc file này trước tiên (người mới và AI agent). Nó trả lời: **cái gì ở đâu, code mới đặt vào đâu, phải theo luật nào**. Chi tiết nằm ở các file được link; khi mâu thuẫn, thứ tự ưu tiên là `docs/SRS_NezFocus.md` → `AGENTS.md` → file này.
 
-| Cần gì                               | Đọc                                                                        |
-| ------------------------------------ | -------------------------------------------------------------------------- |
-| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.15)                     |
-| Luật bắt buộc cho người & agent      | [`AGENTS.md`](AGENTS.md), [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md) |
-| Cài máy, chạy hằng ngày, xử lý sự cố | [`docs/getting-started.md`](docs/getting-started.md)                       |
-| Ai làm gì, thứ tự giai đoạn          | [`docs/task-breakdown.md`](docs/task-breakdown.md)                         |
-| Quy trình làm một task (skill, git)  | [`docs/WORKFLOW.md`](docs/WORKFLOW.md)                                     |
-| Thuật ngữ domain (dùng đúng tên)     | [`GLOSSARY.md`](GLOSSARY.md)                                               |
+| Cần gì                               | Đọc                                                                                   |
+| ------------------------------------ | ------------------------------------------------------------------------------------- |
+| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.15)                                |
+| Luật bắt buộc cho người & agent      | [`AGENTS.md`](AGENTS.md), [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md)            |
+| Cài máy, chạy hằng ngày, xử lý sự cố | [`docs/getting-started.md`](docs/getting-started.md)                                  |
+| Server demo: deploy, log, DB, sự cố  | [`docs/van-hanh.md`](docs/van-hanh.md) (dựng máy: [`docs/deploy.md`](docs/deploy.md)) |
+| Ai làm gì, thứ tự giai đoạn          | [`docs/task-breakdown.md`](docs/task-breakdown.md)                                    |
+| Quy trình làm một task (skill, git)  | [`docs/WORKFLOW.md`](docs/WORKFLOW.md)                                                |
+| Thuật ngữ domain (dùng đúng tên)     | [`GLOSSARY.md`](GLOSSARY.md)                                                          |
 
 ## 1. Dự án trong 30 giây
 

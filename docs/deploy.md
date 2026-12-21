@@ -27,7 +27,7 @@ Server demo của đồ án (CR-32, SRS v1.15): **một VPS** chạy cả `infra
 
 - **DNS** của `campusgig.tech`: bản ghi A `nezfocus` và A `*.nezfocus` về IP VPS. Dùng Cloudflare thì để _DNS only_ (proxy cam làm hỏng TURN và voice).
 - **Image backend** `ghcr.io/hagno1310/nezfocus-backend:latest` do CI đẩy lên khi merge `main`. Package phải để **Public** (chủ package: GitHub → Packages → `nezfocus-backend` → Package settings → Change visibility); không thì trên VPS `docker login ghcr.io` bằng token `read:packages`.
-- **Email (Brevo):** tạo tài khoản, thêm sender domain `nezfocus.campusgig.tech`, thêm các bản ghi SPF / DKIM Brevo đưa vào DNS. Lấy host, login, key SMTP (cách lấy ở `infra/.env.prod.example`).
+- **Email (Brevo):** gửi từ `no-reply@campusgig.tech`: tên miền gốc đã xác thực với Brevo (bản ghi `brevo-code`, `brevo1/2._domainkey`, `_dmarc` của `campusgig.tech`), nên không thêm bản ghi DNS nào. Trên Brevo: _Senders, domains, IPs_ › Domains thấy `campusgig.tech` Authenticated; Senders có `no-reply@campusgig.tech`; _SMTP & API_ › SMTP tạo SMTP key mới (giá trị chỉ hiện một lần) làm `SMTP_PASS`, Login làm `SMTP_USER`. Nên thêm IP VPS ở _Security_ › Authorized IPs rồi bật chặn IP lạ cho SMTP key.
 - **FCM:** ba trường của service account Firebase (`FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY`), cùng project với `google-services.json` của app.
 - **SSH key** trên máy đi deploy (Windows, Git Bash):
 

@@ -33,6 +33,7 @@ google-services.json
 service-account*.json
 *firebase-adminsdk*.json
 infra/seaweedfs/s3.prod.json
+infra/admin-dist/
 
 # ── Expo / React Native (apps/mobile)
 .expo/

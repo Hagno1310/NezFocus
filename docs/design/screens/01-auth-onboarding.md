@@ -36,6 +36,7 @@ Từ lúc mở app lần đầu tới lúc vào Main: kiểm tra phiên bản, c
 | Đang chờ xóa | `Dialog` S-AUTH-04 `pending-deletion` (cả khi vào bằng mã OTP — dialog hiện trên S-AUTH-03) |
 | Chưa hoàn tất (vừa tạo, hoặc bỏ dở lần trước; API trả `40309` ở bất cứ đâu) | S-ONB-01 |
 | Có lời mời đang chờ | 10 S-MOD-01 `valid`; đã là thành viên → `already-member` (mở thẳng kênh đích + Toast) |
+| (22/12/2026, #193) Có link kênh / tin nhắn / DM / việc đang chờ: mở App Link `/channels/…`, `/dm/…`, `/tasks/…` lúc chưa đăng nhập | Mở link đó như khi đã đăng nhập (không phải thành viên → 10 S-MOD-01 `members-only`). Lưu trên máy như lời mời đang chờ, bỏ sau 24 giờ hoặc khi đã mở; có cả lời mời đang chờ thì lời mời thắng, link bị bỏ. Lúc chưa đăng nhập, mở link chỉ đưa về S-AUTH-01 (hoặc S-ONB-01), không báo gì |
 | Phiên vừa kết thúc, đăng nhập lại **cùng** tài khoản | Màn đang xem trước khi phiên kết thúc (AUTH-04) |
 | Còn lại | Main: tab Home, kênh mở gần nhất; chưa có server → 02 S-HOME-02 `no-server` (đã có "Tạo Study Server" / "Nhập mã mời"; thay S-ONB-02) |
 

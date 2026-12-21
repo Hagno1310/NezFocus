@@ -17,6 +17,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { authPrefs } from '../data/auth/authPrefs';
 import { pendingInvites } from '../data/invites';
+import { pendingLink } from '../data/links';
 import { secureTokenStore } from '../data/auth/secureTokenStore';
 import {
   persistSession,
@@ -90,6 +91,27 @@ function watchPendingInvite() {
   });
 }
 
+// SRS 7.3.5 (22/12/2026): a channel / DM / task link opened while signed out, once signed in. A
+// pending invite goes first; the link is then dropped, the invite already leads somewhere.
+function watchPendingLink() {
+  return sessionStore.subscribe((s, prev) => {
+    if (s.status !== 'signed-in' || prev.status === 'signed-in') return;
+    if (pendingInvites.current()) return void pendingLink.take();
+    void pendingLink.take().then((link) => {
+      if (!link) return;
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          if (link.route === 'ChannelLink')
+            navigationRef.navigate('ChannelLink', link.params);
+          else if (link.route === 'DmLink')
+            navigationRef.navigate('DmLink', link.params);
+          else navigationRef.navigate('TaskLink', link.params);
+        }),
+      );
+    });
+  });
+}
+
 // AUTH-07 AC2: nothing of the last account stays cached once signed out (log out or a session
 // that ended). The Gateway stops in gatewayLifecycle; the tokens go in the logout call.
 function clearCacheOnSignOut() {
@@ -134,6 +156,7 @@ const sessionRestored = Promise.all([
   loadLastMethod(),
   // REQ-SRV-07 AC4 / AC5: an invite kept before the app was killed (dropped after 24 hours).
   pendingInvites.restore().catch(() => {}),
+  pendingLink.restore().catch(() => {}),
 ]).then(() =>
   persistSession((s) => void authPrefs.saveSession(s).catch(() => {})),
 );
@@ -165,6 +188,7 @@ export default function App() {
   useEffect(startUnreadLifecycle, []);
   useEffect(watchNavigationRestore, []);
   useEffect(watchPendingInvite, []);
+  useEffect(watchPendingLink, []);
   useEffect(clearCacheOnSignOut, []);
   // REQ-NOTIF-02: token, channels, and where a tapped push leads.
   useEffect(

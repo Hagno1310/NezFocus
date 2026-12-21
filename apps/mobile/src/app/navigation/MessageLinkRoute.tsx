@@ -10,6 +10,7 @@ import { size, space, useTheme } from '../../shared/theme';
 import { Button, IconButton } from '../../shared/ui/Button';
 import { Text } from '../../shared/ui/Text';
 import type { RootStackParamList } from './RootNavigator';
+import { useSignedOutLink } from './useSignedOutLink';
 
 type Props = NativeStackScreenProps<
   RootStackParamList,
@@ -29,11 +30,18 @@ export function MessageLinkRoute({ navigation, route }: Props) {
       ? { kind: 'channel', ...params }
       : { kind: 'dm', ...params };
   const key = JSON.stringify(link);
+  const signedIn = useSignedOutLink(
+    'serverId' in params
+      ? { route: 'ChannelLink', params }
+      : { route: 'DmLink', params },
+    navigation,
+  );
   const close = () =>
     navigation.canGoBack() ? navigation.goBack() : navigation.replace('Main');
   const leave = useEffectEvent(close);
 
   useEffect(() => {
+    if (!signedIn) return;
     let live = true;
     void openMessageLink(JSON.parse(key) as NezfocusLink, {
       fromOutside: true,
@@ -49,7 +57,7 @@ export function MessageLinkRoute({ navigation, route }: Props) {
     return () => {
       live = false;
     };
-  }, [key, navigation]);
+  }, [key, navigation, signedIn]);
 
   return (
     <View

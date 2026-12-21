@@ -714,3 +714,21 @@ Bối cảnh: #191 (P4-B2.1) gộp bản EAS preview với Sentry. Người làm
 Lỗi ở pilot thu qua phản hồi người dùng và hàng đợi báo cáo trên web quản trị; báo cáo đồ án ghi rõ là không đo crash-free tự động.
 
 Kéo theo ngoài SRS: #191 chỉ còn bản EAS preview (không thêm thư viện native, không cần build lại dev client); sửa theo #37, #193, #194, #185, #186.
+
+## 37. CR-32 — demo không pilot, load test v1.x, tên miền demo (chốt 21/12/2026, **đã áp vào SRS v1.15 ngày 21/12/2026**)
+
+Bối cảnh: khi chuẩn bị deploy (#193), nhóm chốt ngày 21/12/2026 chỉ thuê 1 VPS (2 vCPU, 4GB RAM, 35GB) cho cả backend, LiveKit, object storage và web quản trị, và không mời người dùng thật dùng thử 2 tuần. Buổi bảo vệ demo bằng dữ liệu seed và vài tài khoản thử của nhóm. VPS cỡ này không gánh được mức tải của 9.4, và nhóm không mua tên miền riêng cho đồ án.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | Không chạy pilot (trước đó ≥ 30 user thật trong 2 tuần). Mục tiêu KPI 2.7 thành mục tiêu khi có pilot (v1.x); trang Tổng quan (REQ-ADMIN-02) vẫn tính các chỉ số từ CSDL | SRS 2.4, 2.7, ghi chú đầu 6 |
+| 2 | Load test k6 (9.4) chuyển **v1.x**, kéo theo NFR-SCALE-01 và mức tải 50 req/s của NFR-PERF-04. NFR-PERF-01, 03, 05, 06 vẫn là mục tiêu đồ án, đo tay ở quy mô demo | SRS 9.1 (dòng Load), 9.4, NFR-PERF-04, NFR-SCALE-01 |
+| 3 | NFR-AVAIL-01 (uptime ≥ 99% trong 2 tuần pilot) chuyển **v1.x** | SRS 6.4 |
+| 4 | Checklist 9.6: bỏ "Load test 9.4 đạt", giữ diễn tập khôi phục backup; thêm "server demo có dữ liệu seed và tài khoản demo, tổng duyệt luồng 2.6 trên bản preview, 2 máy Android khác hãng" | SRS 9.6 |
+| 5 | Usability test, Privacy Policy, runbook: hạn "trước pilot" thành "trước buổi bảo vệ" | SRS 9.1, 11.4 |
+| 6 | DEC-45: server demo dùng `nezfocus.campusgig.tech` và các tên con `api.`, `files.`, `turn.`, `admin.`; `nezfocus.app` trong SRS là tên miền production định hướng | SRS 0.2, 7.1.1 |
+
+Kéo theo ngoài SRS:
+
+- #194 đổi thành dữ liệu demo trên server và tổng duyệt luồng 2.6 (không mời người dùng, không đo KPI); #192 chỉ còn diễn tập khôi phục backup; #185 thành sửa lỗi tìm được khi tổng duyệt; #37, #35, #193 sửa theo.
+- Code: tên miền `nezfocus.app` đang ghi cứng ở `packages/shared` (link mời, link việc), `apps/mobile` (`links.ts`, `linking.ts`, intent filter trong `app.config.ts`, gợi ý i18n) và `infra/.env.prod.example`; đổi theo DEC-45 trong PR hạ tầng của #193, build lại bản preview sau đó.

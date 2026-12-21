@@ -9,7 +9,7 @@ Tài liệu này trả lời: **dự án làm gì, ai làm phần nào, khi nào
 | **Team**           | 3 người, chia theo mảng tính năng                                                                                                                                                                                                                               |
 | **Bắt đầu code**   | 19/10/2026 (Sprint 1)                                                                                                                                                                                                                                           |
 | **Hạn nộp**        | **15/12/2026**                                                                                                                                                                                                                                                  |
-| **Mốc quan trọng** | Luồng demo chạy được trước **29/11/2026** để kịp pilot 2 tuần                                                                                                                                                                                                   |
+| **Mốc quan trọng** | Luồng demo chạy được trước **29/11/2026** (pilot 2 tuần bỏ ở CR-32, SRS v1.15)                                                                                                                                                                                  |
 | **Nền tảng**       | Android (React Native + Expo); backend NestJS + PostgreSQL                                                                                                                                                                                                      |
 | **Đặc tả**         | [`SRS_NezFocus.md`](SRS_NezFocus.md) **v1.10** (gộp quyết định thiết kế 17–23/10, đợt mang quyết định của bản web về 30/10 và web quản trị 01/11, Phụ lục 11.8–11.14), review: [`reviews/2026-10-16-srs-v1.2-review.md`](reviews/2026-10-16-srs-v1.2-review.md) |
 | **Jira**           | <https://nez-focus.atlassian.net/jira/software/projects/NF/boards/3/backlog> (Epic NF-1…NF-11, issue NF-12…NF-87)                                                                                                                                               |
@@ -39,7 +39,7 @@ Thuật ngữ chính xác của từng khái niệm: [`GLOSSARY.md`](../GLOSSARY
 ### Thế nào là thành công
 
 1. **Demo end-to-end trên Android:** đăng ký → tạo Study Server → mời bạn qua link → chat → vào phòng học im lặng → chạy Room Session → khóa màn hình vẫn nhận thông báo chuyển pha → xem streak và việc cần làm → gọi 1-1.
-2. **Pilot ≥ 30 user thật trong 2 tuần** (SRS 2.7):
+2. ~~Pilot ≥ 30 user thật trong 2 tuần~~ **CR-32 (SRS v1.15): không chạy pilot**, demo trên 1 VPS bằng dữ liệu seed; các KPI dưới đây là mục tiêu khi có pilot (v1.x):
 
    | KPI                                                          | Mục tiêu |
    | ------------------------------------------------------------ | -------- |

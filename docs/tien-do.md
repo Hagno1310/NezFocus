@@ -200,13 +200,13 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
   - Cần trước: P2-A3.2 (Hiếu), P2-A4.1 (Hiếu), P3-B3 (Hoàng)
   - Trong lúc làm: P3-B7.2 chờ P2-A3.4 (Hiếu); P3-B7.2 chờ P2-A4.4 (Hiếu); P3-B7.2 chờ P2-A2.3 (Hiếu)
 
-## P4 — Việc cần làm, Hộp thư, web quản trị, pilot
+## P4 — Việc cần làm, Hộp thư, web quản trị, server demo
 
-**Xong P4 khi** trên bản preview, luồng demo SRS 2.6 chạy trọn (đăng ký → tạo Study Server → mời bạn → chat → phòng học → Room Session → streak và việc cần làm → gọi 1-1); đội vận hành xử lý được một báo cáo trên web quản trị; pilot đã chạy và có số KPI.
+**Xong P4 khi** trên bản preview, luồng demo SRS 2.6 chạy trọn (đăng ký → tạo Study Server → mời bạn → chat → phòng học → Room Session → streak và việc cần làm → gọi 1-1); đội vận hành xử lý được một báo cáo trên web quản trị; server demo có dữ liệu seed và đã tổng duyệt luồng 2.6 trên 2 máy Android (CR-32, không chạy pilot).
 
 ### P4 · Làm chung
 
-- [ ] **P4-AB** [#35](https://github.com/Hagno1310/NezFocus/issues/35) OpenAPI sinh từ code, sửa lỗi pilot, báo cáo và slide
+- [ ] **P4-AB** [#35](https://github.com/Hagno1310/NezFocus/issues/35) OpenAPI sinh từ code, sửa lỗi tổng duyệt, báo cáo và slide
   - Cần trước: P4-A4 (Hiếu), P4-B1 (Thùy), P4-B2 (Hoàng)
 
 ### P4 · Hiếu
@@ -221,7 +221,7 @@ Bảng chọn việc của cả nhóm. Mỗi dòng là **một phiên agent** (m
 
 ### P4 · Hoàng
 
-- [ ] **P4-B2** [#37](https://github.com/Hagno1310/NezFocus/issues/37) Bản preview, checklist phát hành, chạy pilot
+- [ ] **P4-B2** [#37](https://github.com/Hagno1310/NezFocus/issues/37) Bản preview, checklist phát hành, server demo
   - Cần trước: P3-B3, P3-B4, P3-B5
   - Trong lúc làm: P4-B2.2 chờ P2-A3 (Hiếu); P4-B2.3 chờ P3-A4.4 (Hiếu); P4-B2.4 chờ P4-A2 (Thùy); P4-B2.4 chờ P4-A4.8 (Hiếu); P4-B2.4 chờ P1-A6 (Hiếu)
 

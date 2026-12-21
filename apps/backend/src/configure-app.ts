@@ -12,6 +12,8 @@ export const configureApp = (app: INestApplication) => {
       { path: '.well-known/assetlinks.json', method: RequestMethod.GET },
       { path: 'terms', method: RequestMethod.GET },
       { path: 'privacy', method: RequestMethod.GET },
+      { path: 'api/docs', method: RequestMethod.GET },
+      { path: 'api/docs/openapi.json', method: RequestMethod.GET },
     ],
   });
   app.useGlobalFilters(new HttpExceptionFilter());

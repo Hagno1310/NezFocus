@@ -1,0 +1,293 @@
+import { z } from 'zod';
+import { ATTACHMENT_VARIANTS } from '../../attachments/attachment.contract.js';
+import {
+  Call,
+  CallRoutes,
+  CreateCallRequest,
+} from '../../calls/call.contract.js';
+import { ErrorCode as E } from '../../errors.js';
+import {
+  CreateReportRequest,
+  ReportActionRequest,
+  ReportListQuery,
+  ReportListResponse,
+  ReportRoutes,
+  ReportTargetDetail,
+} from '../../safety/report.contract.js';
+import { MemberRoutes } from '../../servers/member.contract.js';
+import { SnowflakeId } from '../../snowflake.js';
+import {
+  CreateTaskRequest,
+  MyTasksQuery,
+  SetTaskBoardRequest,
+  Task,
+  TaskBoardResponse,
+  TaskHistoryQuery,
+  TaskHistoryResponse,
+  TaskListQuery,
+  TaskListResponse,
+  TaskRoutes,
+  UpdateTaskRequest,
+} from '../../study/task.contract.js';
+import {
+  CreateVoiceTokenRequest,
+  UpdateMemberVoiceRequest,
+  VoiceRoutes,
+  VoiceTokenResponse,
+} from '../../voice/voice.contract.js';
+import { endpoints } from '../endpoint.js';
+
+export const reportEndpoints = endpoints('Reports', [
+  {
+    method: 'post',
+    path: ReportRoutes.create,
+    summary:
+      'Báo cáo tin nhắn, người dùng hoặc server (header Idempotency-Key; báo lại mục đang chờ cũng 204)',
+    req: ['REQ-SAFE-01'],
+    body: CreateReportRequest,
+    status: 204,
+    errors: [E.RateLimited, E.NotFound],
+  },
+  {
+    method: 'get',
+    path: ReportRoutes.list,
+    summary: 'Hàng đợi báo cáo của server (không có MANAGE_MESSAGES thì rỗng)',
+    req: ['REQ-SAFE-01'],
+    query: ReportListQuery,
+    status: 200,
+    response: ReportListResponse,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'get',
+    path: ReportRoutes.one,
+    summary: 'Chi tiết một mục bị báo cáo',
+    req: ['REQ-SAFE-01'],
+    status: 200,
+    response: ReportTargetDetail,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'get',
+    path: ReportRoutes.file,
+    summary:
+      'Tệp đính kèm của mục bị báo cáo: chuyển hướng 302 tới URL ngắn hạn (kể cả khi tin đã xóa)',
+    req: ['REQ-SAFE-01'],
+    params: { variant: z.enum(ATTACHMENT_VARIANTS) },
+    status: 302,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'post',
+    path: ReportRoutes.actions,
+    summary: 'Xử lý báo cáo (xóa tin, tắt tiếng, mời ra, cấm, bỏ qua)',
+    req: ['REQ-SAFE-01'],
+    body: ReportActionRequest,
+    status: 200,
+    response: ReportTargetDetail,
+    errors: [E.InsufficientRoleHierarchy, E.Forbidden, E.NotFound, E.Conflict],
+  },
+]);
+
+export const callEndpoints = endpoints('Calls', [
+  {
+    method: 'post',
+    path: CallRoutes.create,
+    summary:
+      'Gọi trong DM: 201 cuộc gọi mới (người nhận bận → `missed`); 200 khi người kia đang gọi mình (nhận luôn cuộc đó)',
+    req: ['REQ-DMVC-01'],
+    body: CreateCallRequest,
+    status: 201,
+    response: Call,
+    errors: [E.CannotMessageUser, E.NotFound],
+  },
+  {
+    method: 'post',
+    path: CallRoutes.accept,
+    summary: 'Nhận cuộc gọi đang đổ chuông',
+    req: ['REQ-DMVC-01'],
+    status: 200,
+    response: Call,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'post',
+    path: CallRoutes.decline,
+    summary: 'Từ chối cuộc gọi đang đổ chuông',
+    req: ['REQ-DMVC-01'],
+    status: 200,
+    response: Call,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'post',
+    path: CallRoutes.end,
+    summary: 'Hủy khi đang đổ chuông (người gọi) hoặc gác máy',
+    req: ['REQ-DMVC-01'],
+    status: 200,
+    response: Call,
+    errors: [E.NotFound],
+  },
+]);
+
+export const voiceEndpoints = endpoints('Voice', [
+  {
+    method: 'post',
+    path: VoiceRoutes.token,
+    summary: 'Token LiveKit (10 phút) cho một phòng voice hoặc cuộc gọi',
+    req: ['REQ-VC-01', 'DEC-33'],
+    body: CreateVoiceTokenRequest,
+    status: 200,
+    response: VoiceTokenResponse,
+    errors: [E.Forbidden, E.NotFound, E.ServiceUnavailable],
+  },
+  {
+    method: 'patch',
+    path: MemberRoutes.voice,
+    summary: 'Tắt / bật mic của thành viên hoặc ngắt khỏi phòng voice',
+    req: ['REQ-VC-04'],
+    body: UpdateMemberVoiceRequest,
+    status: 204,
+    errors: [E.InsufficientRoleHierarchy, E.Forbidden, E.NotFound],
+  },
+  {
+    method: 'post',
+    path: VoiceRoutes.webhook,
+    summary:
+      'Webhook của LiveKit (SRS 5.5): thân `application/webhook+json` thô, ký trong header Authorization',
+    auth: 'livekit',
+    status: 204,
+    errors: [E.TokenInvalid],
+  },
+]);
+
+export const taskEndpoints = endpoints('Tasks', [
+  {
+    method: 'get',
+    path: TaskRoutes.board,
+    summary: 'Trạng thái bảng việc của kênh',
+    req: ['REQ-STUDY-06'],
+    status: 200,
+    response: TaskBoardResponse,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'patch',
+    path: TaskRoutes.board,
+    summary: 'Bật / tắt bảng việc của kênh',
+    req: ['REQ-STUDY-06'],
+    body: SetTaskBoardRequest,
+    status: 200,
+    response: TaskBoardResponse,
+    errors: [E.Forbidden, E.NotFound],
+  },
+  {
+    method: 'get',
+    path: TaskRoutes.list,
+    summary: 'Danh sách việc của kênh',
+    req: ['REQ-STUDY-06'],
+    query: TaskListQuery,
+    status: 200,
+    response: TaskListResponse,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'get',
+    path: TaskRoutes.mine,
+    summary: 'Việc của tôi ở mọi server',
+    req: ['REQ-STUDY-08'],
+    query: MyTasksQuery,
+    status: 200,
+    response: TaskListResponse,
+    errors: [],
+  },
+  {
+    method: 'post',
+    path: TaskRoutes.list,
+    summary: 'Tạo việc trong kênh',
+    req: ['REQ-STUDY-06'],
+    body: CreateTaskRequest,
+    status: 201,
+    response: Task,
+    errors: [
+      E.InvalidTaskAssignee,
+      E.InvalidTaskDueDate,
+      E.MaxOpenTasksReached,
+      E.Forbidden,
+      E.CannotMessageUser,
+      E.NotFound,
+    ],
+  },
+  {
+    method: 'get',
+    path: TaskRoutes.byId,
+    summary: 'Một việc',
+    req: ['REQ-STUDY-06'],
+    status: 200,
+    response: Task,
+    errors: [E.NotFound],
+  },
+  {
+    method: 'patch',
+    path: TaskRoutes.byId,
+    summary: 'Sửa việc hoặc đổi trạng thái',
+    req: ['REQ-STUDY-06'],
+    body: UpdateTaskRequest,
+    status: 200,
+    response: Task,
+    errors: [
+      E.InvalidTaskDueDate,
+      E.MaxOpenTasksReached,
+      E.Forbidden,
+      E.NotFound,
+    ],
+  },
+  {
+    method: 'delete',
+    path: TaskRoutes.byId,
+    summary: 'Xóa việc',
+    req: ['REQ-STUDY-06'],
+    status: 204,
+    errors: [E.Forbidden, E.NotFound],
+  },
+  {
+    method: 'put',
+    path: TaskRoutes.assignee,
+    summary: 'Giao việc cho một người (`@me` = "Tôi làm")',
+    req: ['REQ-STUDY-06'],
+    params: { userId: z.union([z.literal('@me'), SnowflakeId]) },
+    status: 200,
+    response: Task,
+    errors: [
+      E.InvalidTaskAssignee,
+      E.Forbidden,
+      E.CannotMessageUser,
+      E.NotFound,
+    ],
+  },
+  {
+    method: 'delete',
+    path: TaskRoutes.assignee,
+    summary: 'Gỡ người khỏi việc (`@me` = "Rút khỏi việc này")',
+    req: ['REQ-STUDY-06'],
+    params: { userId: z.union([z.literal('@me'), SnowflakeId]) },
+    status: 200,
+    response: Task,
+    errors: [
+      E.InvalidTaskAssignee,
+      E.Forbidden,
+      E.CannotMessageUser,
+      E.NotFound,
+    ],
+  },
+  {
+    method: 'get',
+    path: TaskRoutes.history,
+    summary: 'Lịch sử thay đổi của việc, mới nhất trước',
+    req: ['REQ-STUDY-06'],
+    query: TaskHistoryQuery,
+    status: 200,
+    response: TaskHistoryResponse,
+    errors: [E.NotFound],
+  },
+]);

@@ -54,6 +54,9 @@ export const Relationship = z.object({
 });
 export type Relationship = z.infer<typeof Relationship>;
 
+// GET /users/@me/relationships (OpenAPI needs the list itself named).
+export const RelationshipList = z.array(Relationship);
+
 export const RequestMessage = z
   .string()
   .trim()

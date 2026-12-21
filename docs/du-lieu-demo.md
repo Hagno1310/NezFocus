@@ -30,7 +30,8 @@ Mật khẩu demo do nhóm tự chọn, dùng chung cho mọi tài khoản demo.
 Kết quả đúng in ra từng dòng `users: 16 created`, `servers: 3 created`, `study: … demo days added`… Chạy lại không sao:
 
 - Mục nào có rồi thì bỏ qua, không ghi đè.
-- Riêng lịch sử học: lần chạy sau thêm những ngày còn thiếu tới hôm qua. Nếu buổi bảo vệ cách lần chạy đầu vài ngày, chạy lại hôm trước buổi đó để streak không bị đứt.
+- Riêng lịch sử học: lần chạy sau thêm những ngày còn thiếu tới hôm qua. Ngày của An, Bình, Chi trong 7 ngày gần nhất mà đã có dưới 15 phút (vd một phiên thử ngắn) được bù cho đủ, thành thêm một phiên Học một mình đã kết thúc; ngày khác đã có thì giữ nguyên. Dòng kết quả ghi `study: … demo days added, … topped up to 15 min`.
+- Không ai học thật thì streak đứt sau một ngày (21/12 chạy seed, sáng 22/12 An còn 0). **Chạy lại sáng hôm bảo vệ** (trước giờ demo) để An, Bình, Chi có streak và biểu đồ tuần có số; phần học hôm đó để làm trực tiếp.
 
 Lệnh chạy được khi image backend đã có `dist/db/seed-demo.js`, tức là sau khi PR #194 vào `main` và server đã cập nhật (`van-hanh.md` mục 5.1).
 

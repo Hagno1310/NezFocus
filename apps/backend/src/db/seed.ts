@@ -10,11 +10,16 @@ import { seedReports } from '../modules/safety/reports.seed.js';
 import { seedServers } from '../modules/servers/servers.seed.js';
 import { seedStudy } from '../modules/study/study.seed.js';
 import { seedTasks } from '../modules/study/tasks/tasks.seed.js';
-import { seedUsers } from '../modules/users/users.seed.js';
+import { seedUsers, type SeedAccounts } from '../modules/users/users.seed.js';
 import type { Db } from './db.module.js';
 import * as schema from './schema.js';
 
-export type SeedContext = { db: Db; ids: SnowflakeGenerator; now: Date };
+export type SeedContext = {
+  db: Db;
+  ids: SnowflakeGenerator;
+  now: Date;
+  accounts?: SeedAccounts; // unset: dev accounts
+};
 
 // WORKFLOW 4.4: each module owner adds one line here, in dependency order (users first).
 const seeds: ((ctx: SeedContext) => Promise<void>)[] = [

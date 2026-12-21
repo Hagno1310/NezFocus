@@ -8,6 +8,7 @@
 | Luật bắt buộc cho người & agent      | [`AGENTS.md`](AGENTS.md), [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md)            |
 | Cài máy, chạy hằng ngày, xử lý sự cố | [`docs/getting-started.md`](docs/getting-started.md)                                  |
 | Server demo: deploy, log, DB, sự cố  | [`docs/van-hanh.md`](docs/van-hanh.md) (dựng máy: [`docs/deploy.md`](docs/deploy.md)) |
+| Dữ liệu demo, tài khoản demo         | [`docs/du-lieu-demo.md`](docs/du-lieu-demo.md) · `apps/backend/src/db/seed-demo.ts`   |
 | Ai làm gì, thứ tự giai đoạn          | [`docs/task-breakdown.md`](docs/task-breakdown.md)                                    |
 | Quy trình làm một task (skill, git)  | [`docs/WORKFLOW.md`](docs/WORKFLOW.md)                                                |
 | Thuật ngữ domain (dùng đúng tên)     | [`GLOSSARY.md`](GLOSSARY.md)                                                          |

@@ -84,6 +84,16 @@ const config: ExpoConfig = {
     predictiveBackGestureEnabled: true,
     // SRS 7.3.6: phase-change notifications on time (Android 12+ asks the user; 14+ starts off).
     permissions: ['android.permission.SCHEDULE_EXACT_ALARM'],
+    // NFR-MOB-11: the Expo template's overlay and androidx.biometric's (via expo-secure-store) are
+    // never used; the dev client keeps them. List: docs/phat-hanh-android.md.
+    blockedPermissions:
+      easProfile && easProfile !== 'development'
+        ? [
+            'android.permission.SYSTEM_ALERT_WINDOW',
+            'android.permission.USE_BIOMETRIC',
+            'android.permission.USE_FINGERPRINT',
+          ]
+        : [],
     // REQ-SRV-07 AC1: https://<APP_LINK_HOST>/invite/<code> opens the app (verified against
     // /.well-known/assetlinks.json, ANDROID_CERT_SHA256 on the backend). Dev: nezfocus://invite/<code>.
     intentFilters: [

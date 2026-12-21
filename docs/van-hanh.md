@@ -318,6 +318,17 @@ Bắt đầu từ `dc ps` và `dc logs --tail=100 <service>`.
 | Máy chậm, hết RAM                                      | `docker stats --no-stream`, `free -h`. Tạm thời `dc restart <service>` nặng nhất, rồi báo nhóm.                                                                                                          |
 | SSH báo `Connection refused` / treo sau vài lần gõ sai | fail2ban chặn IP của bạn 10 phút. Chờ, hoặc người khác gỡ: `sudo fail2ban-client set sshd unbanip <IP của bạn>`.                                                                                         |
 
+LiveKit hoặc email lỗi thì phần còn lại vẫn chạy (NFR-AVAIL-05; test `apps/backend/test/degraded.e2e-spec.ts`, `mail.e2e-spec.ts`):
+
+- **LiveKit chết:**
+  - chat, Học một mình, đồng hồ và pha của phiên phòng vẫn chạy (đồng hồ do backend giữ);
+  - người đang ở phòng giữ ghế, app hiện "Đang kết nối lại…" và tự nối lại khi LiveKit sống;
+  - người mới bấm vào phòng nhận Toast "Chưa vào được phòng" kèm nút thử lại;
+  - tắt mic, mời ra, xoá phòng vẫn trả 204, lỗi gọi LiveKit chỉ ghi `warn` trong log backend.
+- **Email chết:**
+  - request gửi mã vẫn trả 200, vì job nằm trong hàng đợi, thử 3 lần rồi ghi `error` (dòng "Không nhận được email mã" ở trên);
+  - người dùng không nhận được mã thì dùng "Gửi lại mã" hoặc "Đăng nhập bằng mật khẩu", lối vào luôn có (spec 01 S-AUTH-03).
+
 Lỗi mới, không nằm trong bảng: chép log (mục 4), mở issue bằng `/triage`, ghi giờ xảy ra và thao tác trước đó.
 
 ## <a id="vh-10"></a>10. Hạn và giới hạn cần nhớ

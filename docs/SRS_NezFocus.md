@@ -6,8 +6,8 @@ _(Kiến trúc lõi theo mô hình Discord, định vị sản phẩm: Study/Foc
 
 | Thuộc tính            | Giá trị                                                                                   |
 | --------------------- | ----------------------------------------------------------------------------------------- |
-| **Phiên bản**         | 1.14 |
-| **Trạng thái**        | **Baseline v1.14** (CR-31, 05/12/2026) — bản gốc hiện hành |
+| **Phiên bản**         | 1.15 |
+| **Trạng thái**        | **Baseline v1.15** (CR-32, 21/12/2026) — bản gốc hiện hành |
 | **Ngày**              | 04/12/2026 · v1.12 03/12/2026 · v1.11 05/11/2026 · v1.10 01/11/2026 · v1.9 30/10/2026 · v1.8 23/10/2026 · v1.7 22/10/2026 · v1.6 21/10/2026 · v1.5 19/10/2026 · v1.4 17/10/2026 · v1.3 16/10/2026 · v1.2 08/10/2026 · v1.1 baseline 29/09/2026 · v1.0 phát hành 15/09/2026 |
 | **Chuẩn tham chiếu**  | ISO/IEC/IEEE 29148:2018 (Requirements Engineering)                                        |
 | **Đối tượng sử dụng** | Product Owner · Backend Team · Mobile Team · DevOps Team · QA Team · Giảng viên hướng dẫn |
@@ -173,11 +173,12 @@ _(Kiến trúc lõi theo mô hình Discord, định vị sản phẩm: Study/Foc
 | 1.12      | 03/12/2026 | Team NezFocus | **Baseline v1.12 (CR-29)** | Áp dụng CR-29 (bảng hỏi bước 3 của web quản trị W1–W3, #34; chi tiết `SRS_v1.2_change_notes.md` mục 34): (1) API việc báo cáo của admin nhận mã việc `case_no`; thêm endpoint đếm cho badge, route ảnh bằng chứng của admin, `GET /admin/accounts`, bộ lọc `subject`; `q` tìm cả username người bị báo cáo (5.3, ADMIN-03); (2) khóa tài khoản lưu ở `users.suspended_at` / `suspended_until`, không đổi `account_status` (8.2, 8.4.6); thêm `servers.removed_at`, `servers.name_search` (8.2, ADMIN-05); (3) khóa tài khoản đóng phiên bằng close `4004` + `revoke_reason: suspended`, bỏ `4011` (11.2); (4) luật chuyển Owner tự động khi khóa vĩnh viễn (SAFE-02); `seen` của request xử lý, biên nhận sau `40901`, cách đếm "Bị admin xử lý n lần", câu chữ theo spec (ADMIN-03, ADMIN-05); (5) định nghĩa chỉ số Tổng quan (ADMIN-02), `range` của Nhật ký (ADMIN-06); `user_daily_activity` ghi ở cả IDENTIFY và RESUME (8.2). |
 | 1.13      | 04/12/2026 | Team NezFocus | **Baseline v1.13 (CR-30)** | Áp dụng CR-30 (#213, chi tiết `SRS_v1.2_change_notes.md` mục 35): NFR-MAINT-02 tính coverage theo dòng; backend đo unit + e2e chung một lượt, vì service và repository được test với Postgres thật chứ không mock Drizzle. Ngưỡng giữ nguyên. |
 | 1.14      | 05/12/2026 | Team NezFocus | **Baseline v1.14 (CR-31)** | Áp dụng CR-31 (#191, chi tiết `SRS_v1.2_change_notes.md` mục 36): MVP-Đồ án không tích hợp công cụ crash report (Sentry); NFR-OBS-03, KPI Crash-free sessions và phần đo của NFR-MOB-08 chuyển v1.x; bỏ dòng Sentry khỏi checklist 9.6. Lỗi ở pilot thu qua phản hồi người dùng và hàng đợi báo cáo. |
+| 1.15      | 21/12/2026 | Team NezFocus | **Baseline v1.15 (CR-32)** | Áp dụng CR-32 (#194, chi tiết `SRS_v1.2_change_notes.md` mục 37): MVP-Đồ án không chạy pilot, demo trên 1 VPS bằng dữ liệu seed; mục tiêu KPI 2.7, NFR-AVAIL-01 và load test 9.4 (cùng NFR-SCALE-01, mức tải của NFR-PERF-04) chuyển v1.x; checklist 9.6 thay load test bằng dữ liệu demo và tổng duyệt luồng 2.6; thêm DEC-45 (tên miền demo `nezfocus.campusgig.tech`). |
 | 1.10      | 01/11/2026 | Team NezFocus | **Baseline v1.10 (CR-27)** | Áp dụng CR-27 (yêu cầu phần quản trị của đề bài môn học; chi tiết Phụ lục 11.14):<br>(1) **Web quản trị** cho đội vận hành — client thứ hai, chỉ dành cho admin; app bỏ mục "Quản trị" (DEC-44).<br>(2) **Tài khoản admin tách khỏi tài khoản người dùng** (`admin_accounts`), một cấp, tạo và sửa bằng menu CLI trên máy chủ; bỏ `users.is_platform_admin`.<br>(3) REQ-SAFE-02 lên Must / MVP-Đồ án; Mục 4.11 mới REQ-ADMIN-01…06: đăng nhập, Tổng quan, Báo cáo, Người dùng, Server, Nhật ký quản trị.<br>(4) Hành động mới: Đặt lại hồ sơ, Mở khóa sớm; khóa / đặt lại hồ sơ / gỡ server kèm lý do người bị xử lý thấy; mục hộp thư `profile_reset`, `server_removed`; tab Báo cáo của server ghi "Đội ngũ NezFocus" cho việc admin xử lý.<br>(5) Endpoint nhóm Admin; bảng `admin_accounts`, `admin_sessions`, `user_daily_activity`; `users.suspension_reason`; `platform_audit_logs` sửa. |
 
 ### <a id="s-0-2"></a>0.2. Nhật ký quyết định (Decision Log)
 
-> DEC-01…DEC-18 được team **chốt ngày 29/09/2026** (baseline v1.1). DEC-19…DEC-29 được bổ sung ở v1.2 qua CR-01 (rà soát 02–08/10/2026). DEC-30…DEC-36 bổ sung ở v1.3 qua CR-02 (16/10/2026). DEC-37…DEC-39 bổ sung và DEC-20 sửa ở v1.4 qua CR-03 (17/10/2026). DEC-40…DEC-42 bổ sung ở v1.5 qua CR-04 (19/10/2026). **(v1.9)** DEC-43 bổ sung; DEC-03, DEC-18, DEC-20, DEC-40, DEC-41 sửa qua CR-16, CR-20, CR-23, CR-25 (30/10/2026). Thay đổi bất kỳ quyết định nào phải qua quy trình Change Request (Mục 0.4). Lý do kỹ thuật chi tiết của các lựa chọn công nghệ xem ADR (Mục 7.6).
+> DEC-01…DEC-18 được team **chốt ngày 29/09/2026** (baseline v1.1). DEC-19…DEC-29 được bổ sung ở v1.2 qua CR-01 (rà soát 02–08/10/2026). DEC-30…DEC-36 bổ sung ở v1.3 qua CR-02 (16/10/2026). DEC-37…DEC-39 bổ sung và DEC-20 sửa ở v1.4 qua CR-03 (17/10/2026). DEC-40…DEC-42 bổ sung ở v1.5 qua CR-04 (19/10/2026). **(v1.9)** DEC-43 bổ sung; DEC-03, DEC-18, DEC-20, DEC-40, DEC-41 sửa qua CR-16, CR-20, CR-23, CR-25 (30/10/2026). **(v1.15)** DEC-45 bổ sung qua CR-32 (21/12/2026). Thay đổi bất kỳ quyết định nào phải qua quy trình Change Request (Mục 0.4). Lý do kỹ thuật chi tiết của các lựa chọn công nghệ xem ADR (Mục 7.6).
 
 | ID         | Chủ đề                                         | Quyết định                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | Lý do tóm tắt                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             | Trạng thái                                                                      | Ngày                            | Mục liên quan                                    |
 | ---------- | ---------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------- | ------------------------------- | ------------------------------------------------ |
@@ -225,6 +226,7 @@ _(Kiến trúc lõi theo mô hình Discord, định vị sản phẩm: Study/Foc
 | DEC-42     | Hạn của Task | Giờ mặc định 23:59; không được đặt thời điểm đã qua khi tạo hoặc đổi hạn (`40017`); việc đã quá hạn sửa trường khác vẫn giữ hạn cũ. | Sinh viên đặt hạn theo ngày; hạn trong quá khứ làm việc vừa tạo đã quá hạn và sai lời nhắc. | Đã chốt | 19/10/2026 | REQ-STUDY-06, 11.1 |
 | DEC-43     | Ngưỡng Qualified Day = 15 phút | **(v1.9 — CR-23)** Qualified Day là local day có tổng focused minutes **≥ 15**. Con số không đổi; quyết định này ghi lại lý do. | Thấp hơn một vòng Pomodoro 25 phút nên một vòng bị cắt ngang từ phút 15 vẫn giữ chuỗi (ngày bận, mùa thi); đủ cao để vào phòng cho có không giữ được chuỗi; ngưỡng thấp giữ thói quen thay vì bỏ cuộc sau một ngày bận. Đã cân nhắc 25 phút (đúng một vòng), không chọn vì một vòng bị gián đoạn là mất chuỗi. | Đã chốt | 30/10/2026 | 1.3, 2.7, REQ-STUDY-03, REQ-STUDY-17 |
 | DEC-44     | Web quản trị & tài khoản admin riêng | **(v1.10, CR-27)** Quản trị nền tảng là **web** cho đội vận hành, không có trong app. Tài khoản admin nằm ở bảng `admin_accounts` riêng, không dùng được trong app; một cấp admin; tạo, đặt mật khẩu, đổi tên, vô hiệu hóa chỉ qua menu CLI trên máy chủ — web chỉ đăng nhập và dùng. | Đề bài môn học yêu cầu phần quản trị. Việc admin là việc ngồi bàn với bảng và bằng chứng; app gọn hơn khi không có nhánh quản trị. Tách tài khoản bỏ hẳn các trường hợp admin bị báo cáo, bị khóa, làm Owner; chỉ người vào được máy chủ mới tạo được admin. | Đã chốt | 01/11/2026 | REQ-SAFE-02, REQ-ADMIN-* |
+| DEC-45     | Tên miền triển khai MVP-Đồ án | **(v1.15, CR-32)** Server demo dùng tên miền con `nezfocus.campusgig.tech` của một tên miền nhóm đã có: `nezfocus.campusgig.tech` cho deep link, trang mời, `assetlinks.json`, Privacy Policy và Điều khoản; `api.`, `files.`, `turn.`, `admin.` đứng trước tên đó cho API (kể cả LiveKit), object storage, TURN/TLS và web quản trị. Mọi chỗ ghi `nezfocus.app` trong SRS là tên miền production định hướng; ở MVP-Đồ án đọc thay bằng `nezfocus.campusgig.tech` (vd `api.nezfocus.app` → `api.nezfocus.campusgig.tech`). | Không mua tên miền mới cho đồ án; tên miền con đủ cho chứng chỉ Let's Encrypt và App Links. App ghi tên miền lúc build, nên đổi tên miền phải build lại app. | Đã chốt | 21/12/2026 | REQ-SRV-07, REQ-VC-08, 5.3, 7.1.1, 9.6 |
 | **TBD-01** | Tham vấn pháp lý **Nghị định 147/2024/NĐ-CP**  | **Cần kiểm tra / tham vấn người có chuyên môn pháp lý** xem NezFocus khi phát hành công khai tại Việt Nam có thuộc diện áp dụng hay không và nghĩa vụ cụ thể (vd: xác thực tài khoản bằng số điện thoại, tài khoản người dưới 16 tuổi do cha mẹ đăng ký). SRS **không** khẳng định chi tiết nghĩa vụ.<br>**(v1.2)** Cần theo dõi thêm: dự thảo sửa đổi NĐ 147 (đưa tin 09/2026, chưa ban hành) về quyền tương tác của trẻ 13–16 tuổi; nghĩa vụ về dữ liệu trẻ em trong Luật Bảo vệ dữ liệu cá nhân 2025. Phải đóng trước khi làm REQ-BKLG-22. | Chưa có ý kiến pháp lý.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   | **TBD** — phải đóng trước khi phát hành công khai; không chặn MVP-Đồ án nội bộ. | —                               | 2.9                                              |
 
 ### <a id="s-0-3"></a>0.3. Quy ước đọc tài liệu (Document Conventions)
@@ -424,7 +426,7 @@ Discord là nền tảng đa mục đích, không tối ưu cho việc học. Ne
 
 - Internet tối thiểu 1 Mbps cho voice, 3 Mbps cho video 720p.
 - Thiết bị: **Android ≥ 8.0 (API 26)** (iOS: DEC-30), RAM ≥ 3GB (NFR-MOB-05).
-- Ở mức đồ án: tối đa ~200 user đồng thời khi demo/pilot.
+- Ở mức đồ án: **(v1.15, CR-32)** không chạy pilot; demo trên 1 VPS (2 vCPU, 4GB RAM) bằng dữ liệu seed và vài tài khoản thử của nhóm, không đặt mục tiêu số user đồng thời (trước đó: tối đa ~200 user đồng thời khi demo/pilot).
 - **(v1.3)** Build Android bằng EAS Build (cloud) hoặc Android SDK cục bộ; phát triển hằng ngày trên điện thoại Android thật (Expo Go khi chưa có native module, sau đó development build), không bắt buộc Android Studio. iOS (máy Mac/EAS + Apple Developer Program) chỉ cần khi iOS vào phạm vi (DEC-30).
 
 **Phụ thuộc:**
@@ -468,7 +470,7 @@ Discord là nền tảng đa mục đích, không tối ưu cho việc học. Ne
 
 ### <a id="s-2-7"></a>2.7. Chỉ số thành công sản phẩm (Success Metrics / KPI)
 
-| KPI                                  | Định nghĩa                                                                                                           | Mục tiêu đồ án (pilot ≥ 30 user thật trong 2 tuần) |
+| KPI                                  | Định nghĩa                                                                                                           | Mục tiêu khi có pilot (v1.x, CR-32)                |
 | ------------------------------------ | -------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------- |
 | Account completion rate 🔁           | **(v1.10, duyệt W3 02/11/2026 — thay Verification rate:** từ v1.9 tài khoản chỉ được tạo khi nhập đúng mã email nên tỉ lệ xác thực luôn 100%**)** % tài khoản mới (đã nhập đúng mã) hoàn tất màn Hoàn tất tài khoản trong 24h (`users.terms_accepted_at`); chỉ tính tài khoản đã qua 24h hoặc đã hoàn tất | ≥ 70%                                              |
 | Activation rate 🔁                   | % user mới đạt ≥ 15 focused minutes (Room Session hoặc Solo Session) trong 24h **kể từ lúc xác thực email** (DEC-27) | ≥ 50%                                              |
@@ -479,6 +481,8 @@ Discord là nền tảng đa mục đích, không tối ưu cho việc học. Ne
 | Group study ratio                    | % focused minutes từ Room Session (so với Solo Session)                                                              | Theo dõi                                           |
 | Task completion                      | % task có deadline được chuyển `done` trước deadline                                                                 | Theo dõi                                           |
 | Crash-free sessions                  | % phiên không crash (Android)                                                                           | **v1.x** (v1.14, CR-31): không đo ở pilot         |
+
+**(v1.15, CR-32)** MVP-Đồ án không chạy pilot (trước đó: ≥ 30 user thật trong 2 tuần), nên không nghiệm thu các KPI trên; mục tiêu giữ cho pilot ở v1.x. Trang Tổng quan của web quản trị (REQ-ADMIN-02) vẫn tính các chỉ số từ CSDL, trên dữ liệu demo.
 
 **Tracking plan (analytics) — v1.x (v1.7, CR-09):** MVP-Đồ án không gửi event analytics; các KPI ở trên đo từ CSDL giao dịch. **(v1.14, CR-31)** Crash-free sessions cần công cụ crash report (NFR-OBS-03) nên chuyển v1.x cùng công cụ đó. Danh sách event dưới đây là kế hoạch cho v1.x:
 
@@ -1106,7 +1110,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 
 ## <a id="s-6"></a>6. YÊU CẦU PHI CHỨC NĂNG (NON-FUNCTIONAL REQUIREMENTS)
 
-> Cột **Mục tiêu đồ án** là tiêu chí nghiệm thu của MVP-Đồ án (đo trên môi trường demo/pilot). Cột **Production** là mục tiêu định hướng khi phát hành rộng — **không** dùng để nghiệm thu đồ án. Điều kiện đo mặc định: backend đặt tại region Singapore hoặc Việt Nam, client ở Việt Nam trên wifi ≥ 20 Mbps hoặc 4G, thiết bị tham chiếu tầm trung (Mục 9.3).
+> Cột **Mục tiêu đồ án** là tiêu chí nghiệm thu của MVP-Đồ án (đo trên môi trường demo; v1.15, CR-32: không có pilot). Cột **Production** là mục tiêu định hướng khi phát hành rộng — **không** dùng để nghiệm thu đồ án. Điều kiện đo mặc định: backend đặt tại region Singapore hoặc Việt Nam, client ở Việt Nam trên wifi ≥ 20 Mbps hoặc 4G, thiết bị tham chiếu tầm trung (Mục 9.3).
 
 ### <a id="s-6-1"></a>6.1. Hiệu năng (NFR-PERF)
 
@@ -1115,7 +1119,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 | NFR-PERF-01 | Độ trễ từ lúc gửi tin tới lúc client khác trong channel nhận `MESSAGE_CREATE`  | P95 < 300ms                 | P95 < 100ms cùng region            |
 | NFR-PERF-02 | Độ trễ audio end-to-end trong voice. **Cách đo (v1.3):** WebRTC `getStats()` của LiveKit, RTT/2 + jitter buffer delay + playout delay, lấy P95 trong phiên 10 phút giữa 2 máy Android trên wifi và 4G                                            | P95 < 250ms                 | P95 < 150ms, P99 < 250ms           |
 | NFR-PERF-03 | Mở channel: hiển thị tin từ cache cục bộ / tải xong 50 tin mới nhất từ backend | < 100ms / P95 < 500ms       | < 100ms / P95 < 300ms              |
-| NFR-PERF-04 | REST API (không tính upload)                                                   | P95 < 300ms ở 50 req/s tổng | P95 < 200ms ở 1,000 req/s/instance |
+| NFR-PERF-04 | REST API (không tính upload)                                                   | P95 < 300ms; **(v1.15, CR-32)** mức tải 50 req/s đo bằng load test 9.4, v1.x | P95 < 200ms ở 1,000 req/s/instance |
 | NFR-PERF-05 | Join voice tới lúc có audio 2 chiều                                            | P95 < 3s                    | P95 < 2s                           |
 | NFR-PERF-06 | Sai lệch đồng hồ Focus giữa các client trong cùng session                      | < 1s                        | < 500ms                            |
 
@@ -1123,7 +1127,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 
 | ID           | Yêu cầu                     | Mục tiêu đồ án                                                                                    | Production                                                                                                                                                                                                                                             |
 | ------------ | --------------------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| NFR-SCALE-01 | Kết nối WebSocket đồng thời | 500 trên 1 instance (load test)                                                                   | ≥ 100,000 toàn cluster, 50,000/node, scale ngang qua Redis/NATS                                                                                                                                                                                        |
+| NFR-SCALE-01 | Kết nối WebSocket đồng thời | **(v1.15, CR-32)** v1.x cùng load test 9.4 (trước đó: 500 trên 1 instance)                                                                   | ≥ 100,000 toàn cluster, 50,000/node, scale ngang qua Redis/NATS                                                                                                                                                                                        |
 | NFR-SCALE-02 | Message store               | PostgreSQL, index `(channel_id, id DESC)`, đủ cho ≥ 1 triệu tin với NFR-PERF-03                   | ScyllaDB partition `(channel_id, bucket)`. **Lưu ý:** bucket theo thời gian giới hạn _kích thước_ partition, **không** giải quyết hot-write của một channel cực nóng; hot-write xử lý bằng rate limit + request coalescing + cache tin mới nhất (8.3). |
 | NFR-SCALE-03 | Voice                       | 1 LiveKit node, ≥ 10 room đồng thời × 10 người audio                                              | LiveKit cluster auto-scale theo số room, chọn node còn nhiều capacity nhất                                                                                                                                                                             |
 | NFR-SCALE-04 | Kiến trúc                   | Module không truy cập bảng của module khác trực tiếp (qua service interface) để tách được service | Microservices tách theo module                                                                                                                                                                                                                         |
@@ -1148,7 +1152,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 
 | ID           | Yêu cầu                                                                                                                                          | Mục tiêu đồ án                    | Production                          |
 | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------- | ----------------------------------- |
-| NFR-AVAIL-01 | Uptime                                                                                                                                           | ≥ 99% trong 2 tuần pilot          | ≥ 99.9%/tháng (~43.8 phút downtime) |
+| NFR-AVAIL-01 | Uptime                                                                                                                                           | **(v1.15, CR-32)** v1.x — không có pilot (trước đó: ≥ 99% trong 2 tuần pilot) | ≥ 99.9%/tháng (~43.8 phút downtime) |
 | NFR-AVAIL-02 | Không mất tin nhắn đã ACK                                                                                                                        | PostgreSQL WAL + backup hằng ngày | Replication factor ≥ 3              |
 | NFR-AVAIL-03 | App tự reconnect + RESUME khi mất Gateway < 60 giây, không cần user thao tác; không mất event (5.4)                                              | Bắt buộc                          | Bắt buộc                            |
 | NFR-AVAIL-04 | Voice tự kết nối lại khi mạng đổi (wifi↔4G) hoặc SFU node lỗi                                                                                    | ≤ 10 giây                         | ≤ 5 giây                            |
@@ -1160,7 +1164,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
 | ------------ | ----------------------------------------------------------------------------------------------------------------------- | -------------------------------------- | ---------------------------- |
 | NFR-OBS-01   | Log JSON có `request_id`, `user_id`; **(09/11/2026, CR-28 #21)** metrics Prometheus (latency, error rate, throughput, số kết nối WS, số room voice) chuyển v1.x | Log JSON | Prometheus + Grafana + alerting |
 | NFR-OBS-02   | Tracing OpenTelemetry cho luồng gửi tin → fanout → push (**09/11/2026, CR-28 #21:** chuyển v1.x) | Không | Toàn hệ thống |
-| NFR-OBS-03   | Crash & error reporting mobile (Sentry `@sentry/react-native`) kèm source map, phân biệt iOS/Android và phiên bản app   | **(v1.14, CR-31)** **v1.x** — MVP không tích hợp; lỗi ở pilot thu qua phản hồi người dùng và hàng đợi báo cáo | Bắt buộc                     |
+| NFR-OBS-03   | Crash & error reporting mobile (Sentry `@sentry/react-native`) kèm source map, phân biệt iOS/Android và phiên bản app   | **(v1.14, CR-31)** **v1.x** — MVP không tích hợp; lỗi thu qua phản hồi người dùng thử và hàng đợi báo cáo | Bắt buộc                     |
 | NFR-OBS-04   | Analytics tách khỏi CSDL giao dịch (tracking plan 2.7)                                                                  | Event lưu bảng riêng/dịch vụ analytics<br>**(v1.7)** **v1.x** — MVP không gửi event analytics (2.7). | ETL sang data warehouse (R3) |
 | NFR-MAINT-01 | TypeScript `strict` cả app và backend; ESLint + Prettier; CI chạy lint + typecheck + test cho mọi PR                    | Bắt buộc                               | Bắt buộc                     |
 | NFR-MAINT-02 | Code coverage (tính theo dòng): module Permission & Study ≥ 80%, toàn backend ≥ 60%, logic app (store/use case) ≥ 50%. **(v1.13, CR-30)** Backend đo unit + e2e (Postgres thật) chung một lượt; app và `packages/shared` đo unit test | Bắt buộc                               | ≥ 70% toàn bộ                |
@@ -1272,7 +1276,7 @@ Xem Mục 3 (điều hướng, sitemap, trạng thái màn hình), `DESIGN.md`, 
  │ messages)│ │ resume,  │     Bên ngoài: FCM/APNs · Email provider ·
  └──────────┘ │ BullMQ)  │               Google/Apple OIDC · Sentry (v1.x)
               └──────────┘
- Triển khai: Docker Compose trên 1 VM (hoặc PaaS), 1 domain nezfocus.app cho deep link.
+ Triển khai: Docker Compose trên 1 VM (hoặc PaaS), 1 domain nezfocus.app cho deep link (MVP-Đồ án: nezfocus.campusgig.tech, DEC-45).
 ```
 
 **(v1.10)** Web quản trị (`apps/admin`, tệp tĩnh do reverse proxy phục vụ ở `admin.nezfocus.app`) gọi REST `/admin/*` của cùng backend qua reverse proxy; không dùng Gateway hay LiveKit. Module Admin của backend có thêm menu CLI quản lý tài khoản admin, chạy trên máy chủ (Mục 4.11).
@@ -2652,9 +2656,9 @@ CREATE TABLE removal_toasts_shown (notification_id TEXT PRIMARY KEY, shown_at IN
 | Gateway                     | IDENTIFY/HEARTBEAT/RESUME/INVALID_SESSION, replay đúng thứ tự `s`                                     | Test client `ws` tự viết                                      | Mỗi PR                          |
 | E2E mobile                  | Luồng UF-01…UF-07 trên simulator/emulator                                                             | **Maestro**                                                   | Hằng đêm + trước release        |
 | Thủ công trên thiết bị thật | Voice/call, notification nền, khóa màn hình, deep link, mạng yếu                                      | Checklist 9.3                                                 | Mỗi release                     |
-| Load                        | Gateway & REST                                                                                        | **k6**                                                        | Trước buổi bảo vệ & trước pilot |
+| Load                        | Gateway & REST                                                                                        | **k6**                                                        | **v1.x** (v1.15, CR-32)         |
 | Bảo mật                     | OWASP MASVS (mức L1) cho app, OWASP API Top 10 cho backend, `npm audit`                               | Checklist + công cụ quét                                      | Trước release                   |
-| Usability                   | 5 sinh viên thực hiện UF-02, UF-04, UF-06                                                             | Quan sát + SUS                                                | 1 lần trước pilot               |
+| Usability                   | 5 sinh viên thực hiện UF-02, UF-04, UF-06                                                             | Quan sát + SUS                                                | 1 lần trước buổi bảo vệ         |
 
 ### <a id="s-9-2"></a>9.2. Bộ test trọng điểm
 
@@ -2687,6 +2691,8 @@ CREATE TABLE removal_toasts_shown (notification_id TEXT PRIMARY KEY, shown_at IN
 | Trạng thái app                | Foreground, nền < 30s, nền > 5 phút, khóa màn hình, bị vuốt tắt (kill), máy khởi động lại                                                                                  |
 
 ### <a id="s-9-4"></a>9.4. Mục tiêu load test (k6)
+
+> **(v1.15, CR-32)** Load test là **v1.x**: MVP-Đồ án demo trên 1 VPS 2 vCPU / 4GB với vài người dùng thử, không chạy pilot. Bảng dưới giữ làm mục tiêu khi có pilot.
 
 | Kịch bản | Tải                                                                            | Tiêu chí đạt                                  |
 | -------- | ------------------------------------------------------------------------------ | --------------------------------------------- |
@@ -2734,7 +2740,9 @@ CREATE TABLE removal_toasts_shown (notification_id TEXT PRIMARY KEY, shown_at IN
 - [ ] Data safety (Google Play) và App Privacy (App Store) khai báo đúng dữ liệu thu thập.
 - [ ] Rating độ tuổi phù hợp DEC-18.
 - **(v1.14, CR-31)** Bỏ "Sentry nhận được crash từ bản release": công cụ crash report là v1.x (NFR-OBS-03).
-- [ ] Load test 9.4 đạt; diễn tập khôi phục backup (NFR-BACKUP-03).
+- [ ] Diễn tập khôi phục backup (NFR-BACKUP-03).
+- [ ] **(v1.15, CR-32)** Server demo có dữ liệu seed và tài khoản demo; tổng duyệt luồng demo 2.6 trên bản preview, 2 máy Android khác hãng (thay pilot).
+- **(v1.15, CR-32)** Bỏ "Load test 9.4 đạt": load test là v1.x.
 
 <sub>[↑ Về Mục lục](#muc-luc)</sub>
 
@@ -2918,8 +2926,8 @@ CREATE TABLE removal_toasts_shown (notification_id TEXT PRIMARY KEY, shown_at IN
 | Mascot "Runtime"              | `Des/nez-mascot/` (`MASCOT_BRIEF.md`, file Rive cho `@rive-app/react-native`, v1.11 CR-28 #16)                                        | Có sẵn                                                    |
 | Repository mobile & backend   | _(điền link)_                                                                                                   | Cần bổ sung                                               |
 | OpenAPI spec                  | Sinh tự động tại `/api/docs` của môi trường dev                                                                 | Theo DoD 9.6                                              |
-| Privacy Policy & Điều khoản   | `https://nezfocus.app/privacy`, `https://nezfocus.app/terms`                                                    | Cần soạn trước pilot                                      |
-| Runbook sự cố & khôi phục     | Thư mục `docs/runbooks` trong repo                                                                              | Cần soạn trước pilot                                      |
+| Privacy Policy & Điều khoản   | `https://nezfocus.app/privacy`, `https://nezfocus.app/terms`                                                    | Cần soạn trước buổi bảo vệ                                |
+| Runbook sự cố & khôi phục     | Thư mục `docs/runbooks` trong repo                                                                              | Cần soạn trước buổi bảo vệ                                |
 
 ### <a id="s-11-5"></a>11.5. Tổng hợp thay đổi so với v1.0 (sửa mâu thuẫn & thiếu sót)
 

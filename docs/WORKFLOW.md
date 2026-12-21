@@ -31,14 +31,14 @@ Gõ lệnh skill là việc của người; phần lớn skill này không tự 
 | Viết mô tả PR                                                                                | `/pr`                                                                       |
 | Lỗi khó, lỗi chập chờn, chậm                                                                 | `/diagnosing-bugs`                                                          |
 | Phiên dài, chuyển sang phiên mới                                                             | `/handoff`                                                                  |
-| Lỗi / yêu cầu mới từ pilot cần phân loại                                                     | `/triage`                                                                   |
+| Lỗi / yêu cầu mới từ tổng duyệt demo cần phân loại                                           | `/triage`                                                                   |
 | Thử nhanh một ý tưởng UI / state rồi bỏ                                                      | `/prototype`                                                                |
 
 ## 3. Từ kế hoạch tới ticket
 
 **Ticket của P0–P4 đã có sẵn** (05/11/2026): viết từ `task-breakdown.md` theo cùng luật của `/to-tickets` (lát cắt dọc, mỗi ticket vừa một phiên agent, ghi quan hệ chặn nhau) cộng phần riêng của dự án (màn hình + trạng thái + frame, các bước 👤 / 🤖), rồi đăng hàng loạt lên GitHub Issues bằng script: milestone = giai đoạn, issue cha (nhãn `spec`) = một dòng task, issue con = ticket. Quy ước body: [`agents/issue-tracker.md`](agents/issue-tracker.md).
 
-**Việc mới về sau** (lỗi pilot, tính năng thêm, việc tách ra khi làm): `/grilling` chốt chỗ chưa rõ → `/to-spec` (nếu là cả một cụm) → `/to-tickets`. Ticket do `/to-tickets` tạo phải theo cùng quy ước body, lấy một issue đã có cùng loại làm mẫu (ticket backend, ticket màn hình, ticket hợp đồng).
+**Việc mới về sau** (lỗi tổng duyệt, tính năng thêm, việc tách ra khi làm): `/grilling` chốt chỗ chưa rõ → `/to-spec` (nếu là cả một cụm) → `/to-tickets`. Ticket do `/to-tickets` tạo phải theo cùng quy ước body, lấy một issue đã có cùng loại làm mẫu (ticket backend, ticket màn hình, ticket hợp đồng).
 
 Khi SRS hoặc spec đổi: sửa luôn các ticket chưa đóng có chép AC / trạng thái bị ảnh hưởng (SRS vẫn là nguồn).
 
@@ -209,7 +209,7 @@ Dùng thay mục 5 khi issue cha có nhiều ticket con không phụ thuộc nha
 | 5    | 👤      | Kéo integration branch, làm các bước 👤 của từng ticket con                                                                                                                              |
 | 6    | 👤      | Push, bảo agent mở PR (`Closes` mọi ticket con; 🤖 tick dòng trong `tien-do.md`); người kia review, CI xanh → Squash and merge                                                           |
 
-Cụm việc chưa có issue cha (ý tưởng mới, yêu cầu từ pilot): `/grilling` chốt chỗ chưa rõ → `/to-spec` → `/to-tickets` → rồi như trên.
+Cụm việc chưa có issue cha (ý tưởng mới, yêu cầu từ người dùng thử): `/grilling` chốt chỗ chưa rõ → `/to-spec` → `/to-tickets` → rồi như trên.
 
 **Luật khi chạy song song**
 

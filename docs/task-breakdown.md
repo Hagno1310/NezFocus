@@ -29,7 +29,7 @@ B  ──  khung app    ──►  Solo Session  ──►  bạn bè, DM       
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Module backend | `auth`, `users`, `servers`, `channels`, `permissions`, `messaging` (cả tệp đính kèm, ghim, tin hệ thống, trạng thái đã đọc), `safety`, `admin` | `gateway` (cả presence, typing, phát event), `notifications` (push FCM, Hộp thư), `friends` + kênh DM, `voice` (LiveKit), `calls`, `study` (Room / Solo Session, phút học, streak, thống kê) |
 | Màn hình       | 01 Auth, 02 Home & Chat, 07 Cá nhân, 08 Cài đặt server / kênh (trừ S-SET-07), S-MOD-01…03, web quản trị W1–W4                                  | Khung app (điều hướng, theme, component chung), 03 Phòng học, 04 Tab Học, 06 Thông báo, 09 DM / Bạn bè / Gọi, S-SET-07, S-MOD-04, 05                                                         |
-| Việc chung     | Seed dữ liệu dev                                                                                                                               | EAS build, kiểm thử trên máy thật, chuẩn bị pilot                                                                                                                                            |
+| Việc chung     | Seed dữ liệu dev                                                                                                                               | EAS build, kiểm thử trên máy thật, server demo                                                                                                                                               |
 
 Task Board và Việc cần làm (STUDY-05, 06, 08) nằm ở **A** dù thuộc module `study`, để cân tải: phần của B ở giai đoạn 3 rất nặng. Web quản trị là React + Vite (giống NezFocus Web), nên ai đã quen React web thì nhận dễ hơn.
 
@@ -63,7 +63,7 @@ Ký hiệu: **Chờ** = phụ thuộc task của người kia; **Gỡ chờ** = 
 | P1-A3 | A     | ROLE-01, 02, 03 role + quyền theo kênh + S-SET-02, S-SET-06 (phần Quyền)                                                                                                                                     | —            |
 | P1-A4 | A     | AUTH-07 đăng xuất & phiên, AUTH-08 quên mật khẩu (S-AUTH-05), AUTH-14 đổi mật khẩu, AUTH-06 hồ sơ (S-ME-01, 02, 03)                                                                                          | —            |
 | P1-A5 | A     | Cài đặt cá nhân còn lại: S-ME-04 Quyền riêng tư (gồm công tắc "Cho phép tin nhắn từ thành viên server" cho DM-02), S-ME-05 Thông báo, S-ME-06 Giao diện / ngôn ngữ / múi giờ (luật đổi múi giờ của STUDY-03) | —            |
-| P1-A6 | A     | Gửi email thật: SMTP qua hàng đợi BullMQ, mẫu song ngữ vi/en, Mailpit cho dev (thay việc in mã ra log của P0-2.2; pilot cần)                                                                                 | —            |
+| P1-A6 | A     | Gửi email thật: SMTP qua hàng đợi BullMQ, mẫu song ngữ vi/en, Mailpit cho dev (thay việc in mã ra log của P0-2.2; server demo cần)                                                                           | —            |
 | P1-B1 | B     | STUDY-15 luật tính phút học (lõi backend, test kỹ)                                                                                                                                                           | —            |
 | P1-B2 | B     | STUDY-10 Solo Session + S-STUDY-02, thông báo đếm giờ khi khóa máy                                                                                                                                           | —            |
 | P1-B3 | B     | STUDY-03 streak, STUDY-17 thống kê + S-STUDY-01, S-STUDY-03                                                                                                                                                  | —            |
@@ -107,7 +107,7 @@ Mảng Học của B ở P1 gần như không phụ thuộc A (chỉ cần đăn
 
 **Xong P3 khi** trên điện thoại thật: vào Phòng học bằng voice (kể cả mạng chặn UDP), chạy Room Session chung, khóa máy vẫn được báo chuyển pha và tính đủ phút; gọi 1-1 có push khi app ở nền; sửa / xóa / trả lời / react, gửi ảnh, ghim; kiểm duyệt, rời / xóa / chuyển quyền server, xóa tài khoản, báo cáo vi phạm.
 
-### P4 — Việc cần làm, Hộp thư, web quản trị, pilot
+### P4 — Việc cần làm, Hộp thư, web quản trị, server demo
 
 | Task  | Người | Việc                                                                                                          | Chờ / Gỡ chờ                |
 | ----- | ----- | ------------------------------------------------------------------------------------------------------------- | --------------------------- |
@@ -116,10 +116,10 @@ Mảng Học của B ở P1 gần như không phụ thuộc A (chỉ cần đăn
 | P4-A3 | A     | Tạo `apps/admin` (React + Vite), ADMIN-01 đăng nhập + CLI tài khoản admin (W4)                                | —                           |
 | P4-A4 | A     | SAFE-02 + ADMIN-03 Báo cáo (W1), ADMIN-04, 05 Người dùng & Server (W2), ADMIN-02, 06 Tổng quan & Nhật ký (W3) | —                           |
 | P4-B1 | B     | NOTIF-05 Hộp thư + S-NOTI-01                                                                                  | —                           |
-| P4-B2 | B     | EAS bản preview, checklist DoD (SRS 9.6), chạy pilot                                                          | —                           |
-| P4-AB | A + B | Sửa lỗi pilot, OpenAPI sinh từ code, báo cáo + slide                                                          | —                           |
+| P4-B2 | B     | EAS bản preview, checklist DoD (SRS 9.6), server demo                                                         | —                           |
+| P4-AB | A + B | Sửa lỗi tổng duyệt, OpenAPI sinh từ code, báo cáo + slide                                                     | —                           |
 
-**Xong P4 khi** trên bản preview, luồng demo SRS 2.6 chạy trọn (đăng ký → tạo Study Server → mời bạn → chat → phòng học → Room Session → streak và việc cần làm → gọi 1-1); đội vận hành xử lý được một báo cáo trên web quản trị; pilot đã chạy và có số KPI.
+**Xong P4 khi** trên bản preview, luồng demo SRS 2.6 chạy trọn (đăng ký → tạo Study Server → mời bạn → chat → phòng học → Room Session → streak và việc cần làm → gọi 1-1); đội vận hành xử lý được một báo cáo trên web quản trị; server demo có dữ liệu seed và đã tổng duyệt luồng 2.6 trên 2 máy Android (CR-32, không chạy pilot).
 
 ## 4. Phạm vi
 

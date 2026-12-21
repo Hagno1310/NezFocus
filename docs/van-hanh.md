@@ -8,7 +8,30 @@ Dành cho cả nhóm, kể cả người không tham gia deploy: vào server, xe
 > 2. Dán nội dung `.env.prod` (mật khẩu DB, khóa JWT, SMTP, FCM) vào chat, issue, PR hay ảnh chụp màn hình.
 > 3. Sửa dữ liệu bằng tay trong DB khi chưa báo nhóm và chưa có backup mới (mục 8).
 
-## 1. Bức tranh chung
+## Mục lục
+
+- [1. Bức tranh chung](#vh-1)
+- [2. Vào server](#vh-2)
+  - [2.1. Lần đầu: xin quyền SSH](#vh-2-1)
+  - [2.2. Hằng ngày](#vh-2-2)
+- [3. Xem tình trạng](#vh-3)
+- [4. Xem log](#vh-4)
+- [5. Đưa bản mới lên](#vh-5)
+  - [5.1. Code backend, migration, cấu hình `infra/`](#vh-5-1)
+  - [5.2. Web quản trị](#vh-5-2)
+  - [5.3. App Android](#vh-5-3)
+  - [5.4. Đổi cấu hình trong `.env.prod`](#vh-5-4)
+  - [5.5. Quay về bản trước](#vh-5-5)
+- [6. Tài khoản](#vh-6)
+- [7. Database](#vh-7)
+  - [7.1. DBeaver (khuyên dùng)](#vh-7-1)
+  - [7.2. Không có DBeaver: `psql` trên server](#vh-7-2)
+  - [7.3. Sửa dữ liệu bằng tay](#vh-7-3)
+- [8. Backup](#vh-8)
+- [9. Xử lý sự cố](#vh-9)
+- [10. Hạn và giới hạn cần nhớ](#vh-10)
+
+## <a id="vh-1"></a>1. Bức tranh chung
 
 Một VPS (thuevpsgiare.com, gói VPS NVME R2: 2 vCPU, 4GB RAM, 35GB, Ubuntu 24.04, IP `103.14.49.34`) chạy toàn bộ phía server bằng Docker Compose. App Android không nằm ở đây: bản preview build trên EAS rồi cài vào máy.
 
@@ -44,9 +67,9 @@ Trên server, mọi thứ nằm ở `/home/deploy/nezfocus` (bản clone của r
 
 Bản gốc của `.env.prod` do Hiếu giữ (máy Hiếu và trình quản lý mật khẩu). Cần một giá trị trong đó thì hỏi trực tiếp, không gửi qua nhóm chat.
 
-## 2. Vào server
+## <a id="vh-2"></a>2. Vào server
 
-### 2.1. Lần đầu: xin quyền SSH
+### <a id="vh-2-1"></a>2.1. Lần đầu: xin quyền SSH
 
 Server chỉ cho đăng nhập bằng SSH key, không có mật khẩu. Mỗi người một key riêng.
 
@@ -75,20 +98,20 @@ Server chỉ cho đăng nhập bằng SSH key, không có mật khẩu. Mỗi ng
      IdentitiesOnly yes
    ```
 
-### 2.2. Hằng ngày
+### <a id="vh-2-2"></a>2.2. Hằng ngày
 
 ```sh
 ssh nezfocus-vps          # vào server
 exit                      # ra
 ```
 
-Mọi lệnh ở các mục sau gõ **trong server** (sau `ssh nezfocus-vps`), trừ khi ghi "trên máy mình". `dc` là lệnh tắt đã cài sẵn cho `docker compose -f ~/nezfocus/infra/docker-compose.prod.yml --env-file ~/nezfocus/infra/.env.prod`, gõ ở thư mục nào cũng được.
+Mọi lệnh ở các mục sau gõ **trong server** (sau `ssh nezfocus-vps`), trừ khi ghi "trên máy mình". `dc` là lệnh tắt đã cài sẵn cho `docker compose -f ~/nezfocus/infra/docker-compose.prod.yml --env-file ~/nezfocus/infra/.env.prod`, gõ ở thư mục nào cũng được. `admin-cli` mở menu tài khoản admin (mục 6).
 
 Chạy một lệnh mà không ở lại server: `ssh nezfocus-vps "bash -ic 'dc ps'"`.
 
 **Bị khóa ngoài SSH** (mất key, sửa nhầm cấu hình SSH): vào panel thuevpsgiare.com → VPS → nút **Console**, đăng nhập `root` bằng mật khẩu trên panel. Console là cửa dự phòng duy nhất, đừng đổi mật khẩu root khi chưa báo nhóm.
 
-## 3. Xem tình trạng
+## <a id="vh-3"></a>3. Xem tình trạng
 
 ```sh
 dc ps                                   # các service; mọi dòng "Up", backend "(healthy)"
@@ -100,7 +123,7 @@ df -h /                                 # ổ đĩa (35GB)
 
 Server khởi động lại (reboot, mất điện) thì Docker tự bật lại mọi service (`restart: unless-stopped`), không cần làm gì.
 
-## 4. Xem log
+## <a id="vh-4"></a>4. Xem log
 
 ```sh
 dc logs -f backend                      # theo dõi trực tiếp, Ctrl+C để thoát
@@ -114,9 +137,9 @@ dc logs migrate                         # migration của lần deploy gần nh�
 
 Mỗi service giữ tối đa 3 × 10MB log; log cũ hơn tự mất. Cần giữ lại thì chép ra: `dc logs --since=2h backend > ~/loi-$(date +%F).log`, rồi trên máy mình `scp nezfocus-vps:loi-*.log .`.
 
-## 5. Đưa bản mới lên
+## <a id="vh-5"></a>5. Đưa bản mới lên
 
-### 5.1. Code backend, migration, cấu hình `infra/`
+### <a id="vh-5-1"></a>5.1. Code backend, migration, cấu hình `infra/`
 
 1. PR merge vào `main`.
 2. Chờ CI của commit merge xanh: GitHub → tab **Actions** → workflow **CI** trên `main`. Bước `backend-image` đẩy image mới lên GHCR; chưa xanh mà deploy thì server vẫn lấy image cũ.
@@ -130,7 +153,7 @@ Mỗi service giữ tối đa 3 × 10MB log; log cũ hơn tự mất. Cần gi�
 
 4. Đổi `infra/Caddyfile` thì thêm `dc restart caddy` (Caddy không tự đọc lại file).
 
-### 5.2. Web quản trị
+### <a id="vh-5-2"></a>5.2. Web quản trị
 
 Server không build được web (VPS 4GB). **Trên máy mình**, ở thư mục repo, trên `main` mới nhất:
 
@@ -141,11 +164,11 @@ scp -r apps/admin/dist/. nezfocus-vps:nezfocus/infra/admin-dist/
 
 Không cần khởi động lại gì; tải lại trang (Ctrl+F5).
 
-### 5.3. App Android
+### <a id="vh-5-3"></a>5.3. App Android
 
 App không nằm trên server. Có thay đổi ở `apps/mobile` hay `packages/shared` thì build bản preview mới (trên máy mình): `pnpm --filter mobile build:preview`, rồi gửi link APK. Chi tiết: [`getting-started.md`](getting-started.md) mục 9.6. Đổi API theo kiểu app cũ không gọi được thì nhắc mọi người cài bản mới.
 
-### 5.4. Đổi cấu hình trong `.env.prod`
+### <a id="vh-5-4"></a>5.4. Đổi cấu hình trong `.env.prod`
 
 ```sh
 nano ~/nezfocus/infra/.env.prod         # sửa, Ctrl+O Enter để lưu, Ctrl+X để thoát
@@ -154,7 +177,7 @@ dc up -d                                # chỉ tạo lại service có biến b
 
 Đổi trong `.env.prod` trên server thì báo người giữ bản gốc (mục 1) để sửa theo.
 
-### 5.5. Quay về bản trước
+### <a id="vh-5-5"></a>5.5. Quay về bản trước
 
 Mỗi commit trên `main` có image riêng, tag `sha-<7 ký tự đầu của commit>` (xem ở GitHub → Packages → `nezfocus-backend`). Bản mới lỗi:
 
@@ -165,20 +188,23 @@ dc up -d backend
 
 Migration không chạy ngược: bản mới đã đổi bảng (xóa / đổi tên cột) thì bản cũ có thể lỗi theo. Khi đó sửa tiến (PR sửa lỗi) thay vì quay lui. Sửa xong nhớ đặt lại `BACKEND_IMAGE=…:latest`.
 
-## 6. Tài khoản
+## <a id="vh-6"></a>6. Tài khoản
 
 - **Người dùng app** tự đăng ký trong app (mã gửi qua email). Khóa / mở tài khoản, xử lý báo cáo: trên web quản trị.
-- **Admin web quản trị** chỉ tạo, đặt lại mật khẩu, đổi tên, vô hiệu hóa được bằng menu trên server (DEC-44). Menu hỏi mật khẩu nên chạy có `-t` (**trên máy mình**):
+- **Admin web quản trị** chỉ tạo, đặt lại mật khẩu, đổi tên, vô hiệu hóa được bằng menu trên server (DEC-44):
 
   ```sh
-  ssh -t nezfocus-vps "bash -ic 'dc exec backend node dist/modules/admin/cli/admin-cli.js'"
+  ssh nezfocus-vps
+  admin-cli
   ```
+
+  `admin-cli` là lệnh tắt cho `dc exec backend node dist/modules/admin/cli/admin-cli.js`. Ở máy dev dùng `pnpm --filter backend admin`, nhưng script đó biên dịch TypeScript rồi chạy với `.env` của máy dev; image production chỉ có code đã build, không có pnpm và mã nguồn, nên trên server gọi thẳng file JS trong container backend.
 
   Quên mật khẩu admin: cũng menu này, mục đặt lại mật khẩu.
 
-## 7. Database
+## <a id="vh-7"></a>7. Database
 
-### 7.1. DBeaver (khuyên dùng)
+### <a id="vh-7-1"></a>7.1. DBeaver (khuyên dùng)
 
 DBeaver đủ dùng, không cần cài thêm. Postgres chỉ mở cho chính server (`127.0.0.1:5432`), nên DBeaver vào qua SSH bằng đúng key ở mục 2.
 
@@ -195,9 +221,11 @@ DBeaver đủ dùng, không cần cài thêm. Postgres chỉ mở cho chính ser
    - Tick **Read-only connection**. Chỉ bỏ tick khi thật sự cần sửa (mục 7.3).
 5. **Test Connection** → Finish. Lần đầu DBeaver có thể đòi tải driver PostgreSQL: đồng ý.
 
+   Báo `EOFException` / `The connection attempt failed`: SSH vào được nhưng Postgres không nghe trên VPS. Trên server `ss -ltn | grep 5432` phải có `127.0.0.1:5432`; không có thì server chưa chạy bản compose mới nhất (`~/nezfocus/infra/update.sh`). Báo lỗi SSH (`Auth fail`) thì key chưa được thêm (mục 2.1).
+
 Bảng nằm ở `nezfocus` → `Schemas` → `public`; lịch sử migration ở schema `drizzle`. Id (Snowflake) là số rất lớn: copy dưới dạng chữ, đừng để Excel đổi thành số mũ.
 
-### 7.2. Không có DBeaver: `psql` trên server
+### <a id="vh-7-2"></a>7.2. Không có DBeaver: `psql` trên server
 
 ```sh
 dc exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'
@@ -205,7 +233,7 @@ dc exec postgres sh -c 'psql -U "$POSTGRES_USER" "$POSTGRES_DB"'
 
 Trong `psql`: `\dt` liệt kê bảng, `\d users` xem cột, `\q` thoát. Câu SQL kết thúc bằng `;`.
 
-### 7.3. Sửa dữ liệu bằng tay
+### <a id="vh-7-3"></a>7.3. Sửa dữ liệu bằng tay
 
 Hầu hết việc quản lý (khóa người dùng, xóa server, xử lý báo cáo) có trên web quản trị và được ghi Nhật ký; ưu tiên làm ở đó. Bắt buộc phải sửa trong DB thì:
 
@@ -216,7 +244,7 @@ Hầu hết việc quản lý (khóa người dùng, xóa server, xử lý báo 
 
 Không sửa bảng `drizzle.__drizzle_migrations` và không đổi cấu trúc bảng bằng tay: đổi cấu trúc phải qua migration trong code (PR).
 
-## 8. Backup
+## <a id="vh-8"></a>8. Backup
 
 - Tự chạy 3:30 sáng mỗi ngày, giữ 7 ngày, ở `~/backups/` trên server: `db-<ngày>.dump` (database) và `files-<ngày>.tar.gz` (ảnh, tệp). Nhật ký: `tail ~/backups/backup.log`.
 - Chạy ngay (trước khi sửa tay, trước buổi demo): `~/nezfocus/infra/backup/backup.sh`.
@@ -224,7 +252,7 @@ Không sửa bảng `drizzle.__drizzle_migrations` và không đổi cấu trúc
 - Nhà cung cấp VPS cũng backup hằng ngày nhưng không cam kết gì (điều khoản của họ), nên không dựa vào đó.
 - Khôi phục: runbook của P4-B2.2 (#192). Khôi phục ghi đè toàn bộ dữ liệu hiện tại, chỉ làm khi cả nhóm đồng ý.
 
-## 9. Xử lý sự cố
+## <a id="vh-9"></a>9. Xử lý sự cố
 
 Bắt đầu từ `dc ps` và `dc logs --tail=100 <service>`.
 
@@ -247,7 +275,7 @@ Bắt đầu từ `dc ps` và `dc logs --tail=100 <service>`.
 
 Lỗi mới, không nằm trong bảng: chép log (mục 4), mở issue bằng `/triage`, ghi giờ xảy ra và thao tác trước đó.
 
-## 10. Hạn và giới hạn cần nhớ
+## <a id="vh-10"></a>10. Hạn và giới hạn cần nhớ
 
 | Thứ                       | Hạn / giới hạn                                                            |
 | ------------------------- | ------------------------------------------------------------------------- |

@@ -6,12 +6,24 @@ Một lệnh đổ đủ dữ liệu mẫu lên server demo (#194, SRS 9.6): 16 
 
 Trước khi chạy lần đầu, tạo một bản backup (`van-hanh.md` mục 8). Dữ liệu demo không có lệnh gỡ, muốn bỏ thì khôi phục từ bản backup đó.
 
-```bash
-ssh nezfocus-vps
-read -rs DEMO_PASSWORD && export DEMO_PASSWORD     # gõ mật khẩu rồi Enter; không hiện ra, không vào history
-dc exec -e DEMO_PASSWORD backend node dist/db/seed-demo.js
-unset DEMO_PASSWORD
-```
+Dán **từng dòng một**, Enter, chờ xong mới dán dòng sau. Dán cả khối một lần thì dòng `dc exec` bị dòng `read` nuốt làm mật khẩu, nên lệnh seed không chạy và không in gì.
+
+1. `ssh nezfocus-vps`: chờ thấy dấu nhắc `deploy@…:~$`.
+2. Dán dòng dưới, Enter. Khi hiện `Mật khẩu demo:`, gõ mật khẩu rồi Enter. Ký tự gõ không hiện ra là bình thường; mật khẩu cũng không vào lịch sử lệnh.
+
+   ```bash
+   read -rsp "Mật khẩu demo: " DEMO_PASSWORD && export DEMO_PASSWORD && echo
+   ```
+
+3. Chạy seed. Mất vài giây, in ra các dòng kết quả bên dưới.
+
+   ```bash
+   dc exec -e DEMO_PASSWORD backend node dist/db/seed-demo.js
+   ```
+
+4. Xóa mật khẩu khỏi phiên: `unset DEMO_PASSWORD`.
+
+Báo `seed-demo needs DEMO_PASSWORD` là bước 2 chưa chạy (hoặc đã thoát SSH). Báo `breaks the sign-up password rules` là mật khẩu chưa đúng luật đăng ký.
 
 Mật khẩu demo do nhóm tự chọn, dùng chung cho mọi tài khoản demo. Nó phải theo luật mật khẩu lúc đăng ký và khác `NezFocus@2026` (mật khẩu dev, ai đọc repo cũng biết). Lưu nó ở chỗ nhóm cất mật khẩu, **không** ghi vào repo, issue hay PR.
 

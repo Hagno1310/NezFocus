@@ -1,6 +1,6 @@
 import { Ban, Info } from 'lucide-react-native';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { Linking, ScrollView, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import { countOf, friendsStore } from '../../../domain/friends/friends';
 import { homeStore } from '../../../domain/servers/homeStore';
@@ -12,11 +12,12 @@ import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { Text } from '../../../shared/ui/Text';
 import { ConnectionBanner } from '../../gateway/components/ConnectionBanner';
 import { useOnline } from '../../gateway/hooks/useOnline';
+import { legalUrl } from '../../auth/legal';
 import { useSaveSetting, useSettings } from '../hooks/useSettings';
 import { blockedValue } from '../privacyText';
 
 // S-ME-04: who may DM me (REQ-DM-02, per server), "Hiện hoạt động học" (AUTH-05, CR-24), the
-// block list. Every switch saves on touch; offline (or before READY) every control is disabled.
+// block list, and (NFR-PRIV-01, #193) the Terms / Privacy pages. Every switch saves on touch; offline (or before READY) every control is disabled.
 export function PrivacyScreen({
   onBack,
   onOpenBlocked,
@@ -24,7 +25,7 @@ export function PrivacyScreen({
   onBack: () => void;
   onOpenBlocked: () => void;
 }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   // P2-B2.3 (#112): S-ME-04 row value = people I blocked.
   const blockedCount = useStore(friendsStore, (s) => countOf(s, 'blocked'));
   const { colors } = useTheme();
@@ -100,6 +101,19 @@ export function PrivacyScreen({
           value={blockedValue(t, blockedCount)}
           onPress={onOpenBlocked}
           disabled={!online}
+        />
+        <SectionLabel style={styles.section}>
+          {t('me.legalSection')}
+        </SectionLabel>
+        <SettingsRow
+          label={t('me.terms')}
+          onPress={() => void Linking.openURL(legalUrl('terms', i18n.language))}
+        />
+        <SettingsRow
+          label={t('me.privacyPolicy')}
+          onPress={() =>
+            void Linking.openURL(legalUrl('privacy', i18n.language))
+          }
         />
       </ScrollView>
     </View>

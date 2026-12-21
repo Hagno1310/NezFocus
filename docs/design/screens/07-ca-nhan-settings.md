@@ -160,9 +160,9 @@ Xóa thành công → mọi phiên bị thu hồi, mọi link mời của server
 
 ## S-ME-04 · Quyền riêng tư
 
-**Mục đích:** ai được nhắn tin cho mình, ai thấy mình đang học, danh sách chặn.
+**Mục đích:** ai được nhắn tin cho mình, ai thấy mình đang học, danh sách chặn; đọc lại Điều khoản và Chính sách quyền riêng tư (NFR-PRIV-01, 21/12/2026).
 **REQ:** DM-02, AUTH-05 (hoạt động học, CR-24), STUDY-10, FRIEND-03. (Analytics chuyển sang v1.x — CR-09 mục 7; tải bản sao dữ liệu chuyển sang v1.x — CR-09 mục 8.)
-**Mở từ:** "Quyền riêng tư" ở S-ME-02. **Đi tới:** 09 S-DM-04 `blocked` ("Danh sách chặn"): mở màn Bạn bè với tab "Đã chặn" chọn sẵn; Back quay về S-ME-04 (không về màn Bạn bè). Không có màn danh sách chặn riêng.
+**Mở từ:** "Quyền riêng tư" ở S-ME-02. **Đi tới:** 09 S-DM-04 `blocked` ("Danh sách chặn"): mở màn Bạn bè với tab "Đã chặn" chọn sẵn; Back quay về S-ME-04 (không về màn Bạn bè). Không có màn danh sách chặn riêng. (21/12/2026, #193) "Điều khoản sử dụng" / "Chính sách quyền riêng tư" → trang `https://nezfocus.campusgig.tech/terms` · `/privacy` (DEC-45; tiếng Anh thêm `?lang=en`) trong trình duyệt ngoài, như link ở 01 S-ONB-01.
 
 ### Bố cục (`default`)
 ```
@@ -184,6 +184,9 @@ Xóa thành công → mọi phiên bị thu hồi, mọi link mời của server
 │ danh sách của phòng.                     │
 │ CHẶN                                     │
 │ 🚫 Danh sách chặn                1 người › │  → 09 S-DM-04 `blocked`
+│ PHÁP LÝ                                  │  (21/12/2026, #193)
+│ Điều khoản sử dụng                     › │  mở trình duyệt; bấm được cả khi offline
+│ Chính sách quyền riêng tư              › │
 ```
 
 ### Trạng thái
@@ -194,6 +197,8 @@ Xóa thành công → mọi phiên bị thu hồi, mọi link mời của server
 | `activity-off` 🆕 | (v1.9, CR-24 #1 — thay `solo-visible-on`) Tắt "Hiện hoạt động học" (lưu ngay): công tắc tắt, mô tả đổi. Một công tắc cho mọi hoạt động, kể cả học một mình; không ẩn tên trong danh sách người của phòng | "Không ai thấy bạn đang học hay đang ở phòng nào. Người trong phòng vẫn thấy bạn trong danh sách của phòng." |
 | `save-error` | Như 08: trả giá trị cũ + `Toast` | "Chưa lưu được thay đổi · Thử lại" |
 | `offline` | `Banner · offline`; mọi điều khiển `disabled` | — |
+
+Nhóm "PHÁP LÝ" (tiếng Anh "LEGAL" · "Terms of Service" · "Privacy Policy") thêm ở code 21/12/2026, chưa vẽ trên frame S-ME-04.
 
 Trong frame không còn hàng v1.x nào (kể cả hàng ẩn): analytics và tải bản sao dữ liệu không có node trên canvas. Bỏ ở v1.9 (CR-24): công tắc "Cho bạn bè thấy \"Đang học một mình\"" và state `solo-visible-on`. Ai thấy gì và dòng hoạt động hiện ở đâu: SRS REQ-AUTH-05 (spec 02 S-HOME-10, 09 FriendRow / header DM).
 

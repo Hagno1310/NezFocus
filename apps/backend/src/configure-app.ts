@@ -10,6 +10,8 @@ export const configureApp = (app: INestApplication) => {
     exclude: [
       { path: 'invite/:code', method: RequestMethod.GET },
       { path: '.well-known/assetlinks.json', method: RequestMethod.GET },
+      { path: 'terms', method: RequestMethod.GET },
+      { path: 'privacy', method: RequestMethod.GET },
     ],
   });
   app.useGlobalFilters(new HttpExceptionFilter());

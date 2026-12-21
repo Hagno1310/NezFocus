@@ -25,28 +25,48 @@ export const SAMPLE_USERS = [
   ['phuc.le', 'Phúc'],
   ['vu.dang', 'Vũ'],
   ['phong.vu', 'Phong'],
-].map(([username, displayName]) => ({
-  username,
-  displayName,
-  email: `${username}@gmail.com`, // an.nguyen@gmail.com is spec 01's address
-}));
+].map(([username, displayName]) => ({ username, displayName }));
+
+// Who the sample accounts are on this database: dev (seed.ts) or the demo server (seed-demo.ts).
+export type SeedAccounts = {
+  password: string;
+  emailDomain: string;
+  createdAt?: (username: string) => Date; // unset: the seed run
+};
+
+// an.nguyen@gmail.com is spec 01's address.
+export const DEV_ACCOUNTS: SeedAccounts = {
+  password: DEV_PASSWORD,
+  emailDomain: 'gmail.com',
+};
+
+export const accountsOf = (ctx: SeedContext) => ctx.accounts ?? DEV_ACCOUNTS;
+export const sampleEmail = (ctx: SeedContext, localPart: string) =>
+  `${localPart}@${accountsOf(ctx).emailDomain}`;
 
 // Completed accounts (P0-2.2); a taken email or username is skipped so reruns never touch people's own accounts.
-export async function seedUsers({ db, ids, now }: SeedContext) {
-  const passwordHash = await new PasswordHasher().hash(DEV_PASSWORD);
+export async function seedUsers(ctx: SeedContext) {
+  const { db, ids, now } = ctx;
+  const accounts = accountsOf(ctx);
+  const passwordHash = await new PasswordHasher().hash(accounts.password);
   await db.transaction(async (tx) => {
     const created = await tx
       .insert(users)
       .values(
-        SAMPLE_USERS.map((u) => ({
-          id: ids.next(),
-          ...u,
-          passwordHash,
-          emailVerifiedAt: now,
-          termsVersion: TERMS_VERSION,
-          termsAcceptedAt: now,
-          accountCompletedAt: now,
-        })),
+        SAMPLE_USERS.map((u) => {
+          const at = accounts.createdAt?.(u.username) ?? now;
+          return {
+            id: ids.next(),
+            ...u,
+            email: sampleEmail(ctx, u.username),
+            passwordHash,
+            emailVerifiedAt: at,
+            termsVersion: TERMS_VERSION,
+            termsAcceptedAt: at,
+            accountCompletedAt: at,
+            createdAt: at,
+          };
+        }),
       )
       .onConflictDoNothing()
       .returning({ id: users.id });
@@ -67,7 +87,7 @@ export async function seedUsers({ db, ids, now }: SeedContext) {
       and(
         inArray(
           users.email,
-          SAMPLE_USERS.map((u) => u.email),
+          SAMPLE_USERS.map((u) => sampleEmail(ctx, u.username)),
         ),
         isNotNull(users.accountCompletedAt),
       ),

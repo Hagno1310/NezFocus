@@ -6,7 +6,7 @@ import {
 import { and, count, eq, inArray, isNull, lte, sql } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../../common/snowflake.js';
 import type { SeedContext } from '../../db/seed.js';
-import { DEMO_ADMIN, SECOND_ADMIN } from '../admin/admin.seed.js';
+import { DEMO_ADMIN, secondAdmin } from '../admin/admin.seed.js';
 import {
   adminAccounts,
   platformAuditLogs,
@@ -793,15 +793,14 @@ export async function seedReports(ctx: SeedContext) {
   const user = (username: string) => idOf.get(username)!;
   const nameOf = new Map(SAMPLE_USERS.map((u) => [u.username, u.displayName]));
 
+  const tramEmail = secondAdmin(ctx).email;
   const admins = await db
     .select({ id: adminAccounts.id, email: adminAccounts.email })
     .from(adminAccounts)
-    .where(
-      inArray(adminAccounts.email, [DEMO_ADMIN.email, SECOND_ADMIN.email]),
-    );
+    .where(inArray(adminAccounts.email, [DEMO_ADMIN.email, tramEmail]));
   const adminId = {
     hieu: admins.find((a) => a.email === DEMO_ADMIN.email)?.id,
-    tram: admins.find((a) => a.email === SECOND_ADMIN.email)?.id,
+    tram: admins.find((a) => a.email === tramEmail)?.id,
   };
   if (!adminId.hieu || !adminId.tram)
     return console.warn('reports: no Hiếu / Trâm admin, skipped');

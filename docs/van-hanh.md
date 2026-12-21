@@ -295,7 +295,7 @@ echo "fs.ls -l /buckets/nezfocus/public/avatars" | dc exec -T s3 weed shell
 - Chạy ngay (trước khi sửa tay, trước buổi demo): `~/nezfocus/infra/backup/backup.sh`.
 - Chép về máy mình (**trên máy mình**): `scp "nezfocus-vps:backups/db-*.dump" .`. Nên giữ một bản ngoài server trước buổi bảo vệ.
 - Nhà cung cấp VPS cũng backup hằng ngày nhưng không cam kết gì (điều khoản của họ), nên không dựa vào đó.
-- Khôi phục: runbook của P4-B2.2 (#192). Khôi phục ghi đè toàn bộ dữ liệu hiện tại, chỉ làm khi cả nhóm đồng ý.
+- Khôi phục: `docs/runbooks/khoi-phuc-backup.md` (diễn tập trên laptop và khôi phục thật). Khôi phục ghi đè toàn bộ dữ liệu hiện tại, chỉ làm khi cả nhóm đồng ý.
 
 ## <a id="vh-9"></a>9. Xử lý sự cố
 

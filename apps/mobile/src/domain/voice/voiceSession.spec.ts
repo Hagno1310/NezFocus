@@ -99,6 +99,16 @@ describe('join (REQ-VC-01, STUDY-02)', () => {
     expect(await session.join(A)).toBe('gone');
   });
 
+  it('NFR-AVAIL-05: LiveKit down → failed, no op 4, nothing stays joined; the next try works', async () => {
+    vi.spyOn(client, 'connect').mockRejectedValueOnce(
+      new Error('could not establish signal connection'),
+    );
+    expect(await session.join(A)).toBe('failed');
+    expect(call()).toBeNull();
+    expect(sent).toEqual([]);
+    expect(await session.join(A)).toBe('joined');
+  });
+
   it('leaving while the token is on its way: never connects', async () => {
     const joining = session.join(A);
     void session.leave();

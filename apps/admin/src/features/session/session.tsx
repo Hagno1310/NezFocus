@@ -75,6 +75,16 @@ export function RequireSession({ children }: { children: ReactNode }) {
   const query = useSessionQuery();
   const ended = useRef(false); // guards against a second end (expiry and a 40100 together)
   const [gone, setGone] = useState(false);
+
+  // Set before the sign-in page mounts and reads it (the redirect below renders first). Not once
+  // endSession ran: removeQueries makes this still-mounted query ask /me again, and its 40100
+  // would replace the notice that carries the email (spec W4 AC3; lost on slow CI runners).
+  const bootError = query.error;
+  useEffect(() => {
+    if (!ended.current && isSessionEnded(bootError))
+      setLoginNotice(bootError.body?.reason);
+  }, [bootError]);
+
   const [attempt, setAttempt] = useState(0);
   const boot = useBootPhase(query.isFetching && !query.data, attempt);
 
@@ -122,12 +132,6 @@ export function RequireSession({ children }: { children: ReactNode }) {
     crossTab.post('signed_out');
     endSession('signed_out');
   }, [endSession]);
-
-  // Set before the sign-in page mounts and reads it (the redirect below renders first).
-  const bootError = query.error;
-  useEffect(() => {
-    if (isSessionEnded(bootError)) setLoginNotice(bootError.body?.reason);
-  }, [bootError]);
 
   if (gone) return null;
   if (query.data)

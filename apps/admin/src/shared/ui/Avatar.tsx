@@ -1,5 +1,11 @@
 import { User } from 'lucide-react';
+import { API_BASE } from '../../data/api/client';
 import styles from './Avatar.module.css';
+
+// SRS 5.3 Upload: avatar / server icon URLs are paths relative to /api/v1 (`/media/…`); as is, the
+// browser asks the admin host itself and gets the SPA page back instead of the picture.
+export const mediaSrc = (src: string) =>
+  src.startsWith('/') && !src.startsWith(`${API_BASE}/`) ? API_BASE + src : src;
 
 const initial = (name: string) =>
   [...name.trim()][0]?.toLocaleUpperCase('vi') ?? '?';
@@ -18,7 +24,7 @@ export function Avatar({
   if (src)
     return (
       <img
-        src={src}
+        src={mediaSrc(src)}
         alt=""
         width={size}
         height={size}
@@ -58,7 +64,13 @@ export function ServerIcon({
   const className = `${styles.avatar} ${styles.server}`;
   if (src)
     return (
-      <img src={src} alt="" width={size} height={size} className={className} />
+      <img
+        src={mediaSrc(src)}
+        alt=""
+        width={size}
+        height={size}
+        className={className}
+      />
     );
   return (
     <span

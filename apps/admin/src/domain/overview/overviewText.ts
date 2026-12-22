@@ -122,6 +122,10 @@ export function updatedText(
 export const perBucket = (o: Pick<AdminOverview, 'bucket'>) =>
   o.bucket === 'week' ? 'mỗi tuần' : 'mỗi ngày';
 
+// First column of the chart tables (W3 › Bảng theo tuần): a row is a week at 90 days.
+export const bucketColumn = (o: Pick<AdminOverview, 'bucket'>) =>
+  o.bucket === 'week' ? 'Tuần' : 'Ngày';
+
 // The `role="img"` label of a chart (C-52 › Accessibility).
 export function chartSummary(
   o: Pick<AdminOverview, 'bucket' | 'points' | 'from' | 'to'>,

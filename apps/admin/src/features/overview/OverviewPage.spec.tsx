@@ -178,6 +178,24 @@ describe('S-ADM-OVR-01 Tổng quan', () => {
     ).toBe(kpiBefore);
   });
 
+  it('90 days as a table: one row per week, so the first column is "Tuần"', async () => {
+    open('/?range=90d');
+    await screen.findByText('Người hoạt động mỗi tuần');
+    const [users, minutes] = screen.getAllByRole('button', {
+      name: 'Xem dạng bảng',
+    });
+
+    fireEvent.click(users!);
+    fireEvent.click(minutes!);
+
+    for (const name of [/^Người dùng mỗi tuần/, /^Phút học mỗi tuần/]) {
+      const header = within(screen.getByRole('table', { name })).getAllByRole(
+        'columnheader',
+      )[0]!;
+      expect(header.textContent).toBe('Tuần');
+    }
+  });
+
   it('7 days labels every day; a wrong range in the URL is the default 30 days', async () => {
     open('/?range=7d');
     await screen.findByText('Cập nhật lúc 22:10');

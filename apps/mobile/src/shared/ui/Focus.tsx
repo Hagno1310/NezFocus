@@ -65,12 +65,15 @@ export function PhaseBadge({
     <View style={styles.badge}>
       <Icon as={icon} size={s === 'S' ? 'xs' : 'base'} color={color} />
       {/* One line of nested text: separate shrinking pieces cut "Tập trung · c… 24 ph…" in the
-          drawer though the row had room (thử máy 22/12/2026). */}
+          drawer though the row had room (thử máy 22/12/2026). C-05 keeps the whole phase label;
+          a 360 dp drawer is ~12 dp short of it, so S shrinks a little instead of cutting (#295). */}
       <Text
         variant={s === 'S' ? 'label' : 'body'}
         weight="600"
         color={color}
         numberOfLines={1}
+        adjustsFontSizeToFit={s === 'S'}
+        minimumFontScale={0.85}
         style={styles.shrink}
       >
         {label}

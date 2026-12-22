@@ -742,5 +742,6 @@ Bối cảnh: khi làm #184, backend có 131 endpoint trên NestJS 12 và zod 4.
 | 1 | OpenAPI 3.1 sinh từ registry endpoint trong `packages/shared/src/openapi` (route, schema request / response là export zod của `shared`, mã lỗi SRS 11.1) bằng `z.toJSONSchema` của zod; không dùng `nestjs-zod` / `@nestjs/swagger` | SRS 5.3 (ghi chú cuối) |
 | 2 | App và web quản trị dùng type, schema thẳng từ `packages/shared`; bỏ `openapi-typescript` / `openapi-fetch` | SRS 7.x (thư viện mobile, web quản trị, sơ đồ lớp), 9.x (dòng Contract) |
 | 3 | File `docs/api/openapi.json` (`pnpm --filter backend openapi`); `apps/backend/src/openapi/openapi.spec.ts` kiểm mọi route của controller có đúng một mục trong registry (khớp status, cách xác thực) và file khớp code; Swagger UI tại `/api/docs` chỉ ở dev | SRS 9.x, 11.4 |
+| 4 | Bỏ event DISPATCH `SESSIONS_REPLACE` khỏi danh sách 5.4: không REQ nào dùng, code không phát (đối chiếu event Gateway của #184) | SRS 5.4 |
 
 Kéo theo ngoài SRS: #184 sửa theo; thêm endpoint mới thì thêm mục vào registry cùng PR (test đỏ nếu thiếu) và chạy lại `pnpm --filter backend openapi`.

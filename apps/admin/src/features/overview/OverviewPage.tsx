@@ -14,6 +14,7 @@ import { useSearchParams } from 'react-router';
 import { adminOverview, serverClockOffset } from '../../data/repositories';
 import {
   axisTicks,
+  bucketColumn,
   chartSummary,
   hoursOf,
   kpiView,
@@ -270,7 +271,7 @@ function Charts({ o }: { o: AdminOverview }) {
         {usersTable ? (
           <ChartTable
             caption={`Người dùng ${per}, ${range}`}
-            columns={['Ngày', 'Người hoạt động', 'Người dùng mới']}
+            columns={[bucketColumn(o), 'Người hoạt động', 'Người dùng mới']}
             rows={newest.map((p) => [
               rowDate(p, o),
               p.active_users,
@@ -332,7 +333,7 @@ function Charts({ o }: { o: AdminOverview }) {
         {minutesTable ? (
           <ChartTable
             caption={`Phút học ${per}, ${range}`}
-            columns={['Ngày', 'Học nhóm', 'Học một mình', 'Tổng']}
+            columns={[bucketColumn(o), 'Học nhóm', 'Học một mình', 'Tổng']}
             rows={newest.map((p) => [
               rowDate(p, o),
               p.room_minutes,

@@ -10,6 +10,8 @@ import { StudyStatsService } from '../src/modules/study/study-stats.service.js';
 import { TasksService } from '../src/modules/study/tasks/tasks.service.js';
 import { DmService } from '../src/modules/channels/dm.service.js';
 import { ReadStatesService } from '../src/modules/messaging/read-states.service.js';
+import { InboxService } from '../src/modules/notifications/inbox.js';
+import { notifications } from '../src/modules/notifications/notifications.schema.js';
 import {
   channelPermissionOverwrites,
   channels,
@@ -302,5 +304,46 @@ describe('db:seed (e2e)', () => {
       return s?.last_read_message_id !== d.last_message_id;
     });
     expect(unread.map((d) => d.recipient.username)).toEqual(['chi.le']);
+  });
+
+  it("#305 06 › An's inbox: an item per seeded source, all listed; the fresh mentions and Giang's request unread", async () => {
+    await seed();
+    await seed();
+    const [an] = await db
+      .select({ id: users.id })
+      .from(users)
+      .where(eq(users.username, 'an.nguyen'));
+    const stored = await db
+      .select({ id: notifications.id })
+      .from(notifications)
+      .where(eq(notifications.userId, an!.id));
+    const page = await app.get(InboxService).page(an!.id);
+
+    // Nothing points at a source the inbox cannot show (REQ-NOTIF-05 "Gỡ khi nguồn biến mất").
+    expect(page.items).toHaveLength(stored.length);
+    expect(new Set(page.items.map((i) => i.type))).toEqual(
+      new Set([
+        'mention',
+        'friend_request',
+        'missed_call',
+        'task_assigned',
+        'reports_pending',
+        ...(page.items.some((i) => i.type === 'task_reminder')
+          ? ['task_reminder']
+          : []),
+      ]),
+    );
+    const unread = page.items.filter((i) => !i.read);
+    expect(unread.map((i) => i.type).sort()).toEqual([
+      'friend_request',
+      'mention',
+      'mention',
+    ]);
+    expect(page.unread_count).toBe(3);
+    // Newest first: the two fresh mentions (Chi after Dũng) lead the list.
+    expect(page.items.slice(0, 2).map((i) => i.type)).toEqual([
+      'mention',
+      'mention',
+    ]);
   });
 });

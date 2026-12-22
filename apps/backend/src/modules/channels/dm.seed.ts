@@ -1,6 +1,7 @@
 import { messageTypeCode, type CallSystemData } from '@nezfocus/shared';
 import { and, eq, inArray } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../../common/snowflake.js';
+import { fixed } from '../../db/fixture-time.js';
 import type { SeedContext } from '../../db/seed.js';
 import { pairKey } from '../friends/friends.repository.js';
 import { messages, readStates } from '../messaging/messages.schema.js';
@@ -78,10 +79,9 @@ const SAMPLE_DMS: [
   ['minh.do', [['2026-10-15T09:12', 'an', 'Cảm ơn nha']], true],
 ];
 
-const idAt = (at: string) =>
-  new SnowflakeGenerator(0, () => new Date(`${at}:00+07:00`).getTime()).next();
+const idAt = (at: Date) => new SnowflakeGenerator(0, () => at.getTime()).next();
 
-export async function seedDms({ db, ids }: SeedContext) {
+export async function seedDms({ db, ids, shiftDays }: SeedContext) {
   const names = ['an.nguyen', ...SAMPLE_DMS.map((d) => d[0])];
   const people = await db
     .select({ id: users.id, username: users.username })
@@ -97,7 +97,8 @@ export async function seedDms({ db, ids }: SeedContext) {
     if (!other) continue;
     const { low, high } = pairKey(an, other);
     const channelId = ids.next();
-    const rows = lines.map(([at, from, content]) => {
+    const rows = lines.map(([time, from, content]) => {
+      const at = fixed(shiftDays, `${time}:00+07:00`);
       const id = idAt(at);
       const authorId = from === 'an' ? an : other;
       const call: CallSystemData | null =
@@ -114,7 +115,7 @@ export async function seedDms({ db, ids }: SeedContext) {
         authorId,
         content: typeof content === 'string' ? content : '',
         ...(call && { type: messageTypeCode.call, systemData: call }),
-        createdAt: new Date(`${at}:00+07:00`),
+        createdAt: at,
       };
     });
     const last = rows.at(-1)!;

@@ -1,12 +1,16 @@
 import { realpathSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { addDays, localDateIn, Password } from '@nezfocus/shared';
+import { Password } from '@nezfocus/shared';
 import { drizzle } from 'drizzle-orm/node-postgres';
 import { SnowflakeGenerator } from '../common/snowflake.js';
 import { seedAdmins } from '../modules/admin/admin.seed.js';
 import { seedDms } from '../modules/channels/dm.seed.js';
 import { seedFriends } from '../modules/friends/friends.seed.js';
-import { seedMessages } from '../modules/messaging/messaging.seed.js';
+import {
+  seedMentions,
+  seedMessages,
+} from '../modules/messaging/messaging.seed.js';
+import { seedNotifications } from '../modules/notifications/notifications.seed.js';
 import { seedReports } from '../modules/safety/reports.seed.js';
 import { seedServers } from '../modules/servers/servers.seed.js';
 import { seedDemoStudy } from '../modules/study/demo-study.seed.js';
@@ -19,6 +23,7 @@ import {
 } from '../modules/users/users.seed.js';
 import type { Db } from './db.module.js';
 import * as schema from './schema.js';
+import { demoShiftDays, fixed } from './fixture-time.js';
 import type { SeedContext } from './seed.js';
 
 // The dev seed's order, with the study history dated back from today instead of 04's fixed weeks.
@@ -28,10 +33,12 @@ const demoSeeds: ((ctx: SeedContext) => Promise<void>)[] = [
   seedDemoStudy,
   seedTasks,
   seedMessages,
+  seedMentions,
   seedFriends,
   seedDms,
   seedAdmins,
   seedReports,
+  seedNotifications, // last: points at what the others made (#305)
 ];
 
 // RFC 2606: example.com never takes mail, so a reset code asked for a demo account reaches nobody.
@@ -47,19 +54,16 @@ export function demoAccounts(
     throw new Error('DEMO_PASSWORD must not be the public dev password');
   if (!Password.safeParse(password).success)
     throw new Error('DEMO_PASSWORD breaks the sign-up password rules');
-  // Sign-ups spread over the KPI window (SRS 2.7, 30 days), oldest first, so D7 and activation have a cohort.
-  const today = localDateIn(now.getTime(), 'Asia/Ho_Chi_Minh');
-  const last = SAMPLE_USERS.length - 1;
-  const daysAgo = new Map(
-    SAMPLE_USERS.map((u, i) => [u.username, 29 - Math.round((i * 27) / last)]),
-  );
+  // #305: all made the morning the oldest sample case happens (22/09 in the frames, 28 days back
+  // here), so no one writes or is reported before their account exists. Still in the 30-day
+  // KPI window (SRS 2.7) for a day after the run: seed again close to the demo.
+  const first = fixed(demoShiftDays(now), '2026-09-22T09:00:00+07:00');
+  const order = new Map(SAMPLE_USERS.map((u, i) => [u.username, i]));
   return {
     password,
     emailDomain: DEMO_EMAIL_DOMAIN,
     createdAt: (username) =>
-      new Date(
-        `${addDays(today, -(daysAgo.get(username) ?? 0))}T09:00:00+07:00`,
-      ),
+      new Date(first.getTime() + (order.get(username) ?? 0) * 10 * 60_000),
   };
 }
 
@@ -88,6 +92,7 @@ if (isEntry()) {
       ids: new SnowflakeGenerator(Number(process.env.WORKER_ID ?? 0)),
       now,
       accounts,
+      shiftDays: demoShiftDays(now),
     });
   } finally {
     await db.$client.end();

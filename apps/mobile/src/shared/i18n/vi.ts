@@ -1669,6 +1669,7 @@ export const vi = {
       noteAlone: 'Chỉ có bạn trong phòng. Bạn sẽ là người điều khiển.',
       roomDefault: 'Nghỉ dài: tắt · Cấu hình mặc định của phòng',
       action: 'Bắt đầu cho cả phòng',
+      forbidden: 'Bạn không còn quyền bắt đầu phiên học ở {{name}}',
     },
   },
   // 09 S-CALL-01 (P3-B6.3); spec 09 › Chốt 30/11/2026.

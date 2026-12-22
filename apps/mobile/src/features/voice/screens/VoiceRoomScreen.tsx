@@ -98,6 +98,7 @@ import {
   roomSessionsStore,
 } from '../../../domain/study/roomSessions';
 import { soloSecondsNow } from '../../../domain/study/solo';
+import { startFailure } from '../../../domain/study/startFailure';
 import { useSolo } from '../../study/hooks/useSolo';
 import { requestNotificationPermission } from '../../study/notificationPermission';
 import { leaveRoom } from '../leaveRoom';
@@ -151,6 +152,7 @@ export function VoiceRoomScreen({
     room.perms,
   );
   const [starting, setStarting] = useState(false);
+  const [startError, setStartError] = useState<string | null>(null);
   const [gridHeight, setGridHeight] = useState(0);
   const [controlling, setControlling] = useState(false);
   const [editing, setEditing] = useState(false);
@@ -346,9 +348,28 @@ export function VoiceRoomScreen({
   const begin = (cycle_config: CycleConfig, end_solo?: boolean) => {
     soloAtStart.current = end_solo ? soloMinutes() : null;
     if (end_solo) expectSoloEnd();
+    setStartError(null);
     start.mutate(
       { cycle_config, ...(end_solo && { end_solo }) },
-      { onSuccess: () => setStarting(false) },
+      {
+        onSuccess: () => setStarting(false),
+        // S-ROOM-03 `lost-access` / `gone` / `error` (#297); 40903 is the hook's `conflict`.
+        onError: (e) => {
+          const kind = startFailure(e);
+          if (kind === 'conflict') return;
+          if (kind === 'failed') {
+            setStartError(t('room.confirm.failed'));
+            return;
+          }
+          setStarting(false);
+          if (kind === 'gone') tell('gone', () => undefined);
+          else
+            showToast({
+              icon: Lock,
+              message: t('room.start.forbidden', { name: channel.name }),
+            });
+        },
+      },
     );
   };
 
@@ -724,11 +745,15 @@ export function VoiceRoomScreen({
         initial={defaultCycle}
         people={room.tiles.length}
         loading={start.isPending}
+        error={startError}
         // S-ROOM-03 `solo-confirm`: a Dialog over the sheet first while a Solo runs.
         onSubmit={(cycle) =>
           soloRunning ? setConfirm({ kind: 'solo-start', cycle }) : begin(cycle)
         }
-        onDismiss={() => setStarting(false)}
+        onDismiss={() => {
+          setStarting(false);
+          setStartError(null);
+        }}
       />
       {session && (
         <RoomControlSheet

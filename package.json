@@ -6,6 +6,7 @@
     "node": ">=22"
   },
   "scripts": {
+    "ac-coverage": "node scripts/ac-coverage.mjs",
     "dev:infra": "docker compose -f infra/docker-compose.yml up -d",
     "dev:backend": "pnpm --filter backend start:dev",
     "dev:mobile": "pnpm --filter mobile start",

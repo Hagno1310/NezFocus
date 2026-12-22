@@ -16,6 +16,7 @@ import { messages } from '../src/modules/messaging/messages.schema.js';
 import { notifications } from '../src/modules/notifications/notifications.schema.js';
 import { auditLogs } from '../src/modules/safety/audit-log.schema.js';
 import { reportTargets } from '../src/modules/safety/reports.schema.js';
+import { ReportsService } from '../src/modules/safety/reports.service.js';
 import {
   roles,
   serverMemberRoles,
@@ -191,6 +192,16 @@ describe('Admin report actions (e2e)', () => {
       targetId: c.messageId,
       details: { user_id: String(c.khanh.id) },
       note: 'Bán đề lần 2',
+    });
+    // The server's Báo cáo tab: "Đội ngũ NezFocus đã xóa tin · {giờ}", no admin name.
+    const tab = await app
+      .get(ReportsService)
+      .list(c.an.id, c.server.id, { status: 'handled', limit: 50 });
+    expect(tab.targets.find((t) => t.id === String(c.id))?.result).toEqual({
+      handled_by: { kind: 'admin' },
+      handled_via: 'admin',
+      handled_at: now.toISOString(),
+      actions: [expect.objectContaining({ type: 'delete_message' })],
     });
   });
 

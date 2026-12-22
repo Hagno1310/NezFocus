@@ -18,10 +18,10 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | FRIEND | 4 | 20 | 15 | 75% |
 | DM | 3 | 5 | 5 | 100% |
 | DMVC | 2 | 11 | 10 | 91% |
-| STUDY | 11 | 87 | 76 | 87% |
+| STUDY | 11 | 87 | 77 | 89% |
 | SAFE | 2 | 16 | 16 | 100% |
 | ADMIN | 6 | 33 | 32 | 97% |
-| **Tổng** | **73** | **387** | **327** | **84%** |
+| **Tổng** | **73** | **387** | **328** | **85%** |
 
 ## Từng AC
 
@@ -152,7 +152,7 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | REQ-MSG-01 | AC2 | có | `apps/backend/test/messages.e2e-spec.ts`, `packages/shared/src/messages/message.contract.spec.ts` |
 | REQ-MSG-01 | AC3 | có | `apps/backend/test/messages.e2e-spec.ts`, `packages/shared/src/messages/message.contract.spec.ts` |
 | REQ-MSG-01 | AC4 | **thiếu** |  |
-| REQ-MSG-01 | AC5 | có | `apps/mobile/src/domain/messages/chatRows.spec.ts` |
+| REQ-MSG-01 | AC5 | có | `apps/mobile/src/domain/messages/chatRows.spec.ts`, `apps/mobile/src/domain/messages/messageStore.spec.ts` |
 | REQ-MSG-02 | AC1 | có | `apps/mobile/src/domain/messages/markdown.spec.ts` |
 | REQ-MSG-02 | AC2 | **thiếu** |  |
 | REQ-MSG-02 | AC3 | **thiếu** |  |
@@ -286,7 +286,7 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | REQ-STUDY-01 | AC6 | có | `apps/backend/test/room-session.e2e-spec.ts`, `apps/backend/test/study-room-settings.e2e-spec.ts` +3 |
 | REQ-STUDY-01 | AC7 | có | `apps/backend/test/room-session.e2e-spec.ts` |
 | REQ-STUDY-01 | AC8 | có | `apps/backend/test/room-session.e2e-spec.ts`, `apps/backend/test/study-room-settings.e2e-spec.ts` |
-| REQ-STUDY-01 | AC9 | **thiếu** |  |
+| REQ-STUDY-01 | AC9 | có | `apps/backend/test/room-session.e2e-spec.ts` |
 | REQ-STUDY-01 | AC10 | có | `apps/backend/test/room-session.e2e-spec.ts`, `apps/mobile/src/domain/study/roomView.spec.ts` |
 | REQ-STUDY-02 | AC1 | **thiếu** |  |
 | REQ-STUDY-02 | AC2 | có | `apps/mobile/src/domain/voice/voiceSession.spec.ts` |

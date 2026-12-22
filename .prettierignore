@@ -21,3 +21,6 @@ apps/admin/src/shared/theme/tokens.ts
 
 # Sinh bằng pnpm --filter backend openapi (test openapi.spec so với code)
 docs/api/openapi.json
+
+# Sinh bằng pnpm ac-coverage (scripts/ac-coverage.mjs)
+docs/do-phu-ac.md

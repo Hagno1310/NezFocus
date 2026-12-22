@@ -680,7 +680,9 @@ describe('S-ADM-RPT-02 · hồ sơ, server, lịch sử (REQ-ADMIN-03, ADMIN-05)
     );
     open();
     await screen.findByText('Bị admin xử lý 2 lần');
-    const xem = screen.getByRole('button', { name: 'Xem' });
+    const xem = screen.getByRole('button', {
+      name: 'Xem lịch sử xử lý của khanh.le',
+    });
     expect(xem.getAttribute('aria-expanded')).toBe('false');
     choose('Xóa tin');
     fireEvent.click(xem);
@@ -726,7 +728,11 @@ describe('S-ADM-RPT-02 · hồ sơ, server, lịch sử (REQ-ADMIN-03, ADMIN-05)
     fireEvent.change(screen.getByLabelText(/Ghi chú nội bộ/), {
       target: { value: 'Xem lại sau' },
     });
-    fireEvent.click(screen.getByRole('button', { name: 'Xem' }));
+    fireEvent.click(
+      screen.getByRole('button', {
+        name: 'Xem lịch sử xử lý của khanh.le',
+      }),
+    );
     fireEvent.click(
       within(screen.getByRole('dialog')).getByRole('link', {
         name: /Mở trang người dùng/,

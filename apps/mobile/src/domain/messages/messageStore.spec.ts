@@ -227,6 +227,21 @@ describe('sending through the outbox (REQ-MSG-09, 8.4.5)', () => {
     expect(await store.countPending()).toBe(0);
   });
 
+  it('MSG-01 AC5 (âm): 2012 characters (after NFC) is not queued and calls no API', async () => {
+    const { store, server, shown, settle } = setup();
+    await store.open('7', '9');
+    // "é" as e + combining acute: 2 code points, 1 character once NFC-normalised.
+    await store.send('7', 'e\u0301'.repeat(2012));
+    await settle();
+    expect(server.sends).toEqual([]);
+    expect(shown()).toEqual([]);
+    expect(await store.countPending()).toBe(0);
+    // 2000 the same way is still sent.
+    await store.send('7', 'e\u0301'.repeat(2000));
+    await settle();
+    expect(server.sends).toHaveLength(1);
+  });
+
   it('AC3: MESSAGE_CREATE before the 201 → one copy', async () => {
     const { store, server, shown, settle } = setup();
     await store.open('7', '9');

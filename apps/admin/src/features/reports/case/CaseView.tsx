@@ -422,6 +422,8 @@ export function CaseView({
                     ref={historyButton}
                     type="button"
                     className={styles.historyButton}
+                    // Starts with the visible "Xem" (WCAG 2.5.3); named like the popover it opens.
+                    aria-label={`Xem lịch sử xử lý của ${account?.username ?? 'tài khoản đã bị xóa'}`}
                     aria-expanded={historyOpen}
                     aria-haspopup="dialog"
                     onClick={() => setHistoryOpen((open) => !open)}

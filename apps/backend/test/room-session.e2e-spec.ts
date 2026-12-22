@@ -15,6 +15,7 @@ import {
   type VoiceLeaveReason,
 } from '@nezfocus/shared';
 import { and, eq } from 'drizzle-orm';
+import { vi } from 'vitest';
 import { Clock, fixedClock } from '../src/common/clock.js';
 import { SnowflakeGenerator } from '../src/common/snowflake.js';
 import { DB, type Db } from '../src/db/db.module.js';
@@ -78,6 +79,12 @@ describe('Room Session (e2e)', () => {
   const clock = fixedClock(new Date(Math.floor(Date.now() / 1000) * 1000));
   const sent: Sent[] = [];
   const jobs: string[] = [];
+  const livekit = {
+    remove: async () => {},
+    close: async () => {},
+    setPublish: vi.fn(async () => {}),
+    muteMic: vi.fn(async () => {}),
+  };
 
   beforeAll(async () => {
     ({ app, mailer } = await createTestApp((b) =>
@@ -106,7 +113,7 @@ describe('Room Session (e2e)', () => {
             void jobs.push(`empty ${id} ${since.toISOString()}`),
         })
         .overrideProvider(LiveKitRooms)
-        .useValue({ remove: async () => {}, close: async () => {} }),
+        .useValue(livekit),
     ));
     db = app.get(DB);
     rooms = app.get(RoomSessionService);
@@ -175,13 +182,14 @@ describe('Room Session (e2e)', () => {
   const sit = async (
     me: Me,
     room: { server: ServerResponse; voice: { id: string } },
+    selfMute = true,
   ) => {
     const seat = {
       userId: me.userId,
       channelId: BigInt(room.voice.id),
       serverId: BigInt(room.server.id),
       authSessionId: app.get(SnowflakeGenerator).next(),
-      selfMute: true,
+      selfMute,
       selfVideo: false,
       joinedAt: clock.now().getTime(),
       saidAt: clock.now().getTime(),
@@ -310,6 +318,30 @@ describe('Room Session (e2e)', () => {
       expect(jobs).toEqual([
         `tick ${body.focus_session.id} ${body.focus_session.phase_ends_at}`,
       ]);
+    });
+
+    it('AC9: An speaking, Bình muted; Start and a phase change leave both mics as they were', async () => {
+      const room = await studyRoom(2);
+      const [an, binh] = room.people;
+      await sit(an!, room, false);
+      await sit(binh!, room);
+      livekit.setPublish.mockClear();
+      livekit.muteMic.mockClear();
+      const res = await an!.post(start(room.voice.id)).send(P25).expect(201);
+      const id = BigInt((res.body as FocusSessionResponse).focus_session.id);
+      clock.advance(25 * MIN);
+      await rooms.tick(id);
+      const [row] = await db
+        .select({ phase: focusSessions.phase })
+        .from(focusSessions)
+        .where(eq(focusSessions.id, id));
+      expect(row!.phase).toBe('short_break');
+
+      const seats = app.get(VoiceSeats);
+      expect((await seats.get(an!.userId))!.selfMute).toBe(false);
+      expect((await seats.get(binh!.userId))!.selfMute).toBe(true);
+      expect(livekit.muteMic).not.toHaveBeenCalled();
+      expect(livekit.setPublish).not.toHaveBeenCalled();
     });
 
     it('AC2 (âm): a room with a running session → 40903', async () => {

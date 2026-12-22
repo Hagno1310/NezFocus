@@ -9,6 +9,7 @@ import {
 } from '@nezfocus/shared';
 import { createStore } from 'zustand/vanilla';
 import type { UploadRef, Uploads } from '../attachments/uploads';
+import { composerCount } from './chatRows';
 import type { LocalMessages } from './LocalMessages';
 import type { MessageRepository } from './MessageRepository';
 import { withReaction, type ReactionOp } from './reactions';
@@ -415,6 +416,8 @@ export function createMessageStore(deps: MessageStoreDeps) {
       replyToId?: string,
       attachments: readonly UploadRef[] = [],
     ) {
+      // REQ-MSG-01 AC5: over 2000 characters never reaches the outbox, whatever the composer did.
+      if (composerCount(content).counter?.kind === 'over') return;
       const now = deps.now();
       await local.addOutbox({
         nonce: deps.newNonce(),

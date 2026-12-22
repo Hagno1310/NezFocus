@@ -5,6 +5,7 @@ import {
   type ServerTemplate,
 } from '@nezfocus/shared';
 import { and, asc, eq, inArray, isNull } from 'drizzle-orm';
+import { fixed } from '../../db/fixture-time.js';
 import type { SeedContext } from '../../db/seed.js';
 import { SAMPLE_USERS } from '../users/users.seed.js';
 import { users } from '../users/users.schema.js';
@@ -77,7 +78,7 @@ export async function seedServers(ctx: SeedContext) {
       .where(and(eq(servers.ownerId, an), eq(servers.name, sample.name)));
     if (existing) continue;
 
-    const start = new Date(sample.createdAt);
+    const start = fixed(ctx.shiftDays, sample.createdAt);
     const rows = buildServer(sample.template, {
       name: sample.name,
       ownerId: an,

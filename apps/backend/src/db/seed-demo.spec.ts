@@ -1,5 +1,6 @@
 import { localDateIn } from '@nezfocus/shared';
 import { DEV_PASSWORD, SAMPLE_USERS } from '../modules/users/users.seed.js';
+import { demoShiftDays, fixed } from './fixture-time.js';
 import { demoAccounts } from './seed-demo.js';
 
 const now = new Date('2026-12-21T05:00:00Z'); // 12:00 in Vietnam
@@ -19,11 +20,17 @@ describe('seed-demo accounts (P4-B2.4 #194)', () => {
     expect(demoAccounts('Demo#Pass2026', now).emailDomain).toBe('example.com');
   });
 
-  it('spreads sign-ups over the 30-day KPI window, An first', () => {
+  it('#305: every account is made the morning before the oldest sample case, still in the KPI window', () => {
     const { createdAt } = demoAccounts('Demo#Pass2026', now);
-    const days = SAMPLE_USERS.map((u) => day(createdAt!(u.username)));
-    expect(days[0]).toBe('2026-11-22'); // 29 days back
-    expect(days.at(-1)).toBe('2026-12-19'); // 2 days back: past its first 24 hours
-    expect([...days].sort()).toEqual(days);
+    const at = SAMPLE_USERS.map((u) => createdAt!(u.username));
+    // 19/10 → 20/12 (yesterday): the first handled case, 22/09 18:20, lands on 23/11 18:20.
+    const firstCase = fixed(demoShiftDays(now), '2026-09-22T18:20:00+07:00');
+    expect(new Set(at.map(day))).toEqual(new Set(['2026-11-23']));
+    expect(Math.max(...at.map((d) => d.getTime()))).toBeLessThan(
+      firstCase.getTime(),
+    );
+    // An first, then the list order, so the admin's newest-first list stays as before.
+    expect([...at].sort((a, b) => +a - +b)).toEqual(at);
+    expect(new Set(at.map(Number)).size).toBe(at.length);
   });
 });

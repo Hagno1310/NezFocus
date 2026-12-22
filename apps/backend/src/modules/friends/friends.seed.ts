@@ -1,4 +1,5 @@
 import { inArray } from 'drizzle-orm';
+import { fixed } from '../../db/fixture-time.js';
 import type { SeedContext } from '../../db/seed.js';
 import { users } from '../users/users.schema.js';
 import { pairKey } from './friends.repository.js';
@@ -16,9 +17,10 @@ const FRIENDS = [
   'lan.vu',
   'minh.do',
 ];
-const SINCE = new Date('2026-10-01T12:00:00Z');
+const SINCE = '2026-10-01T12:00:00Z';
 
-export async function seedFriends({ db }: SeedContext) {
+export async function seedFriends({ db, shiftDays }: SeedContext) {
+  const since = fixed(shiftDays, SINCE);
   const names = [...FRIENDS, 'an.nguyen', 'giang.vo', 'ha.nguyen', 'phong.vu'];
   const people = await db
     .select({ id: users.id, username: users.username })
@@ -40,8 +42,8 @@ export async function seedFriends({ db }: SeedContext) {
             ...pair(other),
             status: FriendshipStatus.accepted,
             requestedBy: an,
-            createdAt: SINCE,
-            respondedAt: SINCE,
+            createdAt: since,
+            respondedAt: since,
           },
         ]
       : [];
@@ -53,7 +55,7 @@ export async function seedFriends({ db }: SeedContext) {
       status: FriendshipStatus.pending,
       requestedBy: giang,
       requestMessage: 'Mình là Giang lớp K22, xin vào nhóm ôn cùng nhé',
-      createdAt: new Date('2026-10-18T12:48:00Z'),
+      createdAt: fixed(shiftDays, '2026-10-18T12:48:00Z'),
     });
   const ha = id.get('ha.nguyen');
   if (ha)
@@ -61,7 +63,7 @@ export async function seedFriends({ db }: SeedContext) {
       ...pair(ha),
       status: FriendshipStatus.pending,
       requestedBy: an,
-      createdAt: new Date('2026-10-17T13:30:00Z'),
+      createdAt: fixed(shiftDays, '2026-10-17T13:30:00Z'),
     });
   if (rows.length)
     await db.insert(friendships).values(rows).onConflictDoNothing();
@@ -70,6 +72,6 @@ export async function seedFriends({ db }: SeedContext) {
   if (phong)
     await db
       .insert(userBlocks)
-      .values({ blockerId: an, blockedId: phong, createdAt: SINCE })
+      .values({ blockerId: an, blockedId: phong, createdAt: since })
       .onConflictDoNothing();
 }

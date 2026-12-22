@@ -5,7 +5,11 @@ import { SnowflakeGenerator } from '../common/snowflake.js';
 import { seedAdmins } from '../modules/admin/admin.seed.js';
 import { seedDms } from '../modules/channels/dm.seed.js';
 import { seedFriends } from '../modules/friends/friends.seed.js';
-import { seedMessages } from '../modules/messaging/messaging.seed.js';
+import {
+  seedMentions,
+  seedMessages,
+} from '../modules/messaging/messaging.seed.js';
+import { seedNotifications } from '../modules/notifications/notifications.seed.js';
 import { seedReports } from '../modules/safety/reports.seed.js';
 import { seedServers } from '../modules/servers/servers.seed.js';
 import { seedStudy } from '../modules/study/study.seed.js';
@@ -19,6 +23,7 @@ export type SeedContext = {
   ids: SnowflakeGenerator;
   now: Date;
   accounts?: SeedAccounts; // unset: dev accounts
+  shiftDays?: number; // demo: whole days the frames' sample dates move (fixture-time.ts)
 };
 
 // WORKFLOW 4.4: each module owner adds one line here, in dependency order (users first).
@@ -28,10 +33,12 @@ const seeds: ((ctx: SeedContext) => Promise<void>)[] = [
   seedStudy,
   seedTasks,
   seedMessages,
+  seedMentions,
   seedFriends,
   seedDms,
   seedAdmins,
   seedReports,
+  seedNotifications, // last: points at what the others made (#305)
 ];
 
 export function assertNotProduction(nodeEnv: string | undefined) {

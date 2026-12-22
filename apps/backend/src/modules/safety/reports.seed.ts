@@ -5,6 +5,7 @@ import {
 } from '@nezfocus/shared';
 import { and, count, eq, inArray, isNull, lte, sql } from 'drizzle-orm';
 import { SnowflakeGenerator } from '../../common/snowflake.js';
+import { fixed } from '../../db/fixture-time.js';
 import type { SeedContext } from '../../db/seed.js';
 import { DEMO_ADMIN, secondAdmin } from '../admin/admin.seed.js';
 import {
@@ -167,8 +168,10 @@ const FILLER_HANDLED = [
   '10-14 20:10', // #35…#39
 ];
 
-function filler(no: number): SampleCase {
-  const handledAt = vn(FILLER_HANDLED[no - 5]!);
+type At = (at: string) => Date;
+
+function filler(no: number, t: At): SampleCase {
+  const handledAt = t(FILLER_HANDLED[no - 5]!);
   const reportedAt = minutesBefore(handledAt, 50);
   const subject = FILLER_POOL[no % FILLER_POOL.length]!;
   const reporter = FILLER_POOL[(no + 3) % FILLER_POOL.length]!;
@@ -207,531 +210,549 @@ function filler(no: number): SampleCase {
   };
 }
 
-const t = vn;
-const SAMPLE_CASES: SampleCase[] = [
-  // W3 › Nhật ký rows 53–57
-  {
-    no: 1,
-    target: dm([
-      [t('09-22 18:30'), 'lan.vu', 'Bạn có slide buổi 2 không?'],
-      [
-        t('09-22 18:33'),
-        'quan.ng',
-        'Ai cần acc học online giá rẻ thì ib mình nhé',
-      ],
-    ]),
-    reports: [[t('09-22 18:40'), 'lan.vu', 'spam']],
-    handled: { at: t('09-22 19:30'), admin: 'hieu', outcome: 'dismiss' },
-  },
-  {
-    no: 2,
-    target: { type: 'user', who: 'minh.do', bio: 'Đừng có nhắn tin cho tao' },
-    reports: [[t('09-24 09:50'), 'giang.vo', 'offensive_profile']],
-    handled: { at: t('09-24 10:45'), admin: 'tram', outcome: 'dismiss' },
-  },
-  {
-    no: 3,
-    target: dm([
-      [t('09-27 20:20'), 'mai.tran', 'Bài nhóm mình chia phần chưa?'],
-      [t('09-27 20:24'), 'giang.vo', 'Hỏi gì mà hỏi lắm thế, tự đi mà học'],
-    ]),
-    reports: [[t('09-27 20:30'), 'mai.tran', 'harassment']],
-    handled: { at: t('09-27 21:20'), admin: 'hieu', outcome: 'dismiss' },
-  },
-  {
-    no: 4,
-    target: {
-      type: 'user',
-      who: 'quan.ng',
-      bio: 'Tài khoản chính thức của lớp trưởng K22',
-    },
-    reports: [[t('09-30 15:20'), 'chi.le', 'impersonation']],
-    handled: { at: t('09-30 16:10'), admin: 'tram', outcome: 'dismiss' },
-  },
-  ...Array.from({ length: 39 - 4 }, (_, i) => filler(i + 5)).map((c) =>
-    // W1: Khánh "Bị admin xử lý 1 lần" = #23, Hiếu đặt lại hồ sơ 10/10/2026 14:20 (Spam).
-    c.no === 23
-      ? {
-          no: 23,
-          target: {
-            type: 'user' as const,
-            who: 'khanh.le',
-            bio: 'Bán đề thi các môn có đáp án · inbox mình',
-          },
-          reports: [[t('10-10 13:30'), 'mai.tran', 'spam'] as Report],
-          handled: {
-            at: t('10-10 14:20'),
-            admin: 'hieu' as const,
-            outcome: 'reset' as const,
-            reason: 'spam' as const,
-          },
-        }
-      : c,
-  ),
-  // W1 › Đã xử lý, the first rows
-  {
-    no: 40,
-    target: inChannel('gt2', 'hoi-dap', [
-      [t('10-15 07:48'), 'lan.vu', 'Có ai làm xong bài 3 chưa?'],
-      [
-        t('10-15 07:50'),
-        'vu.dang',
-        'Ai muốn vào nhóm kèo bóng đá thì ib mình nhé',
-      ],
-    ]),
-    reports: [[t('10-15 07:55'), 'lan.vu', 'spam']],
-    handled: {
-      at: t('10-15 08:30'),
-      moderator: 'an.nguyen',
-      via: 'channel',
-      actions: [{ type: 'delete_message' }],
-    },
-  },
-  {
-    no: 41,
-    target: inChannel('gt2', 'hoi-dap', [
-      [t('10-15 07:59'), 'mai.tran', 'Ai có link Quizlet chương 3 không?'],
-      [t('10-15 08:01'), 'quan.ng', 'Bán acc Quizlet Plus giá rẻ, ib mình'],
-    ]),
-    reports: [[t('10-15 08:05'), 'mai.tran', 'spam']],
-    handled: {
-      at: t('10-15 09:40'),
-      moderator: 'binh.tran',
-      via: 'reports',
-      actions: [{ type: 'delete_message' }],
-    },
-  },
-  {
-    no: 42,
-    target: {
-      type: 'user',
-      who: 'vu.dang',
-      bio: 'Link nhóm kèo thơm mỗi ngày',
-    },
-    reports: [[t('10-15 08:40'), 'ha.nguyen', 'spam']],
-    handled: { at: t('10-15 11:05'), admin: 'hieu', outcome: 'dismiss' },
-  },
-  {
-    no: 43,
-    target: dm([
-      [t('10-15 10:02'), 'minh.do', 'Phần của bạn tối nay xong chưa?'],
-      [t('10-15 10:05'), 'phong.vu', 'Mày lại hối tao à, lo phần mày đi'],
-    ]),
-    reports: [[t('10-15 10:12'), 'minh.do', 'harassment']],
-    handled: { at: t('10-15 15:20'), admin: 'tram', outcome: 'dismiss' },
-  },
-  {
-    no: 44,
-    target: inChannel('gt2', 'hoi-dap', [
-      [t('10-15 13:22'), 'dung.pham', 'Câu 2 đề cương làm sao vậy mọi người?'],
-      [t('10-15 13:25'), 'phuc.le', 'Câu này dễ mà cũng hỏi à'],
-    ]),
-    reports: [[t('10-15 13:30'), 'dung.pham', 'harassment']],
-    handled: {
-      at: t('10-15 18:02'),
-      moderator: 'tuan.hoang',
-      via: 'reports',
-      actions: [{ type: 'dismiss' }],
-    },
-  },
-  {
-    no: 45,
-    target: {
-      type: 'user',
-      who: 'phuc.le',
-      bio: 'Bán acc học online giá rẻ, inbox mình',
-    },
-    reports: [[t('10-15 16:45'), 'chi.le', 'spam']],
-    handled: {
-      at: t('10-15 20:40'),
-      admin: 'hieu',
-      outcome: 'reset',
-      reason: 'spam',
-    },
-  },
-  {
-    no: 46,
-    target: inChannel('mobile', 'thong-bao', [
-      [t('10-15 21:12'), 'dung.pham', 'Mai họp nhóm lúc 9 giờ nhé'],
-      [t('10-15 21:15'), 'vu.dang', 'Nhóm kèo uy tín, nạp 100k nhận 200k'],
-    ]),
-    reports: [[t('10-15 21:20'), 'dung.pham', 'spam']],
-    handled: { at: t('10-16 11:15'), admin: 'tram', outcome: 'delete' },
-  },
-  {
-    no: 47,
-    target: inChannel('gt2', 'tai-lieu', [
-      [t('10-16 09:02'), 'ha.nguyen', 'Mình up đề cương chương 5 rồi nhé'],
-      [t('10-16 09:05'), 'phuc.le', 'Link tải đề có đáp án đây, 20k một đề'],
-    ]),
-    reports: [[t('10-16 09:10'), 'ha.nguyen', 'cheating']],
-    handled: {
-      at: t('10-16 16:00'),
-      moderator: 'tuan.hoang',
-      via: 'channel',
-      actions: [{ type: 'delete_message' }],
-    },
-  },
-  {
-    no: 48,
-    target: inChannel('gt2', 'tai-lieu', [
-      [t('10-16 09:37'), 'lan.vu', 'Mình sửa lại file bài tập chương 4 rồi'],
-      [t('10-16 09:40'), 'phong.vu', 'Đứa nào up tài liệu sai thế, ngu à'],
-    ]),
-    reports: [[t('10-16 09:45'), 'lan.vu', 'harassment']],
-    handled: {
-      at: t('10-16 16:30'),
-      moderator: 'binh.tran',
-      via: 'reports',
-      actions: [
-        { type: 'delete_message' },
-        {
-          type: 'timeout',
-          level: '1d',
-          timeout_until: t('10-17 16:30').toISOString(),
-        },
-      ],
-    },
-  },
-  {
-    no: 49,
-    target: {
-      type: 'user',
-      who: 'mai.tran',
-      bio: 'Mai · CNTT K22',
-      server: 'gt2',
-    },
-    reports: [[t('10-16 14:20'), 'quan.ng', 'offensive_profile']],
-    handled: {
-      at: t('10-16 21:05'),
-      moderator: 'an.nguyen',
-      via: 'reports',
-      actions: [{ type: 'dismiss' }],
-    },
-  },
-  {
-    no: 50,
-    target: dm([
-      [t('10-16 16:55'), 'lan.vu', 'Mai bạn đi học không?'],
-      [t('10-16 16:58'), 'giang.vo', 'Cho mình mượn 200k, mai trả'],
-    ]),
-    reports: [[t('10-16 17:05'), 'lan.vu', 'scam']],
-    handled: { at: t('10-16 21:30'), admin: 'hieu', outcome: 'dismiss' },
-  },
-  {
-    no: 51,
-    target: { type: 'server', server: 'guitar', memberCount: 3 },
-    reports: [[t('10-16 19:30'), 'binh.tran', 'other']],
-    handled: { at: t('10-16 22:40'), admin: 'tram', outcome: 'dismiss' },
-  },
-  // W1 › Bằng chứng #52
-  {
-    no: 52,
-    target: dm(
-      [
+// #305: t dates a sample time; the demo moves them by whole days (fixture-time.ts).
+function sampleCases(t: At): SampleCase[] {
+  return [
+    // W3 › Nhật ký rows 53–57
+    {
+      no: 1,
+      target: dm([
+        [t('09-22 18:30'), 'lan.vu', 'Bạn có slide buổi 2 không?'],
         [
-          t('10-17 22:00'),
-          'an.nguyen',
-          'Phần slide của bạn mình ghép vào rồi nhé',
+          t('09-22 18:33'),
+          'quan.ng',
+          'Ai cần acc học online giá rẻ thì ib mình nhé',
         ],
-        [
-          t('10-17 22:02'),
-          'phong.vu',
-          'Sao hôm nay mày báo cô là tao không làm phần của tao?',
-        ],
-        [t('10-17 22:06'), 'an.nguyen', 'Mình chỉ báo đúng phần đã nộp thôi'],
-        [t('10-17 22:10'), 'phong.vu', 'Mày thích làm màu à'],
-        [
-          t('10-17 22:11'),
-          'an.nguyen',
-          'Bạn nói chuyện bình thường được không?',
-        ],
-        [
-          t('10-17 22:13'),
-          'phong.vu',
-          'Mày nghĩ mày giỏi lắm à? Mai lên lớp biết tay',
-        ],
-        [t('10-17 22:14'), 'an.nguyen', 'Mình không trả lời nữa.'],
-      ],
-      5,
+      ]),
+      reports: [[t('09-22 18:40'), 'lan.vu', 'spam']],
+      handled: { at: t('09-22 19:30'), admin: 'hieu', outcome: 'dismiss' },
+    },
+    {
+      no: 2,
+      target: { type: 'user', who: 'minh.do', bio: 'Đừng có nhắn tin cho tao' },
+      reports: [[t('09-24 09:50'), 'giang.vo', 'offensive_profile']],
+      handled: { at: t('09-24 10:45'), admin: 'tram', outcome: 'dismiss' },
+    },
+    {
+      no: 3,
+      target: dm([
+        [t('09-27 20:20'), 'mai.tran', 'Bài nhóm mình chia phần chưa?'],
+        [t('09-27 20:24'), 'giang.vo', 'Hỏi gì mà hỏi lắm thế, tự đi mà học'],
+      ]),
+      reports: [[t('09-27 20:30'), 'mai.tran', 'harassment']],
+      handled: { at: t('09-27 21:20'), admin: 'hieu', outcome: 'dismiss' },
+    },
+    {
+      no: 4,
+      target: {
+        type: 'user',
+        who: 'quan.ng',
+        bio: 'Tài khoản chính thức của lớp trưởng K22',
+      },
+      reports: [[t('09-30 15:20'), 'chi.le', 'impersonation']],
+      handled: { at: t('09-30 16:10'), admin: 'tram', outcome: 'dismiss' },
+    },
+    ...Array.from({ length: 39 - 4 }, (_, i) => filler(i + 5, t)).map((c) =>
+      // W1: Khánh "Bị admin xử lý 1 lần" = #23, Hiếu đặt lại hồ sơ 10/10/2026 14:20 (Spam).
+      c.no === 23
+        ? {
+            no: 23,
+            target: {
+              type: 'user' as const,
+              who: 'khanh.le',
+              bio: 'Bán đề thi các môn có đáp án · inbox mình',
+            },
+            reports: [[t('10-10 13:30'), 'mai.tran', 'spam'] as Report],
+            handled: {
+              at: t('10-10 14:20'),
+              admin: 'hieu' as const,
+              outcome: 'reset' as const,
+              reason: 'spam' as const,
+            },
+          }
+        : c,
     ),
-    reports: [
-      [
-        t('10-17 22:15'),
-        'an.nguyen',
-        'harassment',
-        'Phong dọa đánh mình vì chuyện bài nhóm',
-      ],
-    ],
-  },
-  // ponytail: #53 and #54 were handled on 17/10 before #52's first report (22:15), so their first
-  // reports cannot come after #52 as "mã việc tăng theo báo cáo đầu" wants; the spec's handled
-  // times win.
-  {
-    no: 53,
-    target: {
-      type: 'user',
-      who: 'quan.ng',
-      bio: 'Quân · K22 · thích ăn bún chả',
-    },
-    reports: [[t('10-17 08:30'), 'chi.le', 'offensive_profile']],
-    handled: { at: t('10-17 09:12'), admin: 'hieu', outcome: 'dismiss' },
-  },
-  {
-    no: 54,
-    target: dm([
-      [t('10-17 09:32'), 'minh.do', 'Bạn nộp phần của bạn chưa?'],
-      [t('10-17 09:35'), 'phong.vu', 'Nộp muộn nữa thì đừng trách tao'],
-    ]),
-    reports: [[t('10-17 09:40'), 'minh.do', 'harassment']],
-    handled: {
-      at: t('10-17 10:20'),
-      admin: 'tram',
-      outcome: 'suspend_1d',
-      reason: 'harassment',
-    },
-  },
-  {
-    no: 55,
-    target: {
-      type: 'user',
-      who: 'nam.ho',
-      bio: 'Nhận làm hộ bài tập lớn, đồ án môn học, giá sinh viên. Inbox mình nhé!',
-      server: 'gt2',
-    },
-    reports: [
-      [
-        t('10-18 19:40'),
-        'binh.tran',
-        'spam',
-        'Giới thiệu toàn quảng cáo làm bài hộ',
-      ],
-    ],
-  },
-  {
-    no: 56,
-    target: inChannel('mobile', 'hoi-dap', [
-      [
-        t('10-18 19:47'),
-        'an.nguyen',
-        'Tối nay ai review code màn đăng nhập giúp mình?',
-      ],
-      [
-        t('10-18 19:50'),
-        'vu.dang',
-        'Kèo tối nay chắc thắng, vào nhóm mình nhé',
-      ],
-    ]),
-    reports: [[t('10-18 19:55'), 'an.nguyen', 'spam']],
-    handled: { at: t('10-18 20:05'), admin: 'hieu', outcome: 'delete' },
-  },
-  // W1 › Bằng chứng #57 (the approved preview, not the 6 messages of 02's #hoi-dap)
-  {
-    no: 57,
-    target: {
-      type: 'message',
-      in: ['gt2', 'hoi-dap'],
-      snapshotOnly: true,
-      reported: 5,
-      lines: [
-        [t('10-18 19:58'), 'lan.vu', 'Mọi người ôn tới chương mấy rồi?'],
-        [t('10-18 20:00'), 'mai.tran', 'Mình mới ôn xong chương 4'],
-        [t('10-18 20:01'), 'ha.nguyen', 'Có ai có đề giữa kỳ năm ngoái không?'],
+    // W1 › Đã xử lý, the first rows
+    {
+      no: 40,
+      target: inChannel('gt2', 'hoi-dap', [
+        [t('10-15 07:48'), 'lan.vu', 'Có ai làm xong bài 3 chưa?'],
         [
-          t('10-18 20:02'),
+          t('10-15 07:50'),
+          'vu.dang',
+          'Ai muốn vào nhóm kèo bóng đá thì ib mình nhé',
+        ],
+      ]),
+      reports: [[t('10-15 07:55'), 'lan.vu', 'spam']],
+      handled: {
+        at: t('10-15 08:30'),
+        moderator: 'an.nguyen',
+        via: 'channel',
+        actions: [{ type: 'delete_message' }],
+      },
+    },
+    {
+      no: 41,
+      target: inChannel('gt2', 'hoi-dap', [
+        [t('10-15 07:59'), 'mai.tran', 'Ai có link Quizlet chương 3 không?'],
+        [t('10-15 08:01'), 'quan.ng', 'Bán acc Quizlet Plus giá rẻ, ib mình'],
+      ]),
+      reports: [[t('10-15 08:05'), 'mai.tran', 'spam']],
+      handled: {
+        at: t('10-15 09:40'),
+        moderator: 'binh.tran',
+        via: 'reports',
+        actions: [{ type: 'delete_message' }],
+      },
+    },
+    {
+      no: 42,
+      target: {
+        type: 'user',
+        who: 'vu.dang',
+        bio: 'Link nhóm kèo thơm mỗi ngày',
+      },
+      reports: [[t('10-15 08:40'), 'ha.nguyen', 'spam']],
+      handled: { at: t('10-15 11:05'), admin: 'hieu', outcome: 'dismiss' },
+    },
+    {
+      no: 43,
+      target: dm([
+        [t('10-15 10:02'), 'minh.do', 'Phần của bạn tối nay xong chưa?'],
+        [t('10-15 10:05'), 'phong.vu', 'Mày lại hối tao à, lo phần mày đi'],
+      ]),
+      reports: [[t('10-15 10:12'), 'minh.do', 'harassment']],
+      handled: { at: t('10-15 15:20'), admin: 'tram', outcome: 'dismiss' },
+    },
+    {
+      no: 44,
+      target: inChannel('gt2', 'hoi-dap', [
+        [
+          t('10-15 13:22'),
           'dung.pham',
-          'Mình có bản scan, tối mình gửi lên #tai-lieu',
+          'Câu 2 đề cương làm sao vậy mọi người?',
         ],
-        [t('10-18 20:04'), 'ha.nguyen', 'Cảm ơn nha'],
+        [t('10-15 13:25'), 'phuc.le', 'Câu này dễ mà cũng hỏi à'],
+      ]),
+      reports: [[t('10-15 13:30'), 'dung.pham', 'harassment']],
+      handled: {
+        at: t('10-15 18:02'),
+        moderator: 'tuan.hoang',
+        via: 'reports',
+        actions: [{ type: 'dismiss' }],
+      },
+    },
+    {
+      no: 45,
+      target: {
+        type: 'user',
+        who: 'phuc.le',
+        bio: 'Bán acc học online giá rẻ, inbox mình',
+      },
+      reports: [[t('10-15 16:45'), 'chi.le', 'spam']],
+      handled: {
+        at: t('10-15 20:40'),
+        admin: 'hieu',
+        outcome: 'reset',
+        reason: 'spam',
+      },
+    },
+    {
+      no: 46,
+      target: inChannel('mobile', 'thong-bao', [
+        [t('10-15 21:12'), 'dung.pham', 'Mai họp nhóm lúc 9 giờ nhé'],
+        [t('10-15 21:15'), 'vu.dang', 'Nhóm kèo uy tín, nạp 100k nhận 200k'],
+      ]),
+      reports: [[t('10-15 21:20'), 'dung.pham', 'spam']],
+      handled: { at: t('10-16 11:15'), admin: 'tram', outcome: 'delete' },
+    },
+    {
+      no: 47,
+      target: inChannel('gt2', 'tai-lieu', [
+        [t('10-16 09:02'), 'ha.nguyen', 'Mình up đề cương chương 5 rồi nhé'],
+        [t('10-16 09:05'), 'phuc.le', 'Link tải đề có đáp án đây, 20k một đề'],
+      ]),
+      reports: [[t('10-16 09:10'), 'ha.nguyen', 'cheating']],
+      handled: {
+        at: t('10-16 16:00'),
+        moderator: 'tuan.hoang',
+        via: 'channel',
+        actions: [{ type: 'delete_message' }],
+      },
+    },
+    {
+      no: 48,
+      target: inChannel('gt2', 'tai-lieu', [
+        [t('10-16 09:37'), 'lan.vu', 'Mình sửa lại file bài tập chương 4 rồi'],
+        [t('10-16 09:40'), 'phong.vu', 'Đứa nào up tài liệu sai thế, ngu à'],
+      ]),
+      reports: [[t('10-16 09:45'), 'lan.vu', 'harassment']],
+      handled: {
+        at: t('10-16 16:30'),
+        moderator: 'binh.tran',
+        via: 'reports',
+        actions: [
+          { type: 'delete_message' },
+          {
+            type: 'timeout',
+            level: '1d',
+            timeout_until: t('10-17 16:30').toISOString(),
+          },
+        ],
+      },
+    },
+    {
+      no: 49,
+      target: {
+        type: 'user',
+        who: 'mai.tran',
+        bio: 'Mai · CNTT K22',
+        server: 'gt2',
+      },
+      reports: [[t('10-16 14:20'), 'quan.ng', 'offensive_profile']],
+      handled: {
+        at: t('10-16 21:05'),
+        moderator: 'an.nguyen',
+        via: 'reports',
+        actions: [{ type: 'dismiss' }],
+      },
+    },
+    {
+      no: 50,
+      target: dm([
+        [t('10-16 16:55'), 'lan.vu', 'Mai bạn đi học không?'],
+        [t('10-16 16:58'), 'giang.vo', 'Cho mình mượn 200k, mai trả'],
+      ]),
+      reports: [[t('10-16 17:05'), 'lan.vu', 'scam']],
+      handled: { at: t('10-16 21:30'), admin: 'hieu', outcome: 'dismiss' },
+    },
+    {
+      no: 51,
+      target: { type: 'server', server: 'guitar', memberCount: 3 },
+      reports: [[t('10-16 19:30'), 'binh.tran', 'other']],
+      handled: { at: t('10-16 22:40'), admin: 'tram', outcome: 'dismiss' },
+    },
+    // W1 › Bằng chứng #52
+    {
+      no: 52,
+      target: dm(
         [
-          t('10-18 20:05'),
+          [
+            t('10-17 22:00'),
+            'an.nguyen',
+            'Phần slide của bạn mình ghép vào rồi nhé',
+          ],
+          [
+            t('10-17 22:02'),
+            'phong.vu',
+            'Sao hôm nay mày báo cô là tao không làm phần của tao?',
+          ],
+          [t('10-17 22:06'), 'an.nguyen', 'Mình chỉ báo đúng phần đã nộp thôi'],
+          [t('10-17 22:10'), 'phong.vu', 'Mày thích làm màu à'],
+          [
+            t('10-17 22:11'),
+            'an.nguyen',
+            'Bạn nói chuyện bình thường được không?',
+          ],
+          [
+            t('10-17 22:13'),
+            'phong.vu',
+            'Mày nghĩ mày giỏi lắm à? Mai lên lớp biết tay',
+          ],
+          [t('10-17 22:14'), 'an.nguyen', 'Mình không trả lời nữa.'],
+        ],
+        5,
+      ),
+      reports: [
+        [
+          t('10-17 22:15'),
+          'an.nguyen',
+          'harassment',
+          'Phong dọa đánh mình vì chuyện bài nhóm',
+        ],
+      ],
+    },
+    // ponytail: #53 and #54 were handled on 17/10 before #52's first report (22:15), so their first
+    // reports cannot come after #52 as "mã việc tăng theo báo cáo đầu" wants; the spec's handled
+    // times win.
+    {
+      no: 53,
+      target: {
+        type: 'user',
+        who: 'quan.ng',
+        bio: 'Quân · K22 · thích ăn bún chả',
+      },
+      reports: [[t('10-17 08:30'), 'chi.le', 'offensive_profile']],
+      handled: { at: t('10-17 09:12'), admin: 'hieu', outcome: 'dismiss' },
+    },
+    {
+      no: 54,
+      target: dm([
+        [t('10-17 09:32'), 'minh.do', 'Bạn nộp phần của bạn chưa?'],
+        [t('10-17 09:35'), 'phong.vu', 'Nộp muộn nữa thì đừng trách tao'],
+      ]),
+      reports: [[t('10-17 09:40'), 'minh.do', 'harassment']],
+      handled: {
+        at: t('10-17 10:20'),
+        admin: 'tram',
+        outcome: 'suspend_1d',
+        reason: 'harassment',
+      },
+    },
+    {
+      no: 55,
+      target: {
+        type: 'user',
+        who: 'nam.ho',
+        bio: 'Nhận làm hộ bài tập lớn, đồ án môn học, giá sinh viên. Inbox mình nhé!',
+        server: 'gt2',
+      },
+      reports: [
+        [
+          t('10-18 19:40'),
+          'binh.tran',
+          'spam',
+          'Giới thiệu toàn quảng cáo làm bài hộ',
+        ],
+      ],
+    },
+    {
+      no: 56,
+      target: inChannel('mobile', 'hoi-dap', [
+        [
+          t('10-18 19:47'),
+          'an.nguyen',
+          'Tối nay ai review code màn đăng nhập giúp mình?',
+        ],
+        [
+          t('10-18 19:50'),
+          'vu.dang',
+          'Kèo tối nay chắc thắng, vào nhóm mình nhé',
+        ],
+      ]),
+      reports: [[t('10-18 19:55'), 'an.nguyen', 'spam']],
+      handled: { at: t('10-18 20:05'), admin: 'hieu', outcome: 'delete' },
+    },
+    // W1 › Bằng chứng #57 (the approved preview, not the 6 messages of 02's #hoi-dap)
+    {
+      no: 57,
+      target: {
+        type: 'message',
+        in: ['gt2', 'hoi-dap'],
+        snapshotOnly: true,
+        reported: 5,
+        lines: [
+          [t('10-18 19:58'), 'lan.vu', 'Mọi người ôn tới chương mấy rồi?'],
+          [t('10-18 20:00'), 'mai.tran', 'Mình mới ôn xong chương 4'],
+          [
+            t('10-18 20:01'),
+            'ha.nguyen',
+            'Có ai có đề giữa kỳ năm ngoái không?',
+          ],
+          [
+            t('10-18 20:02'),
+            'dung.pham',
+            'Mình có bản scan, tối mình gửi lên #tai-lieu',
+          ],
+          [t('10-18 20:04'), 'ha.nguyen', 'Cảm ơn nha'],
+          [
+            t('10-18 20:05'),
+            'khanh.le',
+            'Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình',
+          ],
+          [
+            t('10-18 20:06:10'),
+            'binh.tran',
+            'Đề chưa thi thì làm gì có đáp án',
+          ],
+          [t('10-18 20:06:20'), 'chi.le', 'Đừng mua nha mọi người'],
+          [
+            t('10-18 20:06:30'),
+            'mai.tran',
+            'Đề còn chưa thi thì lấy đâu ra đáp án',
+          ],
+          [t('10-18 20:06:40'), 'lan.vu', 'Thôi ôn tiếp chương 5 đi mọi người'],
+        ],
+      },
+      reports: [
+        [
+          t('10-18 20:07'),
+          'ha.nguyen',
+          'cheating',
+          'Bán đề thi có đáp án ngay trong nhóm ôn thi',
+        ],
+        [t('10-18 20:09'), 'mai.tran', 'scam'],
+      ],
+    },
+    {
+      no: 58,
+      target: { type: 'server', server: 'k22', memberCount: 41 },
+      reports: [
+        [
+          t('10-18 22:30'),
+          'ha.nguyen',
+          'cheating',
+          'Server bán đề thi và đáp án có sẵn',
+        ],
+        [t('10-18 22:41'), 'lan.vu', 'cheating'],
+        [
+          t('10-19 07:55'),
+          'dung.pham',
+          'scam',
+          'Chuyển tiền rồi không nhận được tài liệu',
+        ],
+      ],
+    },
+    {
+      no: 59,
+      target: {
+        type: 'user',
+        who: 'phuc.le',
+        bio: 'Tài khoản hỗ trợ chính thức của Phòng Đào tạo PTIT',
+      },
+      reports: [[t('10-19 08:14'), 'minh.do', 'impersonation']],
+    },
+    {
+      no: 60,
+      target: dm([
+        [t('10-19 09:22'), 'ha.nguyen', 'Bạn có đáp án bài tập tuần 6 không?'],
+        [
+          t('10-19 09:25'),
+          'vu.dang',
+          'Chuyển khoản trước 150k, mình gửi file đáp án ngay',
+        ],
+      ]),
+      reports: [[t('10-19 09:30'), 'ha.nguyen', 'scam']],
+    },
+    {
+      no: 61,
+      target: inChannel('gt2', 'thong-bao', [
+        [
+          t('10-19 10:55'),
+          'tuan.hoang',
+          'Lịch ôn tuần này mình ghim ở #tai-lieu nhé',
+        ],
+        [
+          t('10-19 11:00'),
+          'tuan.hoang',
+          'Tuần này nghỉ ôn, ai muốn ôn thì tự lo nhé',
+        ],
+      ]),
+      reports: [
+        [
+          t('10-19 11:05'),
+          'lan.vu',
+          'other',
+          'Thông báo sai, nhóm vẫn ôn tối thứ Tư',
+        ],
+      ],
+      adminOnly: true, // tuan.hoang is Quản trị of the server (CR-28 #44a)
+    },
+    {
+      no: 62,
+      target: {
+        type: 'user',
+        who: 'phong.vu',
+        bio: 'Đứa nào báo cáo tao thì liệu hồn',
+      },
+      reports: [[t('10-19 13:20'), 'giang.vo', 'offensive_profile']],
+    },
+    {
+      no: 63,
+      target: inChannel('gt2', 'hoi-dap', [
+        [
+          t('10-19 13:55'),
+          'chi.le',
+          'Chiều nay ai lên thư viện ôn chương 5 không?',
+        ],
+        [
+          t('10-19 13:58'),
+          'quan.ng',
+          'Nhận làm hộ bài tập lớn giá rẻ, ib mình',
+        ],
+      ]),
+      reports: [[t('10-19 14:02'), 'chi.le', 'spam']],
+    },
+    {
+      no: 64,
+      target: dm([
+        [
+          t('10-19 15:37'),
+          'dung.pham',
+          'Mình chuyển khoản rồi đó, gửi đề cho mình nhé',
+        ],
+        [
+          t('10-19 15:40'),
           'khanh.le',
-          'Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình',
+          'Chuyển khoản thêm 50k nữa mình mới gửi đề được nhé',
         ],
-        [t('10-18 20:06:10'), 'binh.tran', 'Đề chưa thi thì làm gì có đáp án'],
-        [t('10-18 20:06:20'), 'chi.le', 'Đừng mua nha mọi người'],
+      ]),
+      reports: [
         [
-          t('10-18 20:06:30'),
-          'mai.tran',
-          'Đề còn chưa thi thì lấy đâu ra đáp án',
+          t('10-19 15:45'),
+          'dung.pham',
+          'scam',
+          'Chuyển tiền rồi không nhận được đề',
         ],
-        [t('10-18 20:06:40'), 'lan.vu', 'Thôi ôn tiếp chương 5 đi mọi người'],
       ],
     },
-    reports: [
-      [
-        t('10-18 20:07'),
-        'ha.nguyen',
-        'cheating',
-        'Bán đề thi có đáp án ngay trong nhóm ôn thi',
-      ],
-      [t('10-18 20:09'), 'mai.tran', 'scam'],
-    ],
-  },
-  {
-    no: 58,
-    target: { type: 'server', server: 'k22', memberCount: 41 },
-    reports: [
-      [
-        t('10-18 22:30'),
-        'ha.nguyen',
-        'cheating',
-        'Server bán đề thi và đáp án có sẵn',
-      ],
-      [t('10-18 22:41'), 'lan.vu', 'cheating'],
-      [
-        t('10-19 07:55'),
-        'dung.pham',
-        'scam',
-        'Chuyển tiền rồi không nhận được tài liệu',
-      ],
-    ],
-  },
-  {
-    no: 59,
-    target: {
-      type: 'user',
-      who: 'phuc.le',
-      bio: 'Tài khoản hỗ trợ chính thức của Phòng Đào tạo PTIT',
+    {
+      no: 65,
+      target: dm([
+        [t('10-19 17:02'), 'chi.le', 'Ừ, có gì nói đi'],
+        [
+          t('10-19 17:05'),
+          'phuc.le',
+          'Mua khóa học online giảm 50% chỉ hôm nay, link đây',
+        ],
+      ]),
+      reports: [[t('10-19 17:10'), 'chi.le', 'spam']],
     },
-    reports: [[t('10-19 08:14'), 'minh.do', 'impersonation']],
-  },
-  {
-    no: 60,
-    target: dm([
-      [t('10-19 09:22'), 'ha.nguyen', 'Bạn có đáp án bài tập tuần 6 không?'],
-      [
-        t('10-19 09:25'),
-        'vu.dang',
-        'Chuyển khoản trước 150k, mình gửi file đáp án ngay',
-      ],
-    ]),
-    reports: [[t('10-19 09:30'), 'ha.nguyen', 'scam']],
-  },
-  {
-    no: 61,
-    target: inChannel('gt2', 'thong-bao', [
-      [
-        t('10-19 10:55'),
-        'tuan.hoang',
-        'Lịch ôn tuần này mình ghim ở #tai-lieu nhé',
-      ],
-      [
-        t('10-19 11:00'),
-        'tuan.hoang',
-        'Tuần này nghỉ ôn, ai muốn ôn thì tự lo nhé',
-      ],
-    ]),
-    reports: [
-      [
-        t('10-19 11:05'),
-        'lan.vu',
-        'other',
-        'Thông báo sai, nhóm vẫn ôn tối thứ Tư',
-      ],
-    ],
-    adminOnly: true, // tuan.hoang is Quản trị of the server (CR-28 #44a)
-  },
-  {
-    no: 62,
-    target: {
-      type: 'user',
-      who: 'phong.vu',
-      bio: 'Đứa nào báo cáo tao thì liệu hồn',
+    {
+      no: 66,
+      target: inChannel('gt2', 'tai-lieu', [
+        [t('10-19 18:22'), 'mai.tran', 'Có ai còn đề cuối kỳ năm ngoái không?'],
+        [
+          t('10-19 18:25'),
+          'phuc.le',
+          'Ai muốn có đề cuối kỳ thì chuyển 30k qua số này',
+        ],
+      ]),
+      reports: [[t('10-19 18:30'), 'mai.tran', 'scam']],
     },
-    reports: [[t('10-19 13:20'), 'giang.vo', 'offensive_profile']],
-  },
-  {
-    no: 63,
-    target: inChannel('gt2', 'hoi-dap', [
-      [
-        t('10-19 13:55'),
-        'chi.le',
-        'Chiều nay ai lên thư viện ôn chương 5 không?',
-      ],
-      [t('10-19 13:58'), 'quan.ng', 'Nhận làm hộ bài tập lớn giá rẻ, ib mình'],
-    ]),
-    reports: [[t('10-19 14:02'), 'chi.le', 'spam']],
-  },
-  {
-    no: 64,
-    target: dm([
-      [
-        t('10-19 15:37'),
-        'dung.pham',
-        'Mình chuyển khoản rồi đó, gửi đề cho mình nhé',
-      ],
-      [
-        t('10-19 15:40'),
-        'khanh.le',
-        'Chuyển khoản thêm 50k nữa mình mới gửi đề được nhé',
-      ],
-    ]),
-    reports: [
-      [
-        t('10-19 15:45'),
-        'dung.pham',
-        'scam',
-        'Chuyển tiền rồi không nhận được đề',
-      ],
-    ],
-  },
-  {
-    no: 65,
-    target: dm([
-      [t('10-19 17:02'), 'chi.le', 'Ừ, có gì nói đi'],
-      [
-        t('10-19 17:05'),
-        'phuc.le',
-        'Mua khóa học online giảm 50% chỉ hôm nay, link đây',
-      ],
-    ]),
-    reports: [[t('10-19 17:10'), 'chi.le', 'spam']],
-  },
-  {
-    no: 66,
-    target: inChannel('gt2', 'tai-lieu', [
-      [t('10-19 18:22'), 'mai.tran', 'Có ai còn đề cuối kỳ năm ngoái không?'],
-      [
-        t('10-19 18:25'),
-        'phuc.le',
-        'Ai muốn có đề cuối kỳ thì chuyển 30k qua số này',
-      ],
-    ]),
-    reports: [[t('10-19 18:30'), 'mai.tran', 'scam']],
-  },
-  // ponytail: W1 gives #67 2 reports, but a DM has one other person and a reporter reports a
-  // target once; seeded with Minh's report only.
-  {
-    no: 67,
-    target: dm([
-      [t('10-19 18:55'), 'minh.do', 'Mình gửi lại phần của bạn để sửa nhé'],
-      [t('10-19 18:58'), 'phong.vu', 'Mai mày đến lớp thì biết'],
-    ]),
-    reports: [[t('10-19 19:02'), 'minh.do', 'harassment']],
-  },
-  {
-    no: 68,
-    target: {
-      type: 'user',
-      who: 'vu.dang',
-      bio: 'Kèo bóng đá uy tín, nạp 100k nhận 200k · inbox',
+    // ponytail: W1 gives #67 2 reports, but a DM has one other person and a reporter reports a
+    // target once; seeded with Minh's report only.
+    {
+      no: 67,
+      target: dm([
+        [t('10-19 18:55'), 'minh.do', 'Mình gửi lại phần của bạn để sửa nhé'],
+        [t('10-19 18:58'), 'phong.vu', 'Mai mày đến lớp thì biết'],
+      ]),
+      reports: [[t('10-19 19:02'), 'minh.do', 'harassment']],
     },
-    reports: [[t('10-19 20:48'), 'quan.ng', 'spam']],
-  },
-  {
-    no: 69,
-    target: inChannel('mobile', 'chao-mung', [
-      [t('10-19 21:05'), 'dung.pham', 'Chào Giang nhé'],
-      [
-        t('10-19 21:08'),
-        'giang.vo',
-        'Follow trang bán phụ kiện điện thoại của mình nhé',
-      ],
-    ]),
-    reports: [[t('10-19 21:12'), 'dung.pham', 'spam']],
-  },
-];
+    {
+      no: 68,
+      target: {
+        type: 'user',
+        who: 'vu.dang',
+        bio: 'Kèo bóng đá uy tín, nạp 100k nhận 200k · inbox',
+      },
+      reports: [[t('10-19 20:48'), 'quan.ng', 'spam']],
+    },
+    {
+      no: 69,
+      target: inChannel('mobile', 'chao-mung', [
+        [t('10-19 21:05'), 'dung.pham', 'Chào Giang nhé'],
+        [
+          t('10-19 21:08'),
+          'giang.vo',
+          'Follow trang bán phụ kiện điện thoại của mình nhé',
+        ],
+      ]),
+      reports: [[t('10-19 21:12'), 'dung.pham', 'spam']],
+    },
+  ];
+}
 
 // Bios people have now (W1, 02 › Dữ liệu mẫu), set only when empty; dated before any report.
 const CURRENT_BIOS: [username: string, bio: string, updatedAt: string][] = [
@@ -769,6 +790,8 @@ const K22 = {
 // The case numbers are the sample's, so it only runs on a database whose #1…#69 are free.
 export async function seedReports(ctx: SeedContext) {
   const { db, ids } = ctx;
+  const t: At = (at) => fixed(ctx.shiftDays, vn(at));
+  const cases = sampleCases(t);
   const [taken] = await db
     .select({ n: count() })
     .from(reportTargets)
@@ -893,7 +916,7 @@ export async function seedReports(ctx: SeedContext) {
       .values({
         serverId: serverOf.mobile!,
         userId: user('giang.vo'),
-        joinedAt: vn('10-19 20:55'),
+        joinedAt: t('10-19 20:55'),
       })
       .onConflictDoNothing();
 
@@ -925,7 +948,7 @@ export async function seedReports(ctx: SeedContext) {
 
     const touched = new Set<bigint>();
     const audits: PlatformAuditRow[] = [];
-    for (const c of SAMPLE_CASES) {
+    for (const c of cases) {
       const first = c.reports[0]![0];
       const target = c.target;
       let serverId: bigint | null = null;
@@ -1087,16 +1110,16 @@ export async function seedReports(ctx: SeedContext) {
     for (const [username, bio, updatedAt] of CURRENT_BIOS)
       await tx
         .update(users)
-        .set({ bio, profileUpdatedAt: vn(updatedAt) })
+        .set({ bio, profileUpdatedAt: t(updatedAt) })
         .where(and(eq(users.id, user(username)), isNull(users.bio)));
   });
   console.log(
-    `reports: ${SAMPLE_CASES.length} cases (${SAMPLE_CASES.filter((c) => !c.handled).length} open)`,
+    `reports: ${cases.length} cases (${cases.filter((c) => !c.handled).length} open)`,
   );
 }
 
 async function k22Server(
-  { db, ids }: SeedContext,
+  { db, ids, shiftDays }: SeedContext,
   khanh: bigint,
   user: (username: string) => bigint,
 ) {
@@ -1105,7 +1128,7 @@ async function k22Server(
     .from(servers)
     .where(and(eq(servers.ownerId, khanh), eq(servers.name, K22.name)));
   if (existing) return existing.id;
-  const start = vn(K22.createdAt);
+  const start = fixed(shiftDays, vn(K22.createdAt));
   const rows = buildServer('general', {
     name: K22.name,
     ownerId: khanh,

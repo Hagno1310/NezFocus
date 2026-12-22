@@ -81,4 +81,21 @@ Không thu thập: vị trí, danh bạ, lịch, sức khỏe, tài chính, lị
 
 ## 3. Kích thước bản phát hành (NFR-MOB-02)
 
-Yêu cầu: tải về từ store nhỏ hơn 60MB trên một máy arm64 (AAB tách theo ABI). Chưa đo: cần một bản build profile `production` (AAB) trên EAS (#214).
+Yêu cầu: tải về từ store nhỏ hơn 60MB trên một máy arm64 (AAB tách theo ABI). **Đạt.**
+
+Đo ngày 22/12/2026 trên bản build EAS profile `production`, versionCode 4, commit `883e5a2`. Lệnh đo là `bundletool` 1.18.1: `build-apks`, rồi `get-size total`.
+
+| Đo                                                      | Kích thước                              |
+| ------------------------------------------------------- | --------------------------------------- |
+| Tệp AAB (gồm cả 4 ABI)                                  | 123,4 MB                                |
+| Tải về, máy arm64-v8a (Android 15, 480 dpi, tiếng Việt) | **27,7 MB**                             |
+| Tải về theo ABI: arm64-v8a / armeabi-v7a / x86 / x86_64 | 27,7 / 24,8 / 28,6 / 29,6 MB (lớn nhất) |
+
+Mức 27,7 MB cũng nằm dưới mục tiêu production là 40MB. Cách đo lại:
+
+```sh
+java -jar bundletool.jar build-apks --bundle=app.aab --output=app.apks --device-spec=device.json
+java -jar bundletool.jar get-size total --apks=app.apks --device-spec=device.json
+```
+
+Trong đó `device.json` có nội dung `{"supportedAbis":["arm64-v8a"],"supportedLocales":["vi-VN"],"screenDensity":480,"sdkVersion":35}`.

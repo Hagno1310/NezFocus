@@ -6,12 +6,12 @@ App mobile học nhóm cho sinh viên: server và kênh chat, phòng voice/video
 
 ## Bản demo
 
-| Thành phần   | Địa chỉ                                    |
-| ------------ | ------------------------------------------ |
-| API          | `https://api.nezfocus.campusgig.tech`      |
-| Web quản trị | `https://admin.nezfocus.campusgig.tech`    |
-| Link mời     | `https://nezfocus.campusgig.tech/invite/…` |
-| App Android  | APK bản preview build qua EAS (`preview`)  |
+| Thành phần   | Địa chỉ                                                                           |
+| ------------ | --------------------------------------------------------------------------------- |
+| API          | `https://api.nezfocus.campusgig.tech`                                             |
+| Web quản trị | `https://admin.nezfocus.campusgig.tech`                                           |
+| Link mời     | `https://nezfocus.campusgig.tech/invite/…`                                        |
+| App Android  | [Tải APK](https://nezfocus.campusgig.tech/nezfocus.apk) (bản preview, Android 7+) |
 
 Một VPS chạy toàn bộ backend, LiveKit (kèm TURN/TLS cổng 443), PostgreSQL, Redis, SeaweedFS và Caddy (SRS v1.15, CR-32). Dữ liệu mẫu (16 tài khoản, 3 server, tin nhắn, việc nhóm, lịch sử học, báo cáo): [`docs/du-lieu-demo.md`](docs/du-lieu-demo.md).
 

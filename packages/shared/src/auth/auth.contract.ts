@@ -315,3 +315,6 @@ export const SessionInfo = z.object({
   current: z.boolean(), // the session that asked
 });
 export type SessionInfo = z.infer<typeof SessionInfo>;
+
+// GET /users/@me/sessions (OpenAPI needs the list itself named).
+export const SessionInfoList = z.array(SessionInfo);

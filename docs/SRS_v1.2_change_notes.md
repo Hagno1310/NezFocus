@@ -732,3 +732,15 @@ Kéo theo ngoài SRS:
 
 - #194 đổi thành dữ liệu demo trên server và tổng duyệt luồng 2.6 (không mời người dùng, không đo KPI); #192 chỉ còn diễn tập khôi phục backup; #185 thành sửa lỗi tìm được khi tổng duyệt; #37, #35, #193 sửa theo.
 - Code: tên miền `nezfocus.app` đang ghi cứng ở `packages/shared` (link mời, link việc), `apps/mobile` (`links.ts`, `linking.ts`, intent filter trong `app.config.ts`, gợi ý i18n) và `infra/.env.prod.example`; đổi theo DEC-45 trong PR hạ tầng của #193, build lại bản preview sau đó.
+
+## 38. CR-33 — OpenAPI sinh từ registry trong `packages/shared` (chốt 22/12/2026, **đã áp vào SRS v1.16 ngày 22/12/2026**)
+
+Bối cảnh: khi làm #184, backend có 131 endpoint trên NestJS 12 và zod 4. Request validate bằng `ZodValidationPipe` riêng, response không có metadata schema nào, nên cách của SRS 5.3 (`nestjs-zod` + `@nestjs/swagger`) phải gắn decorator vào từng handler và phụ thuộc thư viện cầu nối hỗ trợ NestJS 12 / zod 4. App và web quản trị đã dùng type thẳng từ `packages/shared` (WORKFLOW mục 4), không ai sinh type từ OpenAPI. Người làm chốt ngày 22/12/2026.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | OpenAPI 3.1 sinh từ registry endpoint trong `packages/shared/src/openapi` (route, schema request / response là export zod của `shared`, mã lỗi SRS 11.1) bằng `z.toJSONSchema` của zod; không dùng `nestjs-zod` / `@nestjs/swagger` | SRS 5.3 (ghi chú cuối) |
+| 2 | App và web quản trị dùng type, schema thẳng từ `packages/shared`; bỏ `openapi-typescript` / `openapi-fetch` | SRS 7.x (thư viện mobile, web quản trị, sơ đồ lớp), 9.x (dòng Contract) |
+| 3 | File `docs/api/openapi.json` (`pnpm --filter backend openapi`); `apps/backend/src/openapi/openapi.spec.ts` kiểm mọi route của controller có đúng một mục trong registry (khớp status, cách xác thực) và file khớp code; Swagger UI tại `/api/docs` chỉ ở dev | SRS 9.x, 11.4 |
+
+Kéo theo ngoài SRS: #184 sửa theo; thêm endpoint mới thì thêm mục vào registry cùng PR (test đỏ nếu thiếu) và chạy lại `pnpm --filter backend openapi`.

@@ -29,6 +29,7 @@ import { AdminUsersModule } from './modules/admin/users/admin-users.module.js';
 import { AdminServersModule } from './modules/admin/servers/admin-servers.module.js';
 import { AdminOverviewModule } from './modules/admin/overview/admin-overview.module.js';
 import { AdminAuditModule } from './modules/admin/audit/admin-audit.module.js';
+import { OpenApiModule } from './openapi/openapi.module.js';
 
 @Module({
   imports: [
@@ -61,6 +62,7 @@ import { AdminAuditModule } from './modules/admin/audit/admin-audit.module.js';
     AdminServersModule,
     AdminOverviewModule,
     AdminAuditModule,
+    OpenApiModule.forEnv(process.env.NODE_ENV),
   ],
 })
 export class AppModule {}

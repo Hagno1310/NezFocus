@@ -1655,6 +1655,7 @@ export const en: Strings = {
       noteAlone: 'Only you are in the room. You will be in control.',
       roomDefault: 'Long break: off · Room default',
       action: 'Start for the room',
+      forbidden: 'You can no longer start a study session in {{name}}',
     },
   },
   call: {

@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 import { space } from '../../../shared/theme';
+import { FormMessage } from '../../../shared/ui/FormMessage';
 import { BottomSheet } from '../../../shared/ui/Overlay';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { Switch } from '../../../shared/ui/Switch';
@@ -57,6 +58,7 @@ export function CycleSheet({
   onDismiss,
   onKeep,
   people,
+  error,
 }: {
   visible: boolean;
   mode: 'start' | 'edit' | 'default' | 'room';
@@ -67,6 +69,7 @@ export function CycleSheet({
   // S-STUDY-01 cycle-sheet: closing without "Bắt đầu" still keeps a valid new choice.
   onKeep?: (cycle: CycleConfig) => void;
   people?: number; // S-ROOM-03 "Cả {N} người trong phòng…"
+  error?: string | null; // S-ROOM-03 `error` (#297): just above the button, which stays to retry
 }) {
   const { t } = useTranslation();
   const [choice, setChoice] = useState<Choice>(() => choiceOf(initial));
@@ -206,6 +209,7 @@ export function CycleSheet({
             </Text>
           )
         )}
+        {error ? <FormMessage tone="error" text={error} /> : null}
       </View>
     </BottomSheet>
   );

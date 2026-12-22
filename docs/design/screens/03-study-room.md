@@ -248,9 +248,12 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 | `submitting` | Nút `loading` | |
 | `solo-confirm` 🆕 | (v1.9, CR-22) An đang Học một mình trong phòng chưa có phiên (nhánh "Phòng học im lặng chưa có phiên", 4 người; `MiniPlayer · solo` "Tập trung 32:10" giữa hàng nút và `TabBar`) bấm "Bắt đầu cho cả phòng" → `Dialog` phủ lên sheet (sheet giữ nguyên sau scrim). App biết đang Solo nên hỏi trước, đồng ý thì gửi Start kèm `end_solo: true` | "Bắt đầu phiên học chung sẽ kết thúc phiên học một mình của bạn" · "Bạn đã học 17 phút — số phút này vẫn được tính." · "Hủy" (về sheet) / "Bắt đầu" (`primary`) → Solo kết thúc (`joined_room`), S-ROOM-02 `focus-host` của phiên mới, `MiniPlayer · solo` biến mất |
 | `conflict` | Người khác vừa bắt đầu trước (`40903`): sheet đóng, `Toast` "Bình vừa bắt đầu phiên học" (dưới chip), màn hình chuyển sang S-ROOM-02 `focus-participant` của **phiên mới**: Vòng 1, "24:55" · "Vòng 1 · nghỉ ngắn lúc 22:12", 4 ghế (bạn, B, C, D cách 90°), "3 người đang Tập trung cùng bạn", nút "Mời vào phòng", dòng phụ "Bạn đã tập trung 14 phút hôm nay" | |
+| `error` 🆕 | (22/12/2026, #297, theo mẫu S-ROOM-05 `stop · error`) Không gửi được Start (mất mạng, lỗi máy chủ): sheet giữ nguyên lựa chọn, `FormMessage` lỗi ngay trên nút; nút giữ nhãn, bấm lại để thử | "Chưa thực hiện được. Kiểm tra kết nối rồi thử lại." |
+| `lost-access` 🆕 | (22/12/2026, #297) Start trả `40302` (vừa mất quyền, hoặc Focus control vừa bị tắt): sheet đóng, `Toast` icon `lock` | "Bạn không còn quyền bắt đầu phiên học ở {Phòng học im lặng}" |
+| `gone` 🆕 | (22/12/2026, #297) Start trả `40401` (kênh vừa bị xóa): sheet đóng, rời màn phòng như khi kênh bị xóa lúc đang xem | `Toast` "{Phòng học im lặng} không còn khả dụng" |
 
 ### Checklist duyệt
-- [ ] 7 state; `custom · 360` có bàn phím mở, nút "Bắt đầu cho cả phòng" vẫn thấy (`custom-long-break` dài hơn: ở 360 sheet cuộn, nút ghim trên bàn phím).
+- [ ] 7 state (thêm `error`, `lost-access`, `gone` từ 22/12/2026, chưa có frame); `custom · 360` có bàn phím mở, nút "Bắt đầu cho cả phòng" vẫn thấy (`custom-long-break` dài hơn: ở 360 sheet cuộn, nút ghim trên bàn phím).
 
 ### Chốt khi làm code
 - (29/11/2026, đồng bộ frame) Ba lựa chọn "25/5" · "50/10" · "Tùy chỉnh" là `SegmentedControl` (C-20: rãnh `surface-2` cao 36, mục đang chọn nền `surface-1`), không phải ô có viền; số "25/5", "50/10" vẫn `$font-numeric` (Unbounded) 600. Ghi chú dưới lựa chọn `text-secondary`. Cùng luật cho 04 S-STUDY-01 `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet`.

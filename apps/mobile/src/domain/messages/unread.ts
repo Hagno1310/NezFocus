@@ -37,6 +37,21 @@ export const isUnread = (u: Unread | undefined) =>
 export const dmUnreadCount = (u: Unread | undefined) =>
   isUnread(u) ? Math.max(1, u!.count) : 0;
 
+// Read up to `messageId` on this phone; what is left is counted by the backend (MESSAGE_ACK).
+export function readLocally(
+  state: UnreadState,
+  channelId: string,
+  messageId: string,
+): UnreadState {
+  const u = state[channelId];
+  if (!u) return state;
+  const next = { ...u, lastRead: max(messageId, u.lastRead) };
+  return {
+    ...state,
+    [channelId]: isUnread(next) ? next : { ...next, mentions: 0, count: 0 },
+  };
+}
+
 export function reduceUnread(
   state: UnreadState,
   event: UnreadEvent,
@@ -53,18 +68,20 @@ export function reduceUnread(
 ): UnreadState {
   switch (event.t) {
     case 'READY':
-      return Object.fromEntries(
-        event.read_states.map((r) => [
-          r.channel_id,
-          {
-            serverId: r.server_id,
-            lastRead: r.last_read_message_id,
-            lastMessage: r.last_message_id,
-            mentions: r.mention_count,
-            count: r.unread_count ?? 0,
-          },
-        ]),
-      );
+      return event.read_states.reduce<UnreadState>((next, r) => {
+        next[r.channel_id] = {
+          serverId: r.server_id,
+          lastRead: r.last_read_message_id,
+          lastMessage: r.last_message_id,
+          mentions: r.mention_count,
+          count: r.unread_count ?? 0,
+        };
+        // Read here, the ack still on its way: last read never moves back.
+        const here = state[r.channel_id]?.lastRead;
+        return here && newerId(here, r.last_read_message_id)
+          ? readLocally(next, r.channel_id, here)
+          : next;
+      }, {});
     case 'MESSAGE_CREATE': {
       const m = event.d;
       const u = state[m.channel_id] ?? {

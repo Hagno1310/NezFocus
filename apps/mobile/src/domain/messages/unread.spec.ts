@@ -4,6 +4,7 @@ import {
   dmUnreadCount,
   firstUnread,
   isUnread,
+  readLocally,
   reduceUnread,
   totals,
   type UnreadState,
@@ -100,6 +101,22 @@ describe('REQ-NOTIF-01 unread state', () => {
     );
     expect(s.a).toMatchObject({ lastRead: '11', lastMessage: '11' });
     expect(isUnread(s.a)).toBe(false);
+  });
+
+  it('READY behind what was read here does not bring the badge back', () => {
+    const behind = read({
+      channel_id: 'a',
+      last_read_message_id: '5',
+      last_message_id: '9',
+      mention_count: 1,
+    });
+    const again = (s: UnreadState, o: Partial<ReadState> = {}) =>
+      reduceUnread(s, { t: 'READY', read_states: [{ ...behind, ...o }] }, ctx)
+        .a;
+    const s = readLocally(ready([behind]), 'a', '9');
+    expect(again(s)).toMatchObject({ lastRead: '9', mentions: 0 });
+    // Something newer came meanwhile: unread as usual.
+    expect(isUnread(again(s, { last_message_id: '12' }))).toBe(true);
   });
 
   it('a channel first seen by MESSAGE_CREATE starts unread', () => {

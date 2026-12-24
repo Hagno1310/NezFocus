@@ -15,6 +15,7 @@ export function createAckBatcher({
   let cancelTimer: (() => void) | null = null;
 
   const flush = () => {
+    cancelTimer?.();
     cancelTimer = null;
     for (const [channelId, messageId] of waiting) send(channelId, messageId);
     waiting.clear();
@@ -31,11 +32,8 @@ export function createAckBatcher({
       waiting.set(channelId, messageId);
       cancelTimer ??= setTimer(flush, delayMs);
     },
-    cancel() {
-      cancelTimer?.();
-      cancelTimer = null;
-      waiting.clear();
-    },
+    // Left the channel or the app: what was seen is read, it does not wait out the second.
+    flush,
   };
 }
 

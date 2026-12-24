@@ -51,7 +51,7 @@ describe('REQ-NOTIF-01 / SRS 7.3.3: one ack per second, for the newest message s
     expect(sent).toEqual([]);
   });
 
-  it('cancel drops what waits (left the channel, app went to the background)', () => {
+  it('left within the second: what was seen goes at once, and only once', () => {
     const clock = fakeClock();
     const sent: [string, string][] = [];
     const acks = createAckBatcher({
@@ -59,9 +59,10 @@ describe('REQ-NOTIF-01 / SRS 7.3.3: one ack per second, for the newest message s
       setTimer: clock.setTimer,
     });
     acks.seen('a', '9', null);
-    acks.cancel();
+    acks.flush();
+    expect(sent).toEqual([['a', '9']]);
     clock.advance(1000);
-    expect(sent).toEqual([]);
+    expect(sent).toEqual([['a', '9']]);
   });
 });
 

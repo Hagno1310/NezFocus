@@ -18,6 +18,7 @@ import { Text } from '../../../shared/ui/Text';
 import { SearchField } from '../../../shared/ui/TextField';
 import { TaskRow } from '../../../shared/ui/TaskRow';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
 import { useBoardTasks } from '../hooks/useBoardTasks';
 import { useHeldTasks, useTaskStatus } from '../hooks/useTaskStatus';
@@ -108,7 +109,8 @@ function Board({
 }) {
   const { t } = useTranslation();
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
   useEffect(() => {

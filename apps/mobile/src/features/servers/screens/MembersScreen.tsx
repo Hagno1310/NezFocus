@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { size, space, useTheme } from '../../../shared/theme';
 import { LoadError, Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
@@ -35,7 +36,8 @@ export function MembersScreen({
   const access = useServerAccess(serverId);
   const listLoaded = useServerListLoaded();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const members = useMembers(serverId);
   const [query, setQuery] = useState('');
 

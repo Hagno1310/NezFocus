@@ -39,6 +39,7 @@ import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { useShownPresence } from '../../presence/hooks/usePresence';
 import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
@@ -169,7 +170,8 @@ function Detail({
 }) {
   const { t } = useTranslation();
   const { bottom } = useSafeAreaInsets();
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
   useServerChannels([task.server_id]);
   const access = useServerAccess(task.server_id);

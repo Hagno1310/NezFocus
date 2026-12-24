@@ -53,6 +53,8 @@ export function TaskRow({
   statusLabel,
   meta,
   metaText,
+  place,
+  surface = 'bg',
   people,
   unassignedLabel,
   lostAccessLabel,
@@ -68,6 +70,8 @@ export function TaskRow({
   statusLabel: string; // "Đánh dấu xong" / "Mở lại", for a screen reader
   meta: TaskRowMeta;
   metaText: string;
+  place?: string; // the server, at the end of the meta line (S-TASK-01); cut first
+  surface?: 'bg' | 'surface-1'; // what the row sits on
   people: { name: string; uri?: string | null; self?: boolean }[];
   unassignedLabel: string;
   lostAccessLabel?: string; // C-12 `lost-access`
@@ -91,7 +95,7 @@ export function TaskRow({
       <AvatarStack
         people={shown}
         size={below ? 28 : 20}
-        ring={lifted ? 'surface-1' : 'bg'}
+        ring={lifted ? 'surface-1' : surface}
       />
       {more > 0 && (
         <Text
@@ -125,7 +129,7 @@ export function TaskRow({
     <Pressable
       ref={row}
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${metaText}`}
+      accessibilityLabel={[title, metaText, place].filter(Boolean).join(', ')}
       accessibilityActions={actions.length ? actions : undefined}
       onAccessibilityAction={(e) =>
         e.nativeEvent.actionName === 'toggle' ? onToggle?.() : longPress?.()
@@ -162,10 +166,20 @@ export function TaskRow({
             variant="label"
             color={metaColor}
             numberOfLines={below ? undefined : 1}
-            style={styles.shrink}
+            style={place ? styles.keep : styles.shrink}
           >
             {metaText}
           </Text>
+          {place && (
+            <Text
+              variant="label"
+              color="text-tertiary"
+              numberOfLines={below ? undefined : 1}
+              style={styles.shrink}
+            >
+              · {place}
+            </Text>
+          )}
         </View>
         {lostAccessLabel && (
           <View style={styles.meta}>
@@ -193,8 +207,14 @@ const styles = StyleSheet.create({
   box: { paddingTop: 0 },
   body: { flex: 1, minWidth: 0, gap: space[1] / 2 },
   struck: { textDecorationLine: 'line-through' },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  meta: {
+    flexDirection: 'row',
+    flexWrap: 'nowrap',
+    alignItems: 'center',
+    gap: space[1],
+  },
   shrink: { flexShrink: 1 },
+  keep: { flexShrink: 0, maxWidth: '100%' },
   avatars: { flexDirection: 'row', alignItems: 'center', paddingTop: 2 },
   belowAvatars: { paddingTop: space[1], alignSelf: 'flex-start' },
   more: { marginLeft: MORE_GAP },

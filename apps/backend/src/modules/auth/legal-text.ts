@@ -114,11 +114,11 @@ export const LEGAL_BODY: Record<LegalPage, Record<LegalLang, string>> = {
 </ul>
 <h2>6. Lưu trữ bao lâu</h2>
 <ul>
-<li>Tin nhắn và ảnh: tới khi bạn hoặc người kiểm duyệt xóa; nội dung đã xóa bị xóa hẳn sau 30 ngày.</li>
-<li>Dữ liệu học tập: tới khi bạn xóa tài khoản.</li>
-<li>Nhật ký máy chủ có IP đầy đủ: 30 ngày.</li>
-<li>Báo cáo vi phạm và bằng chứng: 1 năm sau khi được xử lý.</li>
-<li>Ảnh tải lên nhưng không gửi: 24 giờ.</li>
+<li><strong>Tin nhắn và ảnh:</strong> tới khi bạn hoặc người kiểm duyệt xóa; nội dung đã xóa bị xóa hẳn sau 30 ngày.</li>
+<li><strong>Dữ liệu học tập:</strong> tới khi bạn xóa tài khoản.</li>
+<li><strong>Nhật ký máy chủ có IP đầy đủ:</strong> 30 ngày.</li>
+<li><strong>Báo cáo vi phạm và bằng chứng:</strong> 1 năm sau khi được xử lý.</li>
+<li><strong>Ảnh tải lên nhưng không gửi:</strong> 24 giờ.</li>
 </ul>
 <h2>7. Quyền của bạn</h2>
 <ul>
@@ -169,11 +169,11 @@ export const LEGAL_BODY: Record<LegalPage, Record<LegalLang, string>> = {
 </ul>
 <h2>6. How long we keep data</h2>
 <ul>
-<li>Messages and images: until you or a moderator delete them; deleted content is purged after 30 days.</li>
-<li>Study data: until you delete your account.</li>
-<li>Server logs with full IP addresses: 30 days.</li>
-<li>Reports and evidence: 1 year after they are resolved.</li>
-<li>Images uploaded but never sent: 24 hours.</li>
+<li><strong>Messages and images:</strong> until you or a moderator delete them; deleted content is purged after 30 days.</li>
+<li><strong>Study data:</strong> until you delete your account.</li>
+<li><strong>Server logs with full IP addresses:</strong> 30 days.</li>
+<li><strong>Reports and evidence:</strong> 1 year after they are resolved.</li>
+<li><strong>Images uploaded but never sent:</strong> 24 hours.</li>
 </ul>
 <h2>7. Your rights</h2>
 <ul>
@@ -188,5 +188,37 @@ export const LEGAL_BODY: Record<LegalPage, Record<LegalLang, string>> = {
 <h2>10. Changes</h2>
 <p>When this policy changes, the version at the top of this page changes. The version you agreed to is stored with your account.</p>
 `,
+  },
+};
+
+// Plain-words opener of each page. It only restates LEGAL_BODY, so it needs no new version.
+export const LEGAL_SUMMARY: Record<LegalPage, Record<LegalLang, string[]>> = {
+  terms: {
+    vi: [
+      'NezFocus là đồ án môn học, miễn phí, chạy trên máy chủ demo và có thể dừng bất cứ lúc nào.',
+      'Bạn phải từ 18 tuổi trở lên.',
+      'Nội dung bạn tạo là của bạn, và bạn chịu trách nhiệm về nội dung mình đăng.',
+      'Bạn xóa được tài khoản bất cứ lúc nào ngay trong app.',
+    ],
+    en: [
+      'NezFocus is a free course project on a demo server and may stop at any time.',
+      'You must be 18 or older.',
+      'What you create stays yours, and you are responsible for what you post.',
+      'You can delete your account in the app at any time.',
+    ],
+  },
+  privacy: {
+    vi: [
+      'Chúng tôi chỉ thu thập dữ liệu cần để app chạy. Không quảng cáo, không bán dữ liệu.',
+      'Âm thanh và video trong phòng học, cuộc gọi không được ghi lại.',
+      'Google và Brevo xử lý một phần dữ liệu để gửi thông báo và email xác thực.',
+      'Bạn xem, sửa hồ sơ và xóa tài khoản được ngay trong app.',
+    ],
+    en: [
+      'We collect only what the app needs to run. No ads, and we never sell your data.',
+      'Audio and video in study rooms and calls are never recorded.',
+      'Google and Brevo process some data to deliver notifications and verification emails.',
+      'You can see and edit your profile and delete your account in the app.',
+    ],
   },
 };

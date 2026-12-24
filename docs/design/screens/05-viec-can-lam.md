@@ -7,6 +7,7 @@ Tab Việc: mọi việc của mình từ mọi server, chi tiết một việc 
 - Hành vi chốt 19/10/2026 khi viết spec này: nhóm "7 ngày tới" thay "Tuần này"; nhóm "Đã xong" (7 ngày gần nhất — **thay bằng "giữ mọi việc" ở v1.9**); đổi trạng thái tự do, chạm ô ở danh sách = Xong kèm Hoàn tác; hạn mặc định 23:59, không đặt hạn đã qua; chỉ thêm việc từ Task Board; dòng phụ = hạn · tên server; trùng hạn xếp theo thời điểm tạo; chọn người: "Tôi" đầu, ẩn tài khoản chờ xóa; thao tác theo vai trò; Lịch sử mới nhất trên cùng (3 dòng + xem toàn bộ); offline vào outbox.
 - **(v1.9, CR-20, CR-21)** Hạn ở danh sách luôn có giờ; hàng Xong ghi lúc xong; đổi trạng thái gửi ngay, Hoàn tác là một lần đổi mới (DEC-41 sửa); nhóm Đã xong giữ mọi việc, 50 việc / lần (DEC-40 sửa); tìm việc theo tiêu đề; nhấn giữ hàng mở menu; hàng Người tạo ở chi tiết; mở chi tiết từ mục `task_assigned` của hộp thư (06).
 - Nhãn UI: tab "Việc", tiêu đề "Việc cần làm" (README › Thuật ngữ). Trạng thái task: "Cần làm" / "Đang làm" / "Xong" (cùng nhãn nhóm của Task Board ở 02 › S-HOME-03).
+- **(24/12/2026)** Danh sách tách rõ từng nhóm: mỗi nhóm là một khối `surface-1` rộng hết màn, hàng trong khối cách nhau bằng đường kẻ. Tiêu đề nhóm `headline` viết thường ("Quá hạn", "Hôm nay") kèm số việc trong viên tròn, thay cho "QUÁ HẠN — 1"; nhóm Đã xong có mũi tên mở ở bên phải. Các chỗ dưới đây ghi "QUÁ HẠN — 1" đọc theo dòng này. Frame trong `Des/nezfocus.pen` chưa vẽ lại.
 
 ## Quy ước chung của khu vực
 

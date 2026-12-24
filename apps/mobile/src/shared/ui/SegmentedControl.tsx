@@ -63,7 +63,7 @@ export function SegmentedControl<K extends string>({
   const { t } = useTranslation();
   const { colors, scheme } = useTheme();
   const [tip, setTip] = useState<K | null>(null);
-  // With a counted item the others start from their own text, so a long label is not cut.
+  // With a counted item, or in the narrow drawer (#304), the others start from their own text, so a long label is not cut.
   const counted = segments.some((s) => s.count !== undefined);
   const { width } = useWindowDimensions();
   return (
@@ -101,7 +101,7 @@ export function SegmentedControl<K extends string>({
               // C-20: a segment with a count is as wide as its text; the rest share the width.
               s.count !== undefined
                 ? styles.fit
-                : counted
+                : counted || dense
                   ? styles.grow
                   : styles.even,
               dense && { paddingHorizontal: space[2] },

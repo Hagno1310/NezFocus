@@ -133,6 +133,7 @@ export function BansScreen({
         <FlatList
           data={rows}
           keyExtractor={(b) => b.user.id}
+          keyboardShouldPersistTaps="handled"
           contentContainerStyle={{ paddingBottom: bottom }}
           onEndReached={() => {
             if (bans.hasNextPage && !bans.isFetchingNextPage)

@@ -121,6 +121,7 @@ function ChannelMembers({
   onTab: (tab: Tab) => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const access = useServerAccess(serverId);
   const members = useMembers(serverId, channelId);
@@ -298,7 +299,10 @@ function ChannelMembers({
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setAllInRoom(true)}
-                style={styles.more}
+                style={({ pressed }) => [
+                  styles.more,
+                  pressed && { backgroundColor: colors['overlay-pressed'] },
+                ]}
               >
                 <Text variant="body-sm" color="text-secondary">
                   {t('roomChat.more', { count: item.more })}

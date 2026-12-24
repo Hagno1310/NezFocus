@@ -147,7 +147,8 @@ export function TaskRow({
         accessible={false}
         disabled={!onToggle || dimmed}
         onPress={onToggle}
-        hitSlop={space[2]}
+        // 48 around a 24 icon; the row's top padding is 10, more would reach the row above.
+        hitSlop={{ top: 10, bottom: 14, left: 12, right: 12 }}
         style={[styles.box, dimmed && { opacity: disabledOpacity + 0.1 }]}
       >
         <Icon as={look.icon} size="xl" color={look.color} />

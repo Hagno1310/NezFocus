@@ -10,7 +10,7 @@ import {
   studyingFriends,
 } from '../../../domain/friends/friends';
 import { presenceStore } from '../../../domain/presence/presence';
-import { size, space, useTheme } from '../../../shared/theme';
+import { radius, size, space, useTheme } from '../../../shared/theme';
 import { PhaseBadge } from '../../../shared/ui/Focus';
 import { BottomSheet } from '../../../shared/ui/Overlay';
 import { Avatar, AvatarStack } from '../../../shared/ui/People';
@@ -56,6 +56,7 @@ export function FriendsStudyingLine({
   onPress: () => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   if (!count) return null;
   const line = t('friends.studying.line', { count });
   return (
@@ -63,7 +64,10 @@ export function FriendsStudyingLine({
       accessibilityRole="button"
       accessibilityLabel={line}
       onPress={onPress}
-      style={styles.line}
+      style={({ pressed }) => [
+        styles.line,
+        pressed && { backgroundColor: colors['overlay-pressed'] },
+      ]}
     >
       <AvatarStack people={people} size={24} />
       <Text variant="label" weight="500" color="text-secondary">
@@ -193,6 +197,8 @@ const styles = StyleSheet.create({
     gap: space[2],
     alignSelf: 'center',
     minHeight: size.touch,
+    paddingHorizontal: space[2],
+    borderRadius: radius.button,
   },
   row: {
     flexDirection: 'row',

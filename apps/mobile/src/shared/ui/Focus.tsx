@@ -408,7 +408,10 @@ export function MiniPlayer({
         accessibilityRole="button"
         accessibilityLabel={title}
         onPress={onOpen}
-        style={styles.miniText}
+        style={({ pressed }) => [
+          styles.miniText,
+          pressed && { backgroundColor: colors['overlay-pressed'] },
+        ]}
       >
         {icon}
         <View style={styles.flex}>
@@ -465,6 +468,7 @@ const styles = StyleSheet.create({
   },
   miniText: {
     flex: 1,
+    alignSelf: 'stretch',
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[2] + space[1],

@@ -272,7 +272,11 @@ function SoloBlock({
           accessibilityLabel={cycleLabel}
           onPress={() => setChoosing(true)}
           hitSlop={touchSlop(INFO_HEIGHT)}
-          style={[styles.soloInfo, !stacked && !blocked && styles.flex]}
+          style={({ pressed }) => [
+            styles.soloInfo,
+            !stacked && !blocked && styles.flex,
+            pressed && { backgroundColor: colors['overlay-pressed'] },
+          ]}
         >
           <Text weight="600">{t('study.solo')}</Text>
           <View style={styles.cycleRow}>
@@ -355,9 +359,12 @@ function WeekBlock({
       accessibilityRole="button"
       onPress={() => onOpen(stats.today)}
       // Same card as the Solo block and S-STUDY-03, so the week's numbers read as one group.
-      style={[
+      style={({ pressed }) => [
         styles.week,
-        { backgroundColor: colors['surface-1'], borderColor: colors.border },
+        {
+          backgroundColor: colors[pressed ? 'surface-2' : 'surface-1'],
+          borderColor: colors.border,
+        },
       ]}
     >
       <View style={styles.row}>
@@ -433,7 +440,7 @@ const styles = StyleSheet.create({
     padding: space[3],
     gap: 12,
   },
-  soloInfo: { gap: 2 },
+  soloInfo: { gap: 2, borderRadius: radius.input },
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   cycleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'center' },

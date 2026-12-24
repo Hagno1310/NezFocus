@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import {
-  Image,
   ScrollView,
   StyleSheet,
   View,
@@ -25,19 +24,10 @@ import { Mascot } from '../../../shared/ui/Mascot';
 import { Avatar } from '../../../shared/ui/People';
 import { Text } from '../../../shared/ui/Text';
 import { BottomFade } from '../components/BottomFade';
+import { PEOPLE } from '../people';
 
 const zone = () => Intl.DateTimeFormat().resolvedOptions().timeZone;
 
-// Frame S-AUTH-01 · default: six sample people around the ring, clockwise from 12 o'clock.
-// Illustrated faces around the ring on the welcome screen.
-const PEOPLE = [
-  { name: 'Bình', face: require('../../../../assets/welcome/binh.png') },
-  { name: 'Chi', face: require('../../../../assets/welcome/chi.png') },
-  { name: 'Dũng', face: require('../../../../assets/welcome/dung.png') },
-  { name: 'Giang', face: require('../../../../assets/welcome/giang.png') },
-  { name: 'Hà', face: require('../../../../assets/welcome/ha.png') },
-  { name: 'Khánh', face: require('../../../../assets/welcome/khanh.png') },
-].map((p) => ({ ...p, uri: Image.resolveAssetSource(p.face)?.uri }));
 const AVATAR = size.avatar[3]; // 40
 
 // S-AUTH-01. The ring is an illustration: no clock, not pressable, one screen-reader element.

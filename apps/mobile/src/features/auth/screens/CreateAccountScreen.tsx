@@ -2,7 +2,7 @@ import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import { Clock3 } from 'lucide-react-native';
 import { useEffect, useRef, useState, type ComponentRef } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { TextInput } from 'react-native';
+import { StyleSheet, type TextInput } from 'react-native';
 import type { RootStackParamList } from '../../../app/navigation/RootNavigator';
 import { Button } from '../../../shared/ui/Button';
 import { SystemBanner } from '../../../shared/ui/Feedback';
@@ -10,6 +10,7 @@ import { PendingInviteBanner } from '../components/PendingInviteBanner';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { Text } from '../../../shared/ui/Text';
 import { TextField } from '../../../shared/ui/TextField';
+import { AuthHero } from '../components/AuthHero';
 import { AuthScreen, InlineLink } from '../components/AuthScreen';
 import { useEmailCodeStep } from '../hooks/useAuthActions';
 import { useOnline } from '../hooks/useAuthForm';
@@ -57,7 +58,14 @@ export function CreateAccountScreen({ navigation }: Props) {
         </>
       }
     >
-      <Text color="text-secondary">{t('auth.createAccount.body')}</Text>
+      <AuthHero
+        mood="happy"
+        people={[4, 2, 5]}
+        greeting={t('auth.createAccount.greeting')}
+      />
+      <Text color="text-secondary" style={styles.center}>
+        {t('auth.createAccount.body')}
+      </Text>
       <TextField
         ref={input}
         label={t('auth.email.label')}
@@ -102,3 +110,5 @@ export function CreateAccountScreen({ navigation }: Props) {
     </AuthScreen>
   );
 }
+
+const styles = StyleSheet.create({ center: { textAlign: 'center' } });

@@ -140,4 +140,17 @@ describe('createLocalMessages (SRS 8.7)', () => {
     await local.touchChannel('9', '2', 400);
     expect(await local.lastOpened('1')).toBe('8');
   });
+
+  it('SRS 3.1 Tab Home: the last server channel, never a DM', async () => {
+    const db = createTestDb();
+    const local = createLocalMessages(async () => db);
+    expect(await local.lastChannel()).toBeNull();
+    await local.touchChannel('7', '1', 100);
+    await local.touchChannel('8', '2', 300);
+    await local.touchChannel('9', null, 400);
+    expect(await local.lastChannel()).toEqual({
+      serverId: '2',
+      channelId: '8',
+    });
+  });
 });

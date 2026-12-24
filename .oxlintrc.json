@@ -12,6 +12,7 @@
     "**/.expo/**",
     "**/ios/**",
     "**/android/**",
-    "**/drizzle/**"
+    "**/drizzle/**",
+    "**/*.bundle.js"
   ]
 }

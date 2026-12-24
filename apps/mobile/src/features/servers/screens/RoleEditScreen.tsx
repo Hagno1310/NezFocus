@@ -1,7 +1,14 @@
 import { ROLE_NAME_MAX, type PermissionName } from '@nezfocus/shared';
 import { useNavigation, usePreventRemove } from '@react-navigation/native';
 import { Info, Lock, Trash2, Users } from 'lucide-react-native';
-import { useEffect, useEffectEvent, useRef, useState } from 'react';
+import {
+  memo,
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from 'react';
 import { useTranslation } from 'react-i18next';
 import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -25,8 +32,35 @@ import type { vi } from '../../../shared/i18n/vi';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { useRoles } from '../hooks/useRoles';
 
-type PermissionLabels = (typeof vi)['permissions']['labels'];
 import { NoteLine } from '../../../shared/ui/NoteLine';
+
+type PermissionLabels = (typeof vi)['permissions']['labels'];
+
+// Redrawn only when its own switch changes: one tap changes the screen's state three times.
+const PermissionSwitch = memo(function PermissionSwitch({
+  name,
+  label,
+  description,
+  on,
+  disabled,
+  onFlip,
+}: {
+  name: PermissionName;
+  label: string;
+  description?: string;
+  on: boolean;
+  disabled: boolean;
+  onFlip: (name: PermissionName, on: boolean) => void;
+}) {
+  return (
+    <SettingsRow
+      label={label}
+      description={description}
+      toggle={{ value: on, onChange: (v) => onFlip(name, v) }}
+      disabled={disabled}
+    />
+  );
+});
 
 // S-SET-02 `edit-role` (+ `-middle`, `-lower`), `edit-role-name-taken`, `everyone`,
 // `role-readonly`, `permission-locked` (+ `-lower`), `admin-on`, `delete-confirm`,
@@ -53,6 +87,12 @@ export function RoleEditScreen({
   const [draft, setDraft] = useState<string | null>(null);
   const [nameError, setNameError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Always the same function, so the rows below can skip redrawing.
+  const latestFlip = useRef<(name: PermissionName, on: boolean) => void>(null);
+  const onFlip = useCallback(
+    (name: PermissionName, on: boolean) => latestFlip.current?.(name, on),
+    [],
+  );
   const [pending, setPending] = useState<
     Partial<Record<PermissionName, boolean>>
   >({});
@@ -102,16 +142,39 @@ export function RoleEditScreen({
     setLeaving(() => () => navigation.dispatch(data.action)),
   );
 
-  if (!role || !editor) return null;
-  const { offline } = roles;
-  const locked = readonly || offline;
-
   const explain = (error: RoleError) => roles.explain(error);
   const saveFailed = (retry: () => void) =>
     showToast({
       message: t('servers.settings.saveFailed'),
       action: { label: t('servers.settings.retry'), onPress: retry },
     });
+
+  // `save-error`: the switch goes back and the Toast offers to try again. Each save sends
+  // every switch still in flight, so two quick taps never undo each other.
+  const flip = async (name: PermissionName, on: boolean) => {
+    if (!role) return;
+    inFlight.current[name] = on;
+    setPending({ ...inFlight.current });
+    const latest =
+      homeStore.getState().roles[serverId]?.find((r) => r.id === roleId) ??
+      role;
+    const r = await roles.update(role.id, {
+      permissions: withPermissions(latest, inFlight.current),
+    });
+    if (inFlight.current[name] === on) delete inFlight.current[name];
+    setPending({ ...inFlight.current });
+    if (r.ok) return;
+    if (r.error === 'failed') return saveFailed(() => void flip(name, on));
+    explain(r.error);
+  };
+
+  useEffect(() => {
+    latestFlip.current = (name, on) => void flip(name, on);
+  });
+
+  if (!role || !editor) return null;
+  const { offline } = roles;
+  const locked = readonly || offline;
 
   const saveName = async () => {
     const checked = checkRoleName(roles.roles, draft ?? role.name, role.id);
@@ -132,24 +195,6 @@ export function RoleEditScreen({
     if (r.error === 'reserved')
       return setNameError(t('servers.roles.reserved'));
     if (r.error === 'failed') return saveFailed(() => void saveName());
-    explain(r.error);
-  };
-
-  // `save-error`: the switch goes back and the Toast offers to try again. Each save sends
-  // every switch still in flight, so two quick taps never undo each other.
-  const flip = async (name: PermissionName, on: boolean) => {
-    inFlight.current[name] = on;
-    setPending({ ...inFlight.current });
-    const latest =
-      homeStore.getState().roles[serverId]?.find((r) => r.id === roleId) ??
-      role;
-    const r = await roles.update(role.id, {
-      permissions: withPermissions(latest, inFlight.current),
-    });
-    if (inFlight.current[name] === on) delete inFlight.current[name];
-    setPending({ ...inFlight.current });
-    if (r.ok) return;
-    if (r.error === 'failed') return saveFailed(() => void flip(name, on));
     explain(r.error);
   };
 
@@ -264,7 +309,8 @@ export function RoleEditScreen({
               const dimmed = editor.adminOn && row.name !== 'ADMINISTRATOR';
               return (
                 <View key={row.name}>
-                  <SettingsRow
+                  <PermissionSwitch
+                    name={row.name}
                     label={label(row.name)}
                     description={
                       readonly
@@ -273,10 +319,8 @@ export function RoleEditScreen({
                           ? t('servers.roles.locked')
                           : hint(row.name)
                     }
-                    toggle={{
-                      value: on,
-                      onChange: (v) => void flip(row.name, v),
-                    }}
+                    on={on}
+                    onFlip={onFlip}
                     disabled={locked || row.locked || dimmed}
                   />
                   {row.name === 'ADMINISTRATOR' && editor.adminOn && (

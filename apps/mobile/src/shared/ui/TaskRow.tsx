@@ -154,13 +154,17 @@ export function TaskRow({
         <Icon as={look.icon} size="xl" color={look.color} />
       </Pressable>
       <View style={styles.body}>
-        <Text
-          numberOfLines={2}
-          color={status === 'done' ? 'text-tertiary' : 'text-primary'}
-          style={status === 'done' && styles.struck}
-        >
-          {title}
-        </Text>
+        {/* People share the title's line only, so the meta line keeps the whole width (#316). */}
+        <View style={styles.titleRow}>
+          <Text
+            numberOfLines={2}
+            color={status === 'done' ? 'text-tertiary' : 'text-primary'}
+            style={[styles.title, status === 'done' && styles.struck]}
+          >
+            {title}
+          </Text>
+          {!below && avatars}
+        </View>
         <View style={styles.meta}>
           <Icon as={META_ICON[meta]} size="xs" color={metaColor} />
           <Text
@@ -192,7 +196,6 @@ export function TaskRow({
         )}
         {below && <View style={styles.belowAvatars}>{avatars}</View>}
       </View>
-      {!below && avatars}
     </Pressable>
   );
 }
@@ -207,6 +210,12 @@ const styles = StyleSheet.create({
   },
   box: { paddingTop: 0 },
   body: { flex: 1, minWidth: 0, gap: space[1] / 2 },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space[2] + space[1],
+  },
+  title: { flex: 1 },
   struck: { textDecorationLine: 'line-through' },
   meta: {
     flexDirection: 'row',

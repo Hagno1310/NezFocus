@@ -482,6 +482,7 @@ export const vi = {
       createAction: 'Tạo',
       taken: 'Đã có vai trò {{name}}',
       reserved: 'Tên này dành cho hệ thống',
+      nameLength: 'Tên vai trò cần 1–100 ký tự',
       save: 'Lưu',
       mention: 'Cho phép nhắc @{{name}}',
       mentionHint:

@@ -121,7 +121,7 @@ export function RoleEditScreen({
           ? t('servers.roles.taken', { name: checked.taken })
           : checked.error === 'reserved'
             ? t('servers.roles.reserved')
-            : null,
+            : t('servers.roles.nameLength'),
       );
     setSaving(true);
     const r = await roles.update(role.id, { name: checked.name });

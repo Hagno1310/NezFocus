@@ -486,6 +486,7 @@ export const en: Strings = {
       createAction: 'Create',
       taken: 'There is already a role {{name}}',
       reserved: 'This name is reserved',
+      nameLength: 'Role names need 1–100 characters',
       save: 'Save',
       mention: 'Allow mentioning @{{name}}',
       mentionHint:

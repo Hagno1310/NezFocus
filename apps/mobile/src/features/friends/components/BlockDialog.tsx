@@ -25,7 +25,10 @@ export function BlockDialog({
       await friendActions.block(user.id);
       onDone?.();
     } catch {
-      showToast({ message: t('friends.addSheet.errors.generic') });
+      showToast({
+        message: t('friends.addSheet.errors.generic'),
+        overOverlay: true, // the profile sheet can still be open under it
+      });
     } finally {
       setBusy(false);
       onDismiss();

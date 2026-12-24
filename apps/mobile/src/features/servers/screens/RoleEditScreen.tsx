@@ -121,7 +121,7 @@ export function RoleEditScreen({
           ? t('servers.roles.taken', { name: checked.taken })
           : checked.error === 'reserved'
             ? t('servers.roles.reserved')
-            : null,
+            : t('servers.roles.nameLength'),
       );
     setSaving(true);
     const r = await roles.update(role.id, { name: checked.name });
@@ -195,6 +195,7 @@ export function RoleEditScreen({
               label={t('servers.roles.save')}
               disabled={!dirty || offline}
               loading={saving}
+              loadingLabel={t('ui.saving')}
               onPress={() => void saveName()}
             />
           )
@@ -299,7 +300,11 @@ export function RoleEditScreen({
             accessibilityState={{ disabled: offline }}
             disabled={offline}
             onPress={() => setConfirming(true)}
-            style={[styles.danger, offline && { opacity: disabledOpacity }]}
+            style={({ pressed }) => [
+              styles.danger,
+              offline && { opacity: disabledOpacity },
+              pressed && { backgroundColor: colors['overlay-pressed'] },
+            ]}
           >
             <Icon as={Trash2} size="lg" color="danger" />
             <Text color="danger">{t('servers.roles.delete')}</Text>

@@ -6,7 +6,7 @@ import {
   searchTimeZones,
   type TimeZoneOption,
 } from '../../../domain/auth/timeZones';
-import { size, space } from '../../../shared/theme';
+import { size, space, useTheme } from '../../../shared/theme';
 import { Icon } from '../../../shared/ui/Icon';
 import { BottomSheet } from '../../../shared/ui/Overlay';
 import { Text } from '../../../shared/ui/Text';
@@ -90,13 +90,17 @@ function Row({
   strong?: boolean;
   onPress: () => void;
 }) {
+  const { colors } = useTheme();
   return (
     <Pressable
       accessibilityRole="radio"
       accessibilityState={{ selected }}
       accessibilityLabel={label}
       onPress={onPress}
-      style={styles.row}
+      style={({ pressed }) => [
+        styles.row,
+        pressed && { backgroundColor: colors['overlay-pressed'] },
+      ]}
     >
       <Text weight={strong ? '600' : '400'} style={styles.flex}>
         {label}

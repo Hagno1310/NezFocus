@@ -29,6 +29,8 @@ export const en: Strings = {
     close: 'Close',
     cancel: 'Cancel',
     saving: 'Saving…',
+    loadFailed: 'Could not load this list',
+    retry: 'Try again',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
     codeInput: '6-digit code',
@@ -486,6 +488,7 @@ export const en: Strings = {
       createAction: 'Create',
       taken: 'There is already a role {{name}}',
       reserved: 'This name is reserved',
+      nameLength: 'Role names need 1–100 characters',
       save: 'Save',
       mention: 'Allow mentioning @{{name}}',
       mentionHint:

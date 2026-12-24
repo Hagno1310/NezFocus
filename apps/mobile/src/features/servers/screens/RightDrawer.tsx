@@ -24,7 +24,7 @@ import { channelIcon } from '../components/ChannelRow';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
-import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
+import { LoadError, Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
 import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
@@ -121,6 +121,7 @@ function ChannelMembers({
   onTab: (tab: Tab) => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const access = useServerAccess(serverId);
   const members = useMembers(serverId, channelId);
@@ -249,6 +250,8 @@ function ChannelMembers({
           open={open}
           offline={offline}
         />
+      ) : members.isLoadingError && !members.isFetching ? (
+        <LoadError onRetry={members.refetch} />
       ) : !list ? (
         <View style={styles.loading}>
           {Array.from({ length: 8 }, (_, i) => (
@@ -296,7 +299,10 @@ function ChannelMembers({
               <Pressable
                 accessibilityRole="button"
                 onPress={() => setAllInRoom(true)}
-                style={styles.more}
+                style={({ pressed }) => [
+                  styles.more,
+                  pressed && { backgroundColor: colors['overlay-pressed'] },
+                ]}
               >
                 <Text variant="body-sm" color="text-secondary">
                   {t('roomChat.more', { count: item.more })}

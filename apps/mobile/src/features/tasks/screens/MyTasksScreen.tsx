@@ -50,6 +50,7 @@ import { SearchField } from '../../../shared/ui/TextField';
 import { TaskRow } from '../../../shared/ui/TaskRow';
 import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import {
   DeleteTaskDialog,
@@ -90,7 +91,8 @@ export function MyTasksScreen({
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
   const home = useStore(homeStore, (s) => s);
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const [searching, setSearching] = useState(false);
   const [text, setText] = useState('');
   const [q, setQ] = useState('');

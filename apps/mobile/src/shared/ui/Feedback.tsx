@@ -145,6 +145,21 @@ export function EmptyState({
   );
 }
 
+// A list that failed with nothing cached. While it asks again the caller shows its Skeleton.
+export function LoadError({ onRetry }: { onRetry: () => unknown }) {
+  const { t } = useTranslation();
+  return (
+    <EmptyState
+      title={t('ui.loadFailed')}
+      action={{
+        label: t('ui.retry'),
+        variant: 'secondary',
+        onPress: () => void onRetry(),
+      }}
+    />
+  );
+}
+
 // C-14 Skeleton: the shape of the real content, gentle 1.2 s pulse, still when Reduce motion is on.
 export function Skeleton({
   width,

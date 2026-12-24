@@ -177,7 +177,12 @@ function ProfileSheet({
   const run = (action: () => Promise<unknown>) => {
     setBusy(true);
     action()
-      .catch(() => showToast({ message: t('friends.addSheet.errors.generic') }))
+      .catch(() =>
+        showToast({
+          message: t('friends.addSheet.errors.generic'),
+          overOverlay: true, // the sheet stays open; a queued toast would be dropped
+        }),
+      )
       .finally(() => setBusy(false));
   };
   const sendRequest = () =>

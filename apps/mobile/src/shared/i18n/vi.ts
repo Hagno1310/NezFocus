@@ -28,6 +28,8 @@ export const vi = {
     close: 'Đóng',
     cancel: 'Hủy',
     saving: 'Đang lưu…',
+    loadFailed: 'Chưa tải được danh sách',
+    retry: 'Thử lại',
     showPassword: 'Hiện mật khẩu',
     hidePassword: 'Ẩn mật khẩu',
     codeInput: 'Mã xác nhận 6 số',
@@ -482,6 +484,7 @@ export const vi = {
       createAction: 'Tạo',
       taken: 'Đã có vai trò {{name}}',
       reserved: 'Tên này dành cho hệ thống',
+      nameLength: 'Tên vai trò cần 1–100 ký tự',
       save: 'Lưu',
       mention: 'Cho phép nhắc @{{name}}',
       mentionHint:

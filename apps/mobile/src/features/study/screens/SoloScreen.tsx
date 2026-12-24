@@ -224,7 +224,11 @@ function Running({ snap, timer }: { snap: SoloSnapshot; timer: SoloTimer }) {
             mainRow
             icon={SkipForward}
             label={t('study.skip')}
-            onPress={() => act({ action: 'skip' })}
+            onPress={() => {
+              // A second tap would skip the next phase too; offline (`isPaused`) it queues.
+              if (action.isPending && !action.isPaused) return;
+              act({ action: 'skip' });
+            }}
           />
         )}
         {status !== 'waiting' && (

@@ -55,6 +55,8 @@ export function AddFriendSheet({
   const [problem, setProblem] = useState<Problem | null>(null);
   const [busy, setBusy] = useState<'lookup' | 'send' | 'inline' | null>(null);
   const [now, setNow] = useState(Date.now);
+  // What the field holds now, to drop the answer to an older username.
+  const latest = useRef('');
   // The same press, retried, is the same request (REQ-MSG-09).
   const key = useRef(randomUUID());
 
@@ -85,15 +87,21 @@ export function AddFriendSheet({
 
   const lookup = async () => {
     const username = normalizeUsernameQuery(input);
-    if (!username || busy) return;
+    if (!username || busy || lookupLimited) return;
     if (me && username === me.username) return setProblem({ key: 'self' });
     setBusy('lookup');
     setProblem(null);
+    latest.current = input;
+    const stale = () => latest.current !== input;
     try {
-      setCard(await friendActions.lookup(username));
+      const found = await friendActions.lookup(username);
+      if (stale()) return;
+      setCard(found);
       setMessage('');
       key.current = randomUUID();
     } catch (err) {
+      // Too many lookups holds for any username.
+      if (stale() && !(err instanceof ApiError && err.retry_after)) return;
       setCard(null);
       fail(err, 'lookup');
     } finally {
@@ -233,6 +241,7 @@ export function AddFriendSheet({
           onSubmitEditing={lookup}
           onChangeText={(text) => {
             setInput(text);
+            latest.current = text;
             // Another username: the card and the message go, the button is "Tìm" again.
             setCard(null);
             setMessage('');

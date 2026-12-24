@@ -29,6 +29,8 @@ export const en: Strings = {
     close: 'Close',
     cancel: 'Cancel',
     saving: 'Saving…',
+    loadFailed: 'Could not load this list',
+    retry: 'Try again',
     showPassword: 'Show password',
     hidePassword: 'Hide password',
     codeInput: '6-digit code',

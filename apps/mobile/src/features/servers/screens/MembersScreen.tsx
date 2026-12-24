@@ -7,7 +7,7 @@ import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { size, space, useTheme } from '../../../shared/theme';
-import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
+import { LoadError, Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { Text } from '../../../shared/ui/Text';
@@ -48,6 +48,7 @@ export function MembersScreen({
   }, [lost]);
   if (!access) return null;
 
+  const loadError = members.isLoadingError && !members.isFetching;
   const all = members.data ?? [];
   const searching = query.trim().length > 0;
   const shown = all.filter((m) => matchesMember(m, query));
@@ -75,6 +76,8 @@ export function MembersScreen({
                 ? t('servers.members.results', { count: shown.length })
                 : t('servers.members.count', { count: all.length })}
             </SectionLabel>
+          ) : loadError ? (
+            <LoadError onRetry={members.refetch} />
           ) : (
             <View style={styles.loading}>
               {Array.from({ length: 8 }, (_, i) => (

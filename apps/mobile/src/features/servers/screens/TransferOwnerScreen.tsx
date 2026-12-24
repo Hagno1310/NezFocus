@@ -15,7 +15,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { passwordResetStore } from '../../../domain/account/passwordReset';
 import { sessionStore } from '../../../domain/session/sessionStore';
 import { space, useTheme } from '../../../shared/theme';
-import { EmptyState, Skeleton } from '../../../shared/ui/Feedback';
+import { EmptyState, LoadError, Skeleton } from '../../../shared/ui/Feedback';
 import { PasswordSheet } from '../../../shared/ui/PasswordSheet';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { Text } from '../../../shared/ui/Text';
@@ -89,6 +89,7 @@ export function TransferOwnerScreen({
   );
   if (!access) return null;
 
+  const loadError = members.isLoadingError && !members.isFetching;
   const others = (members.data ?? []).filter((m) => canOwn(m, meId));
   const shown = others.filter((m) => matchesMember(m, query));
   const alone = !!members.data && others.length === 0;
@@ -155,7 +156,8 @@ export function TransferOwnerScreen({
                 onChangeText={setQuery}
                 placeholder={t('servers.transfer.search')}
               />
-              {!members.data && (
+              {loadError && <LoadError onRetry={members.refetch} />}
+              {!members.data && !loadError && (
                 <View style={styles.loading}>
                   {Array.from({ length: 6 }, (_, i) => (
                     <View key={i} style={styles.skeletonRow}>

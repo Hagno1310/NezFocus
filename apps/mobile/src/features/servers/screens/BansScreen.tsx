@@ -20,6 +20,7 @@ import {
 import { space, useTheme } from '../../../shared/theme';
 import {
   EmptyState,
+  LoadError,
   Skeleton,
   SystemBanner,
 } from '../../../shared/ui/Feedback';
@@ -138,7 +139,7 @@ export function BansScreen({
               void bans.fetchNextPage();
           }}
           ListEmptyComponent={
-            bans.isPending ? (
+            bans.isPending || (!bans.data && bans.isFetching) ? (
               <View>
                 {Array.from({ length: 4 }, (_, i) => (
                   <View key={i} style={styles.row}>
@@ -150,6 +151,8 @@ export function BansScreen({
                   </View>
                 ))}
               </View>
+            ) : bans.isLoadingError ? (
+              <LoadError onRetry={bans.refetch} />
             ) : (
               <Text color="text-secondary" style={styles.noMatch}>
                 {t('servers.bans.noMatch', { query: query.trim() })}

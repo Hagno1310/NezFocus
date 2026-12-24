@@ -124,6 +124,7 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
           <Animated.View
             pointerEvents="none"
             style={[
+              StyleSheet.absoluteFill,
               styles.speaking,
               { borderColor: colors['text-primary'] },
               speakingStyle,
@@ -171,7 +172,6 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   speaking: {
-    ...StyleSheet.absoluteFillObject,
     borderRadius: radius.button,
     borderWidth: 2,
   },

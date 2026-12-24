@@ -407,6 +407,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
               <Animated.View
                 pointerEvents="none"
                 style={[
+                  StyleSheet.absoluteFill,
                   styles.speaking,
                   { borderColor: colors['text-primary'] },
                   speakingStyle,
@@ -527,7 +528,6 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   speaking: {
-    ...StyleSheet.absoluteFillObject,
     borderRadius: radius.full,
     borderWidth: 2,
   },

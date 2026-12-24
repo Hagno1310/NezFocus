@@ -550,6 +550,8 @@ Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors ›
 ```
 Căn giữa (ngoại lệ có chủ đích: một khối duy nhất trên màn hình trống). Câu chữ lấy từ SRS 3.5. Biến thể `inline` (không mascot, trong một khu vực của màn hình, ví dụ "Chưa có phòng nào đang học"); (chốt 02/12/2026, #32, theo frame Việc) tiêu đề `headline`, nội dung `body-sm`.
 
+**Danh sách tải lỗi, chưa có dữ liệu cũ** (24/12/2026, #311): "Chưa tải được danh sách" + `Button · secondary` "Thử lại", không mascot; bấm thì hiện lại Skeleton. Còn dữ liệu cũ thì giữ dữ liệu cũ. Dùng ở S-SET-03, S-SET-04 (danh sách cấm, link mời), S-SET-08, S-ME-03 (phiên đăng nhập), S-HOME-03 (tab Thành viên).
+
 ### Skeleton
 Khối `surface-2` đúng hình dạng nội dung thật (hàng kênh, hàng task, tin nhắn), `rounded.badge`. Chuyển động nhịp sáng nhẹ 1.2 giây; **tắt** khi bật Giảm chuyển động. Không spinner toàn màn hình quá 1 giây (SRS 3.5).
 
@@ -674,7 +676,7 @@ Lưới 2 cột `ParticipantTile · video` (3:4), cách `space-2`; quá 6 ô th�
 ```
 - Mục đang chọn: nền `surface-1` (theme sáng) / `surface-3` kèm viền 1 `border-input` (theme tối: `surface-1` tối hơn track nên trông lõm), chữ `text-primary` đậm 600; mục khác giữ viền 1 trong suốt để chữ không xê dịch khi đổi mục; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
 - Mục có thể kèm icon 14 và số đếm (theo master `Segment/item`, 06/11/2026): thứ tự nhãn · icon · "· 3", số đếm cùng kiểu chữ với nhãn (`body-sm`).
-- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ; khi đó các mục còn lại cũng bắt đầu từ độ rộng chữ của mình rồi chia phần dư — 07/12/2026, chia đều cứng làm "Trực tuyến" ở S-FRIEND bị cắt "Trực tuy…" trong khi "Tất cả" còn dư chỗ).
+- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ; khi đó các mục còn lại cũng bắt đầu từ độ rộng chữ của mình rồi chia phần dư — 07/12/2026, chia đều cứng làm "Trực tuyến" ở S-FRIEND bị cắt "Trực tuy…" trong khi "Tất cả" còn dư chỗ). (24/12/2026, #304) Drawer phải: các mục luôn chia theo độ rộng chữ, để "Thành viên" không bị cắt ở 360.
 - Cỡ chữ 200% (chốt 20/10/2026, area 09): nhãn chỉ phóng tối đa ×1.3 (như nhãn `TabBar`, `RoomControl`), vẫn một hàng, thiếu chỗ thì cắt `…`; nhấn giữ hiện tooltip nhãn đầy đủ.
 - Accessibility: `accessibilityRole="tablist"`, mỗi mục là `tab` có `selected`.
 

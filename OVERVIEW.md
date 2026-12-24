@@ -4,7 +4,7 @@
 
 | Cần gì                               | Đọc                                                                                   |
 | ------------------------------------ | ------------------------------------------------------------------------------------- |
-| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.16)                                |
+| Chức năng phải làm (nguồn sự thật)   | [`docs/SRS_NezFocus.md`](docs/SRS_NezFocus.md) (v1.17)                                |
 | Luật bắt buộc cho người & agent      | [`AGENTS.md`](AGENTS.md), [`apps/mobile/AGENTS.md`](apps/mobile/AGENTS.md)            |
 | Cài máy, chạy hằng ngày, xử lý sự cố | [`docs/getting-started.md`](docs/getting-started.md)                                  |
 | Server demo: deploy, log, DB, sự cố  | [`docs/van-hanh.md`](docs/van-hanh.md) (dựng máy: [`docs/deploy.md`](docs/deploy.md)) |

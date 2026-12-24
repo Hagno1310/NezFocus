@@ -269,6 +269,7 @@ export const vi = {
     },
     createAccount: {
       title: 'Tạo tài khoản',
+      greeting: 'Vào học cùng bạn bè',
       body: 'Chỉ cần email để bắt đầu. Mình sẽ gửi mã OTP 6 số để xác nhận.',
       submit: 'Tiếp tục',
       haveAccount: 'Đã có tài khoản? ',
@@ -302,6 +303,7 @@ export const vi = {
     },
     signIn: {
       title: 'Đăng nhập',
+      greeting: 'Mừng bạn quay lại',
       otpBody: 'Nhập email, mình sẽ gửi mã OTP để bạn đăng nhập.',
       sendCode: 'Gửi mã OTP',
       usePassword: 'Đăng nhập bằng mật khẩu',
@@ -480,7 +482,19 @@ export const vi = {
       level: 'Ngang bạn',
       nameLabel: 'Tên vai trò',
       createHint:
-        'Vai trò mới đặt dưới vai trò cao nhất của bạn và chưa có quyền nào.',
+        'Vai trò mới có sẵn các quyền thường của thành viên. Quyền quản lý thì tự bật khi cần.',
+      color: 'Màu',
+      colors: {
+        none: 'Không màu',
+        blue: 'Xanh dương',
+        violet: 'Tím',
+        pink: 'Hồng',
+        red: 'Đỏ',
+        orange: 'Cam',
+        yellow: 'Vàng',
+        green: 'Xanh lá',
+        teal: 'Xanh ngọc',
+      },
       createAction: 'Tạo',
       taken: 'Đã có vai trò {{name}}',
       reserved: 'Tên này dành cho hệ thống',

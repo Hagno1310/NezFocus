@@ -5,10 +5,12 @@ import {
   Permission,
   canGrantPermissions,
   canManageRole,
+  computeBasePermissions,
   duplicateRoleMessage,
   findDuplicateRole,
   highestRole,
   keepHiddenPermissions,
+  newRolePermissions,
   newRolePlace,
   parsePermissionBitmap,
   planRoleReorder,
@@ -119,10 +121,12 @@ export class RolesService {
             `A server has at most ${MAX_ROLES_PER_SERVER} roles`,
           );
         this.checkName(locked, body.name);
+        const actor = actorOf(serverId, userId, locked);
+        const everyone = locked.rows.find((r) => r.id === serverId);
         const place = newRolePlace(
           serverId.toString(),
           locked.rows.map(toPlace),
-          actorOf(serverId, userId, locked).highest,
+          actor.highest,
         );
         const moves = place.shifted.map(fromPlace);
         await locked.move(moves);
@@ -131,6 +135,11 @@ export class RolesService {
           serverId,
           name: body.name,
           position: place.position,
+          permissions: newRolePermissions(
+            everyone?.permissions ?? 0n,
+            computeBasePermissions(actor.server, actor.member),
+          ),
+          color: body.color ?? 0,
           createdAt: this.clock.now(),
         });
         return { role, shifted: await locked.byIds(moves.map((m) => m.id)) };
@@ -172,6 +181,7 @@ export class RolesService {
       }
       if (body.is_mentionable !== undefined)
         set.isMentionable = body.is_mentionable;
+      if (body.color !== undefined) set.color = body.color;
       if (body.permissions !== undefined) {
         // ROLE-02 v1.7: the bits without a screen keep their value.
         const next = keepHiddenPermissions(

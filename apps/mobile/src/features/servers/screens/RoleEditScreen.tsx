@@ -30,6 +30,7 @@ import { TextField } from '../../../shared/ui/TextField';
 import { showToast } from '../../../shared/ui/Toast';
 import type { vi } from '../../../shared/i18n/vi';
 import { homeStore } from '../../../domain/servers/homeStore';
+import { RoleColorPicker } from '../components/RoleColor';
 import { useRoles } from '../hooks/useRoles';
 
 import { NoteLine } from '../../../shared/ui/NoteLine';
@@ -97,6 +98,7 @@ export function RoleEditScreen({
     Partial<Record<PermissionName, boolean>>
   >({});
   const [mentionPending, setMentionPending] = useState<boolean | null>(null);
+  const [colorPending, setColorPending] = useState<number | null>(null);
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const deleted = useRef(false);
@@ -207,6 +209,15 @@ export function RoleEditScreen({
     explain(r.error);
   };
 
+  const pickColor = async (color: number) => {
+    setColorPending(color);
+    const r = await roles.update(role.id, { color });
+    setColorPending(null);
+    if (r.ok) return;
+    if (r.error === 'failed') return saveFailed(() => void pickColor(color));
+    explain(r.error);
+  };
+
   const remove = async () => {
     setDeleting(true);
     deleted.current = true;
@@ -272,6 +283,11 @@ export function RoleEditScreen({
               disabled={locked}
               returnKeyType="done"
               onSubmitEditing={() => dirty && void saveName()}
+            />
+            <RoleColorPicker
+              value={colorPending ?? role.color ?? 0}
+              onChange={(color) => void pickColor(color)}
+              disabled={locked}
             />
             <SettingsRow
               label={t('servers.roles.mention', { name: role.name })}

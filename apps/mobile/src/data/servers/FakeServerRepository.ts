@@ -1,4 +1,5 @@
 import {
+  ALL_PERMISSIONS,
   DEFAULT_CYCLE_CONFIG,
   isStudyRoomSettingsOnly,
   CreateChannelRequest,
@@ -17,6 +18,7 @@ import {
   findDuplicateRole,
   keepHiddenPermissions,
   matchesMember,
+  newRolePermissions,
   newRolePlace,
   normalizeTextChannelName,
   parsePermissionBitmap,
@@ -403,8 +405,16 @@ export function createFakeServerRepository(
         id: id(),
         name,
         position: place.position,
-        permissions: '0',
+        permissions: toPermissionBitmap(
+          newRolePermissions(
+            parsePermissionBitmap(
+              server.roles.find((r) => r.id === serverId)!.permissions,
+            ),
+            ALL_PERMISSIONS,
+          ),
+        ),
         is_mentionable: false,
+        color: body.color ?? 0,
       };
       setRoles(server, [...server.roles, role]);
       return role;
@@ -421,6 +431,7 @@ export function createFakeServerRepository(
       }
       if (body.is_mentionable !== undefined)
         next.is_mentionable = body.is_mentionable;
+      if (body.color !== undefined) next.color = body.color;
       if (body.permissions !== undefined)
         next.permissions = toPermissionBitmap(
           keepHiddenPermissions(

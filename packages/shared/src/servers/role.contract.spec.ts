@@ -13,6 +13,7 @@ import {
   PutChannelPermissionRequest,
   toPermissionOverwrite,
 } from './channel.contract.js';
+import { ROLE_COLORS, roleColorHex } from './role-colors.js';
 import {
   CreateRoleRequest,
   MAX_ROLES_PER_SERVER,
@@ -76,12 +77,14 @@ describe('RoleResponse', () => {
     ).toBe(false);
   });
 
-  it('has no color or hoist in the app (v1.7)', () => {
-    expect(
-      Object.keys(
-        RoleResponse.parse({ ...quanTri, color: 1, is_hoisted: true }),
-      ),
-    ).not.toContain('color');
+  it('has a color (CR-34) but no hoist', () => {
+    const role = RoleResponse.parse({
+      ...quanTri,
+      color: ROLE_COLORS[0],
+      is_hoisted: true,
+    });
+    expect(role.color).toBe(ROLE_COLORS[0]);
+    expect(role).not.toHaveProperty('is_hoisted');
   });
 
   it('lists with the member count', () => {
@@ -95,7 +98,17 @@ describe('RoleResponse', () => {
 });
 
 describe('role requests', () => {
-  it('creates with a checked name only', () => {
+  it('takes a color of the palette or none (CR-34)', () => {
+    for (const color of [0, ...ROLE_COLORS])
+      expect(UpdateRoleRequest.safeParse({ color }).success).toBe(true);
+    expect(
+      CreateRoleRequest.safeParse({ name: 'Nhóm A', color: 0x123456 }).success,
+    ).toBe(false);
+    expect(roleColorHex(ROLE_COLORS[0])).toBe('#4a7de8');
+    expect(roleColorHex(0)).toBeNull();
+  });
+
+  it('creates with a checked name', () => {
     expect(CreateRoleRequest.parse({ name: ' Trưởng nhóm ' })).toEqual({
       name: 'Trưởng nhóm',
     });

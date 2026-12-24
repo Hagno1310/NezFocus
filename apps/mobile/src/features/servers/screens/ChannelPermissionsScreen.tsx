@@ -30,6 +30,7 @@ import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { SearchField } from '../../../shared/ui/TextField';
+import { RoleIcon } from '../components/RoleColor';
 import { useOverwrites, useTargets, type Target } from '../hooks/useOverwrites';
 import { NoteLine } from '../../../shared/ui/NoteLine';
 
@@ -264,7 +265,7 @@ function AddTargetSheet({
       {shown.map(({ role, locked }) => (
         <SettingsRow
           key={role.id}
-          icon={locked ? Lock : Shield}
+          leading={<RoleIcon color={role.color} locked={locked} />}
           label={role.name}
           disabled={locked}
           onPress={() => onPick({ target_id: role.id, target_type: 'role' })}

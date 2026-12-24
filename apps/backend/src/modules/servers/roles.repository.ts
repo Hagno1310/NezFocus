@@ -40,7 +40,9 @@ export class LockedRoles {
 
   async update(
     id: bigint,
-    set: Partial<Pick<RoleRow, 'name' | 'permissions' | 'isMentionable'>>,
+    set: Partial<
+      Pick<RoleRow, 'name' | 'permissions' | 'isMentionable' | 'color'>
+    >,
   ): Promise<RoleRow> {
     const [updated] = await this.tx
       .update(roles)

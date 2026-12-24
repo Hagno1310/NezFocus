@@ -316,6 +316,8 @@ Hai nền phòng Nghỉ ngắn / Nghỉ dài gần như trùng nhau với ngư�
 
 **Presence** (REQ-AUTH-05): **hình dạng là tín hiệu chính**, màu là phụ — Online = chấm đặc `success`; Idle = trăng khuyết `warning`; DND = tròn có gạch ngang `danger`; Offline/Invisible = vòng rỗng `text-tertiary`. Chấm 10 ở mọi cỡ avatar, góc dưới phải, viền cắt 2 màu nền. Không hiện presence quanh vòng nhịp hay trong Study Room (quy tắc 2) — chỉ ở danh sách thành viên, DM, bạn bè.
 
+**Màu vai trò** (25/12/2026, SRS CR-34, `ROLE_COLORS` trong `packages/shared`): xanh dương `#4A7DE8` · tím `#8E6BEF` · hồng `#D9539A` · đỏ `#E0564A` · cam `#CF6F1E` · vàng `#A98312` · xanh lá `#2F9A5F` · xanh ngọc `#1F93A3`. Dùng chung hai theme, mỗi màu ≥ 3.3:1 trên `bg` sáng và ≥ 4.6:1 trên `bg` tối. Chỉ tô icon `shield` và chấm trước tên vai trò, luôn đi kèm tên; chữ không mang màu này.
+
 **Tương phản** (WCAG 2.2, tính bằng công thức, không ước lượng; sáng · tối):
 
 | Cặp | Sáng | Tối |
@@ -417,6 +419,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 | Ở đâu | Mood | Cỡ |
 |---|---|---|
 | Welcome, onboarding | happy, wink (`wave` khi chào) | 160–200 |
+| Đăng nhập, Tạo tài khoản: giữa nửa vòng nhịp đầu form, ẩn khi mở bàn phím (25/12/2026, #322) | wink, happy (`wave` khi chào) | 120 |
 | Empty state | neutral | 96–120 |
 | Chúc mừng streak, mốc tuần | happy | 120 |
 | Lỗi nhẹ: offline, tìm không ra | confused | 96 |

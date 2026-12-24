@@ -745,3 +745,16 @@ Bối cảnh: khi làm #184, backend có 131 endpoint trên NestJS 12 và zod 4.
 | 4 | Bỏ event DISPATCH `SESSIONS_REPLACE` khỏi danh sách 5.4: không REQ nào dùng, code không phát (đối chiếu event Gateway của #184) | SRS 5.4 |
 
 Kéo theo ngoài SRS: #184 sửa theo; thêm endpoint mới thì thêm mục vào registry cùng PR (test đỏ nếu thiếu) và chạy lại `pnpm --filter backend openapi`.
+
+## 39. CR-34 — màu vai trò và quyền mặc định của vai trò mới (chốt 25/12/2026, **đã áp vào SRS v1.17 ngày 25/12/2026**)
+
+Bối cảnh: khi dùng thử, các vai trò trông giống hệt nhau, và vai trò mới không có quyền nào nên phải bật từng quyền thường. Người dùng yêu cầu vai trò có dấu hiệu nhận diện và chỉ để tắt các quyền quan trọng.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | Màu role chuyển từ v1.x về MVP: bảng 8 màu cố định, mỗi màu ≥ 3:1 trên nền sáng và tối, hoặc không màu. Không dùng emoji (cần thêm cột, và một dấu hiệu là đủ). Hoist vẫn v1.x | REQ-ROLE-01, AC7 |
+| 2 | Role mới có sẵn quyền thường mà `@everyone` của server và người tạo đang có; quyền quản lý, `MENTION_EVERYONE` và quyền chưa có màn ở MVP thì tắt | REQ-ROLE-01, AC6 |
+
+Hệ quả của #2: quyền của các role cộng dồn, nên tắt một quyền thường ở `@everyone` **sau** khi đã tạo role thì người có role đó vẫn giữ quyền; muốn tắt hẳn thì tắt cả ở role. Role đã có từ trước không đổi.
+
+Kéo theo ngoài SRS: spec 08 S-SET-02, DESIGN.md › Màu vai trò, #321. Cột `roles.color` đã có từ trước, không cần migration.

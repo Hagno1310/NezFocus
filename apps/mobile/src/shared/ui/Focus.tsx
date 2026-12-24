@@ -169,7 +169,7 @@ export function Ring({
   );
 }
 
-// Only a phase change moves the label: not the first paint, not pause / resume.
+// Only a phase change moves the label: not the first paint, pause / resume, or leaving the ring.
 function PhaseLabel({
   phase,
   state,
@@ -181,7 +181,7 @@ function PhaseLabel({
 }) {
   const reduced = useReducedMotion();
   return (
-    <LayoutAnimationConfig skipEntering>
+    <LayoutAnimationConfig skipEntering skipExiting>
       <Animated.View
         key={phase}
         entering={phaseLabelIn(reduced)}

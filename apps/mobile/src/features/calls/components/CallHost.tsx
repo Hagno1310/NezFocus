@@ -58,6 +58,7 @@ import { RoomControl } from '../../../shared/ui/Focus';
 import { FlipCameraButton } from '../../../shared/ui/FlipCameraButton';
 import { Icon } from '../../../shared/ui/Icon';
 import { Avatar, Badge } from '../../../shared/ui/People';
+import { useSpeakingRing } from '../../../shared/ui/Room';
 import { Text } from '../../../shared/ui/Text';
 import { useNow } from '../../study/hooks/useSolo';
 import { useCornerDrag } from '../hooks/useCornerDrag';
@@ -138,6 +139,7 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const unread = useStore(unreadStore, (x) =>
     call ? dmUnreadCount(x[call.channel_id]) : 0,
   );
+  const speakingStyle = useSpeakingRing(speaking && call?.status === 'active');
   const now = useNow(1000);
   const starter = useStartCall();
   const inRoom = useInRoom();
@@ -401,15 +403,15 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
       <View style={styles.center} pointerEvents={fullVideo ? 'none' : 'auto'}>
         {!fullVideo && (
           <>
-            <View
-              style={[
-                styles.ring,
-                speaking &&
-                  v.state === 'in-call' && {
-                    borderColor: colors['text-primary'],
-                  },
-              ]}
-            >
+            <View style={styles.ring}>
+              <Animated.View
+                pointerEvents="none"
+                style={[
+                  styles.speaking,
+                  { borderColor: colors['text-primary'] },
+                  speakingStyle,
+                ]}
+              />
               {ringing && <RingHalo />}
               <Avatar name={peer!.name} uri={peer!.avatar} size={96} />
             </View>
@@ -521,11 +523,13 @@ const styles = StyleSheet.create({
   ring: {
     width: RING,
     height: RING,
-    borderRadius: radius.full,
-    borderWidth: 2,
-    borderColor: 'transparent',
     alignItems: 'center',
     justifyContent: 'center',
+  },
+  speaking: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: radius.full,
+    borderWidth: 2,
   },
   text: { textAlign: 'center' },
   // Frame: the clock is headline 500 in Unbounded, tabular (09 › Thời gian).

@@ -37,6 +37,15 @@ export const sheetExit = (reduced: boolean, dragged: boolean) =>
         .easing(exit)
         .reduceMotion(ReduceMotion.Never);
 
+// DESIGN.md › "Cả phòng thở ra": the new phase's label slides up 8 as the old one fades.
+export const phaseLabelIn = (reduced: boolean) =>
+  reduced
+    ? fadeIn
+    : new Keyframe({
+        0: { opacity: 0, transform: [{ translateY: 8 }] },
+        100: { opacity: 1, transform: [{ translateY: 0 }], easing: enter },
+      }).duration(motion.medium);
+
 // S-HOME-10 (chốt 25/11/2026): the lamp warms up after the sheet lands; the avatar settles in.
 export const lampOn = FadeIn.duration(motion.medium)
   .delay(motion.short)

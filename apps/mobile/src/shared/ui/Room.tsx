@@ -25,6 +25,18 @@ import { Text } from './Text';
 
 export type TileMic = 'on' | 'mod-muted' | null; // C-07: only a mic that is on, or mod-muted
 
+// DESIGN.md › speaking-ring: shows at once, fades out `short`; never blinks.
+export function useSpeakingRing(speaking: boolean) {
+  const reduced = useReducedMotion();
+  const ring = useSharedValue(speaking ? 1 : 0);
+  useEffect(() => {
+    ring.set(
+      speaking ? 1 : reduced ? 0 : withTiming(0, { duration: motion.short }),
+    );
+  }, [speaking, reduced, ring]);
+  return useAnimatedStyle(() => ({ opacity: ring.value }));
+}
+
 // C-07 `video`: 3:4, camera over the tile or the 56 avatar centred above the name strip.
 export function ParticipantTile({
   name,
@@ -51,15 +63,7 @@ export function ParticipantTile({
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const reduced = useReducedMotion();
-  const ring = useSharedValue(speaking ? 1 : 0);
-  // DESIGN.md › speaking-ring: shows at once, fades out `short`; never blinks.
-  useEffect(() => {
-    ring.set(
-      speaking ? 1 : reduced ? 0 : withTiming(0, { duration: motion.short }),
-    );
-  }, [speaking, reduced, ring]);
-  const ringStyle = useAnimatedStyle(() => ({ opacity: ring.value }));
+  const ringStyle = useSpeakingRing(speaking);
   const height = (width * 4) / 3;
   const shown = self ? t('voice.you') : name;
   return (
@@ -154,14 +158,7 @@ export function RingSeat({
 }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
-  const reduced = useReducedMotion();
-  const ring = useSharedValue(speaking ? 1 : 0);
-  useEffect(() => {
-    ring.set(
-      speaking ? 1 : reduced ? 0 : withTiming(0, { duration: motion.short }),
-    );
-  }, [speaking, reduced, ring]);
-  const ringStyle = useAnimatedStyle(() => ({ opacity: ring.value }));
+  const ringStyle = useSpeakingRing(speaking);
   const shown = self ? t('voice.you') : name;
   const badge = (icon: typeof Mic, side: 'left' | 'right', dim = false) => (
     <View

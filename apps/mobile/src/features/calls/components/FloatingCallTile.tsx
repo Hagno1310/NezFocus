@@ -22,6 +22,7 @@ import { dmView } from '../../../domain/dm/dmStore';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { ActionSheet } from '../../../shared/ui/Overlay';
 import { Avatar } from '../../../shared/ui/People';
+import { useSpeakingRing } from '../../../shared/ui/Room';
 import { Text } from '../../../shared/ui/Text';
 import { useCornerDrag } from '../hooks/useCornerDrag';
 import { useLiveCall } from '../hooks/useLiveCall';
@@ -44,6 +45,7 @@ export function FloatingCallTile() {
 function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
   const { t } = useTranslation();
   const { colors } = useTheme();
+  const speakingStyle = useSpeakingRing(live.speaking);
   const insets = useSafeAreaInsets();
   const { width, height } = useWindowDimensions();
   const room = { source: callLiveKit, link: live.local.link };
@@ -98,11 +100,8 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
               styles.fill,
               {
                 backgroundColor: colors['surface-2'],
-                borderColor: live.speaking
-                  ? colors['text-primary']
-                  : colors.border,
+                borderColor: colors.border,
               },
-              live.speaking && styles.speaking,
             ]}
           >
             {video ? (
@@ -122,6 +121,14 @@ function Tile({ live }: { live: NonNullable<ReturnType<typeof useLiveCall>> }) {
               </Text>
             </View>
           </Pressable>
+          <Animated.View
+            pointerEvents="none"
+            style={[
+              styles.speaking,
+              { borderColor: colors['text-primary'] },
+              speakingStyle,
+            ]}
+          />
         </Animated.View>
       </GestureDetector>
       <ActionSheet
@@ -163,7 +170,11 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     overflow: 'hidden',
   },
-  speaking: { borderWidth: 2 },
+  speaking: {
+    ...StyleSheet.absoluteFillObject,
+    borderRadius: radius.button,
+    borderWidth: 2,
+  },
   avatar: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   name: {
     position: 'absolute',

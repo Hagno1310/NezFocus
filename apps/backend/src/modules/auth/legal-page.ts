@@ -35,6 +35,7 @@ main{max-width:680px;margin:0 auto;padding:24px 20px 48px}
 h1{font-size:26px;margin:8px 0 4px}
 h2{font-size:18px;margin:28px 0 8px}
 p,li{color:#D5DAEA}
+ul{padding-left:20px}
 .small{color:#A9B2CC;font-size:14px;margin:0}
 a{color:#7FA4F4}
 nav{display:flex;justify-content:space-between;align-items:center}

@@ -187,7 +187,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 | `long-focus-90` | Pha Tập trung 90 phút: "87:12", cỡ `timer` 60 như thường; "Vòng 1 · nghỉ ngắn lúc 23:14" | Luôn phút:giây |
 | `long-focus-120` | Pha Tập trung 120 phút: "112:05", cỡ `timer-long` 48 **suốt cả pha** (chọn lúc pha bắt đầu); "Vòng 1 · nghỉ ngắn lúc 23:39" | Không đổi cỡ khi đếm qua 100:00 |
 | `focus-host · 360` | Khung 360 × 800: vòng giữ cỡ 280 (DESIGN.md › rhythm-ring), ghế **ngồi trên chu vi** (tâm ghế cách tâm vòng 144) để giữ lề 16; 5 nút Host chia đều bề ngang hàng (≈ 65 ở 360), nhãn tối đa 2 dòng | Checklist 360 |
-| `exact-alarm-off` 🆕 | (02/12/2026, P3-B4 #151) Có quyền thông báo, thiếu quyền báo đúng giờ (Android 12+): dưới vòng dòng `label` `text-secondary` "Báo chuyển pha có thể trễ vài phút" + `Button · text · S` "Cho phép báo đúng giờ"; cụm vòng + ghế thu nhỏ để mọi dòng nằm trên hàng nút (Chỉ ghi luật › Máy thấp hơn khung) | Bấm → cài đặt "Báo thức và lời nhắc" của app; có quyền rồi thì dòng ẩn. S-ROOM-07 |
+| `exact-alarm-off` 🆕 | (02/12/2026, P3-B4 #151) Có quyền thông báo, thiếu quyền báo đúng giờ (Android 12+): dưới vòng **một hàng** (25/12/2026): dòng `label` `text-secondary` "Báo có thể trễ vài phút" + `Button · text · S` "Báo đúng giờ", chữ lớn thì xuống dòng; cụm vòng + ghế thu nhỏ để mọi dòng nằm trên hàng nút (Chỉ ghi luật › Máy thấp hơn khung) | Bấm → cài đặt "Báo thức và lời nhắc" của app; có quyền rồi thì dòng ẩn. S-ROOM-07 |
 | `notif-denied` 🆕 | (02/12/2026, P3-B4 #151) Quyền thông báo bị từ chối: dưới vòng dòng `label` `text-secondary` "Bạn sẽ không được báo khi chuyển pha", không nút | S-ROOM-09 `denied`; không hỏi lại tự động |
 
 ### Tương tác
@@ -340,7 +340,7 @@ Dialog này chỉ cho phòng **đang có** phiên. Đang Solo mà tự bắt đ�
 | `to-long-break` | "Phòng học im lặng" | "Hết giờ tập trung — nghỉ dài 15 phút" |
 | `to-focus` | "Phòng học im lặng" | "Hết giờ nghỉ — tập trung 25 phút" |
 | `solo-waiting` | "Học một mình" | "Hết giờ nghỉ, bấm để học tiếp" |
-| `exact-alarm-off` (Android 12+) | — | Không phải notification: dòng chữ dưới đồng hồ ở S-ROOM-02/S-STUDY-02 "Báo chuyển pha có thể trễ vài phút" + nút "Cho phép báo đúng giờ" (chữ của 04 › S-STUDY-02 `exact-alarm-off`; chốt 02/12/2026, P3-B4 #151) |
+| `exact-alarm-off` (Android 12+) | — | Không phải notification: dòng chữ dưới đồng hồ ở S-STUDY-02 "Báo chuyển pha có thể trễ vài phút" + nút "Cho phép báo đúng giờ" (04 › S-STUDY-02 `exact-alarm-off`; chốt 02/12/2026, P3-B4 #151); ở S-ROOM-02 chữ ngắn hơn để vừa một hàng (25/12/2026) |
 
 Vẽ: một frame `S-ROOM-07 · lock-screen` — màn hình khóa Android lúc 21:47 "Chủ Nhật, 18 tháng 10", xếp 3 notification mới nhất trên cùng: `to-focus` "6 phút trước" (Vòng 2 bắt đầu 21:41), `to-break` "11 phút trước" (hết Vòng 1 lúc 21:36), `solo-waiting` "1 giờ trước" (frame iOS cũ đã xóa 21/10/2026 — ngoài MVP, DEC-30). Chạm notification → mở S-ROOM-02 (hoặc S-STUDY-02 `waiting`).
 
@@ -401,7 +401,7 @@ Mọi frame có nền tab Học ở bảng này cũng theo khối "Tuần này" 
 ### Chốt khi làm code
 - (29/11/2026, đồng bộ frame) Runtime, tiêu đề, mô tả và hai nút nằm giữa màn theo cả chiều dọc lẫn chiều ngang, chữ căn giữa (như code `AskNotifications`); không dồn xuống đáy. (02/12/2026, P3-B4 #151) Áp cho cả `first-server`: frame `first-server` (tối, sáng) vẽ lại theo `first-focus`.
 - (02/12/2026, P3-B4 #151) `first-focus` ở Phòng học hiện khi chạm "Bắt đầu phiên học" (trước S-ROOM-03) và khi chạm "Vào phòng" ở phòng đang có phiên học (trước khi vào). Không hiện khi mình đang ngồi trong phòng mà người khác bắt đầu phiên (không có thao tác để chèn màn). `first-server` hiện sau khi đóng sheet mời lúc vừa tạo server, và ngay khi tham gia server bằng lời mời / mã. Màn nào đến trước thì hiện; đã hiện một lần (kể cả ở Học một mình) thì không hiện nữa.
-- (02/12/2026, P3-B4 #151) Ở S-ROOM-02, khi mình đang được tính giờ trong phiên: dòng `denied` "Bạn sẽ không được báo khi chuyển pha" (chỉ chữ, không nút), hoặc khi có quyền thông báo mà thiếu quyền báo đúng giờ thì dòng `exact-alarm-off` "Báo chuyển pha có thể trễ vài phút" + `Button · text · S` "Cho phép báo đúng giờ". Cả hai `label`, `text-secondary`, căn giữa, ngay dưới vòng (trên dòng "8 người đang Tập trung cùng bạn"); chế độ Lưới: dưới đồng hồ `compact`. Frame `S-ROOM-02 · exact-alarm-off`, `S-ROOM-02 · notif-denied`.
+- (02/12/2026, P3-B4 #151) Ở S-ROOM-02, khi mình đang được tính giờ trong phiên: dòng `denied` "Đang tắt báo chuyển pha" + `Button · text · S` "Bật thông báo" (một hàng, 25/12/2026), hoặc khi có quyền thông báo mà thiếu quyền báo đúng giờ thì dòng `exact-alarm-off` "Báo có thể trễ vài phút" + `Button · text · S` "Báo đúng giờ" (một hàng). Cả hai `label`, `text-secondary`, căn giữa, ngay dưới vòng (trên dòng "8 người đang Tập trung cùng bạn"); chế độ Lưới: dưới đồng hồ `compact`. Frame `S-ROOM-02 · exact-alarm-off`, `S-ROOM-02 · notif-denied`.
 
 ---
 

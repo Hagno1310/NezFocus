@@ -215,7 +215,9 @@ export const vi = {
       exactAlarmAllow: 'Cho phép báo đúng giờ',
       denied: 'Thông báo đang tắt · bạn sẽ không biết lúc hết giờ nghỉ',
       enable: 'Bật thông báo',
-      roomDenied: 'Bạn sẽ không được báo khi chuyển pha',
+      roomDenied: 'Đang tắt báo chuyển pha',
+      roomLate: 'Báo có thể trễ vài phút',
+      roomLateAllow: 'Báo đúng giờ',
       askTitle: 'Báo khi hết giờ học',
       askBody:
         'NezFocus sẽ nhắc khi chuyển sang nghỉ và khi hết giờ nghỉ, kể cả lúc bạn khóa màn hình.',

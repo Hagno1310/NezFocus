@@ -24,6 +24,7 @@ _Avoid_: Guild (tên cũ theo Discord, bỏ ở mọi nơi kể cả tên kỹ t
 
 **Owner**:
 Người duy nhất sở hữu một Server, đứng trên mọi role và không thể bị kick, ban hay timeout.
+_Chữ trên app (tiếng Việt)_: "Chủ server"
 _Avoid_: admin (admin là member có role mang quyền Administrator, vẫn nằm dưới Owner)
 
 **Owner nhóm** (Group DM owner):
@@ -40,6 +41,7 @@ _Avoid_: kênh hệ thống; "kênh chào mừng" khi muốn nói thiết lập 
 
 **Study Server**:
 Server được tạo từ template học tập. Sau khi tạo, nó không khác server thường. Template chỉ quyết định cấu trúc kênh ban đầu và giá trị mặc định của Server ưu tiên.
+_Chữ trên app (tiếng Việt)_: "Server học nhóm"
 _Avoid_: server học tập, guild học tập
 
 **Server ưu tiên** (Priority Server):

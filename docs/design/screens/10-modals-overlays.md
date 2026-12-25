@@ -28,7 +28,7 @@ Các lớp phủ dùng chung nhiều nơi: preview lời mời, báo cáo vi ph�
 | S-MOD-01 `guest` | **Bình** mời vào **"Ôn thi Giải tích 2"** · 24 thành viên · 6 đang online (khớp lời mời đang chờ của 01; cũng là màn An thấy ngay sau 01 S-ONB-01 Hoàn tất tài khoản) |
 | S-MOD-01 `already-member` | Link mời vào "Ôn thi Giải tích 2" (An đã ở) |
 | S-MOD-02 | Tin của **Khánh** (`khanh.le`, khớp 02 S-HOME-10) trong `#hoi-dap` (Ôn thi Giải tích 2), 20:05: "Bán đề thi giữa kỳ có đáp án 50k, ai cần inbox mình" (lý do mẫu khi chọn: "Gian lận học tập"). Tin này đã có **2 báo cáo** đang chờ trong hàng đợi của server ("Gian lận học tập" 20:07, "Lừa đảo" 20:09 — 08 S-SET-05; người quản lý thấy "2 báo cáo về tin này" khi xóa — 02 S-HOME-04 `delete-confirm`); sheet ở đây là nhánh minh họa một người báo cáo, không đổi các số đó. Báo cáo hồ sơ: Khánh, giới thiệu (v1.9, CR-18) "Bán tài liệu ôn thi giá rẻ · inbox mình" (lý do mẫu: "Spam hoặc quảng cáo"; đúng câu của 02 S-HOME-10, chốt 31/10/2026). Báo cáo server: "CLB Guitar PTIT" · 36 thành viên. **Nền theo đích báo cáo:** tin nhắn → S-HOME-01 `default` có thêm tin của Khánh 20:05 (giữa Chi 20:04 và Dũng 20:06); người (`target-user`) → 02 S-HOME-10 `not-friend` (chat có tin Khánh 20:05, sheet hồ sơ Khánh nằm dưới sheet báo cáo, một lớp scrim); server (`target-server`, `sent-server`) → 02 S-HOME-09 của **CLB Guitar PTIT** đã đóng menu: drawer CLB Guitar PTIT (rail CG đang chọn, "Server · 36 thành viên", kênh `#thong-bao`, `#chung`, `#lich-tap`, `#hop-am`) |
-| S-MOD-03 | Nhập tên: **Xóa server "Ôn thi Giải tích 2"** (An là Owner) — nền 08 S-SET-01 `owner` (màn có hàng "Xóa server", kể cả `TabBar`). Mật khẩu: **Chuyển quyền Owner "Ôn thi Giải tích 2" cho Bình** — nền 08 S-SET-08 `transfer-picker` (header "Chuyển quyền Owner", danh sách thành viên) |
+| S-MOD-03 | Nhập tên: **Xóa server "Ôn thi Giải tích 2"** (An là Owner) — nền 08 S-SET-01 `owner` (màn có hàng "Xóa server", kể cả `TabBar`). Mật khẩu: **Chuyển quyền chủ server "Ôn thi Giải tích 2" cho Bình** — nền 08 S-SET-08 `transfer-picker` (header "Chuyển quyền chủ server", danh sách thành viên) |
 | S-MOD-05 | Mic: (v1.9, CR-13, CR-22) chạm **Mic** lần đầu trên màn xem trước "Phòng thảo luận nhóm" của Ôn thi Giải tích 2 (Phòng học chưa có phiên, có Nam và Quân — 03 › Dữ liệu mẫu; S-ROOM-01 `not-joined`), trước khi bấm "Vào phòng". Camera: bật camera lần đầu trong "Phòng học im lặng" |
 
 ---
@@ -185,7 +185,7 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 - `sending`: khóa chọn lý do và ô mô tả, không đổi hình.
 - Chữ 200% (`large-text-report`): nút cao theo chữ (C-09), frame giữ 48 là vẽ tắt.
 - Không đích nào là chính mình, server mình là Owner hay tin hệ thống: app không hiện mục "Báo cáo"; API trả `40001`.
-- (Chốt 28/11/2026, CR-28 #47, #48) Sheet ôm nội dung, cao **tối đa** tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Study Server · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
+- (Chốt 28/11/2026, CR-28 #47, #48) Sheet ôm nội dung, cao **tối đa** tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Server học nhóm · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
 - (29/11/2026, đồng bộ frame) "Cao tới dưới status bar" nghĩa là chặn trên, không ép chiều cao: sheet ngắn hơn khung thì mép trên thấp hơn status bar (như các frame S-MOD-02 và code `BottomSheet tall`).
 
 ### Checklist duyệt
@@ -199,14 +199,14 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 
 **Mục đích:** một mẫu xác nhận cho thao tác không hoàn tác được hoặc chuyển quyền, có ô nhập để tránh bấm nhầm.
 **REQ:** SRS 3.4 (xác nhận hành động nguy hiểm), SRV-05, AUTH-10, AUTH-14 ("Quên mật khẩu?").
-**Mở từ:** các màn P2 dùng lại mẫu này — xóa server (S-SET-08), xóa kênh (S-SET-06), chuyển quyền Owner (S-SET-08), xóa tài khoản (S-ME-03). **Đi tới:** đóng sheet và về màn sau thao tác (do màn gọi quy định); Hủy → màn gọi, không đổi gì.
+**Mở từ:** các màn P2 dùng lại mẫu này — xóa server (S-SET-08), xóa kênh (S-SET-06), chuyển quyền chủ server (S-SET-08), xóa tài khoản (S-ME-03). **Đi tới:** đóng sheet và về màn sau thao tác (do màn gọi quy định); Hủy → màn gọi, không đổi gì.
 
 ### Bảng dùng mẫu (một luật)
 | Thao tác | Biến thể | Lý do |
 |---|---|---|
 | Xóa server | `type-name` (gõ tên server) | Mất dữ liệu của cả nhóm |
 | Xóa kênh | `type-name` (gõ tên kênh) | Mất toàn bộ tin, không khôi phục |
-| Chuyển quyền Owner | `password` (SRV-05) | Mất quyền cao nhất |
+| Chuyển quyền chủ server | `password` (SRV-05) | Mất quyền cao nhất |
 | Xóa tài khoản | `password` (AUTH-10); chữ và khối "server chỉ có bạn" ở 07 S-ME-03 `delete-confirm` | Tài khoản |
 | Ban thành viên | **Không dùng mẫu này** — `Dialog` xác nhận đơn giản kèm ô lý do tùy chọn (area 08) | Hoàn tác được (unban, ROLE-07) |
 | Rời server, hủy kết bạn, chặn, dừng phiên học | `Dialog` đơn giản (đã có ở 02, 03, 09) | Hoàn tác được |
@@ -227,14 +227,14 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 │ [              Hủy               ]       │  Button · text
 ```
 
-### Bố cục (`password`, chuyển quyền Owner)
+### Bố cục (`password`, chuyển quyền chủ server)
 ```
 │ ─────                                    │
 │ [crown 32, text-secondary]               │
-│ Chuyển quyền Owner cho Bình?             │  title-2
-│ Bình sẽ là Owner của Ôn thi Giải tích 2. │  body, text-secondary
+│ Chuyển quyền chủ server cho Bình?             │  title-2
+│ Bình sẽ là chủ server Ôn thi Giải tích 2. │  body, text-secondary
 │ Bạn vẫn giữ các vai trò hiện có nhưng    │
-│ không còn là Owner.                      │
+│ không còn là chủ server.                      │
 │ Mật khẩu của bạn                         │  label
 │ [••••••••                          [👁]] │  TextField · password
 │                         Quên mật khẩu?   │  Button · text, căn phải (v1.9, CR-16 #10)
@@ -244,11 +244,11 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 ```
 
 ### Nội dung chữ
-| Vị trí | `type-name` (xóa server) | `password` (chuyển quyền Owner) |
+| Vị trí | `type-name` (xóa server) | `password` (chuyển quyền chủ server) |
 |---|---|---|
 | Icon | `trash-2` màu `danger` | `crown` màu `text-secondary` |
-| Tiêu đề | "Xóa Ôn thi Giải tích 2?" | "Chuyển quyền Owner cho Bình?" |
-| Mô tả | "Server và mọi kênh, tin nhắn, việc cần làm sẽ bị xóa với 24 thành viên. Bạn có 30 ngày để khôi phục." | "Bình sẽ là Owner của Ôn thi Giải tích 2. Bạn vẫn giữ các vai trò hiện có nhưng không còn là Owner." |
+| Tiêu đề | "Xóa Ôn thi Giải tích 2?" | "Chuyển quyền chủ server cho Bình?" |
+| Mô tả | "Server và mọi kênh, tin nhắn, việc cần làm sẽ bị xóa với 24 thành viên. Bạn có 30 ngày để khôi phục." | "Bình sẽ là chủ server Ôn thi Giải tích 2. Bạn vẫn giữ các vai trò hiện có nhưng không còn là chủ server." |
 | Ô nhập | Nhãn "Nhập tên server để xác nhận", placeholder "Ôn thi Giải tích 2" | Nhãn "Mật khẩu của bạn", `TextField · password`; dưới ô "Quên mật khẩu?" (v1.9) |
 | Nút | "Xóa server" (`danger`) / "Hủy" | "Chuyển quyền" (`danger`) / "Hủy" |
 
@@ -440,7 +440,7 @@ Frame nằm trong nhóm "10 · Modal & overlay — Edge case", tên `S-MOD-EDGE 
 |---|---|
 | Tin bị xóa trong lúc mở sheet báo cáo | Gửi trả `40401` → `FormMessage` (lỗi) "Tin nhắn này không còn tồn tại", nút chính đổi thành "Đóng" (SAFE-01 AC3) |
 | Kênh / server bị người khác xóa khi đang mở S-MOD-03 `type-name` | Đóng sheet, `Toast` "Kênh này đã bị xóa" / "Server này đã bị xóa"; màn gọi về màn cha |
-| Người nhận quyền Owner rời server (hoặc bị kick / ban) khi đang nhập mật khẩu | Gửi bị từ chối → `FormMessage` "Bình không còn trong server"; đóng sheet → về danh sách chọn người của S-SET-08 |
+| Người nhận quyền chủ server rời server (hoặc bị kick / ban) khi đang nhập mật khẩu | Gửi bị từ chối → `FormMessage` "Bình không còn trong server"; đóng sheet → về danh sách chọn người của S-SET-08 |
 | Bật quyền trong Cài đặt rồi quay lại app | App kiểm tra lại khi về foreground: banner thiếu quyền biến mất, nút Mic / Camera về `off` (không tự bật) |
 | Thu hồi quyền mic trong Cài đặt khi đang ở phòng | Android khởi động lại tiến trình app; (v1.9, CR-22 #3) app tự vào lại đúng phòng nếu mở lại trong 3 phút (03 S-ROOM-EDGE `app-restart-rejoin`: mic và camera tắt, Toast "Đã vào lại …"), kèm `Banner · mic-denied`, nút Mic `no-permission` |
 | App bị kill khi khách đang ở S-MOD-01 `guest` | Lời mời đang chờ chỉ được lưu khi bấm "Tạo tài khoản để tham gia" / "Đăng nhập"; chưa bấm thì mở lại app không còn lời mời |
@@ -454,7 +454,7 @@ Frame nằm trong nhóm "10 · Modal & overlay — Edge case", tên `S-MOD-EDGE 
 | `Retry-After` dài | Dưới 60 giây: "thử lại sau 30 giây"; từ 60 giây: làm tròn lên phút, "thử lại sau 2 phút" |
 | Giới hạn 20 báo cáo / ngày | "Ngày" theo múi giờ của user (`user_settings.timezone`, như streak) — CR-07 mục 11; "00:00 ngày mai" trong câu `rate-limited` cũng theo múi giờ này. Báo cáo lại đối tượng còn đang chờ không tính (CR-18 #9) |
 | Bị mời ra / cấm khỏi server khi đang mở S-MOD-02 về tin / hồ sơ của server đó | (v1.9, CR-17 #14) Sheet đóng ngay (cùng mọi sheet / dialog thuộc server đó), chữ đã gõ bỏ, rồi mới hiện Dialog của 02 S-HOME-EDGE `kicked` / `banned`; không Toast lỗi |
-| "Quên mật khẩu?" khi đang chuyển quyền Owner mà người nhận rời server trong lúc đổi mật khẩu | Về lại sheet `password-reset-done`; bấm "Chuyển quyền" → `FormMessage` "Bình không còn trong server" như dòng trên |
+| "Quên mật khẩu?" khi đang chuyển quyền chủ server mà người nhận rời server trong lúc đổi mật khẩu | Về lại sheet `password-reset-done`; bấm "Chuyển quyền" → `FormMessage` "Bình không còn trong server" như dòng trên |
 | Mở S-MOD-01 từ chữ link mời trong tin | Như mở link từ ngoài; ✕ / Back về đúng kênh / DM đang xem. Thẻ lời mời dưới tin (02) tham gia thẳng, không qua S-MOD-01 (CR-19 #12) |
 | Báo cáo thứ 20 / mô tả 500 ký tự | Báo cáo thứ 20 gửi bình thường, thứ 21 vào `rate-limited`. Mô tả chạm 500: bộ đếm "500/500", không gõ thêm được (không báo lỗi) |
 

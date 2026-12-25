@@ -84,7 +84,7 @@ describe('push text (REQ-NOTIF-02, SRS 5.6 CR-28 #36)', () => {
       auto: true,
     };
     expect(pushText(subject, 'vi')).toEqual({
-      title: 'Bạn đã trở thành Owner của Chợ tài liệu K22',
+      title: 'Bạn đã trở thành chủ server Chợ tài liệu K22',
       body: 'Chợ tài liệu K22',
     });
     expect(pushText(subject, 'en').title).toBe(
@@ -99,7 +99,7 @@ describe('push text (REQ-NOTIF-02, SRS 5.6 CR-28 #36)', () => {
       server: 'Ôn thi Giải tích 2',
     };
     expect(pushText(subject, 'vi')).toEqual({
-      title: 'An đã chuyển quyền Owner của Ôn thi Giải tích 2 cho bạn',
+      title: 'An đã chuyển quyền chủ server Ôn thi Giải tích 2 cho bạn',
       body: 'Ôn thi Giải tích 2',
     });
   });

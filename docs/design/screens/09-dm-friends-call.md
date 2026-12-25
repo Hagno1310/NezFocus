@@ -169,7 +169,7 @@ Không áp dụng: `error` (luôn có cache từ `READY`), `forbidden`, `os-perm
 | `pending-empty` 🆕 | (v1.9) Sau khi An chấp nhận Giang và chạm lại chip "Lời mời đến" (chip không còn số khi bằng 0; mục "Đang chờ" của `SegmentedControl` mất "· 1"): một dòng inline dưới chip | "Không có lời mời nào đến" · chip "Đã gửi" trống: "Bạn chưa gửi lời mời nào" |
 | `blocked` | "ĐÃ CHẶN — 1": Phong (`phong.vu` cạnh tên, hàng **một dòng**) + "Bỏ chặn" (`Button · secondary · S`) | Bỏ chặn không hỏi lại, không tự kết bạn lại (8.4.2) |
 | `search` | Gõ "bi": lọc không dấu theo tên hiển thị và username, trong tab đang chọn (ở Đang chờ: trong chip đang chọn); phím Return "Tìm" | Không thấy: "Không có ai khớp "xyz"" |
-| `empty` | Chưa có bạn bè: `EmptyState` + "Thêm bạn" | "Chưa có bạn bè" · "Kết bạn bằng username, hoặc từ hồ sơ của thành viên cùng server." · `Button · primary` "Thêm bạn" |
+| `empty` | Chưa có bạn bè: `EmptyState` + "Thêm bạn" | "Chưa có bạn bè" · "Kết bạn bằng tên người dùng, hoặc từ hồ sơ của thành viên cùng server." · `Button · primary` "Thêm bạn" |
 | `empty-online` | Có bạn nhưng không ai trực tuyến | "Chưa có bạn nào trực tuyến" (C-14 `inline`, căn giữa) + `Button · secondary` "Thêm bạn" (25/12/2026); các tab khác và tìm không thấy: căn giữa, không nút |
 | `row-menu` | ⋯ trên hàng Bình → `ActionSheet` tiêu đề "Bình": Gọi thoại · Gọi video · Hủy kết bạn · Chặn (`danger`). Gọi thoại / video không phụ thuộc presence (v1.9, CR-25 #4) | |
 | `unfriend-confirm` | `Dialog` "Hủy kết bạn với Tuấn?" · "Tin nhắn cũ vẫn còn. Tuấn không được báo." · "Giữ lại" / "Hủy kết bạn" (`danger`) — nút thoát không dùng chữ "Hủy" để khỏi bấm nhầm với "Hủy kết bạn" (22/10/2026) | |
@@ -228,7 +228,7 @@ Không áp dụng: `loading` riêng (danh sách bạn có trong cache, FRIEND-04
 |---|---|
 | Dòng server chung | "Cùng ở {Ôn thi Giải tích 2}" · "Cùng ở {Ôn thi Giải tích 2} và {Nhóm đồ án Mobile}" · "Cùng ở {A} và {N} server khác" · "Chưa ở chung server nào" |
 | Quan hệ trên thẻ (một dòng `label` 600 `text-primary` dưới kẻ, trên dòng server chung; chỉ khi có quan hệ sẵn) | "Hai bạn đã là bạn bè" · "Bạn đã gửi lời mời cho {Hà}" · "{Giang} đã gửi lời mời cho bạn" · "Bạn đã chặn {Phong}" |
-| Lỗi dưới ô username | `40401` "Không tìm thấy username này" · tra quá 30 lần / phút `40029` "Bạn tra cứu nhanh quá. Thử lại sau {42} giây." · 50 lời mời / ngày `40029` "Bạn đã gửi 50 lời mời hôm nay. Thử lại vào ngày mai." · username của mình (kiểm ở máy, không gọi tra) "Đây là username của bạn" · `40303` (sau khi bấm Gửi) "Không thể gửi lời mời cho người dùng này" · chỉ khi quan hệ đổi giữa lúc tra và lúc gửi: `40902` "Bạn đã gửi lời mời cho ha.nguyen rồi" / `40908` "Hai bạn đã là bạn bè" |
+| Lỗi dưới ô username | `40401` "Không tìm thấy tên người dùng này" · tra quá 30 lần / phút `40029` "Bạn tra cứu nhanh quá. Thử lại sau {42} giây." · 50 lời mời / ngày `40029` "Bạn đã gửi 50 lời mời hôm nay. Thử lại vào ngày mai." · username của mình (kiểm ở máy, không gọi tra) "Đây là username của bạn" · `40303` (sau khi bấm Gửi) "Không thể gửi lời mời cho người dùng này" · chỉ khi quan hệ đổi giữa lúc tra và lúc gửi: `40902` "Bạn đã gửi lời mời cho ha.nguyen rồi" / `40908` "Hai bạn đã là bạn bè" |
 
 ### Trạng thái
 | State | Khác gì | Chữ |
@@ -243,7 +243,7 @@ Không áp dụng: `loading` riêng (danh sách bạn có trong cache, FRIEND-04
 | `card-blocked` 🆕 | Gõ "phong.vu": thẻ Phong + "Bạn đã chặn Phong" + `Button · text · S` "Bỏ chặn" trong thẻ; "Gửi lời mời" `disabled` tới khi bỏ chặn (bỏ chặn không hỏi lại → thẻ thành như `card`, có ô lời nhắn) | |
 | `sending` | Nút "Gửi lời mời" `loading` | |
 | `sent` | Sheet đóng về S-DM-04 tab Đang chờ, chip "Đã gửi · 2" chọn sẵn: Mai trên cùng ("20:12", "“Mình là An, nhóm ôn Giải tích tối nay nhé”", "Hủy lời mời"), rồi Hà; `Toast` trên `TabBar` | "Đã gửi lời mời cho mai.tran" |
-| `error` | Gõ "mai.trann" → lỗi dưới ô (C-02 field error), không có thẻ, nút "Tìm" | "Không tìm thấy username này" — các mã khác ở bảng Nội dung chữ |
+| `error` | Gõ "mai.trann" → lỗi dưới ô (C-02 field error), không có thẻ, nút "Tìm" | "Không tìm thấy tên người dùng này" — các mã khác ở bảng Nội dung chữ |
 | `lookup-limited` 🆕 | Tra quá 30 lần / phút: lỗi dưới ô, nút "Tìm" `disabled` tới hết thời gian (số giây đếm lùi mỗi giây) | "Bạn tra cứu nhanh quá. Thử lại sau 42 giây." |
 | `auto-accepted` | Chỉ còn khi người kia vừa mời mình **sau** lúc tra (bình thường thẻ đã báo `card-received`): bấm "Gửi lời mời" thì hai người thành bạn (AC5), sheet đóng, `Toast` | "Bạn và Giang đã là bạn bè" |
 

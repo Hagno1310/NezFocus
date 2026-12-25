@@ -1,7 +1,7 @@
 // Placeholder titles use the spec's screen names (docs/design/screens/); real copy lands with each screen ticket.
 export const vi = {
   tabs: {
-    home: 'Home',
+    home: 'Trang chủ',
     study: 'Học',
     tasks: 'Việc',
     inbox: 'Thông báo',
@@ -114,7 +114,7 @@ export const vi = {
       noRoomsBody:
         'Vào một Phòng học và bấm Bắt đầu phiên học, hoặc học một mình bên dưới.',
       noServerTitle: 'Bạn chưa ở server nào',
-      createServer: 'Tạo Study Server',
+      createServer: 'Tạo server học nhóm',
       roomsOffline: 'Cần kết nối mạng để xem phòng đang học',
       leftLabel: '{{phase}} · còn',
       leftUnderLabel: '{{phase}} · còn dưới',
@@ -386,17 +386,17 @@ export const vi = {
       displayNameHelp: 'Hiện trong chat và phòng học.',
       displayNameEmpty: 'Nhập tên hiển thị',
       displayNameTooLong: 'Tên hiển thị tối đa 32 ký tự',
-      username: 'Username',
+      username: 'Tên người dùng',
       usernameHint: '2–32 ký tự: chữ thường, số, dấu _ và .',
       checking: 'Đang kiểm tra…',
-      available: 'Username dùng được',
-      taken: 'Username này đã có người dùng. Hãy chọn username khác.',
-      takenOnSubmit: 'Username này vừa có người dùng. Hãy chọn username khác.',
-      invalidChars: 'Username chỉ gồm chữ thường, số, dấu _ và .',
+      available: 'Tên người dùng dùng được',
+      taken: 'Tên người dùng này đã có người dùng. Hãy chọn tên khác.',
+      takenOnSubmit: 'Tên người dùng này vừa có người dùng. Hãy chọn tên khác.',
+      invalidChars: 'Tên người dùng chỉ gồm chữ thường, số, dấu _ và .',
       password: 'Mật khẩu',
       passwordRules: 'Mật khẩu chưa đủ điều kiện',
       sameEmail: 'Không dùng email làm mật khẩu',
-      sameUsername: 'Không dùng username làm mật khẩu',
+      sameUsername: 'Không dùng tên người dùng làm mật khẩu',
       timeZone: 'Múi giờ',
       otherThanDevice: 'Khác múi giờ của máy ({{gmt}})',
       language: 'Ngôn ngữ',
@@ -442,8 +442,8 @@ export const vi = {
       invites: 'Lời mời',
       bans: 'Danh sách cấm',
       reports: 'Báo cáo',
-      ownerOnly: 'CHỈ OWNER',
-      transfer: 'Chuyển quyền Owner',
+      ownerOnly: 'CHỈ CHỦ SERVER',
+      transfer: 'Chuyển quyền chủ server',
       delete: 'Xóa server',
       save: 'Lưu',
       welcome: 'Kênh tin chào mừng',
@@ -564,7 +564,7 @@ export const vi = {
       member: 'Thành viên',
       private: 'Kênh riêng tư',
       privateHint:
-        'Chỉ Owner, Quản trị viên và các vai trò được chọn thấy kênh này.',
+        'Chỉ chủ server, Quản trị viên và các vai trò được chọn thấy kênh này.',
       viewers: 'Vai trò được xem',
       alwaysSees: 'Luôn thấy kênh',
       yourRole: 'Vai trò của bạn',
@@ -572,16 +572,16 @@ export const vi = {
     },
     members: {
       title: 'Thành viên',
-      search: 'Tìm theo tên hoặc username',
+      search: 'Tìm tên hoặc tên người dùng',
       count: '{{count}} THÀNH VIÊN',
       results: '{{count}} KẾT QUẢ',
       noMatch: 'Không có thành viên nào tên “{{query}}”',
-      owner: 'Owner',
+      owner: 'Chủ server',
       timedOut: 'Tạm khóa tới {{time}}',
       since: 'Thành viên từ {{date}}',
       roles: 'VAI TRÒ',
       blockedOwner:
-        '{{name}} là Owner của server nên bạn không gán vai trò hay kiểm duyệt được.',
+        '{{name}} là chủ server nên bạn không gán vai trò hay kiểm duyệt được.',
       blockedOutranked:
         '{{name}} có vai trò cao hơn bạn nên bạn không gán vai trò hay kiểm duyệt được.',
       gone: '{{name}} không còn trong server',
@@ -657,7 +657,7 @@ export const vi = {
       view: 'Xem',
       // 02 S-HOME-EDGE "Server bị Owner xóa khi đang xem" (SRV-05 AC4)
       deletedTitle: '{{server}} đã bị xóa',
-      deletedBody: 'Owner đã xóa server này.',
+      deletedBody: 'Chủ server đã xóa server này.',
     },
     // 02 S-HOME-09 (SRV-05, CR-17 #9)
     leave: {
@@ -667,26 +667,26 @@ export const vi = {
       successor: '{{name}} sẽ điều khiển phiên học.',
       noSuccessor: 'Phiên học vẫn chạy nhưng chưa có người điều khiển.',
       confirm: 'Rời server',
-      ownerTitle: 'Bạn đang là Owner của {{server}}',
+      ownerTitle: 'Bạn đang là chủ server {{server}}',
       ownerBody:
-        'Chuyển quyền Owner cho một thành viên khác trước khi rời server.',
-      transfer: 'Chuyển quyền Owner',
+        'Chuyển quyền chủ server cho một thành viên khác trước khi rời server.',
+      transfer: 'Chuyển quyền chủ server',
       later: 'Để sau',
     },
     // 08 S-SET-08, 10 S-MOD-03 `password`
     transfer: {
-      title: 'Chuyển quyền Owner',
+      title: 'Chuyển quyền chủ server',
       intro:
-        'Chọn người sẽ là Owner của {{server}}. Bạn vẫn giữ các vai trò hiện có.',
+        'Chọn người sẽ là chủ server {{server}}. Bạn vẫn giữ các vai trò hiện có.',
       search: 'Tìm thành viên',
       noMatch: 'Không có thành viên nào tên “{{query}}”',
       aloneTitle: 'Server chưa có thành viên khác',
       aloneBody: 'Mời bạn bè vào trước, hoặc xóa server nếu không dùng nữa.',
-      confirmTitle: 'Chuyển quyền Owner cho {{name}}?',
+      confirmTitle: 'Chuyển quyền chủ server cho {{name}}?',
       confirmBody:
-        '{{name}} sẽ là Owner của {{server}}. Bạn vẫn giữ các vai trò hiện có nhưng không còn là Owner.',
+        '{{name}} sẽ là chủ server {{server}}. Bạn vẫn giữ các vai trò hiện có nhưng không còn là chủ server.',
       confirm: 'Chuyển quyền',
-      done: '{{name}} đã là Owner',
+      done: '{{name}} đã là chủ server',
       gone: '{{name}} không còn trong server',
       unavailable: 'Không chuyển được cho {{name}}. Chọn người khác.',
     },
@@ -702,7 +702,7 @@ export const vi = {
     restore: {
       row: 'Server đã xóa',
       title: 'Server đã xóa',
-      note: 'Server bạn đã xóa được giữ 30 ngày. Chỉ Owner thấy và khôi phục được.',
+      note: 'Server bạn đã xóa được giữ 30 ngày. Chỉ chủ server thấy và khôi phục được.',
       daysLeft: 'Còn {{count}} ngày để khôi phục',
       action: 'Khôi phục',
       done: 'Đã khôi phục {{server}}',
@@ -758,22 +758,22 @@ export const vi = {
       failed: 'Chưa thực hiện được. Kiểm tra kết nối rồi thử lại.',
     },
     drawer: {
-      subtitleStudy: 'Study Server · {{count}} thành viên',
+      subtitleStudy: 'Server học nhóm · {{count}} thành viên',
       subtitle: '{{count}} thành viên',
       invite: 'Mời bạn',
       dm: 'Tin nhắn trực tiếp',
       add: 'Tạo hoặc tham gia server',
       noServerTitle: 'Chưa có server nào',
       noServerBody:
-        'Tạo Study Server để học cùng bạn bè, hoặc nhập mã mời bạn bè gửi.',
-      createStudy: 'Tạo Study Server',
+        'Tạo server học nhóm để học cùng bạn bè, hoặc nhập mã mời bạn bè gửi.',
+      createStudy: 'Tạo server học nhóm',
       join: 'Nhập mã mời',
       channelRemoved: '#{{name}} không còn khả dụng',
     },
     create: {
       title: 'Thêm server',
       section: 'Tạo server mới',
-      studyTitle: 'Study Server',
+      studyTitle: 'Server học nhóm',
       studyChip: 'Gợi ý',
       studyBody:
         'Có sẵn kênh chào mừng, thông báo, tài liệu, hỏi đáp, việc nhóm và 2 phòng học 25/5.',
@@ -782,7 +782,7 @@ export const vi = {
       joinSection: 'Đã có lời mời?',
       join: 'Nhập mã mời',
       continue: 'Tiếp tục',
-      nameTitle_study_server: 'Tạo Study Server',
+      nameTitle_study_server: 'Tạo server học nhóm',
       nameTitle_general: 'Tạo server thường',
       addPhoto: 'Thêm ảnh',
       optional: 'Tùy chọn',
@@ -951,7 +951,7 @@ export const vi = {
       MANAGE_TASKS: 'Sửa, xóa, đổi trạng thái mọi việc.',
     } as Partial<Record<string, string>>,
   },
-  // 10 S-MOD-03 `password` (chuyển quyền Owner, xóa tài khoản)
+  // 10 S-MOD-03 `password` (chuyển quyền chủ server, xóa tài khoản)
   confirm: {
     passwordLabel: 'Mật khẩu của bạn',
     passwordPlaceholder: 'Nhập mật khẩu',
@@ -1068,9 +1068,9 @@ export const vi = {
     deleteNote:
       'Tài khoản bị xóa sau 14 ngày; đăng nhập lại trước hạn để khôi phục.',
     // 07 S-ME-03 `delete-blocked-owner`, `delete-confirm` (AUTH-10, CR-16 #12)
-    deleteBlockedTitle: 'Bạn đang là Owner của {{count}} server',
+    deleteBlockedTitle: 'Bạn đang là chủ của {{count}} server',
     deleteBlockedBody:
-      'Chuyển quyền Owner hoặc xóa server trước khi xóa tài khoản.',
+      'Chuyển quyền chủ server hoặc xóa server trước khi xóa tài khoản.',
     deleteBlockedRow: '{{count}} thành viên',
     deleteClose: 'Đóng',
     deleteContinue: 'Tiếp tục xóa',
@@ -1456,7 +1456,7 @@ export const vi = {
     inServer: 'TRONG SERVER',
     more: 'Thêm',
     menu: {
-      copy: 'Sao chép username',
+      copy: 'Sao chép tên người dùng',
       copied: 'Đã sao chép',
       unfriend: 'Hủy kết bạn',
       cancelRequest: 'Hủy lời mời',
@@ -1474,7 +1474,7 @@ export const vi = {
       pending: 'Đang chờ',
       blocked: 'Đã chặn',
     },
-    search: 'Tìm theo tên hoặc username',
+    search: 'Tìm tên hoặc tên người dùng',
     group: {
       online: 'TRỰC TUYẾN — {{count}}',
       offline: 'NGOẠI TUYẾN — {{count}}',
@@ -1494,7 +1494,7 @@ export const vi = {
     noMatch: 'Không có ai khớp "{{query}}"',
     empty: {
       title: 'Chưa có bạn bè',
-      body: 'Kết bạn bằng username, hoặc từ hồ sơ của thành viên cùng server.',
+      body: 'Kết bạn bằng tên người dùng, hoặc từ hồ sơ của thành viên cùng server.',
       online: 'Chưa có bạn nào trực tuyến',
       all: 'Chưa có bạn bè',
       incoming: 'Không có lời mời nào đến',
@@ -1521,9 +1521,9 @@ export const vi = {
       sent: 'Đã gửi lời mời cho {{username}}',
     },
     addSheet: {
-      intro: 'Nhập username của người bạn muốn kết bạn.',
-      username: 'Username',
-      placeholder: 'username',
+      intro: 'Nhập tên người dùng của người bạn muốn kết bạn.',
+      username: 'Tên người dùng',
+      placeholder: 'tên người dùng',
       find: 'Tìm',
       send: 'Gửi lời mời',
       messageLabel: 'Lời nhắn (không bắt buộc)',
@@ -1536,10 +1536,10 @@ export const vi = {
       receivedFrom: '{{name}} đã gửi lời mời cho bạn',
       blocked: 'Bạn đã chặn {{name}}',
       errors: {
-        notFound: 'Không tìm thấy username này',
+        notFound: 'Không tìm thấy tên người dùng này',
         lookupLimited: 'Bạn tra cứu nhanh quá. Thử lại sau {{seconds}} giây.',
         dailyLimit: 'Bạn đã gửi 50 lời mời hôm nay. Thử lại vào ngày mai.',
-        self: 'Đây là username của bạn',
+        self: 'Đây là tên người dùng của bạn',
         cannotSend: 'Không thể gửi lời mời cho người dùng này',
         alreadySent: 'Bạn đã gửi lời mời cho {{username}} rồi',
         alreadyFriends: 'Hai bạn đã là bạn bè',
@@ -2127,8 +2127,8 @@ export const vi = {
     missedCalls: '{{count}} cuộc gọi nhỡ từ {{name}}',
     voiceCall: 'Cuộc gọi thoại',
     videoCall: 'Cuộc gọi video',
-    ownerTransferred: '{{name}} đã chuyển quyền Owner của {{server}} cho bạn',
-    ownerAuto: 'Bạn đã trở thành Owner của {{server}}',
+    ownerTransferred: '{{name}} đã chuyển quyền chủ server {{server}} cho bạn',
+    ownerAuto: 'Bạn đã trở thành chủ server {{server}}',
     timedOut: 'Bạn bị tạm khóa ở {{server}} đến {{until}}',
     timeoutChanged: 'Thời hạn tạm khóa đã được đổi.',
     kicked: 'Bạn đã bị mời ra khỏi {{server}}',

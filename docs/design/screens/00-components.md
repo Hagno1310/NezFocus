@@ -131,7 +131,7 @@ Nhãn là động từ cụ thể, tối đa 2 dòng ở 200%: "Bắt đầu", "
 
 ### Checklist duyệt
 - [ ] Đủ 5 biến thể × 4 state, cả hai theme.
-- [ ] Nhãn dài nhất ("Tạo Study Server") vừa ở 360 × 800; ở 200% xuống 2 dòng, nút cao lên, không cắt chữ.
+- [ ] Nhãn dài nhất ("Tạo server học nhóm") vừa ở 360 × 800; ở 200% xuống 2 dòng, nút cao lên, không cắt chữ.
 - [ ] `IconButton` có vùng chạm 48 dù icon 22.
 
 **Xem ở màn (22/10/2026, không vẽ lại trên bảng):** `IconButton` `pressed` / `disabled` chưa có frame riêng (luật ở bảng trạng thái đủ để code). `focused` chỉ xuất hiện khi dùng bàn phím ngoài / Switch Access — không vẽ frame, code theo luật "viền 2 `primary` cách 2".
@@ -744,7 +744,7 @@ Bảng `C-21` trong Pencil có thêm `OS/StatusBar` — thanh trạng thái củ
 
 Chữ dài (sửa 19/10/2026 — bản cũ để cột nhãn giãn nên giá trị dài ép nhãn "Kênh" xuống từng chữ ở S-TASK-02): **hàng một dòng** — nhãn giữ đủ độ rộng, không bao giờ xuống dòng; giá trị chiếm phần còn lại, căn phải, 1 dòng, cắt `…` (frame ghi sẵn chuỗi đã cắt, vd "#viec-nhom · Nhóm đồ á…"). **Hàng có mô tả** — cột nhãn + mô tả giãn hết chiều ngang, giá trị rộng theo chữ. Ở 200% giá trị xuống dưới nhãn.
 
-(29/11/2026, đồng bộ frame) Nhãn hàng đậm 500 ở mọi biến thể, kể cả `nav` (bỏ ghi đè 600 ở hàng "Tạo Study Server") — theo code.
+(29/11/2026, đồng bộ frame) Nhãn hàng đậm 500 ở mọi biến thể, kể cả `nav` (bỏ ghi đè 600 ở hàng "Tạo server học nhóm") — theo code.
 
 ---
 
@@ -1062,7 +1062,7 @@ State: `users`, `roles` (v1.9: gõ "@tr" → THÀNH VIÊN Bình (`binh.tran`), M
 
 ## C-28 · MemberRow (18/10/2026, area 02)
 
-Hàng trong danh sách thành viên (drawer Thành viên S-HOME-03, S-HOME-08): `Avatar` 32 + `PresenceDot` 10 · **dòng 1:** tên `body` (offline: `text-secondary`) + username `label` `text-tertiary` cùng dòng (v1.9, CR-25 #14) · bên phải role cao nhất `label` `text-tertiary` — Owner ghi "Owner", không có role ngoài @everyone thì để trống (chốt 21/10/2026, area 08). Thiếu chỗ: cắt username `…` trước, rồi tới tên; role cắt `…` sau username. **Dòng 2** (v1.9, CR-25 #15): `ActivityLine · short` (C-40) khi người đó đang học và người xem được thấy; hàng có dòng 2 cao **56**, không có thì **48**. Thay luật "danh sách chỉ để xem giữ một dòng" (22/10/2026).
+Hàng trong danh sách thành viên (drawer Thành viên S-HOME-03, S-HOME-08): `Avatar` 32 + `PresenceDot` 10 · **dòng 1:** tên `body` (offline: `text-secondary`) + username `label` `text-tertiary` cùng dòng (v1.9, CR-25 #14) · bên phải role cao nhất `label` `text-tertiary` — Owner ghi "Chủ server", không có role ngoài @everyone thì để trống (chốt 21/10/2026, area 08). Thiếu chỗ: cắt username `…` trước, rồi tới tên; role cắt `…` sau username. **Dòng 2** (v1.9, CR-25 #15): `ActivityLine · short` (C-40) khi người đó đang học và người xem được thấy; hàng có dòng 2 cao **56**, không có thì **48**. Thay luật "danh sách chỉ để xem giữ một dòng" (22/10/2026).
 
 **Biến thể `username`** (22/10/2026, master `MemberRow/username`; giữ nguyên ở v1.9): hàng 56, username nằm **dưới** tên, `label` `text-tertiary`, cắt 1 dòng; không có dòng hoạt động. **Luật:** mọi danh sách để **chọn hoặc xử lý** một người dùng biến thể này (08 thành viên / chọn Owner / thêm vào vai trò / quyền kênh, 05 chọn và danh sách người được giao, hàng "Người tạo" ở S-TASK-02 — v1.9, CR-20 #7, 09 thành viên nhóm / S-DM-03) để phân biệt người trùng tên. **Danh sách chọn nhiều người:** `Checkbox` nằm **bên phải** hàng (05 chọn người được giao, 08 thêm vào vai trò, 09 tạo nhóm).
 

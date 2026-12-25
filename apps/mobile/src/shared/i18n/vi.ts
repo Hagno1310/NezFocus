@@ -1600,7 +1600,7 @@ export const vi = {
     gridCameras: 'Vòng {{round}} · {{n}} người · {{cameras}} bật camera',
     invite: 'Mời vào phòng',
     more: '{{count}} người khác',
-    control: 'Điều khiển',
+    control: 'Tùy chọn',
     justJoined: 'Bạn đang được tính giờ từ {{time}}',
     conflict: '{{name}} vừa bắt đầu phiên học',
     streakReached: 'Đủ 15 phút hôm nay · chuỗi {{days}} ngày liên tiếp',

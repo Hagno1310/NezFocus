@@ -144,7 +144,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 ### Hàng nút `RoomControl`
 | Vai trò | Nút (trái → phải) |
 |---|---|
-| Host, hoặc có `MANAGE_STUDY_ROOMS` | Mic · Camera · **Tạm dừng/Tiếp tục** (bản chính) · Điều khiển (→ S-ROOM-04) · Rời phòng |
+| Host, hoặc có `MANAGE_STUDY_ROOMS` | Mic · Camera · **Tạm dừng/Tiếp tục** (bản chính) · Tùy chọn (→ S-ROOM-04; một dòng ở khung 360, trước 25/12/2026 là "Điều khiển") · Rời phòng |
 | Participant | Mic · Camera · Rời phòng |
 | Participant, phiên **không có Host** đang tạm dừng (v1.9, CR-22) | Mic · Camera · **Tiếp tục** (bản chính, `play`) · Rời phòng — chỉ Tiếp tục, không Tạm dừng / Bỏ qua pha / Sửa chu kỳ / Dừng; bấm không thành Host |
 
@@ -262,7 +262,7 @@ Màn hình phòng voice, phiên học (Room Session) và các thành phần đi 
 
 ## S-ROOM-04 · Sheet Điều khiển phiên học
 
-**Mục đích:** các thao tác của Host/quản lý. **REQ:** STUDY-11. **Mở từ:** nút "Điều khiển" ở S-ROOM-02. **Đi tới:** S-ROOM-05, sheet Sửa chu kỳ (dùng lại phần Tùy chỉnh của S-ROOM-03).
+**Mục đích:** các thao tác của Host/quản lý. **REQ:** STUDY-11. **Mở từ:** nút "Tùy chọn" ở S-ROOM-02. **Đi tới:** S-ROOM-05, sheet Sửa chu kỳ (dùng lại phần Tùy chỉnh của S-ROOM-03).
 
 | Hàng | Icon | Chữ chính | Chữ phụ |
 |---|---|---|---|

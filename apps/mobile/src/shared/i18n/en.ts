@@ -1586,7 +1586,7 @@ export const en: Strings = {
     gridCameras: 'Round {{round}} · {{n}} people · {{cameras}} on camera',
     invite: 'Invite to room',
     more: '{{count}} more people',
-    control: 'Controls',
+    control: 'Options',
     justJoined: 'You are counted from {{time}}',
     conflict: '{{name}} just started a session',
     streakReached: '15 minutes today · {{days}}-day streak',

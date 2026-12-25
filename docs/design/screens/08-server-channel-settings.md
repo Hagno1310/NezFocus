@@ -161,9 +161,9 @@ S-SET-08 (P2) vẽ sau; các quyết định đã có:
 | # | Quyết định |
 |---|---|
 | A1 | Danh sách chọn Owner mới: mọi thành viên trừ chính mình; ẩn tài khoản đang chờ xóa / bị khóa; có ô tìm kiếm |
-| A2 | Xác nhận bằng sheet 10 › S-MOD-03 `password`: "Chuyển quyền Owner cho Bình?" + hệ quả + ô mật khẩu, nút "Chuyển quyền" `danger`, sai mật khẩu báo dưới ô (`40102`) |
-| A3 | Đi từ luồng rời server (02 S-HOME-09 `owner-leave`): chuyển xong → `Toast` "Bình đã là Owner" rồi mở luôn dialog rời server. Đi từ Cài đặt server: chỉ `Toast`, ở lại màn cài đặt |
-| A4 | Người nhận có mục trong tab Thông báo: "An đã chuyển quyền Owner của Ôn thi Giải tích 2 cho bạn" (loại mới — CR-08 mục 4) |
+| A2 | Xác nhận bằng sheet 10 › S-MOD-03 `password`: "Chuyển quyền chủ server cho Bình?" + hệ quả + ô mật khẩu, nút "Chuyển quyền" `danger`, sai mật khẩu báo dưới ô (`40102`) |
+| A3 | Đi từ luồng rời server (02 S-HOME-09 `owner-leave`): chuyển xong → `Toast` "Bình đã là chủ server" rồi mở luôn dialog rời server. Đi từ Cài đặt server: chỉ `Toast`, ở lại màn cài đặt |
+| A4 | Người nhận có mục trong tab Thông báo: "An đã chuyển quyền chủ server Ôn thi Giải tích 2 cho bạn" (loại mới — CR-08 mục 4) |
 
 ---
 
@@ -179,7 +179,7 @@ S-SET-08 (P2) vẽ sau; các quyết định đã có:
 ```
 │ ‹  Cài đặt server                        │  ScreenHeader
 │ [G1] Ôn thi Giải tích 2                  │  icon server 48 + tên (headline)
-│      Study Server · 24 thành viên        │  label, text-secondary
+│      Server học nhóm · 24 thành viên        │  label, text-secondary
 │ ⓘ  Tổng quan                          ›  │  MANAGE_SERVER
 │ 🛡  Vai trò                    4      ›  │  MANAGE_ROLES — giá trị: số role
 │ 👥 Thành viên                 24      ›  │  KICK / BAN / MODERATE_MEMBERS hoặc MANAGE_ROLES
@@ -187,7 +187,7 @@ S-SET-08 (P2) vẽ sau; các quyết định đã có:
 │ ⛔ Danh sách cấm               1      ›  │  BAN_MEMBERS
 │ ⚑  Báo cáo                   (2)     ›  │  MANAGE_MESSAGES — Badge · count · neutral (v1.9): số đối tượng đang chờ
 │ CHỈ OWNER                                │  nhãn nhóm (text-tertiary)
-│ 👑 Chuyển quyền Owner                 ›  │
+│ 👑 Chuyển quyền chủ server                 ›  │
 │ 🗑 Xóa server                            │  chữ + icon danger
 └ TabBar (Home) ───────────────────────────┘
 ```
@@ -295,13 +295,13 @@ Lưu tổng quan xong → về danh sách + `Toast` "Đã lưu thay đổi". (09
 │ [🔍 Tìm theo tên hoặc username         ] │  SearchField
 │ 24 THÀNH VIÊN                            │  nhãn nhóm
 │ (A)● An                     Owner        │  MemberRow · username (C-28): tên + username,
-│      an.nguyen                           │  bên phải role cao nhất / "Owner"
+│      an.nguyen                           │  bên phải role cao nhất / "Chủ server"
 │ (B)● Bình             Trưởng nhóm        │
 │      binh.tran                           │
 │ (Q)○ Quân             Tạm khóa tới 21:12 │  nhãn text-secondary thay chỗ role (v1.9: "Tạm khóa")
 │ …                                        │
 ```
-Thứ tự: theo tên (bảng chữ cái tiếng Việt), phá hòa bằng username — một luật với drawer 02 S-HOME-03; không chia online / offline. Không tự xếp lại khi đang xem. Nhãn bên phải theo C-28: Owner ghi "Owner", người khác ghi role cao nhất.
+Thứ tự: theo tên (bảng chữ cái tiếng Việt), phá hòa bằng username — một luật với drawer 02 S-HOME-03; không chia online / offline. Không tự xếp lại khi đang xem. Nhãn bên phải theo C-28: Owner ghi "Chủ server", người khác ghi role cao nhất.
 
 ### Màn thành viên (`member-detail`, Khánh, góc nhìn An)
 ```
@@ -326,7 +326,7 @@ Thứ tự: theo tên (bảng chữ cái tiếng Việt), phá hòa bằng usern
 | `search` | Gõ "kh": lọc không dấu theo tên và username, bàn phím mở | "1 KẾT QUẢ" |
 | `search-empty` | Không khớp; nhãn nhóm "0 KẾT QUẢ" vẫn hiện (theo frame, chốt 22/11/2026) | "Không có thành viên nào tên “xyz”" |
 | `member-detail` | Như bố cục | — |
-| `member-blocked` | Tuấn mở An (Owner): không có nhóm KIỂM DUYỆT; mọi checkbox role `disabled` (giữ giá trị: An có Trưởng nhóm); dòng lý do có icon `lock`. Cùng luật khi người xem mở người có role cao nhất ngang / cao hơn mình (vd Bình mở Tuấn): không có KIỂM DUYỆT; nếu người xem có `MANAGE_ROLES` thì checkbox role `disabled` (không quản lý vai trò thì nhóm VAI TRÒ ẩn như luật hiện theo quyền) | "An là Owner của server nên bạn không gán vai trò hay kiểm duyệt được." / "Tuấn có vai trò cao hơn bạn nên bạn không gán vai trò hay kiểm duyệt được." (`40301`, ROLE-05) |
+| `member-blocked` | Tuấn mở An (Owner): không có nhóm KIỂM DUYỆT; mọi checkbox role `disabled` (giữ giá trị: An có Trưởng nhóm); dòng lý do có icon `lock`. Cùng luật khi người xem mở người có role cao nhất ngang / cao hơn mình (vd Bình mở Tuấn): không có KIỂM DUYỆT; nếu người xem có `MANAGE_ROLES` thì checkbox role `disabled` (không quản lý vai trò thì nhóm VAI TRÒ ẩn như luật hiện theo quyền) | "An là chủ server nên bạn không gán vai trò hay kiểm duyệt được." / "Tuấn có vai trò cao hơn bạn nên bạn không gán vai trò hay kiểm duyệt được." (`40301`, ROLE-05) |
 | `timed-out` | Quân: dòng `ChipStatus` "Tạm khóa tới 21:12 · Gửi tin liên tục" dưới tên; hàng "Tạm khóa" thay bằng hai hàng (v1.9, CR-17 #12): "Đổi thời hạn tạm khóa ›" (→ `timeout-change-sheet`) và "Gỡ tạm khóa" | Gỡ → lưu ngay + `Toast` "Đã gỡ tạm khóa cho Quân" |
 | `timeout-sheet` | `BottomSheet` "Tạm khóa Khánh": RadioRow 60 giây · 5 phút · 10 phút · **1 giờ** · 1 ngày · 1 tuần (Q6); (v1.9, CR-17 #12) ngay dưới các mức một dòng `label` `text-secondary` icon `clock-3` ghi giờ hết theo mức đang chọn, đổi khi chọn mức khác; + ô "Lý do (không bắt buộc)" 0/512, gợi ý trong ô "Người bị xử lý sẽ thấy lý do này" + nút "Tạm khóa" | Mô tả: "Khánh vẫn đọc được tin nhắn nhưng không gửi tin, thả reaction hay vào phòng thoại được." · giờ hết: "Hết lúc 21:12 hôm nay" (1 giờ); khác ngày: "Hết lúc 20:12, 19/10" (1 ngày) |
 | `timeout-sheet-in-room` 🆕 | (v1.9) Như `timeout-sheet`, Khánh đang ở Phòng học im lặng (phòng của server này): thêm dòng `FormMessage` trung tính icon `info` dưới dòng giờ hết | "Khánh đang ở Phòng học im lặng nên sẽ bị ngắt khỏi phòng; giờ đã học được giữ." |
@@ -534,7 +534,7 @@ Thứ tự hàng: Tên kênh · Danh mục · (chỉ kênh thoại) "Bật phòn
 | `category` | Chọn Danh mục: ẩn hàng "Danh mục", "Kênh riêng tư"; nhãn ô "Tên danh mục" | — |
 | `name-error` | Bấm Tạo khi ô trống | "Tên kênh cần 1–100 ký tự" (`40001`); tên chỉ có ký tự bị bỏ (vd "???"): "Tên kênh cần ít nhất một chữ cái hoặc chữ số" |
 | `name-taken` 🆕 | (v1.9, CR-17 #3) Kênh thoại, Danh mục "PHÒNG HỌC", gõ "phòng học im lặng", bấm Tạo: ô `error`, bàn phím vẫn mở | "PHÒNG HỌC đã có phòng Phòng học im lặng" (`40001`) |
-| `private` 🆕 | (v1.9, CR-17 #5) An tạo kênh văn bản "ban quan tri" ở THÔNG TIN (dòng "Sẽ lưu là # ban-quan-tri"), bật "Kênh riêng tư": dưới mô tả xuất hiện `SettingsRow · nav` "Vai trò được xem" giá trị "2" (đã chọn Quản trị, Trưởng nhóm ở `private-roles`) | "Kênh riêng tư" · "Chỉ Owner, Quản trị viên và các vai trò được chọn thấy kênh này." · "Vai trò được xem · 2 ›" |
+| `private` 🆕 | (v1.9, CR-17 #5) An tạo kênh văn bản "ban quan tri" ở THÔNG TIN (dòng "Sẽ lưu là # ban-quan-tri"), bật "Kênh riêng tư": dưới mô tả xuất hiện `SettingsRow · nav` "Vai trò được xem" giá trị "2" (đã chọn Quản trị, Trưởng nhóm ở `private-roles`) | "Kênh riêng tư" · "Chỉ chủ server, Quản trị viên và các vai trò được chọn thấy kênh này." · "Vai trò được xem · 2 ›" |
 | `private-roles` 🆕 | (v1.9) Chạm "Vai trò được xem" → **cùng sheet** đổi nội dung (như `category-picker`): tiêu đề "Vai trò được xem" có `chevron-left`; danh sách `Checkbox` theo `position` (không có @everyone): Quản trị ☑ · Trưởng nhóm ☑ · Điều phối phòng học ☐. Vai trò có `ADMINISTRATOR`: tick + khóa (`Checkbox` `checked-locked`, C-23) + nhãn "Luôn thấy kênh" (mẫu không có vai trò nào như vậy) | "Vai trò được xem" |
 | `private-self-warning` 🆕 | (v1.9) Góc nhìn **Tuấn** (không phải Owner, không `ADMINISTRATOR`, có `MANAGE_CHANNELS`): ở `private-roles`, "Quản trị" (vai trò cao nhất của Tuấn) được tick sẵn kèm nhãn `label` `text-tertiary` "Vai trò của bạn"; Tuấn bỏ tick nó (Trưởng nhóm vẫn tick) → `FormMessage` trung tính icon `eye-off` dưới danh sách (cũng hiện trên nút "Tạo kênh" khi quay lại form); không chặn tạo | "Bạn sẽ không thấy kênh này sau khi tạo" |
 | `limit` | Server đã có 500 kênh: `FormMessage` trên nút, nút `disabled` | "Server đã có 500 kênh, mức tối đa." |
@@ -545,14 +545,14 @@ Kênh riêng tư lúc tạo (v1.9): tạo xong kênh có @everyone bị từ ch�
 
 ---
 
-## S-SET-08 · Chuyển quyền Owner & Xóa server
+## S-SET-08 · Chuyển quyền chủ server & Xóa server
 
-**REQ:** SRV-05, SRS 3.4; quyết định A1–A4 ở trên. **Mở từ:** "Chuyển quyền Owner" / "Xóa server" ở S-SET-01; 02 S-HOME-09 `owner-leave`; 07 S-ME-03 `delete-blocked-owner`. **Đi tới:** 10 S-MOD-03 `password` / `type-name`; xong thì xem A3 và `deleted`.
+**REQ:** SRV-05, SRS 3.4; quyết định A1–A4 ở trên. **Mở từ:** "Chuyển quyền chủ server" / "Xóa server" ở S-SET-01; 02 S-HOME-09 `owner-leave`; 07 S-ME-03 `delete-blocked-owner`. **Đi tới:** 10 S-MOD-03 `password` / `type-name`; xong thì xem A3 và `deleted`.
 
 ### Bố cục (`transfer-picker`)
 ```
-│ ‹  Chuyển quyền Owner                    │
-│ Chọn người sẽ là Owner của Ôn thi Giải   │  body, text-secondary
+│ ‹  Chuyển quyền chủ server                    │
+│ Chọn người sẽ là chủ server Ôn thi Giải   │  body, text-secondary
 │ tích 2. Bạn vẫn giữ các vai trò hiện có. │
 │ [🔍 Tìm thành viên                     ] │
 │ (B)● Bình                Trưởng nhóm     │  MemberRow · username, chạm → S-MOD-03 password
@@ -566,9 +566,9 @@ Kênh riêng tư lúc tạo (v1.9): tạo xong kênh có @everyone bị từ ch�
 | `transfer-picker` | Như bố cục | — |
 | `transfer-search` | Gõ "bi" → Bình | — |
 | `transfer-alone` | Server chỉ còn An: `EmptyState` | "Server chưa có thành viên khác" · "Mời bạn bè vào trước, hoặc xóa server nếu không dùng nữa." · "Xóa server" (`danger · text`) |
-| `transfer-confirm` | 10 S-MOD-03 `password` trên danh sách (A2). Frame thiếu "Quên mật khẩu?" là lỗi vẽ (28/11/2026, bảng hỏi #24): luôn có như S-MOD-03 | "Chuyển quyền Owner cho Bình?" |
+| `transfer-confirm` | 10 S-MOD-03 `password` trên danh sách (A2). Frame thiếu "Quên mật khẩu?" là lỗi vẽ (28/11/2026, bảng hỏi #24): luôn có như S-MOD-03 | "Chuyển quyền chủ server cho Bình?" |
 | `transfer-target-unavailable` (03/12/2026, #34 / CR-29) | Người được chọn vừa bị khóa hoặc vừa yêu cầu xóa tài khoản trong lúc xác nhận (`40303`): dialog đóng, danh sách tải lại (người đó biến mất theo A1), `Toast` ngay trên danh sách — thay Toast chung của `40303` ("Không thể gửi tin nhắn…", sai ngữ cảnh). Không vẽ frame riêng | "Không chuyển được cho Bình. Chọn người khác." |
-| `transferred` | Từ Cài đặt server: về S-SET-01 ở góc nhìn mới (An còn Trưởng nhóm → `moderator`-like, mất nhóm CHỈ OWNER) + `Toast` "Bình đã là Owner" (A3) | Dòng ghi chú như `moderator`: "Bạn thấy các mục mà vai trò Trưởng nhóm được quản lý." |
+| `transferred` | Từ Cài đặt server: về S-SET-01 ở góc nhìn mới (An còn Trưởng nhóm → `moderator`-like, mất nhóm CHỈ OWNER) + `Toast` "Bình đã là chủ server" (A3) | Dòng ghi chú như `moderator`: "Bạn thấy các mục mà vai trò Trưởng nhóm được quản lý." |
 | `transferred-leave` | Từ luồng rời server: `Toast` + mở ngay 02 S-HOME-09 `leave-confirm` (A3); Toast hiện cùng dialog như frame (ngoại lệ có chủ đích của luật "không toast trên lớp phủ", 28/11/2026) | — |
 | `delete-confirm` | 10 S-MOD-03 `type-name` (chữ đã có ở 10) | — |
 | `deleted` | Một luật với 02 S-HOME-EDGE `kicked`: server biến khỏi rail, mở server kế tiếp trên rail (Nhóm đồ án Mobile, kênh mở gần nhất) + `Toast`; không còn server → 02 S-HOME-02 `no-server` | "Đã xóa Ôn thi Giải tích 2 · Khôi phục được trong 30 ngày" |
@@ -586,7 +586,7 @@ Frame nằm trong nhóm "08 · Cài đặt Server & kênh — Edge case P2" (hà
 | Tình huống | Hiển thị | Căn cứ |
 |---|---|---|
 | `moderation-inbox` — người bị xử lý xem tab Thông báo (góc nhìn Khánh) | 06 S-NOTI-01, nhóm HÔM NAY: `moderation` chưa đọc "Bạn đã bị cấm khỏi Ôn thi Giải tích 2" · "Lý do: Bán đề thi có đáp án" (20:12); TRƯỚC ĐÓ: `moderation` đã đọc "Bạn bị tạm khóa ở Ôn thi Giải tích 2 đến 16/10 · 21:30" (v1.9, CR-17: nhãn "Tạm khóa"; mục tạo 15/10 — cột giờ "15/10" — tạm khóa 1 ngày nên giờ hết khác ngày, ghi kiểu "ngày · giờ" của 06) và "Bạn đã bị mời ra khỏi CLB Guitar PTIT" · "Bạn có thể quay lại nếu được mời lại." Không có mục nào khác của Ôn thi Giải tích 2 (đã ẩn vì bị ban) | CR-10 mục 14, CR-17 #1, 06 › Luật hộp thư |
-| `owner-transferred-inbox` — Bình nhận quyền Owner | 06 S-NOTI-01: mục `owner_transferred` chưa đọc "An đã chuyển quyền Owner của Ôn thi Giải tích 2 cho bạn" (20:12), ô icon `crown` | A4, CR-08 mục 4 |
+| `owner-transferred-inbox` — Bình nhận quyền chủ server | 06 S-NOTI-01: mục `owner_transferred` chưa đọc "An đã chuyển quyền chủ server Ôn thi Giải tích 2 cho bạn" (20:12), ô icon `crown` | A4, CR-08 mục 4 |
 | `disconnected-by-mod` — bị ngắt khỏi phòng | 03 xem trước phòng (`not-joined`) + `Toast` "Bạn đã bị ngắt khỏi phòng"; phút đã học chốt như Stop của riêng mình; vào lại được ngay | REQ-VC-04, CR-10 mục 3 |
 | `timed-out-voice` — đang bị tạm khóa mà mở phòng thoại (giờ của 03: 21:47) | Xem trước phòng: nút "Vào phòng" `disabled` + `FormMessage` (trung tính) "Bạn đang bị tạm khóa đến 22:47 · chưa vào phòng được" (v1.9, CR-17 #1). Không có Mic / Camera ở màn xem trước (CR-22 #4) | REQ-ROLE-05 (timeout không vào voice), 8.5.2 bước 5 |
 | `long-role-name` — tên vai trò 100 ký tự | S-SET-02 `list`: hàng cắt 1 dòng `…`, giá trị "1 người" luôn hiện. Tên mẫu: "Nhóm phụ trách tài liệu ôn tập chương 1 đến chương 5 và đề thi giữa kỳ các năm trước lớp K22 CNTT 01" | ROLE-01 (1–100), C-15 |

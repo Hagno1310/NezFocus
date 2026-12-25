@@ -51,8 +51,8 @@ const TEXT = {
     reply: (a: string, c: string) => `${a} trả lời bạn ở #${c}`,
     friendRequest: (a: string) => `${a} muốn kết bạn`,
     ownerTransferred: (a: string, s: string) =>
-      `${a} đã chuyển quyền Owner của ${s} cho bạn`,
-    ownerAuto: (s: string) => `Bạn đã trở thành Owner của ${s}`,
+      `${a} đã chuyển quyền chủ server ${s} cho bạn`,
+    ownerAuto: (s: string) => `Bạn đã trở thành chủ server ${s}`,
     image: 'Đã gửi ảnh',
     unknown: 'Không rõ',
     // S-CALL-02 `notification`: "Chi · Cuộc gọi thoại đến" · "Nghe máy sẽ rời {phòng}".

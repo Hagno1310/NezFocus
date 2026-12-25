@@ -208,7 +208,7 @@ Không áp dụng: `os-permission` (kênh text không cần quyền hệ điều
 ┌ Status bar ─────────────────────────────────┐
 │┌────┬───────────────────────────────┐░░░░░│
 ││ 💬 │ Ôn thi Giải tích 2          ⌄ │░░░░░│  tên server (headline) → S-HOME-09
-││ ── │ Study Server · 24 thành viên  │░░░░░│  label, text-tertiary
+││ ── │ Server học nhóm · 24 thành viên  │░░░░░│  label, text-tertiary
 ││▌G1 │ [👤+ Mời bạn]                 │░░░░░│  Button · secondary · S
 ││ G2②│ ▾ THÔNG TIN                   │░░░░░│  tiêu đề category (chạm để thu gọn)
 ││ G3•│   # chao-mung                 │░░░░░│  ChannelRow · text — kênh tin chào mừng, đầu danh mục (v1.9, CR-17)
@@ -230,7 +230,7 @@ Sơ đồ là `default` (sửa 22/10/2026 cho khớp canvas): không kênh nào 
 ### Nội dung chữ
 | Vị trí | Chữ |
 |---|---|
-| Dòng phụ dưới tên server | "Study Server · 24 thành viên" / "24 thành viên" (server thường) |
+| Dòng phụ dưới tên server | "Học nhóm · 24 thành viên" / "24 thành viên" (server thường) |
 | Nút | "Mời bạn" |
 | Category | Tên viết hoa, giữ dấu: "THÔNG TIN", "PHÒNG HỌC" |
 | Accessibility rail | "Tin nhắn trực tiếp, 1 cuộc chưa đọc" · "Nhóm đồ án Mobile, 2 lượt nhắc tới bạn" · "Tạo hoặc tham gia server" |
@@ -241,7 +241,7 @@ Sơ đồ là `default` (sửa 22/10/2026 cho khớp canvas): không kênh nào 
 | State | Khác gì so với default | Chữ / hành động riêng |
 |---|---|---|
 | `default` | Như bố cục: G1 "Ôn thi Giải tích 2" đang chọn (vạch trái 4 × 40 `text-primary`), `#hoi-dap` selected | |
-| `no-server` | Rail chỉ có 💬 và ＋; vùng danh sách là `EmptyState` (mascot neutral 96); **không có dải chat** (không có kênh để quay về), drawer không đóng được (Back hệ thống đưa app ra nền — v1.9, CR-15); tab Việc không badge (chưa ở server nào thì không có việc nhóm) | "Chưa có server nào" · "Tạo Study Server để học cùng bạn bè, hoặc nhập mã mời bạn bè gửi." · "Tạo Study Server" (`primary`) · "Nhập mã mời" (`secondary`) (SRS 3.5) |
+| `no-server` | Rail chỉ có 💬 và ＋; vùng danh sách là `EmptyState` (mascot neutral 96); **không có dải chat** (không có kênh để quay về), drawer không đóng được (Back hệ thống đưa app ra nền — v1.9, CR-15); tab Việc không badge (chưa ở server nào thì không có việc nhóm) | "Chưa có server nào" · "Tạo server học nhóm để học cùng bạn bè, hoặc nhập mã mời bạn bè gửi." · "Tạo server học nhóm" (`primary`) · "Nhập mã mời" (`secondary`) (SRS 3.5) |
 | `focus-running` | Hai phòng có phiên học (`ChannelRow · focus-running`); An đang ở "Phòng học im lặng" → hàng `connected`; `MiniPlayer` trên `TabBar` | Pha theo `PhaseBadge · list` ("Tập trung · còn 12 phút", "Nghỉ ngắn · còn 3 phút") |
 | `unread-mention` | Rail: G1 badge "1", G2 badge "2", G3 chấm chưa đọc; 💬 badge "1"; danh sách: `#tai-lieu` unread, `#viec-nhom` mention "1"; badge tab Home "4" (1 + 2 + 1 DM) | |
 | `collapsed` | Category "THÔNG TIN" thu gọn (`▸`): chỉ còn hàng kênh đang chọn hoặc có mention nằm dưới tiêu đề (`#chao-mung` không chọn, không mention nên ẩn) | Trạng thái thu gọn nhớ theo máy, theo server |
@@ -322,7 +322,7 @@ Không áp dụng: `error` (danh sách server/kênh luôn có cache từ `READY`
 ### Trạng thái
 | State | Khác gì so với default | Chữ / hành động riêng |
 |---|---|---|
-| `members` | Như bố cục. Chỉ thành viên **xem được kênh này** (`VIEW_CHANNEL`); online gồm cả Idle và DND; mỗi nhóm xếp theo tên (bảng chữ cái tiếng Việt), phá hòa bằng username; bên phải theo C-28: An "Owner", Bình "Trưởng nhóm", Chi "Điều phối phòng học" (sửa 21/10/2026 — frame cũ thiếu nhãn của An và Chi). (v1.9, CR-25) Mọi hàng có username; Dũng có dòng 2 icon `lamp-desk` (`phase-focus`) "Một mình · còn 12 phút", Hà có dòng 2 "Đang học cùng nhóm" (dạng ngắn, C-28); hàng của An không có hoạt động | Phần "còn N phút" không bao giờ bị cắt; câu đầy đủ ở `accessibilityLabel` và ở khối hoạt động của S-HOME-10 |
+| `members` | Như bố cục. Chỉ thành viên **xem được kênh này** (`VIEW_CHANNEL`); online gồm cả Idle và DND; mỗi nhóm xếp theo tên (bảng chữ cái tiếng Việt), phá hòa bằng username; bên phải theo C-28: An "Chủ server", Bình "Trưởng nhóm", Chi "Điều phối phòng học" (sửa 21/10/2026 — frame cũ thiếu nhãn của An và Chi). (v1.9, CR-25) Mọi hàng có username; Dũng có dòng 2 icon `lamp-desk` (`phase-focus`) "Một mình · còn 12 phút", Hà có dòng 2 "Đang học cùng nhóm" (dạng ngắn, C-28); hàng của An không có hoạt động | Phần "còn N phút" không bao giờ bị cắt; câu đầy đủ ở `accessibilityLabel` và ở khối hoạt động của S-HOME-10 |
 | `task-board` | Ở `#viec-nhom`: (v1.9, CR-20 #8) `SearchField` "Tìm việc theo tên" ngay dưới `SegmentedControl`, rồi nút "Thêm việc" (có `CREATE_TASKS`); 3 nhóm theo trạng thái; trong nhóm: deadline tăng dần, không hạn xuống cuối, phá hòa bằng thời điểm tạo. Mẫu (sửa 19/10/2026 cho khớp 05; v1.9, CR-20 #5 hạn luôn có giờ): ĐANG LÀM "Giải đề giữa kỳ 2024" ("Quá hạn · 16/10 · 23:59", Dũng); CẦN LÀM — 4: "Đọc tài liệu chương 5" ("Hôm nay · 21:00", An), "Ôn chương 4 — tích phân bội" ("Hôm nay · 23:00", An + Chi), "Nộp báo cáo giữa kỳ" ("Thứ 6, 23/10 · 23:59", An + Bình), "Làm slide thuyết trình" ("Không hạn", Chưa giao); XONG — 4 **vẽ ở dạng đã mở** (chạm tiêu đề) để thấy hàng Xong (v1.9, CR-20 #6: dòng phụ icon `check` + "Xong · {ngày} · {giờ}", không "Quá hạn"), mới xong trên cùng: "Tóm tắt chương 3 — đạo hàm riêng" ("Xong · 17/10 · 22:05", An), "Đặt phòng thư viện cho buổi ôn" ("Xong · 16/10 · 09:30", An), "Lập lịch ôn tập" ("Xong · 12/10 · 20:30", Bình), "Tạo kênh tài liệu" ("Xong · 10/10 · 09:15", Tuấn) — hai việc đầu là hai việc Xong của An ở Ôn thi Giải tích 2 trong 05 (rà 31/10/2026: việc Xong có An ở kênh này phải trùng tên, trùng giờ với danh sách Đã xong của 05 và ngược lại); hai hàng cuối nằm dưới mép, danh sách cuộn | (v1.9, CR-20 #9) XONG giữ **mọi** việc đã xong, thu gọn sẵn, tải 50 việc / lần + "Xem thêm"; offline "Xem thêm" `disabled` |
 | `task-search` 🆕 | (v1.9, CR-20 #8) Gõ "chuong" vào ô tìm: "Thêm việc" ẩn; kết quả thay danh sách thường, chia nhóm (nhóm rỗng ẩn): CẦN LÀM — 2 "Đọc tài liệu chương 5", "Ôn chương 4 — tích phân bội"; XONG — 1 (mở sẵn) "Tóm tắt chương 3 — đạo hàm riêng" ("Xong · 17/10 · 22:05", An — khớp 05 S-TASK-01 `search`). Không tô phần khớp; bàn phím mở | Không phân biệt dấu, hoa thường ("đ" = "d"), tìm sau khi ngừng gõ 300 ms, từ 1 ký tự; không có kết quả: chữ ở Nội dung chữ |
 | `task-row-menu` 🆕 | (v1.9, CR-20 #10) Nhấn giữ "Nộp báo cáo giữa kỳ": hàng nhấc lên trên scrim (`surface-2`) + `ActionSheet` tiêu đề "Nộp báo cáo giữa kỳ" (1 dòng, cắt "…"): nhóm "TRẠNG THÁI" — "Cần làm" (✓) · "Đang làm" · "Xong"; "Sửa" (`pencil`) → S-TASK-03 `edit`; "Sao chép link việc" (`link`); "Xóa việc" (`trash-2`, `danger`) → S-TASK-02 `delete-confirm` | Chỉ hiện mục người xem làm được (tối thiểu "Sao chép link việc"); rung nhẹ khi mở. Đổi trạng thái từ sheet gửi ngay, `Toast` tương ứng; hàng đổi nhóm khi toast ẩn |
@@ -480,7 +480,7 @@ Không áp dụng: `empty`, `loading`, `forbidden` (không có `ATTACH_FILES` th
 
 **Mục đích:** tạo Study Server (hoặc server thường), hoặc vào server bằng mã mời.
 **REQ:** SRV-01, SRV-04, SRV-07, STUDY-05, UF-02, UF-03, NFR-USAB-01.
-**Mở từ:** ＋ trên rail; "Tạo Study Server" / "Nhập mã mời" ở S-HOME-02 `no-server`. (v1.9, CR-16 #5) Không còn mở từ S-ONB-02 (màn đã bỏ). **Đi tới:** S-HOME-01 `#chao-mung` của server mới (v1.9, CR-17 #2) kèm S-HOME-07 mở sẵn; S-MOD-01 (mã hợp lệ); S-ROOM-09 `first-server` (sau khi đóng S-HOME-07, nếu chưa từng xin quyền thông báo).
+**Mở từ:** ＋ trên rail; "Tạo server học nhóm" / "Nhập mã mời" ở S-HOME-02 `no-server`. (v1.9, CR-16 #5) Không còn mở từ S-ONB-02 (màn đã bỏ). **Đi tới:** S-HOME-01 `#chao-mung` của server mới (v1.9, CR-17 #2) kèm S-HOME-07 mở sẵn; S-MOD-01 (mã hợp lệ); S-ROOM-09 `first-server` (sau khi đóng S-HOME-07, nếu chưa từng xin quyền thông báo).
 
 ### Bố cục (`choose-template`)
 ```
@@ -507,7 +507,7 @@ Không áp dụng: `empty`, `loading`, `forbidden` (không có `ATTACH_FILES` th
 | State | Khác gì so với default | Chữ / hành động riêng |
 |---|---|---|
 | `choose-template` | Như bố cục; Study Server chọn sẵn | "Tiếp tục" → `name-server`. Mô tả thẻ: "Có sẵn kênh chào mừng, thông báo, tài liệu, hỏi đáp, việc nhóm và 2 phòng học 25/5." |
-| `name-server` | `ScreenHeader` "Tạo Study Server"; ô ảnh tròn 96 "Thêm ảnh" (tùy chọn, photo picker); `TextField` "Tên server" placeholder "VD: Ôn thi Giải tích 2"; nút "Tạo server". (08/11/2026, P1-A1.3) Chọn "Server thường": header "Tạo server thường", placeholder "VD: CLB Guitar PTIT"; frame giữ bản Study Server | Kiểm tra khi bấm: "Tên server cần 2–100 ký tự" (40001) |
+| `name-server` | `ScreenHeader` "Tạo server học nhóm"; ô ảnh tròn 96 "Thêm ảnh" (tùy chọn, photo picker); `TextField` "Tên server" placeholder "VD: Ôn thi Giải tích 2"; nút "Tạo server". (08/11/2026, P1-A1.3) Chọn "Server thường": header "Tạo server thường", placeholder "VD: CLB Guitar PTIT"; frame giữ bản Study Server | Kiểm tra khi bấm: "Tên server cần 2–100 ký tự" (40001) |
 | `creating` | Nút "Tạo server" `loading`; ô nhập khóa | |
 | `create-error` | `FormMessage` trên nút | 40011: "Bạn đã ở 100 server, mức tối đa. Rời bớt một server để tạo server mới." · mạng: "Không tạo được server. Kiểm tra kết nối rồi thử lại." |
 | `created` | Không có màn chúc mừng riêng: vào thẳng S-HOME-01 `#chao-mung` của server mới (`empty`; v1.9, CR-17 #2 — kênh text đầu tiên xem được; server thường: `#general`; người tạo dùng English: `#welcome`, tên mẫu ở REQ-STUDY-05, 03/12/2026), S-HOME-07 mở sẵn | Tiêu đề sheet S-HOME-07: "Mời bạn vào Ôn thi Giải tích 2" |
@@ -516,7 +516,7 @@ Không áp dụng: `empty`, `loading`, `forbidden` (không có `ATTACH_FILES` th
 | `keyboard-open` | `OS/Keyboard · text` ở `name-server` (phím "Xong") và `join-by-code` (phím "Tiếp"); nút chính nằm ngay trên bàn phím (C-02). Hai frame: `keyboard-open · name`, `keyboard-open · code` | |
 | `offline` | Nút chính `disabled` kèm dòng "Cần kết nối mạng để tạo hoặc tham gia server" (`wifi-off`) | |
 | `restore` 🆕 | (21/10/2026, area 08 Q16) An có server đã xóa trong 30 ngày: dưới "Nhập mã mời" thêm `SettingsRow` "Server đã xóa" (icon `archive-restore`, giá trị "1") | Chỉ hiện khi có |
-| `restore-list` 🆕 | Chạm hàng → màn "Server đã xóa": dòng ghi chú `info` trên danh sách "Server bạn đã xóa được giữ 30 ngày. Chỉ Owner thấy và khôi phục được." (theo frame, 28/11/2026); mỗi hàng icon server + tên + "Còn 30 ngày để khôi phục" + `Button · secondary · S` "Khôi phục" → server về rail, mở server đó + `Toast` "Đã khôi phục Ôn thi Đại số tuyến tính". Server đã xóa mẫu là **"Ôn thi Đại số tuyến tính"** (đổi 22/10/2026 — trùng tên server đang dùng gây nhầm), tên 1 dòng cắt `…` | Offline: nút `disabled` |
+| `restore-list` 🆕 | Chạm hàng → màn "Server đã xóa": dòng ghi chú `info` trên danh sách "Server bạn đã xóa được giữ 30 ngày. Chỉ chủ server thấy và khôi phục được." (theo frame, 28/11/2026); mỗi hàng icon server + tên + "Còn 30 ngày để khôi phục" + `Button · secondary · S` "Khôi phục" → server về rail, mở server đó + `Toast` "Đã khôi phục Ôn thi Đại số tuyến tính". Server đã xóa mẫu là **"Ôn thi Đại số tuyến tính"** (đổi 22/10/2026 — trùng tên server đang dùng gây nhầm), tên 1 dòng cắt `…` | Offline: nút `disabled` |
 
 (v1.9, CR-16 #5) **Bỏ `from-onboarding`**: S-ONB-02 không còn; hoàn tất tài khoản xong không có lời mời thì vào Home `no-server`, từ đó mở màn này như thường (có `TabBar`).
 
@@ -634,12 +634,12 @@ Dữ liệu mẫu của S-HOME-08 theo 03: bây giờ **21:47**, phiên học "P
 
 **Mục đích:** các thao tác cấp server từ drawer trái.
 **REQ:** SRV-02, SRV-03, SRV-05, SAFE-01, STUDY-11.
-**Mở từ:** chạm tên server ở S-HOME-02. **Đi tới:** S-HOME-07, S-SET-01, tạo kênh (S-SET-09 — area 08), S-MOD-02, dialog rời server, S-SET-08 (chuyển quyền Owner).
+**Mở từ:** chạm tên server ở S-HOME-02. **Đi tới:** S-HOME-07, S-SET-01, tạo kênh (S-SET-09 — area 08), S-MOD-02, dialog rời server, S-SET-08 (chuyển quyền chủ server).
 
 ### Bố cục (ActionSheet)
 ```
 │ [G1] Ôn thi Giải tích 2                  │  icon server 40 + tên, headline
-│      Study Server · 24 thành viên        │
+│      Server học nhóm · 24 thành viên        │
 │ 👤+ Mời bạn                              │  CREATE_INVITE
 │ ＋  Tạo kênh                             │  MANAGE_CHANNELS
 │ ⚙  Cài đặt server                  (2)  │  có ít nhất một quyền quản lý; Badge · count · neutral = số báo cáo chờ (v1.9, CR-18 #10)
@@ -653,7 +653,7 @@ Dữ liệu mẫu của S-HOME-08 theo 03: bây giờ **21:47**, phiên học "P
 | `member` | (Góc nhìn thành viên thường) Mời bạn · Báo cáo server · Rời server |
 | `owner` | Mời bạn · Tạo kênh · Cài đặt server (Badge "2", v1.9) · Rời server (chạm → `owner-leave`) |
 | `moderator` 🆕 | (v1.9, CR-18 #10) Góc nhìn Bình (Trưởng nhóm, thấy hàng đợi báo cáo, không có `MANAGE_CHANNELS` — khớp 08 S-SET-01 `moderator`): Mời bạn · Cài đặt server (Badge "2") · Báo cáo server · Rời server |
-| `owner-leave` | (chốt 19/10/2026, thay toast — toast là ngõ cụt) Owner chạm "Rời server": `Dialog` "Bạn đang là Owner của Ôn thi Giải tích 2" · "Chuyển quyền Owner cho một thành viên khác trước khi rời server." · nút xếp dọc: "Chuyển quyền Owner" (`primary` → S-SET-08) / "Để sau" (`secondary`). App chặn trước, không gọi API (40012, SRV-05 AC3) |
+| `owner-leave` | (chốt 19/10/2026, thay toast — toast là ngõ cụt) Owner chạm "Rời server": `Dialog` "Bạn đang là chủ server Ôn thi Giải tích 2" · "Chuyển quyền chủ server cho một thành viên khác trước khi rời server." · nút xếp dọc: "Chuyển quyền chủ server" (`primary` → S-SET-08) / "Để sau" (`secondary`). App chặn trước, không gọi API (40012, SRV-05 AC3) |
 | `leave-confirm` | (Góc nhìn thành viên thường) `Dialog` "Rời Ôn thi Giải tích 2?" · "Bạn sẽ cần lời mời mới để quay lại." · "Hủy" / "Rời server" (`danger`) |
 | `leave-confirm-in-room` 🆕 | (v1.9, CR-17 #9) Đang ở "Phòng học im lặng" của server (`MiniPlayer` trên nền): như `leave-confirm`, thân thêm câu "Bạn cũng sẽ rời Phòng học im lặng." |
 | `leave-confirm-host` 🆕 | (v1.9, CR-17 #9) Đang là Host của phiên đang chạy ở "Phòng học im lặng": thân "Bạn sẽ cần lời mời mới để quay lại. Bạn cũng sẽ rời Phòng học im lặng. Chi sẽ điều khiển phiên học." Không ai đủ quyền nhận Host: câu cuối là "Phiên học vẫn chạy nhưng chưa có người điều khiển." |
@@ -689,7 +689,7 @@ Rời server khi đang ở phòng: rời phòng luôn, phút đã học giữ nh
 
 **Khối hoạt động** (v1.9, CR-24 #1): nền `surface-2`, bo `button`, đệm 12, rộng hết sheet trừ lề; nội dung **dạng đủ** theo người xem (luật hiện / ẩn ở Quy ước › Dữ liệu nhất quán). Hình và câu chữ theo C-40 `block` (icon 14; chỉ icon mang màu pha, chữ không tô màu pha). Phòng có phiên, xem được kênh: dòng 1 icon pha 14 (màu pha) + "Tập trung · còn 18 phút" (Nghỉ ngắn / Nghỉ dài tương tự), dòng 2 tên phòng `label` `text-secondary`. Tạm dừng: dòng 1 icon `pause` + "Tạm dừng" (không số), dòng 2 tên phòng. Học một mình: dòng 1 icon pha + "Tập trung · còn 12 phút", dòng 2 "Đang học một mình"; Solo đang chờ: dòng 1 icon `coffee` + "Hết giờ nghỉ", dòng 2 "Đang học một mình". Một dòng: phòng không có phiên "Đang ở Phòng thảo luận nhóm" (icon `lamp-desk` / `volume-2` theo loại kênh, `text-secondary`); không xem được kênh "Đang học cùng nhóm" / "Đang ở một phòng voice" (icon `lamp-desk` / `volume-2` `text-secondary` như C-40, không tên, không thời gian). Mỗi dòng một dòng cắt "…"; "còn N phút" cập nhật mỗi phút, không đếm giây.
 
-**Menu ⋯** (`ActionSheet`, tiêu đề là tên người đó): "Sao chép username" (`copy`, `Toast` "Đã sao chép") · theo quan hệ: "Hủy kết bạn" (`user-minus`, → S-DM-04 `unfriend-confirm`) / "Hủy lời mời" / "Từ chối lời mời" / "Bỏ chặn" (không hỏi lại) · "Báo cáo hồ sơ" (`flag`, → S-MOD-02 `target-user`; mở ngoài server thì vào hàng đợi Platform Admin) · "Chặn" (`ban`, `danger`, → S-DM-04 `block-confirm`; không có khi đã chặn). `self` và tài khoản đã xóa không có ⋯.
+**Menu ⋯** (`ActionSheet`, tiêu đề là tên người đó): "Sao chép tên người dùng" (`copy`, `Toast` "Đã sao chép") · theo quan hệ: "Hủy kết bạn" (`user-minus`, → S-DM-04 `unfriend-confirm`) / "Hủy lời mời" / "Từ chối lời mời" / "Bỏ chặn" (không hỏi lại) · "Báo cáo hồ sơ" (`flag`, → S-MOD-02 `target-user`; mở ngoài server thì vào hàng đợi Platform Admin) · "Chặn" (`ban`, `danger`, → S-DM-04 `block-confirm`; không có khi đã chặn). `self` và tài khoản đã xóa không có ⋯.
 
 **Ngoài server** (v1.9, CR-25 #11): không vai trò, không "Thành viên từ…", không nhóm Kiểm duyệt; thay bằng tiêu đề nhóm "SERVER CHUNG — 2" (`label` 600 `text-tertiary`) và danh sách đủ server chung theo thứ tự trên rail của An (hàng 48: icon server 32 `rounded.server` + tên, cắt "…"), hoặc dòng "Chưa ở chung server nào" (`label` `text-secondary`). Mở từ DM của chính người đó: không có "Nhắn tin".
 
@@ -700,12 +700,12 @@ Rời server khi đang ở phòng: rời phòng luôn, phút đã học giữ nh
 | `friend` | Bình; giới thiệu "Lớp trưởng D22CN05 · hỏi bài cứ tag mình"; dòng "Trưởng nhóm · Thành viên từ 02/10/2026"; (chốt 25/11/2026) quan hệ là ô icon 44 `user-check` (`text-secondary`, viền `border`, không bấm được, không chữ), "Nhắn tin" rộng hết phần còn lại | `accessibilityLabel` "Bạn bè" |
 | `request-sent` | Hà (An đã mời, khớp 09 › Đang chờ); giới thiệu "K22 Điện tử"; khối hoạt động một dòng "Đang học cùng nhóm" (khớp drawer) | (Chốt 25/11/2026, kiểu Discord) "Nhắn tin" rộng hết hàng + nút icon vuông 44 `user-sent` (`user-plus` có mũi tên → thay dấu +), viền `border`, icon `text-tertiary`, `disabled`: không gửi lại được; `accessibilityLabel` "Đã gửi lời mời". ⋯ có "Hủy lời mời" |
 | `request-received` 🆕 | Giang (đã mời An lúc 19:48, khớp 06); giới thiệu "Tối nào cũng học lúc 20:00"; nút quan hệ thành "Chấp nhận" (`primary`), nút "Nhắn tin" thành `secondary` | "Giang muốn kết bạn với bạn" (label trên hàng nút); ⋯ có "Từ chối lời mời" |
-| `self` | Chỉ thông tin, nút "Sửa hồ sơ" → S-ME-01; không ⋯, không khối hoạt động; giới thiệu "Sinh viên năm 3 PTIT · đang ôn Giải tích 2" | Dòng phụ "Owner · Thành viên từ 01/10/2026" (An vào sớm nhất) |
+| `self` | Chỉ thông tin, nút "Sửa hồ sơ" → S-ME-01; không ⋯, không khối hoạt động; giới thiệu "Sinh viên năm 3 PTIT · đang ôn Giải tích 2" | Dòng phụ "Chủ server · Thành viên từ 01/10/2026" (An vào sớm nhất) |
 | `moderator` | Khánh như `not-friend`, thêm nhóm "Kiểm duyệt" dưới hàng nút: (v1.9, CR-17 #1) "Tạm khóa" · "Mời ra khỏi server" · "Cấm khỏi server" (chỉ khi role của An cao hơn, mỗi hàng theo quyền tương ứng) — (chốt 28/11/2026, bảng hỏi #23: "Mời ra khỏi server" dùng icon `log-out` như 08 S-SET-03; `user-x` trên frame là lỗi vẽ) chạm mở thẳng sheet / dialog của 08 S-SET-03 (`timeout-sheet` tiêu đề "Tạm khóa Khánh", `kick-confirm`, `ban-confirm`) trên hồ sơ; thêm "Vai trò ›" (`MANAGE_ROLES`) → 08 S-SET-03 `member-detail` | Người đang bị tạm khóa: hàng thành "Đổi thời hạn tạm khóa ›" + "Gỡ tạm khóa" (08) |
 | `moderator-voice` 🆕 | (21/10/2026, area 08 Q3) Người đó đang ở phòng thoại: nhóm Kiểm duyệt thêm trên cùng hàng hành động "Tắt mic" (`MUTE_MEMBERS`, icon `mic-off`, chạm là tắt ngay, không hỏi lại — không dùng công tắc để tránh phủ định kép, D12 22/10/2026) và "Ngắt khỏi phòng" (`MOVE_MEMBERS`, không hỏi lại). (v1.9, CR-24) Dòng "Đang ở Phòng học im lặng" dưới tên **thay bằng khối hoạt động** một dòng "Đang ở Phòng học im lặng" (phòng chưa có phiên lúc 20:12). Không có "Tắt loa" (chuyển sang v1.x, 22/10/2026) | Đã tắt thì cùng hàng đổi thành "Bật lại mic" (icon `mic`), chạm là gỡ ngay. (chốt 26/11/2026, P3-B1) Người kia có role ngang / cao hơn (hoặc là Owner): ẩn cả hai hàng (REQ-VC-04 AC4). Mod-mute còn khi người đó vào lại và ở mọi phòng của server; "Bật lại mic" đưa nút Mic của họ về `off`, không Toast |
 | `activity` 🆕 | (v1.9, CR-24 #1) Dũng (bạn của An, vào server hôm nay): giới thiệu "Mới vào nhóm, nhờ mọi người chỉ giáo"; dòng "Thành viên từ 18/10/2026"; khối hoạt động dòng 1 icon `lamp-desk` (`phase-focus`) "Tập trung · còn 12 phút", dòng 2 "Đang học một mình"; nút "Nhắn tin" · `ChipStatus` "Bạn bè" · ⋯ | |
-| `menu` 🆕 | (v1.9, CR-25 #10) Chạm ⋯ trên `friend` (Bình): `ActionSheet` tiêu đề "Bình": "Sao chép username" · "Hủy kết bạn" · "Báo cáo hồ sơ" · "Chặn" (`danger`) | |
-| `blocked` 🆕 | (v1.9, CR-25 #9) Phong (An đã chặn): giới thiệu "Sinh viên K23 PTIT"; không "Nhắn tin", không "Kết bạn": hàng nút chỉ còn `ChipStatus` "Đã chặn" (`ban`) bên trái + ⋯ bên phải; không khối hoạt động | ⋯ còn "Sao chép username" · "Bỏ chặn" · "Báo cáo hồ sơ". Bỏ chặn không tự kết bạn lại |
+| `menu` 🆕 | (v1.9, CR-25 #10) Chạm ⋯ trên `friend` (Bình): `ActionSheet` tiêu đề "Bình": "Sao chép tên người dùng" · "Hủy kết bạn" · "Báo cáo hồ sơ" · "Chặn" (`danger`) | |
+| `blocked` 🆕 | (v1.9, CR-25 #9) Phong (An đã chặn): giới thiệu "Sinh viên K23 PTIT"; không "Nhắn tin", không "Kết bạn": hàng nút chỉ còn `ChipStatus` "Đã chặn" (`ban`) bên trái + ⋯ bên phải; không khối hoạt động | ⋯ còn "Sao chép tên người dùng" · "Bỏ chặn" · "Báo cáo hồ sơ". Bỏ chặn không tự kết bạn lại |
 | `outside-server` 🆕 | (v1.9, CR-25 #11) Mở từ avatar trên hàng Bạn bè (S-DM-04): Bình, không vai trò / ngày vào; "SERVER CHUNG — 2": Ôn thi Giải tích 2, Nhóm đồ án Mobile; "Nhắn tin" · "Bạn bè" · ⋯ | Chạm server → đóng sheet, mở server đó ở kênh mở gần nhất |
 | `outside-server-none` 🆕 | (v1.9, CR-25 #11) Minh (bạn của An, không chung server; `minh.do`, giới thiệu "Thích chạy bộ và Giải tích"), mở từ S-DM-04 | "Chưa ở chung server nào"; "Nhắn tin" · "Bạn bè" · ⋯ |
 | `cannot-message` | Quân. `40303` (người kia chặn An **hoặc** tắt DM từ thành viên server — không phân biệt): "Nhắn tin" `disabled` + dòng lý do; không dòng giới thiệu (Quân chưa viết); không khối hoạt động (CR-24: ẩn ở mọi chỗ `40303`) | "Không thể gửi tin nhắn cho người dùng này" (FRIEND-03 AC1; sửa 20/10/2026 — câu cũ "Bình chỉ nhận tin nhắn từ bạn bè" lộ lý do); vẫn có "Kết bạn" · ⋯ |
@@ -727,7 +727,7 @@ Rời server khi đang ở phòng: rời phòng luôn, phút đã học giữ nh
 | SERVER CHUNG | Icon 32, nền `surface-3`, chữ 600 |
 | `cannot-message` mở ngoài server | Ẩn `PresenceDot` (như mọi màn `40303`); mở trong server vẫn hiện |
 | Menu ⋯ → "Hủy kết bạn" / "Chặn" | Đóng `ActionSheet`, dialog chồng lên sheet hồ sơ, sheet giữ nguyên |
-| Offline | Mọi thao tác gọi API (Kết bạn, Chấp nhận, mục menu theo quan hệ, Chặn) `disabled`; "Sao chép username" vẫn dùng được |
+| Offline | Mọi thao tác gọi API (Kết bạn, Chấp nhận, mục menu theo quan hệ, Chặn) `disabled`; "Sao chép tên người dùng" vẫn dùng được |
 | Tiêu đề menu ⋯ | `headline` (C-09) |
 | Đầu sheet kiểu Discord (25/11/2026, người dùng yêu cầu khi thử trên máy) | Banner `Background/default` (board C-41) cao **128**, bo trên 24, tay nắm nằm trên banner; màu `profile-bg-1…6` theo id người dùng (id mod 6), tài khoản đã xóa `surface-3`. **(07/12/2026) Ảnh nền "Waypoint Atlas"** phủ trên màu tông: bản đồ màn chơi pixel cùng tông (đồi bậc thang, đường chấm, 2 checkpoint, ô đích), mỗi tông một địa hình, bản tối / sáng theo theme (`apps/mobile/assets/profile-bg/`, nguồn và script vẽ ở `Des/assets/profile-bg/`); góc dưới trái trống cho avatar; tài khoản đã xóa không có ảnh. **Đèn bàn:** chỉ khi người đó đang học và pha đang chạy (không tạm dừng / chờ), quầng sáng radial màu pha (`phase-*`, đục 22% sáng / 35% tối) toả từ góc trên phải, hiện dần 320 ms sau khi sheet mở; không học thì banner phẳng. **⋯ lên góc trên phải banner** (cách mép 12): tròn 36 nền `scrim`, icon 20 `text-primary`, vùng chạm 48; hàng nút không còn ⋯. Avatar 96 viền 6 màu `surface-1`, tâm nằm ở mép dưới banner, hiện vào bằng scale 0.9 → 1 + mờ dần 320 ms (giảm chuyển động: chỉ mờ dần 200); đang học thì trong viền có vòng 2 màu pha (cách avatar 2). Khối `surface-2` bo 12, đệm 12, cách 8: tiêu đề nhỏ `label` 600 `text-tertiary` "GIỚI THIỆU" trên giới thiệu, "TRONG SERVER" trên dòng vai trò · ngày vào (`label` `text-secondary`), "SERVER CHUNG — N" như cũ. Hàng nút: bạn bè / đã gửi lời mời thì "Nhắn tin" rộng hết hàng + ô icon 44 (`user-check` / `user-sent` `disabled`; icon dịch phải 1.5 cho cân mắt); **mở từ DM của chính người đó** (không "Nhắn tin") thì ô quan hệ (`user-check` / `user-sent` / `user-plus` bấm để kết bạn) lên banner, tròn 36 nền `scrim` bên trái ⋯ cách 8, hàng nút bỏ hẳn — trừ "Chấp nhận" vẫn là nút có chữ (frame `from-their-dm`); có hai nút (Nhắn tin + Kết bạn / Chấp nhận) thì rộng bằng nhau và cao bằng nhau kể cả khi chữ to xuống 2 dòng; còn một nút quan hệ thì rộng hết hàng; "Nhắn tin" + `ChipStatus` thì nút giữ đủ chữ, chip co lại và cắt "…". Ảnh bìa tự đặt vẫn là v1.x (REQ-AUTH-06 v1.7) |
 
@@ -811,13 +811,13 @@ Frame nằm trong nhóm "02 · Home & Chat — Edge case", tên `S-HOME-EDGE · 
 | `long-names-chat` — tên rất dài ở header, tin nhắn | Header 1 dòng cắt `…`; tên người gửi dài cắt `…` để giờ luôn hiện (frame vẽ "20:10" tràn mép phải là lỗi vẽ, 19/11/2026); một người dùng một tên hiển thị ở mọi tin (Bình 20:02 và 20:10 đều "Nguyễn Hoàng Bình (K22 – CNTT…", avatar "N"); placeholder ô soạn theo tên kênh dài, cắt `…` ("Nhắn #hoi-dap-bai-ta…") | C-04, C-10 |
 | `many-servers` — rất nhiều server | Rail cuộn dọc (không có thanh cuộn hiện sẵn), ＋ ở cuối danh sách (cuộn tới mới thấy); badge mention lớn ghi "99+", nằm gọn trong rail 72 (lệch vào trong, không tràn mép phải); badge tab Home "99+" | NOTIF-01, C-13 |
 | `long-message` — tin 2000 ký tự, code block dài, 20 loại reaction | Tin hiện đủ, không "Xem thêm"; code block giữ mỗi dòng code trên 1 dòng, **cuộn ngang**; chip reaction xuống nhiều hàng | MSG-01 (≤ 2000), MSG-02, MSG-05 (≤ 20 emoji) |
-| `alone-in-server` — vừa tạo server, chỉ có mình | Drawer phải `members`: "TRỰC TUYẾN — 1" chỉ An (`an.nguyen`, nhãn phải "Owner" — người tạo server) + khối `EmptyState · inline` "Chỉ có mình bạn ở đây" · "Mời bạn bè để cùng học." · `Button · secondary` "Mời bạn" (→ S-HOME-07) | SRV-03, UF-02 |
+| `alone-in-server` — vừa tạo server, chỉ có mình | Drawer phải `members`: "TRỰC TUYẾN — 1" chỉ An (`an.nguyen`, nhãn phải "Chủ server" — người tạo server) + khối `EmptyState · inline` "Chỉ có mình bạn ở đây" · "Mời bạn bè để cùng học." · `Button · secondary` "Mời bạn" (→ S-HOME-07) | SRV-03, UF-02 |
 | `large-text-chat` / `large-text-drawer` — cỡ chữ 200% | Chat: nội dung tin xuống dòng tự do, tên + giờ xuống 2 dòng được, header 1 dòng cắt `…` (tiêu đề giới hạn ×1.6), nhãn `TabBar` giới hạn ×1.3. Drawer: tên server, kênh 1 dòng cắt `…`; hàng kênh cao theo chữ; dòng phụ pha bỏ avatar trước khi cắt chữ; icon không phóng (v1.9, CR-13: bỏ nhãn "Im lặng"; THÔNG TIN có `# chao-mung` đầu) | DESIGN.md › Typography (200%), NFR-A11Y-03 |
 
 ### Chỉ ghi luật (giao diện không đổi)
 | Tình huống | Luật |
 |---|---|
-| Server bị Owner xóa khi đang xem | Như `kicked` (nền đổi trước), chữ "Ôn thi Giải tích 2 đã bị xóa" · "Owner đã xóa server này." (SRV-05 AC4) |
+| Server bị Owner xóa khi đang xem | Như `kicked` (nền đổi trước), chữ "Ôn thi Giải tích 2 đã bị xóa" · "Chủ server đã xóa server này." (SRV-05 AC4) |
 | Tin đang trả lời bị xóa | Dải trên ô soạn đổi thành "Đang trả lời · Tin nhắn gốc đã bị xóa"; gửi vẫn được, tin gửi đi hiện dòng trả lời "Tin nhắn gốc đã bị xóa" (MSG-05 AC6) |
 | Tin đang sửa bị xóa (moderator xóa) | Thoát chế độ sửa, ô soạn trở lại trống, `Toast` "Tin nhắn này đã bị xóa" |
 | Bị tạm khóa ngay khi đang gõ | (v1.9, CR-17 #1) `Composer` chuyển `disabled` ("Bạn đang bị tạm khóa đến 21:30 · chưa gửi tin được"), bản nháp giữ lại, hiện lại khi hết hạn (ROLE-05, 40307) |

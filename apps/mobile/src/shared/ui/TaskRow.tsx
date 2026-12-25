@@ -53,6 +53,7 @@ export function TaskRow({
   statusLabel,
   meta,
   metaText,
+  metaLabel = metaText,
   place,
   surface = 'bg',
   people,
@@ -70,6 +71,7 @@ export function TaskRow({
   statusLabel: string; // "Đánh dấu xong" / "Mở lại", for a screen reader
   meta: TaskRowMeta;
   metaText: string;
+  metaLabel?: string; // read out instead of `metaText`
   place?: string; // the server, at the end of the meta line (S-TASK-01); cut first
   surface?: 'bg' | 'surface-1'; // what the row sits on
   people: { name: string; uri?: string | null; self?: boolean }[];
@@ -129,7 +131,7 @@ export function TaskRow({
     <Pressable
       ref={row}
       accessibilityRole="button"
-      accessibilityLabel={[title, metaText, place].filter(Boolean).join(', ')}
+      accessibilityLabel={[title, metaLabel, place].filter(Boolean).join(', ')}
       accessibilityActions={actions.length ? actions : undefined}
       onAccessibilityAction={(e) =>
         e.nativeEvent.actionName === 'toggle' ? onToggle?.() : longPress?.()

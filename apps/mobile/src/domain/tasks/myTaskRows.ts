@@ -6,7 +6,7 @@ export type MyGroup =
 
 export type MyRow<T> =
   | { kind: 'head'; group: MyGroup | BoardGroup; count: number; open: boolean }
-  | { kind: 'task'; task: T }
+  | { kind: 'task'; task: T; underOverdue?: boolean }
   | { kind: 'more' };
 
 const ORDER = ['overdue', 'today', 'next7Days', 'later', 'noDue'] as const;
@@ -48,14 +48,19 @@ export function myTaskRows<T extends GroupableTask>({
     timeZone,
   );
   const rows: MyRow<T>[] = [];
-  const put = (list: readonly T[]) => {
-    for (const t of list) rows.push({ kind: 'task', task: current.get(t.id)! });
+  const put = (list: readonly T[], underOverdue = false) => {
+    for (const t of list)
+      rows.push({
+        kind: 'task',
+        task: current.get(t.id)!,
+        ...(underOverdue && { underOverdue }),
+      });
   };
   for (const group of ORDER) {
     const list = groups[group];
     if (!list.length) continue;
     rows.push({ kind: 'head', group, count: list.length, open: true });
-    put(list);
+    put(list, group === 'overdue');
   }
   if (groups.done.length) {
     rows.push({

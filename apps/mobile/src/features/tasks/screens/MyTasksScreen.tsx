@@ -59,7 +59,7 @@ import {
 } from '../components/TaskMenu';
 import { useMyTasks } from '../hooks/useMyTasks';
 import { useHeldTasks, useTaskStatus } from '../hooks/useTaskStatus';
-import { metaText } from '../taskText';
+import { metaText, whenText } from '../taskText';
 
 const SEARCH_WAIT_MS = 300; // CR-20 #8
 const nowMs = () => Date.now();
@@ -333,7 +333,7 @@ export function MyTasksScreen({
     searching: isSearch,
   });
 
-  const row = (task: Task, lifted = false) => {
+  const row = (task: Task, underOverdue = false, lifted = false) => {
     const perms = channelPermsIn(home, meId, task.server_id, task.channel_id);
     const can = taskAbilities(task, meId, perms);
     const meta = taskMeta(task, now, timeZone);
@@ -347,7 +347,13 @@ export function MyTasksScreen({
         )}
         meta={meta.kind}
         // C-12: "{hạn} · {server}"; filtered to one server the name goes (`filter-server`).
-        metaText={line}
+        // Under the "Quá hạn" heading the date alone is enough; a screen reader still hears both.
+        metaText={
+          underOverdue && meta.kind === 'overdue'
+            ? whenText(t, meta.when)
+            : line
+        }
+        metaLabel={line}
         place={serverId ? undefined : task.server_name}
         surface="surface-1"
         people={meFirst(task.assignees, meId).map((a) => ({
@@ -376,7 +382,10 @@ export function MyTasksScreen({
             ? undefined
             : ({ top: y }) => {
                 Vibration.vibrate(10); // C-09: a light buzz as the menu opens
-                setMenu({ task, lifted: { top: y, node: row(task, true) } });
+                setMenu({
+                  task,
+                  lifted: { top: y, node: row(task, underOverdue, true) },
+                });
               }
         }
       />
@@ -441,7 +450,7 @@ export function MyTasksScreen({
                 style={[styles.divider, { backgroundColor: colors.border }]}
               />
             )}
-            {row(item.task)}
+            {row(item.task, item.underOverdue)}
           </View>
         )
       }

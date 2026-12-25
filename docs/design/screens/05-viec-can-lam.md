@@ -39,7 +39,7 @@ Tab Việc: mọi việc của mình từ mọi server, chi tiết một việc 
 │ [Tất cả] [Ôn thi Giải tích 2] [Nhóm đồ…] │  chip lọc server, cuộn ngang
 │ QUÁ HẠN — 1                              │  tiêu đề nhóm, label 600
 │ (◐) Sửa lỗi đăng nhập          (A)(D)    │  TaskRow (C-12)
-│     ⏰ Quá hạn · 16/10 · 23:59 · Nhóm đồ án Mobile│
+│     ⏰ 16/10 · 23:59 · Nhóm đồ án Mobile          │
 │ HÔM NAY — 2                              │
 │ (○) Đọc tài liệu chương 5         (A)    │
 │     📅 Hôm nay · 21:00 · Ôn thi Giải tích 2│

@@ -238,7 +238,7 @@ section:not(.run) *,section:not(.run)::before{animation-play-state:paused!import
 @keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}88%,100%{transform:translateX(360%) skewX(-20deg)}}
 
 .nav{position:fixed;inset:0 0 auto;background:none;z-index:10;transition:background .3s}
-.nav.past{background:#0B1030e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav.on{background:#0B1030e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .nav .wrap{min-height:76px;gap:36px}
 .nav a.l{color:#D5DDF6;font-weight:400}
 .nav .btn{min-height:44px;border-radius:12px;padding-inline:18px;white-space:nowrap;background:#ffffff1f;color:#fff;box-shadow:none;transition:background .3s,color .3s}
@@ -778,7 +778,12 @@ const auto = still ? 0 : setInterval(() => $('.hero').classList.contains('run') 
 $$('.show button').forEach((b, i) => (b.onclick = () => { clearInterval(auto); show(i); }));
 
 // Thanh trên: cuộn qua nút tải chính thì có nền và nút sáng lên
-const past = () => $('.nav').classList.toggle('past', $('.hero .go').getBoundingClientRect().bottom < 60);
+// Có nền ngay khi bắt đầu cuộn; nút tải đổi vàng khi nút lớn đã lên nửa trên màn hình.
+const past = () => {
+  const nav = $('.nav').classList;
+  nav.toggle('on', scrollY > 12);
+  nav.toggle('past', $('.hero .go').getBoundingClientRect().bottom < innerHeight * .4);
+};
 addEventListener('scroll', past, { passive: true }); past();
 
 // Chỉ chạy hiệu ứng của phần đang nhìn thấy

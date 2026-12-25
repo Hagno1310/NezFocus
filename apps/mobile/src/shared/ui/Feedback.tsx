@@ -131,12 +131,16 @@ export function EmptyState({
           }
         />
       )}
-      <Text variant="title-2" style={styles.centerText}>
+      <Text variant={mascot ? 'title-2' : 'headline'} style={styles.centerText}>
         {title}
       </Text>
       {body && (
         // Written for 2 lines at 390; narrower phones wrap instead of cutting the sentence.
-        <Text color="text-secondary" style={styles.centerText}>
+        <Text
+          variant={mascot ? 'body' : 'body-sm'}
+          color="text-secondary"
+          style={styles.centerText}
+        >
           {body}
         </Text>
       )}

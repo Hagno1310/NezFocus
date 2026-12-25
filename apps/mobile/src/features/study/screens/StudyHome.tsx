@@ -333,7 +333,13 @@ function WeekBlock({
   const { colors } = useTheme();
   if (!stats)
     return online ? (
-      <View style={styles.skeletons}>
+      <View
+        style={[
+          styles.week,
+          { backgroundColor: colors['surface-1'], borderColor: colors.border },
+        ]}
+      >
+        <Skeleton width="40%" height={24} />
         <Skeleton width="60%" height={40} />
         <Skeleton width="100%" height={120} />
       </View>
@@ -440,7 +446,13 @@ const styles = StyleSheet.create({
     padding: space[3],
     gap: 12,
   },
-  soloInfo: { gap: 2, borderRadius: radius.input },
+  // The pressed tint reaches past the text; the text stays where it is.
+  soloInfo: {
+    gap: 2,
+    borderRadius: radius.input,
+    padding: space[2],
+    margin: -space[2],
+  },
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   cycleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'center' },

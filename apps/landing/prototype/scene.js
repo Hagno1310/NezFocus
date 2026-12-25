@@ -14,6 +14,7 @@ T.ColorManagement.enabled = false;
 const faces = [binh, chi, dung, giang, ha, khanh];
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const small = innerWidth < 760;
+const booting = () => document.documentElement.classList.contains('boot');
 const $ = (s) => document.querySelector(s);
 const mouse = { x: 0, y: 0 };
 if (!still) addEventListener('pointermove', (e) => { mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1; });
@@ -146,21 +147,23 @@ async function city() {
 
 
   let host, look = { x: 0, y: 0 };
-  const size = () => { const w = host.clientWidth, h = host.clientHeight; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
+  // Thanh địa chỉ điện thoại co giãn cũng bắn resize: cỡ không đổi thì không cấp phát lại
+  let sized = '';
+  const size = (force) => { const w = host.clientWidth, h = host.clientHeight; if (force !== true && sized === w + 'x' + h) return; sized = w + 'x' + h; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); };
   const go = (next) => {
     if (host === next) return; host = next; host.prepend(el);
     const isHero = host === hero; groups.hero.visible = isHero; moon.visible = isHero && !small; groups.end.visible = !isHero; scene.background = isHero ? skies.hero : skies.end; stars.position.x = isHero ? 0 : 0; time.value = still ? 9 : 0; size();
   };
   // Dựng shader và texture của cả hai cảnh ngay từ đầu để cuộn tới cuối trang không khựng
-  host = hero; size(); renderer.render(scene, cam); host = null;
-  go(hero); addEventListener('resize', () => { size(); if (still) frame(); });
+  host = hero; size(); await renderer.compileAsync(scene, cam); renderer.render(scene, cam); host = null;
+  go(end); renderer.render(scene, cam); go(hero); renderer.render(scene, cam); addEventListener('resize', () => { size(); if (still) frame(); });
   let prev = performance.now(), slow = 0, count = 0;
   const frame = () => {
     const vh = innerHeight, a = hero.getBoundingClientRect(), b = end.getBoundingClientRect();
     const target = a.bottom > 0 ? hero : b.top < vh ? end : null, now = performance.now(), gap = now - prev, dt = Math.min(gap / 1000, .05); prev = now;
     // Máy yếu: giảm dần độ phân giải
-    if (target && gap < 250 && ++count > 30) { slow += gap; if (count === 90) { if (slow / 60 > 21) { if (renderer.getPixelRatio() > .75) { renderer.setPixelRatio(renderer.getPixelRatio() * .8); size(); } } count = 0; slow = 0; } }
-    if (target) {
+    if (target && gap < 250 && ++count > 30) { slow += gap; if (count === 90) { if (slow / 60 > 21) { if (renderer.getPixelRatio() > .75) { renderer.setPixelRatio(renderer.getPixelRatio() * .8); size(true); } } count = 0; slow = 0; } }
+    if (target && !booting()) {
       go(target); if (!still) time.value += dt;
       const t = time.value, r = target.getBoundingClientRect(), s = target === hero ? Math.min(1, Math.max(0, -r.top / r.height)) : Math.min(1, Math.max(0, r.top / vh)) * .6;
       look.x += (mouse.x - look.x) * .05; look.y += (mouse.y - look.y) * .05;
@@ -223,7 +226,9 @@ async function beat() {
   Object.values(prop).forEach((g) => { g.position.set(small ? 1.95 : 2.55, -2.2, .6); g.scale.setScalar(0); scene.add(g); });
 
   const size = () => { renderer.setSize(el.clientWidth, el.clientHeight, false); }; size(); new ResizeObserver(size).observe(el);
-  let prev = performance.now(), t = 0, last = null, since = 9, shown = 0, on = true;
+  // Dựng sẵn vật của mọi pha, để lần đầu đổi pha không khựng
+  Object.values(prop).forEach((g) => g.scale.setScalar(.01)); await renderer.compileAsync(scene, cam); renderer.render(scene, cam); Object.values(prop).forEach((g) => g.scale.setScalar(0));
+  let prev = performance.now(), t = 0, last = null, since = 9, shown = 0, on = true, slow = 0, count = 0;
   new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && still) draw(); }).observe(sec);
   const draw = () => {
     const now = performance.now(), dt = Math.min((now - prev) / 1000, .05), { key: k, progress } = window.nezBeat; prev = now; t += still ? 0 : dt; since += dt;
@@ -238,10 +243,17 @@ async function beat() {
     for (const [n, g] of Object.entries(prop)) { const s = g.scale.x + ((n === k ? 1 : 0) - g.scale.x) * (still ? 1 : .09); g.scale.setScalar(s); g.visible = s > .01; g.position.y = -2.2 + Math.sin(t * 1.1) * .09; g.rotation.set(.38, n === 'long' ? Math.sin(t * .6) * .6 : t * .45, n === 'long' ? .5 : .08); }
     renderer.render(scene, cam);
   };
-  const loop = () => { if (on) draw(); requestAnimationFrame(loop); };
+  const loop = () => {
+    const gap = performance.now() - prev;
+    if (on && !booting()) {
+      // Máy yếu: giảm dần độ phân giải
+      if (gap < 250) { slow += gap; if (++count === 60) { if (slow / 60 > 21 && renderer.getPixelRatio() > 1.5) { renderer.setPixelRatio(Math.max(1.5, renderer.getPixelRatio() * .8)); size(); } count = 0; slow = 0; } }
+      draw();
+    }
+    requestAnimationFrame(loop);
+  };
   if (still) { draw(); setInterval(() => on && draw(), 1000); } else loop();
 }
 
-// Không có WebGL: giữ nguyên bản SVG
-city().then(() => document.documentElement.classList.add('gl-city')).catch((e) => console.warn('3D city off', e));
-beat().then(() => document.documentElement.classList.add('gl-ring')).catch((e) => { document.querySelector('.glring')?.remove(); console.warn('3D ring off', e); });
+// Không có WebGL: giữ nguyên bản SVG. Làm lần lượt để màn chờ còn kịp vẽ; trang đợi nezScene rồi mới mở
+window.nezScene = city().then(() => document.documentElement.classList.add('gl-city')).catch((e) => console.warn('3D city off', e)).then(() => { window.nezStep?.(.8); return beat(); }).then(() => document.documentElement.classList.add('gl-ring')).catch((e) => { document.querySelector('.glring')?.remove(); console.warn('3D ring off', e); });

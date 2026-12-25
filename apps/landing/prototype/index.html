@@ -238,7 +238,7 @@ section:not(.run) *,section:not(.run)::before{animation-play-state:paused!import
 @keyframes shine{0%,62%{transform:translateX(-140%) skewX(-20deg)}88%,100%{transform:translateX(360%) skewX(-20deg)}}
 
 .nav{position:fixed;inset:0 0 auto;background:none;z-index:10;transition:background .3s}
-.nav.past{background:#0B1030e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.nav.on{background:#0B1030e6;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 .nav .wrap{min-height:76px;gap:36px}
 .nav a.l{color:#D5DDF6;font-weight:400}
 .nav .btn{min-height:44px;border-radius:12px;padding-inline:18px;white-space:nowrap;background:#ffffff1f;color:#fff;box-shadow:none;transition:background .3s,color .3s}
@@ -382,7 +382,7 @@ html:not(.gl-ring) .glring{visibility:hidden}
 .hero .cat,.end .cat{height:auto;animation:none;filter:none}
 .mid img{width:auto}
 /* Chữ đồng hồ tính theo bề rộng vòng, nên vòng nhỏ mấy cũng nằm gọn bên trong */
-.time{font-size:12.5cqi}.phase{font-size:min(5cqi,22px);gap:.35em}.mid small{font-size:min(4.4cqi,16px)}.mid img{height:15cqi}
+.time{font-size:12.5cqi}.phase{font-size:min(5cqi,22px);gap:.35em}.mid small{font-size:min(4.4cqi,16px)}.mid img{position:absolute;bottom:calc(50% + 14.5cqi);height:13.5cqi}
 
 .pain{background:#0B1030}
 .swap{list-style:none;margin:48px 0 0;padding:0}
@@ -508,9 +508,24 @@ footer nav a{color:#C6D0EE;text-decoration:none;padding-block:6px}footer nav a:h
   .base{display:block;padding-top:14px;font-size:.8125rem}.base span{display:block}
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.2s!important}.js .rv{translate:none;scale:none}.layer,.card,.hero .device .phone{transform:none}.chip,.hero .cat{transform:none}}
+
+/* Màn chờ: chỉ dùng transform/opacity để vẫn mượt khi máy đang dựng 3D */
+#boot{position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:22px;background:#0B1030;color:#E6EAF6;font-weight:600;opacity:0;visibility:hidden;transition:opacity .45s,visibility 0s .45s}
+.boot #boot{opacity:1;visibility:visible;transition:none}
+#boot img{width:72px;height:72px;border-radius:18px;animation:boot 1.4s ease-in-out infinite alternate}
+#boot b{width:160px;height:4px;border-radius:4px;background:#ffffff1f;overflow:hidden}
+#boot i{display:block;height:100%;border-radius:4px;background:var(--lamp);transform-origin:0;transform:scaleX(var(--p,.05));transition:transform .6s ease-out}
+.boot{overflow:hidden}.boot main *{animation-play-state:paused!important}
+@keyframes boot{to{transform:translateY(-8px)}}
 </style>
+<script>
+// Chỉ hiện màn chờ khi có JS và người xem không tắt chuyển động; tối đa 5 giây
+window.nezOpen = () => document.documentElement.classList.remove('boot');
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) { document.documentElement.classList.add('boot'); setTimeout(nezOpen, 5000); }
+</script>
 </head>
 <body>
+<div id="boot" aria-hidden="true"><img src="img/app-icon.svg" width="72" height="72" alt=""><span>Đang mở phòng học</span><b><i></i></b></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="n" viewBox="-17 -18 34 36"><path fill="currentColor" d="M-17,-4 L-10,-12 L0,0 L-14,18 L-17,16 Z M17,4 L10,12 L0,0 L14,-18 L17,-16 Z"/></symbol>
   <symbol id="download" viewBox="0 0 24 24"><path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/></symbol>
@@ -763,7 +778,12 @@ const auto = still ? 0 : setInterval(() => $('.hero').classList.contains('run') 
 $$('.show button').forEach((b, i) => (b.onclick = () => { clearInterval(auto); show(i); }));
 
 // Thanh trên: cuộn qua nút tải chính thì có nền và nút sáng lên
-const past = () => $('.nav').classList.toggle('past', $('.hero .go').getBoundingClientRect().bottom < 60);
+// Có nền ngay khi bắt đầu cuộn; nút tải đổi vàng khi nút lớn đã lên nửa trên màn hình.
+const past = () => {
+  const nav = $('.nav').classList;
+  nav.toggle('on', scrollY > 12);
+  nav.toggle('past', $('.hero .go').getBoundingClientRect().bottom < innerHeight * .4);
+};
 addEventListener('scroll', past, { passive: true }); past();
 
 // Chỉ chạy hiệu ứng của phần đang nhìn thấy
@@ -795,15 +815,24 @@ if (matchMedia('(max-width:720px)').matches) $$('.more details,.faq details').fo
 $$('[data-dl]').forEach((a) => a.addEventListener('click', () => { $('.started').classList.add('show'); setTimeout(() => $('#cai-dat').scrollIntoView(), 300); }));
 </script>
 <script>
-// Chữ và ảnh chính hiện xong mới nạp phần nặng: linh vật cử động và cảnh 3D
-addEventListener('load', () => (window.requestIdleCallback || setTimeout)(() => {
-  if (!still) $$('[data-live]').forEach((m) => (m.src = m.dataset.live));
-  const scene = () => document.body.append(Object.assign(document.createElement('script'), { src: 'scene.bundle.js' }));
-  // Điện thoại: đợi lần chạm hoặc cuộn đầu tiên, trước đó dùng cảnh SVG
-  if (!matchMedia('(max-width:759px)').matches) return scene();
-  const wake = new AbortController();
-  ['touchstart', 'scroll', 'keydown'].forEach((t) => addEventListener(t, () => { if (!wake.signal.aborted) { wake.abort(); scene(); } }, { passive: true, signal: wake.signal }));
-}));
+// Màn chờ: tải và dựng sẵn ảnh, linh vật, cảnh 3D rồi mới mở trang. Quá giờ (đặt ở <head>) thì mở luôn, phần còn lại hiện sau
+const nezStep = (window.nezStep = (p) => $('#boot i').style.setProperty('--p', p));
+const ready = (src) => { const i = new Image(); i.src = src; return i.decode().catch(() => {}); };
+const swap = (m) => ready(m.dataset.live).then(() => (m.src = m.dataset.live));
+const live = still ? [] : $$('[data-live]');
+// Tiết kiệm dữ liệu hoặc máy rất ít RAM: giữ cảnh SVG
+const light = navigator.connection?.saveData || navigator.deviceMemory <= 2;
+const scene = () => new Promise((ok) => {
+  const s = document.createElement('script'); s.src = 'scene.bundle.js'; s.onerror = ok; s.onload = () => ok(window.nezScene); document.body.append(s);
+});
+(async () => {
+  nezStep(.15);
+  await Promise.all([document.fonts.ready, ...$$('.hero img').map((i) => i.decode().catch(() => {}))]);
+  nezStep(.4);
+  await Promise.all([light ? 0 : scene(), ...live.slice(0, 1).map(swap)]);
+  nezStep(1); nezOpen();
+  live.slice(1).forEach(swap);
+})();
 </script>
 </body>
 </html>

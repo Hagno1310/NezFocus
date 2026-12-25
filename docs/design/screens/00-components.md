@@ -1130,9 +1130,9 @@ Cao 36 (vùng chạm 48), đệm ngang 14, `rounded.full`. Thường: viền 1 `
 **Mục đích:** một mục trong hộp thư tab Thông báo (S-NOTI-01). **REQ:** NOTIF-05.
 
 ```
- (C)@  Chi nhắc tới bạn                     20:01   ← avatar 40 + icon loại 20 · tiêu đề body (≤ 2 dòng) · giờ gửi label, căn phải
-       @An thứ 4 họp nhóm lúc 9h ở thư…       ●     ← nội dung body-sm text-secondary, ≤ 2 dòng, cắt … · chấm chưa đọc dưới giờ
-       #viec-nhom · Nhóm đồ án Mobile                ← nguồn label text-tertiary, 1 dòng (cắt tên server trước)
+ (C)@  Chi nhắc tới bạn                       ●     ← avatar 40 + icon loại 20 · tiêu đề body (≤ 2 dòng) · chấm chưa đọc
+       @An thứ 4 họp nhóm lúc 9h ở thư…             ← nội dung body-sm text-secondary, ≤ 2 dòng, cắt …
+       #viec-nhom · Nhóm đồ án Mobile       20:01   ← nguồn label text-tertiary, 1 dòng (cắt tên server trước) · giờ gửi, căn phải
        [ Chấp nhận ]  [ Từ chối ]                       ← chỉ friend_request chưa trả lời
 ```
 
@@ -1140,10 +1140,10 @@ Cao 36 (vùng chạm 48), đệm ngang 14, `rounded.full`. Thường: viền 1 `
 |---|---|
 | Hình bên trái | Loại có người gây ra: `Avatar` 40 + ô icon loại 20 (icon 12) ở góc dưới phải (nền `surface-3`, viền 2 màu nền): `mention` `at-sign` · `reply` `reply` · `friend_request` `user-plus` · `missed_call` `phone-missed` (icon `danger`) · `task_assigned` `list-checks` (avatar người giao — v1.9, CR-21 #1) · `friend_accepted` `user-check` (avatar người chấp nhận — v1.9, CR-21 #6). Loại hệ thống: ô vuông 40 `rounded.input` nền `surface-2`, icon 20 `text-secondary`: `task_reminder` `alarm-clock` · `task_unassigned` `user-x` · `owner_transferred` `crown` · `moderation` `shield-alert` (thêm 22/10/2026) · `report_reviewed` `flag` · `reports_pending` `flag` (v1.9, CR-18 #7, #8) |
 | Tiêu đề | `body`, một kiểu chữ cho cả dòng (không in đậm riêng tên); tối đa 2 dòng (200%: 3 dòng), cắt `…`. Tên kênh không nằm trong tiêu đề mà ở dòng nguồn. Câu chữ từng loại: 06 › Nội dung chữ |
-| Cột phải (chốt 20/10/2026) | Giờ gửi `label` `text-tertiary` căn phải, cùng dòng tiêu đề; chấm chưa đọc ngay dưới giờ. Cột rộng theo giờ, mọi hàng thẳng một cột |
+| Giờ gửi (đổi 25/12/2026) | `label` `text-tertiary` căn phải ở **dòng cuối** (dòng nguồn; không có nguồn thì dòng nội dung), để tiêu đề dùng hết bề rộng. Chấm chưa đọc ở bên phải tiêu đề |
 | Nội dung · nguồn | Nội dung (preview tin, "Hạn 18/10 · 21:00", lý do; `friend_request`: **lời nhắn** của lời mời, ≤ 2 dòng cắt `…`, không có lời nhắn thì không có dòng — v1.9, CR-25 #12) ≤ 2 dòng; nguồn luôn "#{kênh} · {Server}" (hoặc username / loại cuộc gọi / "{Server}" / "Tin nhắn riêng" khi không có kênh), 1 dòng, cắt tên server trước. Chiều cao hàng có trần: cao nhất ≈ 130 (+ 46 khi có nút) |
 | Ngày giờ trong nội dung (23/10/2026; dạng sửa v1.9, CR-21 #4) | Ghi **ngày giờ tuyệt đối** kiểu "ngày · giờ": "Hạn 18/10 · 21:00" (năm khi khác năm: "Hạn 05/01/2027 · 09:00"), thay "Hạn 21:00, 18/10", vì chữ của mục đứng yên từ lúc gửi; không dùng "Hôm nay" / "Ngày mai". Tiêu đề nhắc hạn "Còn 24 giờ tới hạn: …" / "Còn 2 giờ tới hạn: …" là chữ cố định theo mốc nhắc, được dùng (bỏ luật "không ghi 'Còn N giờ'" — CR-21). Khác chủ ý với hạn trong `TaskRow` (C-12, "Hôm nay · 21:00") vì danh sách việc luôn tính lại theo giờ hiện tại |
-| Chưa đọc | Chấm 8 `primary` dưới giờ gửi + tiêu đề 600. Đã đọc: tiêu đề 400, không chấm. Không đổi nền hàng |
+| Chưa đọc | Chấm 8 `primary` bên phải tiêu đề + tiêu đề 600. Đã đọc: tiêu đề 400, không chấm. Không đổi nền hàng |
 | Nút | `friend_request` chưa trả lời: `Button · primary · S` "Chấp nhận" + `Button · secondary · S` "Từ chối" dưới dòng meta, cách 8; đã chấp nhận: một `Button · secondary · S` "Nhắn tin". `friend_accepted` (v1.9): một `Button · secondary · S` "Nhắn tin" → S-DM-02; chạm thân hàng → S-HOME-10 `friend`. 200%: hai nút xếp dọc, rộng hết cột chữ |
 | Khung | Đệm 16 ngang, 12 dọc; cột chữ cách hình 12; hàng chia bằng kẻ mảnh `border` thụt lề từ cột chữ (Operate, DESIGN.md › Layout) |
 | Accessibility | Cả hàng là một nút; `accessibilityLabel` = "Chưa đọc. " (nếu có) + tiêu đề + preview + meta; nút kết bạn là phần tử riêng |

@@ -185,7 +185,7 @@ Không áp dụng: `loading` (sheet mở ngay bằng dữ liệu đang có), `em
 - `sending`: khóa chọn lý do và ô mô tả, không đổi hình.
 - Chữ 200% (`large-text-report`): nút cao theo chữ (C-09), frame giữ 48 là vẽ tắt.
 - Không đích nào là chính mình, server mình là Owner hay tin hệ thống: app không hiện mục "Báo cáo"; API trả `40001`.
-- (Chốt 28/11/2026, CR-28 #47, #48) Sheet ôm nội dung, cao **tối đa** tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Server học nhóm · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
+- (Chốt 28/11/2026, CR-28 #47, #48) Sheet ôm nội dung, cao **tối đa** tới dưới status bar ở mọi trạng thái (khung 360 thấy đủ ô mô tả), tiêu đề và nút ghim khi mở bàn phím. Dòng riêng tư cuộn theo nội dung. `40401` khi báo cáo hồ sơ / server: câu chung "Chưa gửi được báo cáo…". Khối trích server dạng học ghi "Học nhóm · {n} thành viên" (như header S-HOME-09). Khối trích tin hiện mention bằng tên ("@An"), spoiler che. Báo cáo hồ sơ từ server mà người đó không ở → API `40401`.
 - (29/11/2026, đồng bộ frame) "Cao tới dưới status bar" nghĩa là chặn trên, không ép chiều cao: sheet ngắn hơn khung thì mép trên thấp hơn status bar (như các frame S-MOD-02 và code `BottomSheet tall`).
 
 ### Checklist duyệt

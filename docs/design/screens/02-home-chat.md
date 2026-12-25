@@ -230,7 +230,7 @@ Sơ đồ là `default` (sửa 22/10/2026 cho khớp canvas): không kênh nào 
 ### Nội dung chữ
 | Vị trí | Chữ |
 |---|---|
-| Dòng phụ dưới tên server | "Server học nhóm · 24 thành viên" / "24 thành viên" (server thường) |
+| Dòng phụ dưới tên server | "Học nhóm · 24 thành viên" / "24 thành viên" (server thường) |
 | Nút | "Mời bạn" |
 | Category | Tên viết hoa, giữ dấu: "THÔNG TIN", "PHÒNG HỌC" |
 | Accessibility rail | "Tin nhắn trực tiếp, 1 cuộc chưa đọc" · "Nhóm đồ án Mobile, 2 lượt nhắc tới bạn" · "Tạo hoặc tham gia server" |

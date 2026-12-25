@@ -758,7 +758,7 @@ export const vi = {
       failed: 'Chưa thực hiện được. Kiểm tra kết nối rồi thử lại.',
     },
     drawer: {
-      subtitleStudy: 'Server học nhóm · {{count}} thành viên',
+      subtitleStudy: 'Học nhóm · {{count}} thành viên',
       subtitle: '{{count}} thành viên',
       invite: 'Mời bạn',
       dm: 'Tin nhắn trực tiếp',

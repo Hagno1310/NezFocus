@@ -221,7 +221,9 @@ export const en: Strings = {
       exactAlarmAllow: 'Allow on-time alerts',
       denied: 'Notifications are off · you will not know when the break ends',
       enable: 'Turn on notifications',
-      roomDenied: 'You will not be told when the phase changes',
+      roomDenied: 'Phase alerts are off',
+      roomLate: 'Alerts may be a bit late',
+      roomLateAllow: 'Allow on time',
       askTitle: 'Know when study time is up',
       askBody:
         'NezFocus reminds you when a break starts and when it ends, even with the screen locked.',

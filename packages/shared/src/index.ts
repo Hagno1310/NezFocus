@@ -33,6 +33,7 @@ export * from './servers/channel.contract.js';
 export * from './servers/overwrite-rules.js';
 export * from './servers/server.contract.js';
 export * from './servers/role-names.js';
+export * from './servers/role-colors.js';
 export * from './servers/role.contract.js';
 export * from './servers/role-rules.js';
 export * from './servers/invite.contract.js';

@@ -16,7 +16,7 @@ type Server = Pick<ServerSummary, 'id' | 'owner_id'>;
 // C-28 right side; S-SET-03 shows a running timeout there instead (v1.9 "Tạm khóa").
 export type RightLabel =
   | { kind: 'owner' }
-  | { kind: 'role'; name: string }
+  | { kind: 'role'; name: string; color?: number }
   | { kind: 'timeout'; until: string }
   | null;
 
@@ -30,7 +30,9 @@ export function memberRightLabel(
   if (now !== null && m.timeout_until && Date.parse(m.timeout_until) > now)
     return { kind: 'timeout', until: m.timeout_until };
   const top = ranked(server.id, roles).find((r) => m.role_ids.includes(r.id));
-  return top && top.id !== server.id ? { kind: 'role', name: top.name } : null;
+  return top && top.id !== server.id
+    ? { kind: 'role', name: top.name, color: top.color }
+    : null;
 }
 
 // ROLE-04 AC1 `member-blocked`. Oneself is never blocked: only the role counts (CR-28 #24).

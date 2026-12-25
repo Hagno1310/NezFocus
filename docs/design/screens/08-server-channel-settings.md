@@ -261,9 +261,9 @@ Lưu tổng quan xong → về danh sách + `Toast` "Đã lưu thay đổi". (09
 |---|---|---|
 | `list` | Như bố cục (An) | — |
 | `reorder` | Chạm "Sắp xếp": hàng có tay nắm `grip-vertical`, kéo được; dòng gợi ý đổi thành "Kéo tay nắm để đổi thứ tự. Chạm Xong khi đã xếp." (07/12/2026: dòng mặc định "Kéo để đổi thứ tự" bảo người dùng kéo khi hàng chưa kéo được — giờ là "Chạm Sắp xếp để đổi thứ tự"); @everyone cố định; header đổi "Xong". (v1.9, CR-17 #10) Không ai đưa role lên ngang hoặc trên role cao nhất của mình: thả ở chỗ đó → hàng về chỗ cũ, không gọi API; backend vẫn trả `40301` (dữ liệu cũ) → `Toast` chung của mã này (10 S-MOD-04) | Thả → lưu ngay (`PATCH /roles/positions`) |
-| `create-sheet` | `BottomSheet` "Tạo vai trò": ô tên + nút "Tạo"; role mới đặt **ngay dưới role cao nhất của người tạo** (Owner hoặc người không có role: trên cùng), không quyền nào; tạo xong mở `edit-role`. Tên 1–100 ký tự, không trùng trong server (không phân biệt hoa thường, có phân biệt dấu), không được là `everyone` / `here` (có hoặc không `@`) — v1.9, CR-17 #10 | "Tên vai trò" · "Tạo" |
+| `create-sheet` | `BottomSheet` "Tạo vai trò": ô tên + nút "Tạo"; role mới đặt **ngay dưới role cao nhất của người tạo** (Owner hoặc người không có role: trên cùng). (25/12/2026, CR-34) Dưới ô tên là hàng chọn màu (8 màu + "Không màu", một hàng, vòng 28, vùng chạm cao 48); role mới có sẵn các quyền thường của @everyone, quyền quản lý tắt; tạo xong mở `edit-role`. Tên 1–100 ký tự, không trùng trong server (không phân biệt hoa thường, có phân biệt dấu), không được là `everyone` / `here` (có hoặc không `@`) — v1.9, CR-17 #10 | "Tên vai trò" · "Tạo" |
 | `create-name-taken` 🆕 | (v1.9) `create-sheet` gõ "trưởng nhóm", bấm "Tạo": ô `error`, bàn phím vẫn mở, sheet không đóng | "Đã có vai trò Trưởng nhóm" (`40001`, lỗi field `name`) |
-| `edit-role` | Như bố cục; công tắc quyền lưu ngay | — |
+| `edit-role` | Như bố cục; công tắc quyền lưu ngay; (25/12/2026, CR-34) dưới ô tên có hàng chọn màu, chạm là lưu ngay | — |
 | `edit-role-name-taken` 🆕 | (v1.9, CR-17 #10) An sửa "Điều phối phòng học", gõ tên "everyone", bấm "Lưu": ô `error`; cùng chỗ hiện lỗi trùng ("Đã có vai trò Trưởng nhóm") khi đổi sang tên đã có | "Tên này dành cho hệ thống" (`40001`) |
 | `edit-role-middle` | Cuộn tiếp từ `edit-role` (frame đó dừng ở nhãn THÀNH VIÊN): nhóm THÀNH VIÊN (3 quyền: Mời ra khỏi server · Cấm thành viên · **Tạm khóa thành viên**) và TIN NHẮN tới "Nhắc @everyone và mọi vai trò" (v1.9: không còn hàng "Đọc tin cũ") | — |
 | `edit-role-lower` | Cuộn tiếp: "Quản lý tin nhắn", nhóm THOẠI và HỌC TẬP. Cuối danh sách ("Xóa vai trò") thấy ở `delete-confirm`. Bốn frame `edit-role` → `edit-role-middle` → `edit-role-lower` → `delete-confirm` nối liền, không bỏ hàng nào | — |
@@ -279,7 +279,7 @@ Lưu tổng quan xong → về danh sách + `Toast` "Đã lưu thay đổi". (09
 | `save-error` | Công tắc trả về giá trị cũ + `Toast` | "Chưa lưu được thay đổi · Thử lại" |
 | `offline` | `Banner · offline`; mọi điều khiển `disabled`; danh sách là cache | "Bạn đang offline" |
 
-Hàng role **không có màu và không có "Hiển thị riêng" (hoist)** ở MVP (Q1). Không áp dụng: `loading` (role đã tải cùng server khi mở drawer — `GET /servers/{id}`, 09/11/2026 P1-A3.1 #64; trước ghi "có trong `READY`"), `empty` (luôn có @everyone), `os-permission`.
+(25/12/2026, CR-34) Hàng role có icon `shield` tô màu của role (không màu: `text-secondary`; bị khóa: `lock`); tên giữ `text-primary`. Nơi hiện role cao nhất của thành viên có chấm màu trước tên role. Frame chưa vẽ lại. **Không có "Hiển thị riêng" (hoist)** ở MVP (Q1). Không áp dụng: `loading` (role đã tải cùng server khi mở drawer — `GET /servers/{id}`, 09/11/2026 P1-A3.1 #64; trước ghi "có trong `READY`"), `empty` (luôn có @everyone), `os-permission`.
 
 ---
 
@@ -640,7 +640,7 @@ Không còn. Câu hỏi mở #2 của README (hàng "Quyền" ở S-SET-06 · vo
 
 | # | Quyết định | Ghi ở |
 |---|---|---|
-| Q1 | Role MVP không có màu và hoist; MemberRow hiện role cao nhất (sửa drawer 02: An "Trưởng nhóm", Chi "Điều phối phòng học") | CR-10 mục 1; S-SET-02 |
+| Q1 | Role MVP không có hoist (màu có từ CR-34); MemberRow hiện role cao nhất (sửa drawer 02: An "Trưởng nhóm", Chi "Điều phối phòng học") | CR-10 mục 1; S-SET-02 |
 | Q2 | Chỉ hiện bit có giao diện MVP; 4 bit ẩn, giá trị giữ | CR-10 mục 2; S-SET-02 › Nhóm quyền |
 | Q3 | Hồ sơ thành viên (02 S-HOME-10 `moderator-voice`) có "Tắt mic" · "Ngắt khỏi phòng" khi người đó đang ở phòng thoại (sửa 22/10/2026: bỏ "Tắt loa" — tự tắt loa và mod-deafen chuyển sang v1.x; "Tắt mic" là hàng hành động, đã tắt thì đọc "Bật lại mic" — không dùng công tắc, D12) | CR-10 mục 3; 02, 03 |
 | Q4 | Công tắc lưu ngay; ô chữ có "Lưu" ở header | Quy ước khu vực |

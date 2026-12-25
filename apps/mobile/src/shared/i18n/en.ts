@@ -276,6 +276,7 @@ export const en: Strings = {
     },
     createAccount: {
       title: 'Create account',
+      greeting: 'Study with your friends',
       body: 'All you need is an email. We’ll send a 6-digit OTP code to confirm it.',
       submit: 'Continue',
       haveAccount: 'Already have an account? ',
@@ -312,6 +313,7 @@ export const en: Strings = {
     },
     signIn: {
       title: 'Log in',
+      greeting: 'Welcome back',
       otpBody: 'Enter your email and we’ll send you an OTP code to log in.',
       sendCode: 'Send OTP code',
       usePassword: 'Log in with password',
@@ -484,7 +486,19 @@ export const en: Strings = {
       level: 'Same as you',
       nameLabel: 'Role name',
       createHint:
-        'A new role goes right below your highest role, with no permissions.',
+        'A new role starts with the usual member permissions. Turn on the managing ones when needed.',
+      color: 'Color',
+      colors: {
+        none: 'No color',
+        blue: 'Blue',
+        violet: 'Violet',
+        pink: 'Pink',
+        red: 'Red',
+        orange: 'Orange',
+        yellow: 'Yellow',
+        green: 'Green',
+        teal: 'Teal',
+      },
       createAction: 'Create',
       taken: 'There is already a role {{name}}',
       reserved: 'This name is reserved',

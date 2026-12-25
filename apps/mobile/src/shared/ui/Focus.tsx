@@ -236,8 +236,11 @@ export function FocusTimer({
       style={styles.ring}
     >
       <Ring phase={phase} from={from} to={to} />
-      {mascot}
-      <PhaseLabel phase={phase} state={state} label={label} />
+      <View>
+        {/* Off the column, so the clock stays at the centre with or without it. */}
+        {mascot && <View style={styles.mascot}>{mascot}</View>}
+        <PhaseLabel phase={phase} state={state} label={label} />
+      </View>
       {minutesText ? (
         <Text variant="title-1">{minutesText}</Text>
       ) : (
@@ -464,6 +467,7 @@ const styles = StyleSheet.create({
     gap: size.iconGap,
     flexShrink: 1,
   },
+  mascot: { position: 'absolute', bottom: '100%', alignSelf: 'center' },
   ring: {
     width: RING,
     height: RING,

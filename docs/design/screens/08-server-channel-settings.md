@@ -179,7 +179,7 @@ S-SET-08 (P2) vẽ sau; các quyết định đã có:
 ```
 │ ‹  Cài đặt server                        │  ScreenHeader
 │ [G1] Ôn thi Giải tích 2                  │  icon server 48 + tên (headline)
-│      Server học nhóm · 24 thành viên        │  label, text-secondary
+│      Học nhóm · 24 thành viên               │  label, text-secondary
 │ ⓘ  Tổng quan                          ›  │  MANAGE_SERVER
 │ 🛡  Vai trò                    4      ›  │  MANAGE_ROLES — giá trị: số role
 │ 👥 Thành viên                 24      ›  │  KICK / BAN / MODERATE_MEMBERS hoặc MANAGE_ROLES

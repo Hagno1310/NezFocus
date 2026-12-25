@@ -208,7 +208,7 @@ Không áp dụng: `os-permission` (kênh text không cần quyền hệ điều
 ┌ Status bar ─────────────────────────────────┐
 │┌────┬───────────────────────────────┐░░░░░│
 ││ 💬 │ Ôn thi Giải tích 2          ⌄ │░░░░░│  tên server (headline) → S-HOME-09
-││ ── │ Server học nhóm · 24 thành viên  │░░░░░│  label, text-tertiary
+││ ── │ Học nhóm · 24 thành viên         │░░░░░│  label, text-tertiary
 ││▌G1 │ [👤+ Mời bạn]                 │░░░░░│  Button · secondary · S
 ││ G2②│ ▾ THÔNG TIN                   │░░░░░│  tiêu đề category (chạm để thu gọn)
 ││ G3•│   # chao-mung                 │░░░░░│  ChannelRow · text — kênh tin chào mừng, đầu danh mục (v1.9, CR-17)
@@ -639,7 +639,7 @@ Dữ liệu mẫu của S-HOME-08 theo 03: bây giờ **21:47**, phiên học "P
 ### Bố cục (ActionSheet)
 ```
 │ [G1] Ôn thi Giải tích 2                  │  icon server 40 + tên, headline
-│      Server học nhóm · 24 thành viên        │
+│      Học nhóm · 24 thành viên               │
 │ 👤+ Mời bạn                              │  CREATE_INVITE
 │ ＋  Tạo kênh                             │  MANAGE_CHANNELS
 │ ⚙  Cài đặt server                  (2)  │  có ít nhất một quyền quản lý; Badge · count · neutral = số báo cáo chờ (v1.9, CR-18 #10)

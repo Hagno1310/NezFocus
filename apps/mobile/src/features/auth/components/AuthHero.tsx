@@ -9,6 +9,7 @@ import {
   fontScale as textScale,
   motion,
   size,
+  space,
   useTheme,
 } from '../../../shared/theme';
 import { RING, Ring } from '../../../shared/ui/Focus';
@@ -18,7 +19,8 @@ import { Text } from '../../../shared/ui/Text';
 import { PEOPLE } from '../people';
 
 const AVATAR = size.avatar[3]; // 40
-const HEIGHT = AVATAR / 2 + RING / 2;
+// A little above the middle, so the whole form fits a 360 × 760 phone.
+const HEIGHT = AVATAR / 2 + RING / 2 - space[4];
 
 // S-AUTH-02, S-AUTH-04: the upper half of the Welcome ring with three people and Runtime, then a
 // greeting. It folds away while someone types, and is left out at 200% text.
@@ -73,7 +75,7 @@ export function AuthHero({
           })}
         </View>
         <View style={styles.mascot}>
-          <Mascot mood={mood} size={size.mascotSummary} wave />
+          <Mascot mood={mood} size={size.mascotEmptyCompact} wave />
         </View>
         <View style={[styles.ground, { backgroundColor: colors.border }]} />
       </Animated.View>
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
   clip: { overflow: 'hidden', alignItems: 'center' },
   ring: { width: RING, height: RING, marginTop: AVATAR / 2 },
   seat: { position: 'absolute' },
-  mascot: { position: 'absolute', top: HEIGHT - size.mascotSummary },
+  mascot: { position: 'absolute', top: HEIGHT - size.mascotEmptyCompact },
   ground: {
     position: 'absolute',
     top: HEIGHT - size.hairline,

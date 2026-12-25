@@ -264,7 +264,7 @@ Chế độ OTP (`default`)                     Chế độ mật khẩu (`passw
                                            │ [      Đăng nhập bằng OTP      ]     │  Button · secondary · L
                                            │ Chưa có tài khoản? Tạo tài khoản     │  Button · text
 ```
-**Hình đầu form** (25/12/2026, #322; dùng cho cả S-AUTH-02): dưới header là nửa trên của vòng nhịp ở Welcome, ba gương mặt ngồi trên nét vòng, Runtime 120 đứng giữa; dưới hình là câu chào `title-1` căn giữa ("Mừng bạn quay lại" · "Vào học cùng bạn bè"). Mở bàn phím thì hình thu về 0 trong 200 ms, câu chào ở lại; giảm chuyển động thì đổi ngay. Cỡ chữ 200%: không có hình và câu chào. Trình đọc màn hình bỏ qua hình. Frame chưa vẽ lại.
+**Hình đầu form** (25/12/2026, #322; dùng cho cả S-AUTH-02): dưới header là nửa trên của vòng nhịp ở Welcome, ba gương mặt ngồi trên nét vòng, Runtime 96 đứng giữa; dưới hình là câu chào `title-1` căn giữa ("Mừng bạn quay lại" · "Vào học cùng bạn bè"). Mở bàn phím thì hình thu về 0 trong 200 ms, câu chào ở lại; giảm chuyển động thì đổi ngay. Cỡ chữ 200%: không có hình và câu chào. Trình đọc màn hình bỏ qua hình. Frame chưa vẽ lại.
 
 Chế độ OTP khác S-AUTH-02 ở tiêu đề, mô tả và nút ("Gửi mã OTP"), dù cùng một ô email và cùng đi tới S-AUTH-03.
 

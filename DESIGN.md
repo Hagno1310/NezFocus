@@ -419,7 +419,7 @@ Chỉ các component đã thực sự dựng trong bản xem trước (`Des/nezf
 | Ở đâu | Mood | Cỡ |
 |---|---|---|
 | Welcome, onboarding | happy, wink (`wave` khi chào) | 160–200 |
-| Đăng nhập, Tạo tài khoản: giữa nửa vòng nhịp đầu form, ẩn khi mở bàn phím (25/12/2026, #322) | wink, happy (`wave` khi chào) | 120 |
+| Đăng nhập, Tạo tài khoản: giữa nửa vòng nhịp đầu form, ẩn khi mở bàn phím (25/12/2026, #322) | wink, happy (`wave` khi chào) | 96 |
 | Empty state | neutral | 96–120 |
 | Chúc mừng streak, mốc tuần | happy | 120 |
 | Lỗi nhẹ: offline, tìm không ra | confused | 96 |

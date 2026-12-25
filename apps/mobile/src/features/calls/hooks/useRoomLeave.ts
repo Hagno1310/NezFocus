@@ -52,7 +52,7 @@ export function useRoomLeave() {
   );
   const offsetMs = useStore(roomSessionsStore, (s) => s.offsetMs);
   const meId = useStore(sessionStore, (s) => s.user?.id ?? '');
-  const now = useNow();
+  const now = useNow(target && session ? 1000 : null);
   const room = useVoiceRoom(target?.serverId ?? '', target?.channelId ?? '');
   if (!target || !channel) return null;
 

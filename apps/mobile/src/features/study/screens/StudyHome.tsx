@@ -212,7 +212,7 @@ function SoloBlock({
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const snap = useSolo();
-  const now = useNow(1000);
+  const now = useNow(snap ? 1000 : null);
   const [choosing, setChoosing] = useState(false);
   const inRoom = useRoomWithSession();
   const timer = snap && !endingOf(snap) ? timerOf(snap, now) : null;

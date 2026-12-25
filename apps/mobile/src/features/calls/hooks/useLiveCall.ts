@@ -7,7 +7,7 @@ import { useNow } from '../../study/hooks/useSolo';
 // strip and the ô nổi show. null while S-CALL-01 / S-CALL-02 is up or nothing is going on.
 export function useLiveCall() {
   const s = useStore(callStore);
-  const now = useNow(1000);
+  const now = useNow(s.call ? 1000 : null);
   if (!s.call || !s.peer || s.shown) return null;
   const live =
     s.call.status === 'active' ||

@@ -64,8 +64,8 @@ export function RoomMiniPlayer({
   const offsetMs = useStore(roomSessionsStore, (s) => s.offsetMs);
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
   const solo = useSolo();
-  const now = useNow();
   const shown = !!call && !hidden;
+  const now = useNow(shown && (session || solo) ? 250 : null);
   useToastAnchor(shown ? size.miniPlayer : 0);
   if (!call || hidden) return null;
 

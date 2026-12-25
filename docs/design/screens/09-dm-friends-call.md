@@ -170,7 +170,7 @@ Không áp dụng: `error` (luôn có cache từ `READY`), `forbidden`, `os-perm
 | `blocked` | "ĐÃ CHẶN — 1": Phong (`phong.vu` cạnh tên, hàng **một dòng**) + "Bỏ chặn" (`Button · secondary · S`) | Bỏ chặn không hỏi lại, không tự kết bạn lại (8.4.2) |
 | `search` | Gõ "bi": lọc không dấu theo tên hiển thị và username, trong tab đang chọn (ở Đang chờ: trong chip đang chọn); phím Return "Tìm" | Không thấy: "Không có ai khớp "xyz"" |
 | `empty` | Chưa có bạn bè: `EmptyState` + "Thêm bạn" | "Chưa có bạn bè" · "Kết bạn bằng username, hoặc từ hồ sơ của thành viên cùng server." · `Button · primary` "Thêm bạn" |
-| `empty-online` | Có bạn nhưng không ai trực tuyến | "Chưa có bạn nào trực tuyến" (inline) |
+| `empty-online` | Có bạn nhưng không ai trực tuyến | "Chưa có bạn nào trực tuyến" (C-14 `inline`, căn giữa) + `Button · secondary` "Thêm bạn" (25/12/2026); các tab khác và tìm không thấy: căn giữa, không nút |
 | `row-menu` | ⋯ trên hàng Bình → `ActionSheet` tiêu đề "Bình": Gọi thoại · Gọi video · Hủy kết bạn · Chặn (`danger`). Gọi thoại / video không phụ thuộc presence (v1.9, CR-25 #4) | |
 | `unfriend-confirm` | `Dialog` "Hủy kết bạn với Tuấn?" · "Tin nhắn cũ vẫn còn. Tuấn không được báo." · "Giữ lại" / "Hủy kết bạn" (`danger`) — nút thoát không dùng chữ "Hủy" để khỏi bấm nhầm với "Hủy kết bạn" (22/10/2026) | |
 | `block-confirm` | Mẫu: ⋯ ở hàng Tuấn (Phong đã bị chặn sẵn). `Dialog` "Chặn Tuấn?" · "Tuấn sẽ không nhắn tin, gọi hay gửi lời mời kết bạn cho bạn được. Tuấn không được báo. Trong server, tin của Tuấn được thu gọn." · "Hủy" / "Chặn" (`danger`). **Dialog dùng chung** cho mọi chỗ chặn (v1.9, CR-25 #9): S-DM-01 `close-dm`, dải `not-friend` của S-DM-02, ⋯ của 02 S-HOME-10 (`menu`) | FRIEND-03, DEC-29 |

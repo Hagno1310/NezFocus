@@ -31,6 +31,7 @@ import { showToast } from '../../../shared/ui/Toast';
 import type { vi } from '../../../shared/i18n/vi';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { RoleColorPicker } from '../components/RoleColor';
+import { createPermissionSwitches } from '../../../domain/servers/permissionSwitches';
 import { useRoles } from '../hooks/useRoles';
 
 import { NoteLine } from '../../../shared/ui/NoteLine';
@@ -102,7 +103,7 @@ export function RoleEditScreen({
   const [confirming, setConfirming] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const deleted = useRef(false);
-  const inFlight = useRef<Partial<Record<PermissionName, boolean>>>({});
+  const [switches] = useState(() => createPermissionSwitches<RoleError>());
 
   const editor =
     role && roles.actor
@@ -151,27 +152,27 @@ export function RoleEditScreen({
       action: { label: t('servers.settings.retry'), onPress: retry },
     });
 
-  // `save-error`: the switch goes back and the Toast offers to try again. Each save sends
-  // every switch still in flight, so two quick taps never undo each other.
-  const flip = async (name: PermissionName, on: boolean) => {
-    if (!role) return;
-    inFlight.current[name] = on;
-    setPending({ ...inFlight.current });
-    const latest =
-      homeStore.getState().roles[serverId]?.find((r) => r.id === roleId) ??
-      role;
-    const r = await roles.update(role.id, {
-      permissions: withPermissions(latest, inFlight.current),
+  // `save-error`: the switch goes back and the Toast offers to try again.
+  const flip = (name: PermissionName, on: boolean) =>
+    void switches(name, on, {
+      save: async (flips) => {
+        const latest = homeStore
+          .getState()
+          .roles[serverId]?.find((r) => r.id === roleId);
+        if (!latest) return null; // deleted: the screen is leaving
+        const permissions = withPermissions(latest, flips);
+        // The save before this one may have carried this switch already.
+        if (permissions === latest.permissions) return null;
+        const r = await roles.update(roleId, { permissions });
+        return r.ok ? null : r.error;
+      },
+      shown: setPending,
+      failed: (error) =>
+        error === 'failed' ? saveFailed(() => flip(name, on)) : explain(error),
     });
-    if (inFlight.current[name] === on) delete inFlight.current[name];
-    setPending({ ...inFlight.current });
-    if (r.ok) return;
-    if (r.error === 'failed') return saveFailed(() => void flip(name, on));
-    explain(r.error);
-  };
 
   useEffect(() => {
-    latestFlip.current = (name, on) => void flip(name, on);
+    latestFlip.current = flip;
   });
 
   if (!role || !editor) return null;

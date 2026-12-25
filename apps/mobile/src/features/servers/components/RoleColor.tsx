@@ -56,7 +56,7 @@ export function RoleColorPicker({
   const { t } = useTranslation();
   const { colors } = useTheme();
   return (
-    <View style={disabled && styles.dim}>
+    <View style={[styles.picker, disabled && styles.dim]}>
       <Text variant="label" weight="600" color="text-secondary">
         {t('servers.roles.color')}
       </Text>
@@ -86,7 +86,7 @@ export function RoleColorPicker({
               >
                 {on ? (
                   <Check
-                    size={size.icon.md}
+                    size={size.icon.base}
                     color={hex ? '#FFFFFF' : colors['text-primary']}
                     strokeWidth={3}
                   />
@@ -103,18 +103,20 @@ export function RoleColorPicker({
 }
 
 const styles = StyleSheet.create({
-  swatches: { flexDirection: 'row', flexWrap: 'wrap', marginLeft: -space[1] },
-  // 48 to touch, 32 to see.
+  picker: { marginTop: space[2] },
+  // One row of nine: a target is 36 wide on a 360 phone, 48 high.
+  swatches: { flexDirection: 'row' },
   target: {
-    width: 48,
-    height: 48,
-    borderRadius: radius.full,
+    flex: 1,
+    maxWidth: size.touch,
+    height: size.touch,
+    borderRadius: radius.input,
     alignItems: 'center',
     justifyContent: 'center',
   },
   swatch: {
-    width: 32,
-    height: 32,
+    width: 28,
+    height: 28,
     borderRadius: radius.full,
     borderWidth: 2,
     borderColor: 'transparent',

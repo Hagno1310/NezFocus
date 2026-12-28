@@ -66,9 +66,15 @@ describe('Admin overview (e2e)', () => {
     now = null;
   });
 
+  // Slots of 200 days, one per test: the overview looks back 90 days, so two random days could
+  // land close enough to count each other's accounts. The first slot is random for a used database.
+  let slot = randomInt(0, 100);
   // A day of its own, at `hour` Vietnam time, and an admin signed in on it.
   const ownDay = async (hour = 22) => {
-    const today = addDays('2040-01-01', randomInt(0, 20_000));
+    const today = addDays(
+      '2040-01-01',
+      (slot++ % 100) * 200 + randomInt(0, 100),
+    );
     now = vn(today, hour);
     const { cookie } = await signInAdmin(app);
     const get = async (range?: string) =>

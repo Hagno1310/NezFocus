@@ -1325,7 +1325,7 @@ Không còn câu hỏi mở cho các component P0.
  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░      ← cao 6, rounded.full
 ```
 
-- Nhãn `label` `text-secondary`, số `numeric-inline` (đơn vị "phút" bằng Be Vietnam Pro). Thanh cao 6 `rounded.full`, rộng hết cột, cách nhãn `space-1`: rãnh `surface-2`, phần đầy `primary`.
+- Nhãn `label` `text-secondary`, số `numeric-inline` (đơn vị "phút" bằng Be Vietnam Pro). Thanh cao 6 `rounded.full`, rộng hết cột, cách nhãn `space-1`: rãnh `surface-3` (28/12/2026: `surface-2` chìm vào nền thẻ `surface-1`), phần đầy `primary`.
 - **Không mascot, không màu ngữ nghĩa** (đạt 15 phút không đổi sang `success`).
 - Cập nhật mỗi phút khi mình đang ở pha Tập trung (phiên chung hoặc một mình); không đếm giây.
 

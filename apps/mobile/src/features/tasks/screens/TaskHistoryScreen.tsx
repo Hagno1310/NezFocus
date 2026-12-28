@@ -7,8 +7,8 @@ import { historyDays } from '../../../domain/tasks/taskHistory';
 import { space, useTheme } from '../../../shared/theme';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
-import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { Block, GroupHead } from '../components/GroupHead';
 import { HistoryLines } from '../components/HistoryLines';
 import { useTaskHistory } from '../hooks/useTaskDetail';
 import { historyDayText } from '../taskText';
@@ -42,10 +42,10 @@ export function TaskHistoryScreen({
           onEndReached={history.hasMore ? history.loadMore : undefined}
           renderItem={({ item }) => (
             <>
-              <SectionLabel style={styles.group}>
-                {historyDayText(t, item.day)}
-              </SectionLabel>
-              <HistoryLines entries={item.entries} stamp={(e) => e.time} full />
+              <GroupHead label={historyDayText(t, item.day)} />
+              <Block style={styles.block}>
+                <HistoryLines entries={item.entries} stamp={(e) => e.time} />
+              </Block>
             </>
           )}
         />
@@ -62,10 +62,6 @@ export function TaskHistoryScreen({
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  group: {
-    paddingTop: space[3],
-    paddingBottom: space[1],
-    paddingHorizontal: space[3],
-  },
+  block: { paddingVertical: space[2] },
   skeleton: { padding: space[3], gap: space[3] },
 });

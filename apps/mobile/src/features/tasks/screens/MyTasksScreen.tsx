@@ -1,12 +1,6 @@
 import type { Task } from '@nezfocus/shared';
 import { useFocusEffect } from '@react-navigation/native';
-import {
-  ChevronDown,
-  ChevronRight,
-  CircleAlert,
-  Search,
-  WifiOff,
-} from 'lucide-react-native';
+import { CircleAlert, Search, WifiOff } from 'lucide-react-native';
 import {
   useCallback,
   useEffect,
@@ -18,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import {
   FlatList,
-  Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
@@ -40,7 +33,7 @@ import {
 import type { BoardGroup } from '../../../domain/tasks/boardRows';
 import { taskMeta } from '../../../domain/tasks/taskDates';
 import { meFirst, taskAbilities } from '../../../domain/tasks/taskPeople';
-import { radius, size, space, useTheme } from '../../../shared/theme';
+import { size, space, useTheme } from '../../../shared/theme';
 import { Button, IconButton } from '../../../shared/ui/Button';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { FilterChip } from '../../../shared/ui/FilterChip';
@@ -52,6 +45,7 @@ import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useNow } from '../../study/hooks/useSolo';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
+import { GroupHead } from '../components/GroupHead';
 import {
   DeleteTaskDialog,
   TaskMenu,
@@ -473,49 +467,6 @@ function InlineEmpty({ title, body }: { title: string; body: string }) {
   );
 }
 
-// Heads its block: "Quá hạn" + count in `danger`; "Đã xong" folds, its chevron last (S-TASK-01).
-function GroupHead({
-  label,
-  count,
-  danger,
-  fold,
-}: {
-  label: string;
-  count: number;
-  danger: boolean;
-  fold?: { open: boolean; toggle: () => void };
-}) {
-  const { colors } = useTheme();
-  const color = danger ? 'danger' : 'text-primary';
-  return (
-    <Pressable
-      accessibilityRole={fold ? 'button' : 'header'}
-      accessibilityState={fold ? { expanded: fold.open } : undefined}
-      disabled={!fold}
-      onPress={fold?.toggle}
-      style={styles.head}
-    >
-      <Text variant="headline" color={color}>
-        {label}
-      </Text>
-      <View style={[styles.count, { backgroundColor: colors['surface-3'] }]}>
-        <Text variant="label" weight="600" color="text-primary">
-          {count}
-        </Text>
-      </View>
-      {fold && (
-        <View style={styles.chevron}>
-          <Icon
-            as={fold.open ? ChevronDown : ChevronRight}
-            size="md"
-            color="text-secondary"
-          />
-        </View>
-      )}
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
   screen: { flex: 1 },
   flex: { flex: 1 },
@@ -541,21 +492,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: space[3],
     paddingVertical: space[2],
   },
-  head: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: space[2],
-    paddingTop: space[4],
-    paddingBottom: space[2],
-    paddingHorizontal: space[3],
-  },
-  count: {
-    minWidth: 24,
-    alignItems: 'center',
-    paddingHorizontal: space[2],
-    borderRadius: radius.full,
-  },
-  chevron: { marginLeft: 'auto' },
   // Starts under the title, past the status box.
   divider: {
     height: size.hairline,

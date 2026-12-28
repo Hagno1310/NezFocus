@@ -24,6 +24,7 @@ export function MemberRow({
   line2,
   right,
   variant = 'inline',
+  surface = 'bg',
   onPress,
   accessibilityLabel,
 }: {
@@ -40,6 +41,7 @@ export function MemberRow({
   line2?: ReactNode;
   right?: ReactNode; // `x`, Checkbox: in place of the label's end of the row
   variant?: 'inline' | 'username';
+  surface?: ColorToken; // what the row sits on: cuts the presence dot out of the avatar
   onPress?: () => void;
   accessibilityLabel?: string;
 }) {
@@ -96,6 +98,7 @@ export function MemberRow({
       ]}
     >
       <Avatar
+        ring={surface}
         name={avatarName ?? name}
         uri={avatar}
         size={32}

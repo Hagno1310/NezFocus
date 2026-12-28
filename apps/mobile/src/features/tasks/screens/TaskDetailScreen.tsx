@@ -6,6 +6,7 @@ import {
 } from '@nezfocus/shared';
 import {
   Calendar,
+  CalendarX,
   Circle,
   EllipsisVertical,
   EyeOff,
@@ -13,6 +14,7 @@ import {
   Hash,
   LogOut,
   UserPlus,
+  UserRound,
   WifiOff,
   X,
 } from 'lucide-react-native';
@@ -34,7 +36,6 @@ import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
 import { MemberRow } from '../../../shared/ui/MemberRow';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
-import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
@@ -45,6 +46,7 @@ import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import { AssigneePicker } from '../components/AssigneePicker';
+import { Block, GroupHead } from '../components/GroupHead';
 import { HistoryLines } from '../components/HistoryLines';
 import { DeleteTaskDialog, TaskMenu } from '../components/TaskMenu';
 import { useTaskDetail, useTaskHistory } from '../hooks/useTaskDetail';
@@ -194,6 +196,8 @@ function Detail({
         whenOf(task.due_at, now, timeZone, Date.parse(task.due_at) < now),
       )
     : t('tasks.noDue');
+  const overdue =
+    task.status !== 'done' && !!task.due_at && Date.parse(task.due_at) < now;
   const assignees = meFirst(task.assignees, meId);
   const entries = history.entries ?? [];
   const reason = offline && (
@@ -216,9 +220,27 @@ function Detail({
       )}
       {offline && <SystemBanner kind="offline" />}
       <ScrollView contentContainerStyle={styles.body}>
-        <Text variant="title-2" style={styles.title}>
+        <Text variant="title-1" style={styles.title}>
           {task.title}
         </Text>
+        <View style={styles.due}>
+          <Icon
+            as={overdue ? CalendarX : Calendar}
+            size="md"
+            color={overdue ? 'danger' : 'text-secondary'}
+          />
+          <Text
+            weight="500"
+            color={overdue ? 'danger' : 'text-secondary'}
+            style={styles.flex}
+          >
+            {overdue
+              ? t('tasks.overdue', { when: due })
+              : task.due_at
+                ? t('tasks.dueLine', { when: due })
+                : due}
+          </Text>
+        </View>
         {can.status ? (
           <View style={styles.segment}>
             <SegmentedControl
@@ -233,21 +255,72 @@ function Detail({
             {reason}
           </View>
         ) : null}
-        <View style={styles.rows}>
-          {!can.status && (
+        {!can.status && (
+          <Block style={styles.facts}>
             <SettingsRow
               icon={Circle}
               label={t('tasks.status')}
               value={statusLabel(t, task.status)}
               chevron={false}
             />
+          </Block>
+        )}
+        <GroupHead label={t('tasks.descriptionGroup')} />
+        <Block style={styles.padded}>
+          <Text color={task.description ? 'text-primary' : 'text-tertiary'}>
+            {task.description || t('tasks.noDescription')}
+          </Text>
+        </Block>
+        <GroupHead
+          label={t('tasks.assigneesGroup')}
+          count={assignees.length || undefined}
+        />
+        <Block>
+          {assignees.length === 0 && (
+            <Text color="text-secondary" style={styles.padded}>
+              {t('tasks.unassigned')}
+            </Text>
           )}
-          <SettingsRow
-            icon={Calendar}
-            label={t('tasks.due')}
-            value={due}
-            chevron={false}
-          />
+          {assignees.map((a) => (
+            <Assignee
+              key={a.id}
+              person={a}
+              serverId={task.server_id}
+              me={a.id === meId}
+              onRemove={
+                can.removePeople && a.id !== meId
+                  ? () => void removePerson(a)
+                  : undefined
+              }
+              offline={offline}
+            />
+          ))}
+          {(can.addPeople || can.leave) && (
+            <View style={styles.actions}>
+              {can.addPeople && (
+                <Button
+                  variant="text"
+                  icon={UserPlus}
+                  label={t('tasks.addPeople')}
+                  disabled={offline}
+                  onPress={() => setPicking(true)}
+                />
+              )}
+              {can.leave && (
+                <Button
+                  variant="text"
+                  icon={LogOut}
+                  label={t('tasks.leave')}
+                  disabled={offline}
+                  onPress={() => void leave()}
+                />
+              )}
+            </View>
+          )}
+        </Block>
+        <GroupHead label={t('tasks.moreGroup')} />
+        <Block style={styles.rows}>
+          <Creator task={task} meId={meId} />
           <SettingsRow
             icon={Hash}
             label={t('tasks.channel')}
@@ -257,81 +330,27 @@ function Detail({
             })}
             onPress={() => onOpenChannel(task)}
           />
-        </View>
-        <Group label={t('tasks.creatorGroup')} />
-        <Creator task={task} meId={meId} />
-        <Group
-          label={
-            assignees.length
-              ? t('tasks.assigneesGroupCount', { count: assignees.length })
-              : t('tasks.assigneesGroup')
-          }
-        />
-        {assignees.length === 0 && (
-          <Text color="text-secondary" style={styles.unassigned}>
-            {t('tasks.unassigned')}
-          </Text>
-        )}
-        {assignees.map((a) => (
-          <Assignee
-            key={a.id}
-            person={a}
-            serverId={task.server_id}
-            me={a.id === meId}
-            onRemove={
-              can.removePeople && a.id !== meId
-                ? () => void removePerson(a)
-                : undefined
-            }
-            offline={offline}
-          />
-        ))}
-        {(can.addPeople || can.leave) && (
-          <View style={styles.actions}>
-            {can.addPeople && (
-              <Button
-                variant="text"
-                icon={UserPlus}
-                label={t('tasks.addPeople')}
-                disabled={offline}
-                onPress={() => setPicking(true)}
-              />
-            )}
-            {can.leave && (
-              <Button
-                variant="text"
-                icon={LogOut}
-                label={t('tasks.leave')}
-                disabled={offline}
-                onPress={() => void leave()}
-              />
-            )}
-          </View>
-        )}
-        {!!task.description && (
-          <>
-            <Group label={t('tasks.descriptionGroup')} />
-            <Text style={styles.description}>{task.description}</Text>
-          </>
-        )}
+        </Block>
         {entries.length > 0 && (
           <>
-            <Group label={t('tasks.historyGroup')} />
-            <HistoryLines
-              entries={entries.slice(0, HISTORY_SHORT)}
-              stamp={(e) =>
-                stampText(t, historyStamp(e.created_at, now, timeZone))
-              }
-            />
-            {entries.length > HISTORY_SHORT && (
-              <View style={styles.historyMore}>
-                <Button
-                  variant="text"
-                  label={t('tasks.historyAll')}
-                  onPress={onHistory}
-                />
-              </View>
-            )}
+            <GroupHead label={t('tasks.historyGroup')} />
+            <Block style={styles.history}>
+              <HistoryLines
+                entries={entries.slice(0, HISTORY_SHORT)}
+                stamp={(e) =>
+                  stampText(t, historyStamp(e.created_at, now, timeZone))
+                }
+              />
+              {entries.length > HISTORY_SHORT && (
+                <View style={styles.historyMore}>
+                  <Button
+                    variant="text"
+                    label={t('tasks.historyAll')}
+                    onPress={onHistory}
+                  />
+                </View>
+              )}
+            </Block>
           </>
         )}
       </ScrollView>
@@ -379,42 +398,31 @@ function Detail({
   );
 }
 
-function Group({ label }: { label: string }) {
-  return <SectionLabel style={styles.group}>{label}</SectionLabel>;
-}
-
-// "Nội dung chữ (hàng Người tạo)" (CR-20 #7): mine "An (bạn)", left "Bình (đã rời server)" with
-// no dot, a deleted account with no username and no tap.
+// "Nội dung chữ (hàng Người tạo)" (CR-20 #7): mine "An (bạn)", left "Bình (đã rời server)", a
+// deleted account with no tap.
 function Creator({ task, meId }: { task: Task; meId: string | null }) {
   const { t } = useTranslation();
   const c = task.creator;
-  const presence = useShownPresence(c.id);
   const name = nameOf(c);
-  const me = c.id === meId;
-  if (name === null)
-    return (
-      <MemberRow
-        name={t('tasks.deletedAccount')}
-        username={null}
-        deleted
-        variant="username"
-      />
-    );
   return (
-    <MemberRow
-      name={
-        me
-          ? t('tasks.nameMe', { name })
-          : c.left_server
-            ? t('tasks.nameLeft', { name })
-            : name
+    <SettingsRow
+      icon={UserRound}
+      label={t('tasks.creatorGroup')}
+      value={
+        name === null
+          ? t('tasks.deletedAccount')
+          : c.id === meId
+            ? t('tasks.nameMe', { name })
+            : c.left_server
+              ? t('tasks.nameLeft', { name })
+              : name
       }
-      username={c.username}
-      avatar={c.avatar?.['128']}
-      self={me}
-      presence={c.left_server ? undefined : presence.status}
-      variant="username"
-      onPress={() => openMemberProfile(c.id, { serverId: task.server_id })}
+      chevron={name !== null}
+      onPress={
+        name === null
+          ? undefined
+          : () => openMemberProfile(c.id, { serverId: task.server_id })
+      }
     />
   );
 }
@@ -451,6 +459,7 @@ function Assignee({
       deleted={name === null}
       presence={name ? presence.status : undefined}
       variant="username"
+      surface="surface-1"
       onPress={
         name ? () => openMemberProfile(person.id, { serverId }) : undefined
       }
@@ -483,7 +492,6 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   body: { paddingTop: space[1], paddingBottom: space[3] },
   title: { paddingTop: space[2], paddingHorizontal: space[3] },
-  rows: { paddingHorizontal: space[3] }, // C-15: the screen sets the row padding
   segment: {
     paddingTop: space[2] + space[1],
     paddingBottom: space[2],
@@ -491,21 +499,26 @@ const styles = StyleSheet.create({
     gap: space[2],
   },
   reason: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
-  group: {
-    paddingTop: space[3],
-    paddingBottom: space[1],
+  due: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[2],
+    paddingTop: space[2],
     paddingHorizontal: space[3],
   },
-  unassigned: { paddingHorizontal: space[3], paddingVertical: space[1] },
+  // C-15: the screen sets the row padding.
+  rows: { paddingHorizontal: space[3] },
+  facts: { marginTop: space[2], paddingHorizontal: space[3] },
+  padded: { paddingHorizontal: space[3], paddingVertical: space[2] + space[1] },
+  history: { paddingVertical: space[2] },
   right: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   actions: {
     flexDirection: 'row',
     flexWrap: 'wrap',
     gap: space[2],
-    paddingTop: space[1],
+    paddingVertical: space[1],
     paddingHorizontal: space[2],
   },
-  description: { paddingTop: space[1], paddingHorizontal: space[3] },
   historyMore: { paddingTop: space[1], paddingHorizontal: space[2] },
   bottom: {
     paddingTop: space[2],

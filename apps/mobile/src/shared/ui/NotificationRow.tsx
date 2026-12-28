@@ -31,6 +31,7 @@ export function NotificationRow({
   unreadLabel,
   onPress,
   note,
+  action,
   children,
 }: {
   visual: NotificationRowVisual;
@@ -42,7 +43,8 @@ export function NotificationRow({
   unreadLabel: string; // "Chưa đọc. "
   onPress?: () => void;
   note?: string; // under the buttons: why they are off ("Cần kết nối mạng…")
-  children?: ReactNode;
+  action?: ReactNode; // one IconButton at the right end ("Nhắn tin"): the row keeps its height
+  children?: ReactNode; // buttons under the text, where an answer is waited for
 }) {
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
@@ -77,46 +79,51 @@ export function NotificationRow({
         pressed && { backgroundColor: colors['surface-2'] },
       ]}
     >
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        {...touch}
-        style={styles.row}
-      >
-        <Picture visual={visual} />
-        <View style={styles.text}>
-          <View style={styles.top}>
-            <Text
-              weight={unread ? '600' : '400'}
-              numberOfLines={large ? 3 : 2}
-              style={styles.title}
-            >
-              {title}
-            </Text>
-            {unread && (
-              <View style={[styles.dot, { backgroundColor: colors.primary }]} />
-            )}
-          </View>
-          {!!source && bodyText}
-          <View style={styles.last}>
-            {source ? (
+      <View style={styles.line}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={label}
+          {...touch}
+          style={styles.row}
+        >
+          <Picture visual={visual} />
+          <View style={styles.text}>
+            <View style={styles.top}>
               <Text
-                variant="label"
-                color="text-tertiary"
-                numberOfLines={1}
-                style={styles.grow}
+                weight={unread ? '600' : '400'}
+                numberOfLines={large ? 3 : 2}
+                style={styles.title}
               >
-                {source}
+                {title}
               </Text>
-            ) : (
-              <View style={styles.grow}>{bodyText}</View>
-            )}
-            <Text variant="label" color="text-tertiary">
-              {time}
-            </Text>
+              {unread && (
+                <View
+                  style={[styles.dot, { backgroundColor: colors.primary }]}
+                />
+              )}
+            </View>
+            {!!source && bodyText}
+            <View style={styles.last}>
+              {source ? (
+                <Text
+                  variant="label"
+                  color="text-tertiary"
+                  numberOfLines={1}
+                  style={styles.grow}
+                >
+                  {source}
+                </Text>
+              ) : (
+                <View style={styles.grow}>{bodyText}</View>
+              )}
+              <Text variant="label" color="text-tertiary">
+                {time}
+              </Text>
+            </View>
           </View>
-        </View>
-      </Pressable>
+        </Pressable>
+        {action && <View style={styles.action}>{action}</View>}
+      </View>
       {children && (
         <View style={[styles.actions, large && styles.actionsStacked]}>
           {children}
@@ -166,7 +173,10 @@ const TEXT_LEFT = space[3] + PICTURE + GAP;
 
 const styles = StyleSheet.create({
   outer: { alignSelf: 'stretch' },
+  line: { flexDirection: 'row', alignItems: 'center' },
+  action: { marginLeft: -space[2], paddingRight: space[1] },
   row: {
+    flex: 1,
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: GAP,

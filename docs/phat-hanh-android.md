@@ -30,7 +30,7 @@ Chọn ảnh có sẵn dùng Photo Picker của Android nên không cần quyề
 | `INTERNET`, `ACCESS_NETWORK_STATE`                                                   | Gọi API, Gateway, LiveKit                                                                                                                 | template, LiveKit                                |
 | `ACCESS_WIFI_STATE`                                                                  | Biết mạng có / mất để nối lại Gateway (`gatewayLifecycle.ts`)                                                                             | `expo-network`                                   |
 | `MODIFY_AUDIO_SETTINGS`, `BLUETOOTH`, `BLUETOOTH_ADMIN`                              | Chọn loa ngoài / tai nghe trong phòng (2 quyền Bluetooth chỉ có hiệu lực ở Android cũ)                                                    | `@livekit/react-native`                          |
-| `WAKE_LOCK`                                                                          | Giữ CPU khi nhận push và lúc đang ở phòng                                                                                                 | LiveKit, Firebase                                |
+| `WAKE_LOCK`                                                                          | Giữ CPU khi nhận push và lúc đang ở phòng                                                                                                 | Firebase, `modules/voice-service`                |
 | `FOREGROUND_SERVICE`, `FOREGROUND_SERVICE_MICROPHONE`, `_CAMERA`, `_MEDIA_PLAYBACK`  | Service giữ phòng học chạy khi khóa máy (dưới đây)                                                                                        | `modules/voice-service`                          |
 | `VIBRATE`, `RECEIVE_BOOT_COMPLETED`                                                  | Rung khi có thông báo; giữ lịch báo chuyển pha sau khi khởi động lại máy                                                                  | template, `expo-notifications`                   |
 | `com.google.android.c2dm.permission.RECEIVE`                                         | Nhận push FCM                                                                                                                             | Firebase Messaging                               |
@@ -49,7 +49,7 @@ Ba quyền này app không dùng. Chúng bị chặn ở mọi profile EAS trừ
 
 ### Foreground service
 
-Chỉ có một service: `expo.modules.voiceservice.VoiceForegroundService` (`apps/mobile/modules/voice-service`), loại `microphone|camera|mediaPlayback`. Nó chạy khi đang ở phòng học / cuộc gọi, kèm thông báo "đang ở phòng" trên kênh `room-running` (REQ-VC-01 AC4, SRS 7.3.5), để âm thanh và đồng hồ chạy tiếp khi khóa máy. Ra khỏi phòng thì service dừng.
+Chỉ có một service: `expo.modules.voiceservice.VoiceForegroundService` (`apps/mobile/modules/voice-service`), loại `microphone|camera|mediaPlayback`. Nó chạy khi đang ở phòng học / cuộc gọi, kèm thông báo "đang ở phòng" trên kênh `room-running` (REQ-VC-01 AC4, SRS 7.3.5), để âm thanh và đồng hồ chạy tiếp khi khóa máy. Ra khỏi phòng thì service dừng. Service giữ một wake lock (`NezFocus:room`) suốt lúc chạy: tắt mic và ở một mình thì không có âm thanh nào giữ CPU thức, máy ngủ là LiveKit ngắt sau 30–50 giây (#301). Kiểm trên máy: `adb shell dumpsys power | grep NezFocus`.
 
 Thông báo chuyển pha khi khóa máy **không** dùng foreground service: chúng được hẹn trước bằng exact alarm.
 

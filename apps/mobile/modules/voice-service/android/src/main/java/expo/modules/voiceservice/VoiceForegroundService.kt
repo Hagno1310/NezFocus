@@ -11,6 +11,7 @@ import android.content.pm.PackageManager
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
 import android.os.ResultReceiver
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
@@ -20,7 +21,21 @@ import androidx.core.content.ContextCompat
 // (no mic permission yet) runs as mediaPlayback, since Android 14 refuses a microphone type
 // without RECORD_AUDIO.
 class VoiceForegroundService : Service() {
+  // REQ-VC-01 AC4 (#301): a foreground service keeps the process, not the CPU. Muted and alone in the
+  // room no audio holds it either, so with the screen off WebRTC stops answering and LiveKit drops us.
+  private val wakeLock by lazy {
+    getSystemService(PowerManager::class.java)
+      .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "NezFocus:room")
+      .apply { setReferenceCounted(false) }
+  }
+
   override fun onBind(intent: Intent?): IBinder? = null
+
+  // stopService and stopSelf both end here, so the lock never outlives the room.
+  override fun onDestroy() {
+    if (wakeLock.isHeld) wakeLock.release()
+    super.onDestroy()
+  }
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     val title = intent?.getStringExtra(TITLE).orEmpty()
@@ -52,6 +67,7 @@ class VoiceForegroundService : Service() {
       .build()
 
     ServiceCompat.startForeground(this, NOTIFICATION_ID, notification, types(camera))
+    wakeLock.acquire()
     return START_NOT_STICKY
   }
 

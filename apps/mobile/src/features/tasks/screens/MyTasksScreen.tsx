@@ -349,7 +349,6 @@ export function MyTasksScreen({
         }
         metaLabel={line}
         place={serverId ? undefined : task.server_name}
-        surface="surface-1"
         people={meFirst(task.assignees, meId).map((a) => ({
           name: a.display_name ?? a.username ?? t('ui.deletedUser'),
           uri: a.avatar?.['128'],
@@ -419,7 +418,7 @@ export function MyTasksScreen({
             }
           />
         ) : item.kind === 'more' ? (
-          <View style={[styles.more, { backgroundColor: colors['surface-1'] }]}>
+          <View style={styles.more}>
             <Button
               variant="text"
               label={t('tasks.more')}
@@ -429,16 +428,7 @@ export function MyTasksScreen({
             />
           </View>
         ) : (
-          <View
-            style={{
-              backgroundColor: colors['surface-1'],
-              borderColor: colors.border,
-              borderTopWidth:
-                rows[index - 1]?.kind === 'head' ? size.hairline : 0,
-              borderBottomWidth:
-                rows[index + 1]?.kind === 'task' ? 0 : size.hairline,
-            }}
-          >
+          <View>
             {rows[index - 1]?.kind === 'task' && (
               <View
                 style={[styles.divider, { backgroundColor: colors.border }]}

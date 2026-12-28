@@ -33,15 +33,6 @@ export const setupCallCategory = (labels: {
     },
   ]);
 
-const dataOf = (data: Record<string, unknown>) => {
-  if (typeof data.dataString !== 'string') return data;
-  try {
-    return JSON.parse(data.dataString) as unknown;
-  } catch {
-    return null;
-  }
-};
-
 export const callIdOf = (n: Notifications.Notification) => {
   const id = n.request.content.data?.call_id;
   return typeof id === 'string' ? id : null;
@@ -61,7 +52,7 @@ TaskManager.defineTask<Notifications.NotificationTaskPayload>(
       await callRepository.decline(callId).catch(() => undefined);
       return;
     }
-    const push = callPushOf(dataOf(data.data));
+    const push = callPushOf(data.data);
     if (!push) return;
     if (push.kind === 'cancel') {
       // Caller hung up, 45 s ran out, or answered on another device.

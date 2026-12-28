@@ -41,7 +41,7 @@ import {
   touchSlop,
   useTheme,
 } from '../../../shared/theme';
-import { Button } from '../../../shared/ui/Button';
+import { Button, IconButton } from '../../../shared/ui/Button';
 import {
   EmptyState,
   Skeleton,
@@ -120,31 +120,45 @@ function ServerHead({
       : t('servers.drawer.subtitle', { count: server.member_count });
   // S-HOME-02 `reports-pending` (CR-18 #10): right after the name, before ⌄.
   const reports = usePendingReportsBadge(server.id)(server.name);
+  // Inviting is rare next to switching channels, so it is an icon; alone in the server it is the
+  // next thing to do, so it keeps its label.
+  const alone = server.member_count <= 1;
   return (
     <View style={styles.head}>
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={reports.label}
-        onPress={onServerMenu}
-        style={({ pressed }) => [
-          styles.headButton,
-          pressed && { backgroundColor: colors['overlay-pressed'] },
-        ]}
-      >
-        <View style={styles.headRow}>
-          <View style={[styles.flex, styles.headName]}>
-            <Text variant="headline" numberOfLines={1} style={styles.shrink}>
-              {server.name}
-            </Text>
-            <Badge count={reports.count} tone="neutral" />
+      <View style={styles.headTop}>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={reports.label}
+          onPress={onServerMenu}
+          style={({ pressed }) => [
+            styles.headButton,
+            pressed && { backgroundColor: colors['overlay-pressed'] },
+          ]}
+        >
+          <View style={styles.headRow}>
+            <View style={styles.headName}>
+              <Text variant="headline" numberOfLines={1} style={styles.shrink}>
+                {server.name}
+              </Text>
+              <Badge count={reports.count} tone="neutral" />
+            </View>
+            <Icon as={ChevronDown} size="base" color="text-secondary" />
           </View>
-          <Icon as={ChevronDown} size="base" color="text-secondary" />
-        </View>
-        <Text variant="label" color="text-tertiary" numberOfLines={1}>
-          {subtitle}
-        </Text>
-      </Pressable>
-      {onInvite && (
+          <Text variant="label" color="text-tertiary" numberOfLines={1}>
+            {subtitle}
+          </Text>
+        </Pressable>
+        {onInvite && !alone && (
+          <View style={styles.inviteIcon}>
+            <IconButton
+              icon={UserPlus}
+              label={t('servers.drawer.invite')}
+              onPress={onInvite}
+            />
+          </View>
+        )}
+      </View>
+      {onInvite && alone && (
         <View style={styles.invite}>
           <Button
             variant="secondary"
@@ -591,7 +605,11 @@ const styles = StyleSheet.create({
     paddingBottom: space[2],
   },
   // Name and member count are one target: the name alone is too short for 48.
+  headTop: { flexDirection: 'row', alignItems: 'center' },
+  // Its icon lines up with the `plus` of the categories below.
+  inviteIcon: { marginRight: -(size.touch - size.icon.base) / 2 },
   headButton: {
+    flex: 1,
     minHeight: size.touch,
     justifyContent: 'center',
     paddingTop: space[1],
@@ -599,7 +617,12 @@ const styles = StyleSheet.create({
     borderRadius: radius.input,
   },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
-  headName: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
+  headName: {
+    flexShrink: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: space[2],
+  },
   shrink: { flexShrink: 1 },
   invite: { paddingTop: space[2], alignItems: 'flex-start' },
   category: {

@@ -272,7 +272,7 @@ Không áp dụng: `error` (danh sách server/kênh luôn có cache từ `READY`
 - [ ] Ở 200%: tên server và tên kênh 1 dòng cắt `…`; dòng phụ pha bỏ avatar trước khi cắt chữ (C-05).
 
 ### Chốt khi làm code
-- (28/12/2026, thay nút chữ) "Mời bạn" ở đầu drawer là `IconButton` `user-plus` bên phải tên server, ⌄ đứng ngay sau tên: việc chính của drawer là chuyển kênh, mời là việc hiếm và vẫn có trong ⌄. Server mới có một mình mình thì giữ nút chữ `Button · secondary · S` dưới tên. Frame S-HOME-02, S-HOME-09 chưa vẽ lại.
+- (28/12/2026, thay nút chữ) "Mời bạn" ở đầu drawer là `IconButton` `user-plus` bên phải tên server, ⌄ đứng ngay sau tên: việc chính của drawer là chuyển kênh, mời là việc hiếm và vẫn có trong ⌄. Mọi server như nhau; server mới có một mình mình đã có lời nhắc mời ở danh sách thành viên (`alone-in-server`).
 - (29/11/2026, đồng bộ frame) Nút "Mời bạn" ở đầu drawer cao 40 (`Button · secondary · S`, như code), ở mọi frame S-HOME-02, S-HOME-09 và S-HOME-EDGE `alone-in-server`.
 - (29/11/2026, đồng bộ frame) S-HOME-EDGE `alone-in-server`: câu "Mời bạn bè để cùng học." cỡ `body` như C-14 EmptyState (câu mô tả `body`, `text-secondary`) và code; frame trước đó vẽ `body-sm`.
 

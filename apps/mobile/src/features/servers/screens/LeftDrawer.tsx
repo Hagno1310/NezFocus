@@ -120,9 +120,6 @@ function ServerHead({
       : t('servers.drawer.subtitle', { count: server.member_count });
   // S-HOME-02 `reports-pending` (CR-18 #10): right after the name, before ⌄.
   const reports = usePendingReportsBadge(server.id)(server.name);
-  // Inviting is rare next to switching channels, so it is an icon; alone in the server it is the
-  // next thing to do, so it keeps its label.
-  const alone = server.member_count <= 1;
   return (
     <View style={styles.head}>
       <View style={styles.headTop}>
@@ -148,7 +145,8 @@ function ServerHead({
             {subtitle}
           </Text>
         </Pressable>
-        {onInvite && !alone && (
+        {/* An icon: inviting is rare next to switching channels, what the drawer is for. */}
+        {onInvite && (
           <View style={styles.inviteIcon}>
             <IconButton
               icon={UserPlus}
@@ -158,17 +156,6 @@ function ServerHead({
           </View>
         )}
       </View>
-      {onInvite && alone && (
-        <View style={styles.invite}>
-          <Button
-            variant="secondary"
-            size="S"
-            icon={UserPlus}
-            label={t('servers.drawer.invite')}
-            onPress={onInvite}
-          />
-        </View>
-      )}
     </View>
   );
 }
@@ -624,7 +611,6 @@ const styles = StyleSheet.create({
     gap: space[2],
   },
   shrink: { flexShrink: 1 },
-  invite: { paddingTop: space[2], alignItems: 'flex-start' },
   category: {
     minHeight: size.touch,
     borderRadius: radius.input,

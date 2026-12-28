@@ -546,12 +546,15 @@ Không áp dụng: `loading`, `empty`, `forbidden` (ai đã xác nhận email c�
 ├──────────────────────────────────────────┤
 │              ───                         │
 │ Mời bạn vào Ôn thi Giải tích 2           │  title-2
-│ Gửi link này qua Zalo, Messenger…        │  body, text-secondary
 │ ┌──────────────────────────────┬───────┐ │
 │ │ nezfocus.app/invite/k7Qm2xPa │Sao chép│ │  ô link, JetBrains Mono
 │ └──────────────────────────────┴───────┘ │
-│ Hết hạn sau 7 ngày · không giới hạn lượt │  label + "Sửa" · "Thu hồi" (text; "Thu hồi" chữ danger — v1.9, CR-17 #7)
-│ [         Chia sẻ link mời         ]     │  Button · primary · L
+│ 🕒 Thời hạn và lượt dùng               › │  SettingsRow (C-15) → `edit-settings`
+│    Hết hạn sau 7 ngày · không giới hạn…  │  description
+│ Mời bạn bè                               │  headline; ẩn khi không còn ai để mời (CR-35)
+│ (C) Chi                          [ Mời ] │  MemberRow · username + Button · secondary · S → "Đã mời"
+│ (D) Dũng                      [ Đã mời ] │
+│ [         Chia sẻ link mời         ]     │  Button · primary · L, ghim đáy: gửi ra ngoài app
 └──────────────────────────────────────────┘
 ```
 
@@ -561,8 +564,8 @@ Không áp dụng: `loading`, `empty`, `forbidden` (ai đã xác nhận email c�
 | `loading` | Ô link là `Skeleton`; hai nút `disabled` ("Sao chép" chữ `text-tertiary`, "Chia sẻ link mời" nền `surface-3`); "Sửa" · "Thu hồi" ẩn | Dùng lại invite còn hạn của An với cùng thiết lập nếu có, không thì tạo mới. Mỗi lần mở sheet là thiết lập mặc định (7 ngày, không giới hạn); "Sửa" chỉ áp cho link tạo lúc đó, máy không nhớ (19/11/2026). Link gắn với kênh text đầu tiên của server |
 | `default` | Như bố cục | Chữ chia sẻ soạn sẵn: "Vào server Ôn thi Giải tích 2 trên NezFocus học cùng mình nhé: https://nezfocus.app/invite/k7Qm2xPa" |
 | `copied` | `Toast` ngay trên mép trên của sheet, cách mép ≥ 8 | "Đã sao chép link mời" |
-| `edit-settings` | Tiêu đề "Thiết lập link mời"; sheet đổi sang 2 nhóm lựa chọn (radio chip): "Hết hạn sau" 30 phút · 1 giờ · 1 ngày · **7 ngày** · Không bao giờ; "Số lượt dùng" **Không giới hạn** · 1 · 5 · 10 · 25 · 50 · 100; dòng ghi chú trên nút; nút "Tạo link mới" (tiêu đề và ghi chú theo frame, 19/11/2026) | Ghi chú: "Link cũ vẫn dùng được tới khi hết hạn." |
-| `revoked` 🆕 | (v1.9, CR-17 #7) Chạm "Thu hồi" (không hỏi lại): ô link thành "Link đã bị thu hồi" (`text-tertiary`, Be Vietnam Pro), "Sao chép" ẩn, dòng thiết lập giữ, "Sửa" · "Thu hồi" ẩn; nút chính thành "Tạo link mới" (cùng thiết lập) | Người tạo **hoặc** `MANAGE_SERVER` thu hồi được; sheet chỉ hiện invite của chính An nên luôn có "Thu hồi" |
+| `edit-settings` | Tiêu đề "Thiết lập link mời" có `chevron-left` về sheet mời; sheet đổi sang 2 nhóm lựa chọn (radio chip): "Hết hạn sau" 30 phút · 1 giờ · 1 ngày · **7 ngày** · Không bao giờ; "Số lượt dùng" **Không giới hạn** · 1 · 5 · 10 · 25 · 50 · 100; dòng ghi chú trên nút; nút "Tạo link mới" (tiêu đề và ghi chú theo frame, 19/11/2026) | Ghi chú: "Link cũ vẫn dùng được tới khi hết hạn." |
+| `revoked` 🆕 | (v1.9, CR-17 #7; v1.18, CR-35) "Thu hồi link hiện tại" ở `edit-settings` → `Dialog` "Thu hồi link mời này?" → ô link thành "Link đã bị thu hồi" (`text-tertiary`, Be Vietnam Pro), "Sao chép" ẩn, dòng thiết lập giữ, "Sửa" · "Thu hồi" ẩn; nút chính thành "Tạo link mới" (cùng thiết lập) | Người tạo **hoặc** `MANAGE_SERVER` thu hồi được; sheet chỉ hiện invite của chính An nên luôn có "Thu hồi" |
 | `share-sheet` | Bảng chia sẻ của Android (`OS/ShareSheet`) phủ lên, chữ soạn sẵn ở trên | |
 | `room` | **Không có sheet trong app** (STUDY-16 AC1): chạm "Mời vào phòng" mở thẳng `OS/ShareSheet` (frame vẽ trên nền S-ROOM-02 `focus-host`) | "Mình đang học ở Phòng học im lặng (Ôn thi Giải tích 2), vào học cùng nhé: https://nezfocus.app/invite/k7Qm2xPa?channel=…" |
 | `error` | Ô link thay bằng dòng lỗi + "Thử lại"; còn "Sửa", không có "Thu hồi" (theo frame, 19/11/2026) | "Không tạo được link mời. Thử lại." |
@@ -573,7 +576,7 @@ Không áp dụng: `empty`, `os-permission`.
 
 ### Checklist duyệt
 - [ ] 10 state; `default` cả hai theme.
-- [ ] Link dùng JetBrains Mono, không cắt mã (cắt phần `https://` nếu thiếu chỗ); "Thu hồi" chữ `danger` cạnh "Sửa".
+- [ ] Link dùng JetBrains Mono, không cắt mã (cắt phần `https://` nếu thiếu chỗ); "Thu hồi link hiện tại" chỉ có ở `edit-settings`, có hỏi lại.
 
 ---
 

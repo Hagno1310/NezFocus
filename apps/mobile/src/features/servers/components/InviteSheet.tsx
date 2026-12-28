@@ -4,7 +4,14 @@ import {
   type InviteMaxAge,
   type InviteMaxUses,
 } from '@nezfocus/shared';
-import { Check, CircleAlert, WifiOff } from 'lucide-react-native';
+import {
+  Check,
+  CircleAlert,
+  Clock,
+  Link2Off,
+  WifiOff,
+} from 'lucide-react-native';
+import { useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import { useStore } from 'zustand';
@@ -14,10 +21,13 @@ import {
 } from '../../../domain/invites/inviteSheetStore';
 import { displayLink } from '../../../domain/invites/inviteSheet';
 import { radius, space, useTheme } from '../../../shared/theme';
+import { Button } from '../../../shared/ui/Button';
 import { Skeleton } from '../../../shared/ui/Feedback';
 import { ChipGroup, FilterChip } from '../../../shared/ui/FilterChip';
 import { Icon } from '../../../shared/ui/Icon';
-import { BottomSheet } from '../../../shared/ui/Overlay';
+import { MemberRow } from '../../../shared/ui/MemberRow';
+import { BottomSheet, Dialog } from '../../../shared/ui/Overlay';
+import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { ToastCard } from '../../../shared/ui/Toast';
 import { useInviteSheet } from '../hooks/useInviteSheet';
@@ -26,12 +36,10 @@ function TextAction({
   label,
   onPress,
   disabled,
-  danger,
 }: {
   label: string;
   onPress: () => void;
   disabled?: boolean;
-  danger?: boolean;
 }) {
   return (
     <Pressable
@@ -45,7 +53,7 @@ function TextAction({
       <Text
         variant="label"
         weight="600"
-        color={disabled ? 'text-tertiary' : danger ? 'danger' : 'primary'}
+        color={disabled ? 'text-tertiary' : 'primary'}
       >
         {label}
       </Text>
@@ -71,6 +79,7 @@ function InviteSheetBody({
   const { colors } = useTheme();
   const sheet = useInviteSheet(serverId);
   const { state, settings, draft } = sheet;
+  const [revoking, setRevoking] = useState(false);
 
   const usesText = (uses: number) =>
     uses ? t('invites.uses', { count: uses }) : t('invites.unlimitedUses');
@@ -84,6 +93,7 @@ function InviteSheetBody({
       <BottomSheet
         visible={visible}
         title={t('invites.settingsTitle')}
+        onBack={sheet.back}
         onDismiss={closeInviteSheet}
         action={{
           label: t('invites.newLink'),
@@ -121,7 +131,33 @@ function InviteSheetBody({
           <Text variant="label" color="text-secondary">
             {t('invites.oldLinkNote')}
           </Text>
+          {/* Away from the everyday actions, and asked first: a link already sent stops working. */}
+          {sheet.invite && (
+            <SettingsRow
+              icon={Link2Off}
+              label={t('invites.revokeCurrent')}
+              danger
+              disabled={!sheet.online || sheet.busy}
+              onPress={() => setRevoking(true)}
+            />
+          )}
         </View>
+        <Dialog
+          visible={revoking}
+          title={t('invites.revokeTitle')}
+          body={t('servers.invites.revokeBody')}
+          cancel={{
+            label: t('servers.invites.cancel'),
+            onPress: () => setRevoking(false),
+          }}
+          confirm={{
+            label: t('invites.revoke'),
+            variant: 'danger',
+            loading: sheet.busy,
+            onPress: () => void sheet.revoke().then(() => setRevoking(false)),
+          }}
+          onDismiss={() => setRevoking(false)}
+        />
       </BottomSheet>
     );
 
@@ -202,7 +238,6 @@ function InviteSheetBody({
       }
     >
       <View style={styles.body}>
-        <Text color="text-secondary">{t('invites.sheetSubtitle')}</Text>
         <View
           style={[
             styles.field,
@@ -213,29 +248,56 @@ function InviteSheetBody({
         >
           {field}
         </View>
-        <View style={styles.settingsRow}>
-          <Text variant="label" color="text-secondary" style={styles.flex}>
-            {settingsLine}
-          </Text>
-          {(state === 'default' ||
-            state === 'error' ||
-            state === 'offline') && (
-            <TextAction label={t('invites.edit')} onPress={sheet.edit} />
-          )}
-          {(state === 'default' || state === 'offline') && (
-            <>
-              <Text variant="label" color="text-tertiary">
-                ·
-              </Text>
-              <TextAction
-                label={t('invites.revoke')}
-                danger
-                disabled={!sheet.online || !sheet.invite || sheet.busy}
-                onPress={() => void sheet.revoke()}
-              />
-            </>
-          )}
-        </View>
+        {(state === 'default' || state === 'error' || state === 'offline') && (
+          <SettingsRow
+            icon={Clock}
+            label={t('invites.settingsRow')}
+            description={settingsLine}
+            onPress={sheet.edit}
+          />
+        )}
+        {ready && sheet.friends.length > 0 && (
+          <View>
+            <Text variant="headline" accessibilityRole="header">
+              {t('invites.friends')}
+            </Text>
+            <View style={styles.friends}>
+              {sheet.friends.map((f) => {
+                const name = f.display_name ?? f.username ?? '';
+                const status = sheet.invited[f.id];
+                return (
+                  <MemberRow
+                    key={f.id}
+                    variant="username"
+                    name={name}
+                    username={f.username}
+                    avatar={f.avatar?.['128']}
+                    right={
+                      <Button
+                        size="S"
+                        variant="secondary"
+                        label={
+                          status === 'sent'
+                            ? t('invites.friendInvited')
+                            : t('invites.invite')
+                        }
+                        accessibilityLabel={t(
+                          status === 'sent'
+                            ? 'invites.invitedName'
+                            : 'invites.inviteName',
+                          { name },
+                        )}
+                        loading={status === 'sending'}
+                        disabled={status === 'sent' || !sheet.online}
+                        onPress={() => void sheet.inviteFriend(f.id)}
+                      />
+                    }
+                  />
+                );
+              })}
+            </View>
+          </View>
+        )}
       </View>
     </BottomSheet>
   );
@@ -252,6 +314,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     gap: space[2],
   },
-  settingsRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  friends: { marginHorizontal: -space[3] }, // MemberRow brings its own side padding
   settings: { gap: space[3], paddingBottom: space[2] },
 });

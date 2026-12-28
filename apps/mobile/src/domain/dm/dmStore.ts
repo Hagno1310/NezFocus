@@ -28,11 +28,16 @@ export const dmWith = (userId: string) =>
   Object.values(dmStore.getState().byId).find((d) => d.recipient.id === userId);
 
 export function createDmActions(repo: DmRepository) {
+  // REQ-DM-03: the pair's one DM; POST also reopens it if I had closed it.
+  const channelWith = async (userId: string) => {
+    const dm = await repo.open(userId);
+    upsert(dm);
+    return dm;
+  };
   return {
-    // REQ-DM-03: the pair's one DM; POST also reopens it if I had closed it.
+    channelWith, // without going there (S-HOME-07 invites a friend from the sheet)
     async openWith(userId: string) {
-      const dm = await repo.open(userId);
-      upsert(dm);
+      const dm = await channelWith(userId);
       showDm(dm.id);
       return dm;
     },

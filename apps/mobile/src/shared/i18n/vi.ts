@@ -1116,13 +1116,20 @@ export const vi = {
   invites: {
     // S-HOME-07 (spec 02)
     sheetTitle: 'Mời bạn vào {{server}}',
-    sheetSubtitle: 'Gửi link này qua Zalo, Messenger…',
+    settingsRow: 'Thời hạn và lượt dùng',
+    revokeCurrent: 'Thu hồi link hiện tại',
+    revokeTitle: 'Thu hồi link mời này?',
+    friends: 'Mời bạn bè',
+    invite: 'Mời',
+    friendInvited: 'Đã mời',
+    inviteName: 'Mời {{name}}',
+    invitedName: 'Đã mời {{name}}',
+    inviteFailed: 'Chưa gửi được lời mời. Thử lại sau.',
     copy: 'Sao chép',
     copied: 'Đã sao chép link mời',
     share: 'Chia sẻ link mời',
     shareMessage:
       'Vào server {{server}} trên NezFocus học cùng mình nhé: {{url}}',
-    edit: 'Sửa',
     revoke: 'Thu hồi',
     revoked: 'Link đã bị thu hồi',
     newLink: 'Tạo link mới',

@@ -1,10 +1,15 @@
-import { ErrorCode, type InviteResponse } from '@nezfocus/shared';
+import {
+  ErrorCode,
+  type InviteResponse,
+  type Relationship,
+} from '@nezfocus/shared';
 import { describe, expect, it } from 'vitest';
 import {
   cachedInvite,
   createInviteCache,
   displayLink,
   getInvite,
+  invitableFriends,
   revokeInvite,
 } from './inviteSheet';
 
@@ -90,5 +95,38 @@ describe('displayLink', () => {
     expect(displayLink('https://nezfocus.campusgig.tech/invite/k7Qm2xPa')).toBe(
       'nezfocus.campusgig.tech/invite/k7Qm2xPa',
     );
+  });
+});
+
+describe('invitableFriends (REQ-SRV-03 AC6, CR-35)', () => {
+  const person = (
+    id: string,
+    username: string | null,
+    type: Relationship['type'] = 'friend',
+  ) =>
+    ({
+      type,
+      user: { id, username, display_name: username, avatar: null },
+    }) as unknown as Relationship;
+
+  it('AC6: friends outside the server only, by name', () => {
+    const list = [
+      person('1', 'dung.pham'),
+      person('2', 'chi.le'),
+      person('3', 'binh.tran'),
+    ];
+    expect(invitableFriends(list, new Set(['3'])).map((u) => u.id)).toEqual([
+      '2',
+      '1',
+    ]);
+  });
+
+  it('AC6: no pending request, blocked or deleted account', () => {
+    const list = [
+      person('1', 'a', 'incoming'),
+      person('2', 'b', 'blocked'),
+      person('3', null),
+    ];
+    expect(invitableFriends(list, new Set())).toEqual([]);
   });
 });

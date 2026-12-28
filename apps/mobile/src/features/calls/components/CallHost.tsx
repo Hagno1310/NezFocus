@@ -15,6 +15,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
   BackHandler,
+  Keyboard,
   Pressable,
   StyleSheet,
   useWindowDimensions,
@@ -133,6 +134,8 @@ function CallScreen({ onOpenDm }: { onOpenDm: () => void }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   const { height } = useWindowDimensions();
+  // The screen covers the app but not the keyboard: a call may come in while typing.
+  useEffect(() => Keyboard.dismiss(), []);
   const { call, peer, local, mic, speaker, speaking } = useStore(callStore);
   const me = useStore(sessionStore, (x) => x.user?.id ?? '');
   // Same number as the DMRow (09 › Badge).

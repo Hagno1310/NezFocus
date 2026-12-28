@@ -20,6 +20,50 @@ describe('call push (REQ-NOTIF-02, SRS 5.6, CR-28 #49)', () => {
     });
   });
 
+  it('call: the leave-room line from `detail` (#338)', () => {
+    expect(
+      callPushOf({
+        type: 'call',
+        id: '20',
+        has_video: '0',
+        heading: 'Chi · Cuộc gọi thoại đến',
+        detail: 'Nghe máy sẽ rời Phòng học im lặng',
+        dataString: null,
+      }),
+    ).toMatchObject({
+      kind: 'call',
+      body: 'Nghe máy sẽ rời Phòng học im lặng',
+    });
+  });
+
+  // #338: on Android expo-notifications copies data.body into `dataString`, never JSON.
+  it.each([[''], ['Nghe máy sẽ rời Phòng học im lặng']])(
+    'call with a non-JSON dataString %o (a server before #338)',
+    (body) =>
+      expect(
+        callPushOf({
+          type: 'call',
+          id: '20',
+          has_video: '0',
+          heading: 'Chi · Cuộc gọi thoại đến',
+          body,
+          dataString: body,
+        }),
+      ).toMatchObject({ kind: 'call', id: '20', body }),
+  );
+
+  it('call_cancel with an empty dataString', () => {
+    expect(
+      callPushOf({ type: 'call_cancel', id: '20', body: '', dataString: '' }),
+    ).toEqual({ kind: 'cancel', id: '20' });
+  });
+
+  it('data only in a JSON dataString', () => {
+    expect(
+      callPushOf({ dataString: '{"type":"call_cancel","id":"20"}' }),
+    ).toEqual({ kind: 'cancel', id: '20' });
+  });
+
   it('call_cancel: just the id', () => {
     expect(callPushOf({ type: 'call_cancel', id: '20' })).toEqual({
       kind: 'cancel',

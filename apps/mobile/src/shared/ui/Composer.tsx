@@ -156,9 +156,11 @@ export function Composer({
             placeholder={placeholder}
             placeholderTextColor={colors['text-tertiary']}
             multiline
-            // Stops the keyboard suggesting saved passwords.
+            // Stops the keyboard suggesting saved passwords. Android 14+ ignores the first two
+            // unless the Enter action is Search or Send; Enter still adds a line (multiline).
             importantForAutofill="no"
             autoComplete="off"
+            returnKeyType="send"
             accessibilityLabel={
               a11yCounter ? `${placeholder}, ${a11yCounter}` : placeholder
             }

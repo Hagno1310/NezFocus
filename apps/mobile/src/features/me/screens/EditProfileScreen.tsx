@@ -187,6 +187,7 @@ export function EditProfileScreen({
           value={me?.username ?? ''}
           // Frame S-ME-01: C-02 `disabled` (border, surface-2, tertiary text): fixed in MVP.
           disabled
+          helper={t('me.usernameFixed')}
         />
         <TextField
           label={t('me.bio')}

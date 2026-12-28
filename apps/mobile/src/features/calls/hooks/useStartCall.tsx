@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Keyboard } from 'react-native';
 import { callSession } from '../../../data/calls';
 import {
   callStore,
@@ -25,6 +26,7 @@ export function useStartCall() {
     null,
   );
   const call = async (channelId: string, peer: CallPeer, video: boolean) => {
+    Keyboard.dismiss();
     if (callStore.getState().call) return showCall(true); // one call at a time
     // S-DM-02 `offline`: the buttons stay, the Toast says why.
     if (!online) return showToast({ message: t('call.offline') });

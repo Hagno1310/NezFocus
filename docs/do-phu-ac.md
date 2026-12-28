@@ -9,8 +9,8 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | Nhóm | Số REQ | Số AC | Có test | Tỉ lệ |
 | ---- | ------ | ----- | ------- | ----- |
 | AUTH | 10 | 58 | 53 | 91% |
-| SRV | 6 | 36 | 34 | 94% |
-| ROLE | 8 | 27 | 24 | 89% |
+| SRV | 6 | 37 | 35 | 95% |
+| ROLE | 8 | 29 | 24 | 83% |
 | MSG | 11 | 52 | 35 | 67% |
 | VC | 5 | 17 | 9 | 53% |
 | SEARCH | 1 | 2 | 2 | 100% |
@@ -21,7 +21,7 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | STUDY | 11 | 87 | 77 | 89% |
 | SAFE | 2 | 16 | 16 | 100% |
 | ADMIN | 6 | 33 | 32 | 97% |
-| **Tổng** | **73** | **387** | **328** | **85%** |
+| **Tổng** | **73** | **390** | **329** | **84%** |
 
 ## Từng AC
 
@@ -105,6 +105,7 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | REQ-SRV-03 | AC3 | có | `apps/backend/src/modules/servers/invites.service.spec.ts`, `apps/backend/test/invites.e2e-spec.ts` |
 | REQ-SRV-03 | AC4 | có | `apps/backend/src/modules/servers/invites.service.spec.ts`, `apps/backend/test/invites.e2e-spec.ts` +1 |
 | REQ-SRV-03 | AC5 | có | `apps/backend/src/modules/servers/invites.service.spec.ts`, `apps/backend/test/invites.e2e-spec.ts` |
+| REQ-SRV-03 | AC6 | có | `apps/mobile/src/domain/invites/inviteSheet.spec.ts` |
 | REQ-SRV-04 | AC1 | có | `apps/backend/src/modules/servers/invites.service.spec.ts`, `apps/backend/test/invites.e2e-spec.ts` +2 |
 | REQ-SRV-04 | AC2 | có | `apps/backend/test/invites.e2e-spec.ts` |
 | REQ-SRV-04 | AC3 | có | `apps/backend/src/modules/servers/invites.service.spec.ts`, `apps/mobile/src/domain/invites/joinInvite.spec.ts` |
@@ -126,6 +127,8 @@ Sinh bằng `node scripts/ac-coverage.mjs` (#186, SRS 9.6), đừng sửa tay. P
 | REQ-ROLE-01 | AC3 | có | `apps/backend/test/roles.e2e-spec.ts` |
 | REQ-ROLE-01 | AC4 | có | `apps/backend/test/roles.e2e-spec.ts`, `apps/mobile/src/domain/servers/roles.spec.ts` |
 | REQ-ROLE-01 | AC5 | có | `apps/backend/test/roles.e2e-spec.ts`, `apps/mobile/src/domain/servers/roles.spec.ts` |
+| REQ-ROLE-01 | AC6 | **thiếu** |  |
+| REQ-ROLE-01 | AC7 | **thiếu** |  |
 | REQ-ROLE-02 | AC1 | có | `apps/backend/src/modules/permissions/db-permission.service.spec.ts` |
 | REQ-ROLE-02 | AC2 | có | `apps/backend/src/modules/permissions/db-permission.service.spec.ts` |
 | REQ-ROLE-03 | AC1 | có | `apps/backend/test/channel-permissions.e2e-spec.ts`, `apps/backend/test/messages.e2e-spec.ts` |

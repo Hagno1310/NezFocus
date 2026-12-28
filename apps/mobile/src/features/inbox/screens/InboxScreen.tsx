@@ -1,5 +1,11 @@
 import type { InboxItem } from '@nezfocus/shared';
-import { CloudOff, RotateCw, Settings, WifiOff } from 'lucide-react-native';
+import {
+  CloudOff,
+  MessageCircle,
+  RotateCw,
+  Settings,
+  WifiOff,
+} from 'lucide-react-native';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
@@ -126,7 +132,7 @@ export function InboxScreen({
     void answer(item, yes).finally(() => mark(false));
   };
 
-  // C-31 buttons: answer a request; "Nhắn tin" once friends (FRIEND-01 / 02, CR-21 #6).
+  // C-31: buttons only where an answer is waited for (FRIEND-02).
   const buttons = (item: InboxItem) => {
     if (pendingRequest(item))
       return (
@@ -147,17 +153,19 @@ export function InboxScreen({
           />
         </>
       );
-    if (item.type === 'friend_accepted' || item.type === 'friend_request')
-      return (
-        <Button
-          size="S"
-          variant="secondary"
-          label={t('inbox.message')}
-          onPress={() => openDmWith(item.data.actor_id, nav.showHome)}
-        />
-      );
     return undefined;
   };
+  // Once friends (FRIEND-01 / 02, CR-21 #6): straight to the DM; the row itself opens the profile.
+  const message = (item: InboxItem) =>
+    !pendingRequest(item) &&
+    (item.type === 'friend_accepted' || item.type === 'friend_request') && (
+      <IconButton
+        icon={MessageCircle}
+        color="primary"
+        label={t('inbox.message')}
+        onPress={() => openDmWith(item.data.actor_id, nav.showHome)}
+      />
+    );
 
   const actions = (
     <>
@@ -325,6 +333,7 @@ export function InboxScreen({
                     ? t('inbox.offlineInvite')
                     : undefined
                 }
+                action={message(row.item)}
               >
                 {buttons(row.item)}
               </InboxItemRow>

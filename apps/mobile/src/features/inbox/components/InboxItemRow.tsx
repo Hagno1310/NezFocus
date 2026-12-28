@@ -40,6 +40,7 @@ export function InboxItemRow({
   timeZone,
   onPress,
   note,
+  action,
   children,
   also = [],
 }: {
@@ -49,6 +50,7 @@ export function InboxItemRow({
   timeZone: string;
   onPress: () => void;
   note?: string;
+  action?: ReactNode;
   children?: ReactNode;
   // Older missed calls merged into this row.
   also?: InboxItem[];
@@ -79,6 +81,7 @@ export function InboxItemRow({
       unreadLabel={t('inbox.unread')}
       onPress={onPress}
       note={note}
+      action={action}
     >
       {children}
     </NotificationRow>

@@ -5,6 +5,7 @@ import {
   type InviteMaxAge,
   type InviteMaxUses,
   type InviteResponse,
+  type Relationship,
 } from '@nezfocus/shared';
 import { asApiError } from '../auth/authFlow';
 import type { InviteRepository } from './InviteRepository';
@@ -64,7 +65,7 @@ export async function getInvite(
   }
 }
 
-// SRV-03 AC4: "Thu hồi", no confirmation.
+// SRV-03 AC4: "Thu hồi".
 export async function revokeInvite(
   repo: Pick<InviteRepository, 'revokeInvite'>,
   invite: InviteResponse,
@@ -82,3 +83,21 @@ export async function revokeInvite(
 
 // S-HOME-07: the field shows the link without the scheme so the code is never cut.
 export const displayLink = (url: string) => url.replace(/^https?:\/\//, '');
+
+// S-HOME-07 (CR-35): my friends who are not in the server yet, by name.
+export function invitableFriends(
+  relationships: readonly Relationship[],
+  memberIds: ReadonlySet<string>,
+) {
+  const nameOf = (r: Relationship) =>
+    r.user.display_name ?? r.user.username ?? '';
+  return relationships
+    .filter(
+      (r) =>
+        r.type === 'friend' &&
+        r.user.username !== null &&
+        !memberIds.has(r.user.id),
+    )
+    .sort((a, b) => nameOf(a).localeCompare(nameOf(b), 'vi'))
+    .map((r) => r.user);
+}

@@ -4,11 +4,15 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Share } from 'react-native';
 import { useStore } from 'zustand';
+import { dmActions } from '../../../data/dm';
 import { inviteRepository } from '../../../data/invites';
+import { messageStore } from '../../../data/messages';
+import { friendsStore } from '../../../domain/friends/friends';
 import {
   DEFAULT_INVITE_SETTINGS,
   cachedInvite,
   getInvite,
+  invitableFriends,
   inviteCache,
   revokeInvite,
   type InviteSettings,
@@ -18,6 +22,7 @@ import { firstTextChannel } from '../../../domain/servers/createServer';
 import { homeStore } from '../../../domain/servers/homeStore';
 import { showToast } from '../../../shared/ui/Toast';
 import { useOnline } from '../../gateway/hooks/useOnline';
+import { useMembers } from './useMembers';
 
 export type InviteSheetState =
   'loading' | 'default' | 'error' | 'revoked' | 'offline' | 'edit-settings';
@@ -91,6 +96,18 @@ export function useInviteSheet(serverId: string) {
   useEffect(() => () => clearTimeout(copiedTimer.current), []);
 
   const url = invite ? inviteUrl(invite.code) : null;
+  const relationships = useStore(friendsStore, (s) => s.byUser);
+  const members = useMembers(serverId).data;
+  // Unknown until the members load: nobody already inside is offered an invite.
+  const friends = members
+    ? invitableFriends(
+        Object.values(relationships),
+        new Set(members.map((m) => m.user.id)),
+      )
+    : [];
+  const [invited, setInvited] = useState<Record<string, 'sending' | 'sent'>>(
+    {},
+  );
   return {
     serverName: server?.name ?? '',
     state,
@@ -110,6 +127,27 @@ export function useInviteSheet(serverId: string) {
       setCopied(true);
       copiedTimer.current = setTimeout(() => setCopied(false), COPIED_MS);
     },
+    friends,
+    invited,
+    // CR-35: the link goes to the friend's DM, where it shows as the invite card.
+    inviteFriend: async (userId: string) => {
+      if (!url || !server || invited[userId]) return;
+      setInvited((m) => ({ ...m, [userId]: 'sending' }));
+      try {
+        const dm = await dmActions.channelWith(userId);
+        await messageStore.send(
+          dm.id,
+          t('invites.shareMessage', { server: server.name, url }),
+        );
+        setInvited((m) => ({ ...m, [userId]: 'sent' }));
+      } catch {
+        setInvited((m) =>
+          Object.fromEntries(Object.entries(m).filter(([id]) => id !== userId)),
+        );
+        showToast({ message: t('invites.inviteFailed'), overOverlay: true });
+      }
+    },
+    back: () => setState(invite ? 'default' : first.state),
     share: () => {
       if (!url || !server) return;
       void Share.share({

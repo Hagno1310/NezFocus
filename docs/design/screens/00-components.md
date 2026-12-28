@@ -1144,7 +1144,7 @@ Cao 36 (vùng chạm 48), đệm ngang 14, `rounded.full`. Thường: viền 1 `
 | Nội dung · nguồn | Nội dung (preview tin, "Hạn 18/10 · 21:00", lý do; `friend_request`: **lời nhắn** của lời mời, ≤ 2 dòng cắt `…`, không có lời nhắn thì không có dòng — v1.9, CR-25 #12) ≤ 2 dòng; nguồn luôn "#{kênh} · {Server}" (hoặc username / loại cuộc gọi / "{Server}" / "Tin nhắn riêng" khi không có kênh), 1 dòng, cắt tên server trước. Chiều cao hàng có trần: cao nhất ≈ 130 (+ 46 khi có nút) |
 | Ngày giờ trong nội dung (23/10/2026; dạng sửa v1.9, CR-21 #4) | Ghi **ngày giờ tuyệt đối** kiểu "ngày · giờ": "Hạn 18/10 · 21:00" (năm khi khác năm: "Hạn 05/01/2027 · 09:00"), thay "Hạn 21:00, 18/10", vì chữ của mục đứng yên từ lúc gửi; không dùng "Hôm nay" / "Ngày mai". Tiêu đề nhắc hạn "Còn 24 giờ tới hạn: …" / "Còn 2 giờ tới hạn: …" là chữ cố định theo mốc nhắc, được dùng (bỏ luật "không ghi 'Còn N giờ'" — CR-21). Khác chủ ý với hạn trong `TaskRow` (C-12, "Hôm nay · 21:00") vì danh sách việc luôn tính lại theo giờ hiện tại |
 | Chưa đọc | Chấm 8 `primary` bên phải tiêu đề + tiêu đề 600. Đã đọc: tiêu đề 400, không chấm. Không đổi nền hàng |
-| Nút | `friend_request` chưa trả lời: `Button · primary · S` "Chấp nhận" + `Button · secondary · S` "Từ chối" dưới dòng meta, cách 8; đã chấp nhận: một `Button · secondary · S` "Nhắn tin". `friend_accepted` (v1.9): một `Button · secondary · S` "Nhắn tin" → S-DM-02; chạm thân hàng → S-HOME-10 `friend`. 200%: hai nút xếp dọc, rộng hết cột chữ |
+| Nút | `friend_request` chưa trả lời: `Button · primary · S` "Chấp nhận" + `Button · secondary · S` "Từ chối" dưới dòng meta, cách 8; (28/12/2026) đã chấp nhận và `friend_accepted`: `IconButton` `message-circle` "Nhắn tin" ở cuối hàng, hàng cao như mục thường → S-DM-02; chạm thân hàng → S-HOME-10 `friend`. 200%: hai nút xếp dọc, rộng hết cột chữ |
 | Khung | Đệm 16 ngang, 12 dọc; cột chữ cách hình 12; hàng chia bằng kẻ mảnh `border` thụt lề từ cột chữ (Operate, DESIGN.md › Layout) |
 | Accessibility | Cả hàng là một nút; `accessibilityLabel` = "Chưa đọc. " (nếu có) + tiêu đề + preview + meta; nút kết bạn là phần tử riêng |
 
@@ -1325,7 +1325,7 @@ Không còn câu hỏi mở cho các component P0.
  ▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓▓░░      ← cao 6, rounded.full
 ```
 
-- Nhãn `label` `text-secondary`, số `numeric-inline` (đơn vị "phút" bằng Be Vietnam Pro). Thanh cao 6 `rounded.full`, rộng hết cột, cách nhãn `space-1`: rãnh `surface-2`, phần đầy `primary`.
+- Nhãn `label` `text-secondary`, số `numeric-inline` (đơn vị "phút" bằng Be Vietnam Pro). Thanh cao 6 `rounded.full`, rộng hết cột, cách nhãn `space-1`: rãnh `surface-3` (28/12/2026: `surface-2` chìm vào nền thẻ `surface-1`), phần đầy `primary`.
 - **Không mascot, không màu ngữ nghĩa** (đạt 15 phút không đổi sang `success`).
 - Cập nhật mỗi phút khi mình đang ở pha Tập trung (phiên chung hoặc một mình); không đếm giây.
 

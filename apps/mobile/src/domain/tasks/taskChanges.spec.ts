@@ -1,7 +1,6 @@
 import type { Task } from '@nezfocus/shared';
 import { describe, expect, it, vi } from 'vitest';
 import {
-  addAssignees,
   dueChanged,
   saveTask,
   withStatus,
@@ -90,16 +89,6 @@ describe('dueChanged', () => {
     expect(dueChanged(OLD, '2026-10-16T23:59:00+07:00')).toBe(false);
     expect(dueChanged(OLD, null)).toBe(true);
     expect(dueChanged(undefined, null)).toBe(true);
-  });
-});
-
-describe('addAssignees (S-TASK-02 "Thêm người")', () => {
-  it('assigns only the new ones; null when none', async () => {
-    const repo = fakeRepo();
-    expect(await addAssignees(repo, OLD, ['a', 'b'])).toBeNull();
-    const saved = await addAssignees(repo, OLD, ['b', 'c']);
-    expect(repo.assign.mock.calls).toEqual([['9', 'c']]);
-    expect(saved?.assignees.map((a) => a.id)).toEqual(['a', 'b', 'c']);
   });
 });
 

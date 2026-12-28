@@ -85,7 +85,7 @@ export function TodayProgress({
     >
       {/* Frame C-37: only today's time is a figure, "15 phút" is the fixed goal. */}
       <NumberText text={label} maxFigures={figures} />
-      <View style={[styles.track, { backgroundColor: colors['surface-2'] }]}>
+      <View style={[styles.track, { backgroundColor: colors['surface-3'] }]}>
         <View
           style={[
             styles.fill,

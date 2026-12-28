@@ -758,3 +758,14 @@ Bối cảnh: khi dùng thử, các vai trò trông giống hệt nhau, và vai 
 Hệ quả của #2: quyền của các role cộng dồn, nên tắt một quyền thường ở `@everyone` **sau** khi đã tạo role thì người có role đó vẫn giữ quyền; muốn tắt hẳn thì tắt cả ở role. Role đã có từ trước không đổi.
 
 Kéo theo ngoài SRS: spec 08 S-SET-02, DESIGN.md › Màu vai trò, #321. Cột `roles.color` đã có từ trước, không cần migration.
+
+## 40. CR-35 — mời bạn bè ngay trong sheet mời (chốt 28/12/2026, **đã áp vào SRS v1.18 ngày 28/12/2026**)
+
+Bối cảnh: khi dùng thử trên máy, chủ dự án thấy sheet mời chưa ổn và yêu cầu tham khảo Discord. Sheet chỉ có link, nên mời một người đã là bạn trong app vẫn phải chép link sang app khác; "Thu hồi" là chữ nhỏ nằm sát "Sửa" và không hỏi lại, khác với danh sách lời mời ở Cài đặt server.
+
+| # | Thay đổi | Đích |
+|---|---|---|
+| 1 | Danh sách bạn bè chưa ở server, nút "Mời" gửi link vào DM, xong thành "Đã mời". Không cần API mới: mở DM rồi gửi tin như thường | REQ-SRV-03, AC6 |
+| 2 | "Sửa" · "Thu hồi" thành một hàng "Thời hạn và lượt dùng"; "Thu hồi link hiện tại" nằm trong màn thiết lập và hỏi lại. Thay luật "không hỏi lại" của CR-17 #7 | REQ-SRV-03 |
+
+Kéo theo ngoài SRS: spec 02 S-HOME-07.

@@ -397,7 +397,9 @@ function WeekBlock({
         <Text color="text-secondary">{t('study.streakZero')}</Text>
       )}
       <Today minutes={stats.today_minutes} />
-      <WeekChart days={stats.days} today={stats.today} surface="surface-1" />
+      <View style={styles.chart}>
+        <WeekChart days={stats.days} today={stats.today} surface="surface-1" />
+      </View>
     </Pressable>
   );
 }
@@ -456,6 +458,7 @@ const styles = StyleSheet.create({
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   cycleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'center' },
+  chart: { marginTop: space[2] }, // keeps its dashed 15 minute line off the progress bar
   flameRow: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   streakRow: {
     flexDirection: 'row',

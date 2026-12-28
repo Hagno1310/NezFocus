@@ -115,8 +115,8 @@ export function AssigneePicker({
 
 const styles = StyleSheet.create({
   body: { paddingHorizontal: space[3], paddingBottom: space[3], gap: space[3] },
-  list: { flex: 1 },
-  empty: { paddingVertical: space[3] },
+  list: { flex: 1, marginHorizontal: -space[3] }, // MemberRow brings its own side padding
+  empty: { padding: space[3] },
   footer: {
     flexDirection: 'row',
     alignItems: 'center',

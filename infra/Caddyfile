@@ -34,6 +34,12 @@
 		header Cache-Control no-cache
 		file_server
 	}
+	# The landing page (apps/landing/prototype) at the root; none of these paths is the backend's.
+	@landing path / /index.html /scene.bundle.js /robots.txt /sitemap.xml /img/* /fonts/* /shots/*
+	handle @landing {
+		root * /srv/landing
+		file_server
+	}
 	handle {
 		reverse_proxy backend:3000
 	}

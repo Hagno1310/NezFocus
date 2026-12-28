@@ -35,6 +35,7 @@ service-account*.json
 infra/seaweedfs/s3.prod.json
 infra/admin-dist/
 infra/download/
+infra/landing/
 
 # ── Expo / React Native (apps/mobile)
 .expo/

@@ -6,7 +6,6 @@ import { useCallback, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { taskRepository } from '../../../data/tasks';
 import {
-  addAssignees,
   saveTask,
   withStatus,
   type TaskForm,
@@ -68,7 +67,6 @@ export function useSendStatus() {
 export function useTaskDetailActions(task: Task) {
   const { t } = useTranslation();
   const client = useQueryClient();
-  const sendStatus = useSendStatus();
   const [busy, setBusy] = useState(false);
   const run = async (work: () => Promise<Task | null>, after?: () => void) => {
     if (busy) return;
@@ -89,12 +87,6 @@ export function useTaskDetailActions(task: Task) {
   };
   return {
     busy,
-    // Chốt #32: no toast here, the segmented control shows it.
-    setStatus: (next: TaskStatus) => {
-      if (next === task.status || busy) return;
-      setBusy(true);
-      void sendStatus(task, next).finally(() => setBusy(false));
-    },
     take: () => run(() => taskRepository.assign(task.id, '@me')),
     leave: () =>
       run(
@@ -113,8 +105,15 @@ export function useTaskDetailActions(task: Task) {
           }),
       ),
     // Chốt #32: "Xong" saves at once, no Toast.
-    addPeople: (ids: readonly string[]) =>
-      run(() => addAssignees(taskRepository, task, ids)),
+    setPeople: (ids: string[]) =>
+      run(() =>
+        saveTask(taskRepository, task.channel_id, task, {
+          title: task.title,
+          description: task.description ?? '',
+          due_at: task.due_at,
+          assignee_ids: ids,
+        }),
+      ),
   };
 }
 

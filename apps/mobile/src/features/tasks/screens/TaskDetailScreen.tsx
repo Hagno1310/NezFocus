@@ -7,21 +7,23 @@ import {
 import {
   Calendar,
   CalendarX,
+  Check,
   Circle,
   EllipsisVertical,
   EyeOff,
   Hand,
   Hash,
-  LogOut,
-  UserPlus,
+  History,
+  Pencil,
+  Play,
   UserRound,
   WifiOff,
   X,
 } from 'lucide-react-native';
+import { useIsFocused } from '@react-navigation/native';
 import { useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
-import { ScrollView, StyleSheet, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { openMemberProfile } from '../../../domain/friends/profileSheet';
@@ -35,10 +37,12 @@ import { Button, IconButton } from '../../../shared/ui/Button';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
 import { MemberRow } from '../../../shared/ui/MemberRow';
+import { Dialog } from '../../../shared/ui/Overlay';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SegmentedControl } from '../../../shared/ui/SegmentedControl';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
+import { useToastAnchor } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
 import { useNow } from '../../study/hooks/useSolo';
 import { useShownPresence } from '../../presence/hooks/usePresence';
@@ -50,6 +54,7 @@ import { GroupHead } from '../components/GroupHead';
 import { HistoryLines } from '../components/HistoryLines';
 import { DeleteTaskDialog, TaskMenu } from '../components/TaskMenu';
 import { useTaskDetail, useTaskHistory } from '../hooks/useTaskDetail';
+import { useTaskStatus } from '../hooks/useTaskStatus';
 import { useTaskDetailActions } from '../hooks/useTaskActions';
 import { stampText, statusLabel, whenText } from '../taskText';
 
@@ -151,6 +156,7 @@ function Gone({ deleted, onTasks }: { deleted: boolean; onTasks: () => void }) {
   );
 }
 
+const noHold = () => {}; // one task on screen: no row to keep in place
 const nameOf = (p: MessageAuthor) => p.display_name ?? p.username;
 
 function Detail({
@@ -171,7 +177,7 @@ function Detail({
   onOpenChannel: (task: Task) => void;
 }) {
   const { t } = useTranslation();
-  const { bottom } = useSafeAreaInsets();
+  const { colors } = useTheme();
   const { timeZone } = useChatClock();
   const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
@@ -187,8 +193,19 @@ function Detail({
   const [menu, setMenu] = useState(false);
   const [confirming, setConfirming] = useState(false);
   const [picking, setPicking] = useState(false);
-  const { busy, setStatus, take, leave, removePerson, addPeople } =
+  const [leaving, setLeaving] = useState(false);
+  const { busy, take, leave, removePerson, setPeople } =
     useTaskDetailActions(task);
+  const changeStatus = useTaskStatus(noHold);
+  const setStatus = (next: TaskStatus) => changeStatus(task, next, 'tap');
+  // The next step of the work, one tap at the bottom. None once done: a double tap on "Đánh dấu
+  // xong" would reopen it; "Hoàn tác" and the segmented control do that.
+  const step = {
+    todo: { next: 'doing', label: t('tasks.start'), icon: Play },
+    doing: { next: 'done', label: t('tasks.markDone'), icon: Check },
+    done: null,
+  } as const;
+  const nextStep = step[task.status];
 
   const due = task.due_at
     ? whenText(
@@ -223,7 +240,16 @@ function Detail({
         <Text variant="title-1" style={styles.title}>
           {task.title}
         </Text>
-        <View style={styles.due}>
+        <Pressable
+          accessibilityRole={can.edit ? 'button' : undefined}
+          accessibilityHint={can.edit ? t('tasks.edit') : undefined}
+          disabled={!can.edit}
+          onPress={() => onEdit(task)}
+          style={({ pressed }) => [
+            styles.due,
+            pressed && { backgroundColor: colors['overlay-pressed'] },
+          ]}
+        >
           <Icon
             as={overdue ? CalendarX : Calendar}
             size="md"
@@ -232,7 +258,7 @@ function Detail({
           <Text
             weight="500"
             color={overdue ? 'danger' : 'text-secondary'}
-            style={styles.flex}
+            style={styles.shrink}
           >
             {overdue
               ? t('tasks.overdue', { when: due })
@@ -240,7 +266,8 @@ function Detail({
                 ? t('tasks.dueLine', { when: due })
                 : due}
           </Text>
-        </View>
+          {can.edit && <Icon as={Pencil} size="xs" color="text-tertiary" />}
+        </Pressable>
         {can.status ? (
           <View style={styles.segment}>
             <SegmentedControl
@@ -265,7 +292,19 @@ function Detail({
             />
           </View>
         )}
-        <GroupHead label={t('tasks.descriptionGroup')} />
+        <GroupHead
+          label={t('tasks.descriptionGroup')}
+          action={
+            can.edit && (
+              <Button
+                variant="text"
+                label={t('tasks.edit')}
+                accessibilityLabel={t('tasks.editDescription')}
+                onPress={() => onEdit(task)}
+              />
+            )
+          }
+        />
         <View style={styles.padded}>
           <Text color={task.description ? 'text-primary' : 'text-tertiary'}>
             {task.description || t('tasks.noDescription')}
@@ -274,6 +313,25 @@ function Detail({
         <GroupHead
           label={t('tasks.assigneesGroup')}
           count={assignees.length || undefined}
+          action={
+            can.addPeople && (
+              <Button
+                variant="text"
+                label={
+                  can.removePeople && assignees.length
+                    ? t('tasks.edit')
+                    : t('tasks.addPeople')
+                }
+                accessibilityLabel={
+                  can.removePeople && assignees.length
+                    ? t('tasks.editPeople')
+                    : undefined
+                }
+                disabled={offline}
+                onPress={() => setPicking(true)}
+              />
+            )
+          }
         />
         <View>
           {assignees.length === 0 && (
@@ -288,35 +346,13 @@ function Detail({
               serverId={task.server_id}
               me={a.id === meId}
               onRemove={
-                can.removePeople && a.id !== meId
+                can.removePeople && !a.can_view && a.id !== meId
                   ? () => void removePerson(a)
                   : undefined
               }
               offline={offline}
             />
           ))}
-          {(can.addPeople || can.leave) && (
-            <View style={styles.actions}>
-              {can.addPeople && (
-                <Button
-                  variant="text"
-                  icon={UserPlus}
-                  label={t('tasks.addPeople')}
-                  disabled={offline}
-                  onPress={() => setPicking(true)}
-                />
-              )}
-              {can.leave && (
-                <Button
-                  variant="text"
-                  icon={LogOut}
-                  label={t('tasks.leave')}
-                  disabled={offline}
-                  onPress={() => void leave()}
-                />
-              )}
-            </View>
-          )}
         </View>
         <GroupHead label={t('tasks.moreGroup')} />
         <View style={styles.rows}>
@@ -342,9 +378,9 @@ function Detail({
                 }
               />
               {entries.length > HISTORY_SHORT && (
-                <View style={styles.historyMore}>
-                  <Button
-                    variant="text"
+                <View style={styles.rows}>
+                  <SettingsRow
+                    icon={History}
                     label={t('tasks.historyAll')}
                     onPress={onHistory}
                   />
@@ -354,8 +390,8 @@ function Detail({
           </>
         )}
       </ScrollView>
-      {can.take && (
-        <View style={[styles.bottom, { paddingBottom: space[3] + bottom }]}>
+      {can.take ? (
+        <ActionBar>
           {!can.status && reason}
           <Button
             size="L"
@@ -366,7 +402,21 @@ function Detail({
             loading={busy}
             onPress={() => void take()}
           />
-        </View>
+        </ActionBar>
+      ) : (
+        can.status &&
+        nextStep && (
+          <ActionBar>
+            <Button
+              size="L"
+              fullWidth
+              icon={nextStep.icon}
+              label={nextStep.label}
+              disabled={offline}
+              onPress={() => setStatus(nextStep.next)}
+            />
+          </ActionBar>
+        )
       )}
       <TaskMenu
         open={menu ? { task } : null}
@@ -375,6 +425,7 @@ function Detail({
         onStatus={() => {}}
         onEdit={onEdit}
         onDelete={() => setConfirming(true)}
+        onLeave={() => setLeaving(true)}
         onDismiss={() => setMenu(false)}
       />
       <DeleteTaskDialog
@@ -382,19 +433,54 @@ function Detail({
         onDismiss={() => setConfirming(false)}
         onDeleted={onBack}
       />
+      <Dialog
+        visible={leaving}
+        title={t('tasks.leaveTitle')}
+        body={t('tasks.leaveBody')}
+        cancel={{ label: t('tasks.stay'), onPress: () => setLeaving(false) }}
+        confirm={{
+          label: t('tasks.leaveConfirm'),
+          variant: 'danger',
+          onPress: () => {
+            setLeaving(false);
+            void leave();
+          },
+        }}
+        onDismiss={() => setLeaving(false)}
+      />
       <AssigneePicker
         visible={picking}
         members={members.data ?? []}
         meId={meId}
-        chosen={[]}
-        exclude={task.assignees.map((a) => a.id)}
+        chosen={can.removePeople ? task.assignees.map((a) => a.id) : []}
+        exclude={can.removePeople ? [] : task.assignees.map((a) => a.id)}
         onDone={(ids) => {
           setPicking(false);
-          void addPeople(ids);
+          void setPeople(
+            can.removePeople
+              ? ids
+              : [...task.assignees.map((a) => a.id), ...ids],
+          );
         }}
         onDismiss={() => setPicking(false)}
       />
     </Screen>
+  );
+}
+
+// The screen's one main action, right above the TabBar (which already clears the system bar); a
+// Toast with "Hoàn tác" sits above it, not on it.
+function ActionBar({ children }: { children: ReactNode }) {
+  const { colors } = useTheme();
+  const [height, setHeight] = useState(0);
+  useToastAnchor(useIsFocused() ? height : 0);
+  return (
+    <View
+      onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
+      style={[styles.bar, { borderColor: colors.border }]}
+    >
+      {children}
+    </View>
   );
 }
 
@@ -498,11 +584,12 @@ const styles = StyleSheet.create({
     gap: space[2],
   },
   reason: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  shrink: { flexShrink: 1 },
   due: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[2],
-    paddingTop: space[2],
+    minHeight: 48,
     paddingHorizontal: space[3],
   },
   // C-15: the screen sets the row padding.
@@ -511,19 +598,12 @@ const styles = StyleSheet.create({
   padded: { paddingHorizontal: space[3] },
   history: { paddingVertical: space[2] },
   right: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
-  actions: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: space[2],
-    paddingVertical: space[1],
-    paddingHorizontal: space[2],
-  },
-  historyMore: { paddingTop: space[1], paddingHorizontal: space[2] },
-  bottom: {
-    paddingTop: space[2],
+  bottom: { padding: space[3], gap: space[2] },
+  bar: {
     paddingHorizontal: space[3],
-    paddingBottom: space[3],
+    paddingVertical: space[2] + space[1],
     gap: space[2],
+    borderTopWidth: size.hairline,
   },
   skeleton: { padding: space[3], gap: space[3] },
   middle: {

@@ -1,6 +1,7 @@
 import { ChevronDown, ChevronRight } from 'lucide-react-native';
+import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
-import { radius, space, useTheme } from '../../../shared/theme';
+import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Icon } from '../../../shared/ui/Icon';
 import { Text } from '../../../shared/ui/Text';
 
@@ -10,21 +11,23 @@ export function GroupHead({
   count,
   danger = false,
   fold,
+  action,
 }: {
   label: string;
   count?: number;
   danger?: boolean;
   fold?: { open: boolean; toggle: () => void };
+  action?: ReactNode; // a text button at the end of the row
 }) {
   const { colors } = useTheme();
   const color = danger ? 'danger' : 'text-primary';
-  return (
+  const head = (
     <Pressable
       accessibilityRole={fold ? 'button' : 'header'}
       accessibilityState={fold ? { expanded: fold.open } : undefined}
       disabled={!fold}
       onPress={fold?.toggle}
-      style={styles.head}
+      style={[styles.head, !!action && styles.grow]}
     >
       <Text variant="headline" color={color}>
         {label}
@@ -47,6 +50,13 @@ export function GroupHead({
       )}
     </Pressable>
   );
+  if (!action) return head;
+  return (
+    <View style={styles.withAction}>
+      {head}
+      <View style={styles.action}>{action}</View>
+    </View>
+  );
 }
 
 const styles = StyleSheet.create({
@@ -65,4 +75,8 @@ const styles = StyleSheet.create({
     borderRadius: radius.full,
   },
   chevron: { marginLeft: 'auto' },
+  grow: { flex: 1 },
+  withAction: { flexDirection: 'row', alignItems: 'flex-end' },
+  // Centres the 44 high button on the 24 high title.
+  action: { marginBottom: space[2] + 12 - size.buttonM / 2 },
 });

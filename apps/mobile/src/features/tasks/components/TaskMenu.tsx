@@ -5,6 +5,7 @@ import {
   CircleCheck,
   CircleDot,
   Link,
+  LogOut,
   Pencil,
   Trash2,
 } from 'lucide-react-native';
@@ -29,6 +30,7 @@ export function TaskMenu({
   onStatus,
   onEdit,
   onDelete,
+  onLeave,
   onDismiss,
 }: {
   open: TaskMenuOpen | null;
@@ -37,6 +39,7 @@ export function TaskMenu({
   onStatus: (task: Task, next: TaskStatus) => void;
   onEdit: (task: Task) => void;
   onDelete: (task: Task) => void;
+  onLeave?: () => void; // S-TASK-02 only
   onDismiss: () => void;
 }) {
   const { t } = useTranslation();
@@ -90,6 +93,17 @@ export function TaskMenu({
                   ),
               ),
             },
+            ...(can?.leave && onLeave
+              ? [
+                  {
+                    label: t('tasks.leave'),
+                    icon: LogOut,
+                    disabled: offline,
+                    hint: needsNetwork,
+                    onPress: then(onLeave),
+                  },
+                ]
+              : []),
             ...(can?.remove
               ? [
                   {

@@ -116,16 +116,15 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 ┌ Status bar ──────────────────────────────┐
 │ ‹  Chi tiết việc                     ⋯   │  ScreenHeader (⋯: Sửa, Xóa — theo quyền)
 │ Nộp báo cáo giữa kỳ                      │  title-1, xuống dòng
-│ 📅 Hạn Thứ 6, 23/10 · 23:59              │  quá hạn mà chưa xong: "Quá hạn · 16/10 · 23:59" `danger`
+│ 📅 Hạn Thứ 6, 23/10 · 23:59 ✎            │  chạm để sửa (người có quyền sửa); quá hạn mà chưa xong: "Quá hạn · 16/10 · 23:59" `danger`
 │ [● Cần làm | Đang làm | Xong]            │  SegmentedControl (C-20), trạng thái chung
-│ Mô tả                                    │  tên nhóm `headline`, cách nhóm trước 24; nền `bg`
+│ Mô tả                              [Sửa] │  tên nhóm `headline`, cách nhóm trước 24; nền `bg`
 │ Mỗi người viết 2 chương, gộp file trước  │  body; trống thì "Chưa có mô tả" `text-tertiary`
 │ 20:00 thứ 5 để kịp đọc lại.              │
-│ Người được giao (2)                      │  số người trong viên surface-3
+│ Người được giao (2)           [Thêm người] │  số người trong viên surface-3
 │ (A) An (bạn)                             │  MemberRow · username (C-28, 22/10/2026)
 │     an.nguyen                            │
 │ (B) Bình                                 │
-│ [ Thêm người ] [ Rút khỏi việc này ]     │  Button · text, cuối nhóm
 │ Thông tin khác                           │
 │ ☺  Người tạo                      Bình › │  SettingsRow (C-15) → S-HOME-10
 │ #  Kênh        #viec-nhom · Ôn thi GT2 › │  SettingsRow nav → kênh
@@ -136,7 +135,8 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 │  │   Hôm qua                             │
 │ (✎) Bình đã sửa mô tả                    │
 │      16/10                               │
-│ [ Xem toàn bộ lịch sử ]                  │  Button · text, khi > 3
+│ ↺  Xem toàn bộ lịch sử                 › │  SettingsRow nav, khi > 3
+│ [ ▷ Bắt đầu làm ]                        │  nút chính ở đáy: Bắt đầu làm → Đánh dấu xong; đã xong thì không có
 ├ TabBar ──────────────────────────────────┤
 ```
 
@@ -151,8 +151,8 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 ### Trạng thái
 | State | Khác gì | Chữ / hành động riêng |
 |---|---|---|
-| `assignee` | Như bố cục: đổi được trạng thái; "Thêm người" (Assignee được thêm người — REQ-STUDY-06 › Quyền) + "Rút khỏi việc này"; không có nút gỡ `x` (AC9); Người tạo "Bình" | |
-| `creator` | Người tạo (Bình xem, Bình cũng là Assignee): Người tạo "Bình (bạn)"; ⋯ có Sửa, Xóa; nút gỡ `x` chỉ trên Assignee **khác** (An), hàng của chính mình không có; "Thêm người" + "Rút khỏi việc này". Lịch sử gọi Bình là "Bạn": "Bạn đã đổi hạn 20/10 → 23/10", "Bạn đã thêm An", "Bạn đã sửa mô tả" (`delete-confirm` cũng là màn của Bình nên ghi như vậy) | |
+| `assignee` | Như bố cục: đổi được trạng thái; "Thêm người" cạnh tên nhóm (Assignee được thêm người — REQ-STUDY-06 › Quyền), "Rút khỏi việc này" trong ⋯; không gỡ được người khác (AC9); Người tạo "Bình" | |
+| `creator` | Người tạo (Bình xem, Bình cũng là Assignee): Người tạo "Bình (bạn)"; ⋯ có Sửa, Xóa; "Sửa" cạnh "Mô tả" và "Người được giao". Lịch sử gọi Bình là "Bạn": "Bạn đã đổi hạn 20/10 → 23/10", "Bạn đã thêm An", "Bạn đã sửa mô tả" (`delete-confirm` cũng là màn của Bình nên ghi như vậy) | |
 | `viewer` | Xem được kênh nhưng không phải Assignee/người tạo, không có `MANAGE_TASKS`: trạng thái là hàng "Trạng thái · Cần làm" (không segmented); nút chính "Tôi làm" (`Button · primary · L` ở đáy). Mẫu: An mở "Viết tài liệu API" (Nhóm đồ án Mobile · `#viec-nhom`, Thứ 4 21/10 · 23:59, **Người tạo Chi** (16/10); Assignee **Chi + Dũng**: Chi tự nhận 16/10, Dũng tự nhận hôm qua) từ Task Board — việc An không làm nên không có trong danh sách của An. Cùng một việc với `lost-access-assignee` (sửa 22/10/2026 để hai frame là một câu chuyện) | "Tôi làm" → thành Assignee, Lịch sử ghi "Bạn đã tự nhận việc" trên máy An, "An đã tự nhận việc" với người khác (AC10); tự nhận không tạo mục `task_assigned` |
 | `unassigned` | "Làm slide thuyết trình": Người tạo "An (bạn)"; nhóm Người được giao ghi "Chưa giao"; "Tôi làm" | |
 | `lost-access-assignee` | Một Assignee mất `VIEW_CHANNEL`: hàng của người đó có chữ "mất quyền truy cập" + icon `eye-off` màu `danger`. Mẫu: cùng "Viết tài liệu API" của `viewer` (An xem, cùng mô tả và Lịch sử), sau khi Chi mất quyền; Dũng còn. Hàng Người tạo vẫn là "Chi" như thường (chỉ hàng Assignee mang nhãn mất quyền) | STUDY-06 |
@@ -225,10 +225,10 @@ Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành
 - (28/12/2026) Xếp lại theo thứ tự thành viên cần đọc: tên việc và hạn, trạng thái, mô tả, người được giao, thông tin khác (người tạo, kênh), lịch sử; nhóm tách bằng tên nhóm `headline` và khoảng cách, nền `bg` như các màn khác. Quá hạn mà chưa xong thì hạn màu `danger` kèm chữ "Quá hạn" (thay chốt #166). Người tạo là một dòng, không username, không chấm trạng thái. Lịch sử là dòng thời gian (cả màn `history`, mỗi ngày một nhóm); chuyển sang Xong thì biểu tượng màu `success`.
 - ⋯ có "Sửa" · "Sao chép link việc" · "Xóa việc"; "Sửa" và "Xóa việc" chỉ với người tạo / `MANAGE_TASKS`. Người chỉ xem vẫn có ⋯ với một mục "Sao chép link việc".
 - "Thêm người" mở cùng sheet chọn người của S-TASK-03 `assignee-picker`, chỉ liệt kê người chưa được giao; "Xong" lưu ngay, không Toast.
-- Gỡ người (`x`) và "Rút khỏi việc này": không hỏi lại, không Hoàn tác; `Toast` "Đã gỡ {Tên} khỏi việc" / "Đã rút khỏi việc". "Tôi làm" khi offline: `disabled` kèm dòng lý do như "Nhận việc".
+- (28/12/2026, thay chốt cũ) Người tạo / `MANAGE_TASKS`: "Sửa" cạnh "Người được giao" mở sheet chọn người đã tích sẵn, "Xong" lưu cả thêm và gỡ; Assignee khác thấy "Thêm người". Nút gỡ `x` chỉ còn ở người mất quyền truy cập (sheet không liệt kê họ). "Rút khỏi việc này" nằm trong ⋯, có `Dialog` "Rút khỏi việc này?" · "Ở lại" / "Rút khỏi việc". "Tôi làm" khi offline: `disabled` kèm dòng lý do như "Nhận việc".
 - Hàng Kênh ghi tên server đầy đủ, thiếu chỗ thì cắt "…" (frame viết tắt "Ôn thi GT2" là lỗi vẽ).
 - (P4-A1.5 #166) "Thêm người" hiện với mọi Assignee, không chỉ người tạo / `MANAGE_TASKS` (SRS REQ-STUDY-06 › Quyền: "Thêm Assignee: người tạo, `MANAGE_TASKS` hoặc Assignee hiện tại"; frame `assignee` thiếu nút là lỗi vẽ, đã sửa). Nút gỡ `x` vẫn chỉ người tạo / `MANAGE_TASKS`.
-- (P4-A1.5 #166) Đổi trạng thái bằng segmented ở chi tiết không có Toast (segmented đã cho thấy kết quả); lỗi thì Toast như C-12. Hàng Hạn: việc đã qua hạn ghi ngày kiểu đã qua ("16/10 · 23:59").
+- (28/12/2026, thay chốt #166) Đổi trạng thái ở chi tiết có Toast kèm "Hoàn tác" như danh sách (C-12); Toast nằm trên nút chính. Hàng Hạn: việc đã qua hạn ghi ngày kiểu đã qua ("16/10 · 23:59").
 - (P4-A1.5 #166) "Bạn" ở hàng Người tạo / Người được giao: avatar `primary` như mọi hàng của chính mình (C-28), nên `creator` / `delete-confirm` vẽ "Bình (bạn)" `primary` còn An `surface-3`.
 - Câu Lịch sử ("Bạn" / "bạn" cho người đang xem, theo Quy ước chung): "{X} đã tạo việc" · "{X} đã đổi tiêu đề thành “{mới}”" · "{X} đã sửa mô tả" · "{X} đã đặt hạn {d}" · "{X} đã đổi hạn {cũ} → {mới}" · "{X} đã bỏ hạn" · "{X} đã thêm {Y}" · "{X} đã tự nhận việc" · "{X} đã gỡ {Y}" · "{X} đã rút khỏi việc" · "{Y} đã rời server" (CR-28 #50) · "{X} đã đổi trạng thái {cũ} → {mới}". Hạn trong Lịch sử: "dd/MM" khi giờ là 23:59, ngược lại "dd/MM · HH:mm" (cả khi chỉ đổi giờ). Ngày ở năm khác ghi năm ("05/01/2025"), ở dòng ngắn lẫn tiêu đề nhóm của màn `history`.
 

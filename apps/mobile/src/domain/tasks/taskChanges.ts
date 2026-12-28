@@ -63,15 +63,3 @@ export async function saveTask(
     task = await repo.unassign(old.id, id);
   return task;
 }
-
-// S-TASK-02 "Thêm người": only those not on the task yet; null when nobody is new.
-export async function addAssignees(
-  repo: TaskWrites,
-  task: Task,
-  ids: readonly string[],
-): Promise<Task | null> {
-  const fresh = ids.filter((id) => !task.assignees.some((a) => a.id === id));
-  let saved: Task | null = null;
-  for (const id of fresh) saved = await repo.assign(task.id, id);
-  return saved;
-}

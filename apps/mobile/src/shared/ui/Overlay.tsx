@@ -16,6 +16,7 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  useWindowDimensions,
   View,
   type LayoutChangeEvent,
   type StyleProp,
@@ -63,6 +64,8 @@ import { interacted } from '../interaction';
 // Drag distance / speed that closes a sheet on release.
 const DISMISS_DISTANCE = 80;
 const DISMISS_VELOCITY = 800;
+// The exit starts a few frames after `visible` turns off; unmounting at exitMs would cut its end.
+const EXIT_GRACE_MS = 50;
 
 // `top`: window y of the row (measureInWindow); the Modal draws under the status bar too.
 // `left` / `width`: a row narrower than the screen, e.g. in the right drawer (S-HOME-03).
@@ -94,12 +97,13 @@ function Overlay({
   children: ReactNode;
 }) {
   const { colors } = useTheme();
+  const { height } = useWindowDimensions();
   // The Modal outlives `visible` by one exit so the unmounting content can animate out.
   const [lingering, setLingering] = useState(visible);
   if (visible && !lingering) setLingering(true);
   useEffect(() => {
     if (visible) return;
-    const id = setTimeout(() => setLingering(false), exitMs);
+    const id = setTimeout(() => setLingering(false), exitMs + EXIT_GRACE_MS);
     return () => clearTimeout(id);
   }, [visible]);
   const shown = visible || lingering;
@@ -134,7 +138,12 @@ function Overlay({
     >
       {/* Gotcha: a Modal is a separate native root, so gestures need their own root view. */}
       {/* A Modal is its own window: touches never reach App's root, so report them here too. */}
-      <GestureHandlerRootView style={styles.flex} onTouchStart={interacted}>
+      {/* Gotcha: the Modal lays out once without the system bars, then grows to the full window;
+          without the floor a sheet lands too high and drops. */}
+      <GestureHandlerRootView
+        style={[styles.flex, { minHeight: height }]}
+        onTouchStart={interacted}
+      >
         <KeyboardAvoidingView behavior="padding" style={styles.flex}>
           {visible && (
             <Animated.View
@@ -314,6 +323,7 @@ function SheetFrame({
   onDismiss,
   dismissible,
   handleGap,
+  tall = false,
   style,
   children,
 }: {
@@ -321,6 +331,7 @@ function SheetFrame({
   dismissible: boolean;
   // Board distance from the handle to the content below it.
   handleGap: number;
+  tall?: boolean;
   style: StyleProp<ViewStyle>;
   children: (handle: ReactNode) => ReactNode;
 }) {
@@ -366,15 +377,25 @@ function SheetFrame({
     </GestureDetector>
   );
 
+  // Two views: the slide and the drag both set `transform`, and one would overwrite the other.
   return (
     <Animated.View
       entering={sheetEnter(reduced)}
       exiting={sheetExit(reduced, dragged)}
       accessibilityViewIsModal
       onLayout={onLayout}
-      style={[style, { paddingBottom: insets.bottom + space[4] }, dragStyle]}
+      style={tall ? styles.tallSheet : styles.sheetBox}
     >
-      {children(handle)}
+      <Animated.View
+        style={[
+          styles.sheet,
+          style,
+          { paddingBottom: insets.bottom + space[4] },
+          dragStyle,
+        ]}
+      >
+        {children(handle)}
+      </Animated.View>
     </Animated.View>
   );
 }
@@ -442,12 +463,8 @@ export function BottomSheet({
       onDismiss={onDismiss}
       dismissible={!busy}
       handleGap={space[3]}
-      style={[
-        styles.sheet,
-        tall && styles.tallSheet,
-        { backgroundColor: colors['surface-1'] },
-        sheetShadow(colors),
-      ]}
+      tall={tall}
+      style={[{ backgroundColor: colors['surface-1'] }, sheetShadow(colors)]}
     >
       {(handle) => (
         <>
@@ -588,7 +605,6 @@ export function PlainSheet({
         dismissible
         handleGap={space[2]}
         style={[
-          styles.sheet,
           styles.actionSheet,
           { backgroundColor: colors['surface-1'] },
           sheetShadow(colors),
@@ -666,7 +682,6 @@ export function ActionSheet({
         handleGap={space[1]}
         // Chốt 21/11/2026: one sheet edge to edge and down to the screen bottom, nothing shows under it.
         style={[
-          styles.sheet,
           styles.actionSheet,
           { backgroundColor: colors['surface-1'] },
           sheetShadow(colors),
@@ -864,8 +879,9 @@ const styles = StyleSheet.create({
     gap: space[2],
   },
   columnActions: { gap: space[2] },
+  sheetBox: { maxHeight: '90%' },
   sheet: {
-    maxHeight: '90%',
+    flexShrink: 1,
     borderTopLeftRadius: radius.sheet,
     borderTopRightRadius: radius.sheet,
     paddingHorizontal: space[3],

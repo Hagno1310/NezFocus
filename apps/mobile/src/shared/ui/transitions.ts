@@ -4,8 +4,9 @@ import {
   FadeOut,
   Keyframe,
   ReduceMotion,
-  SlideInDown,
-  SlideOutDown,
+  withTiming,
+  type EntryAnimationsValues,
+  type ExitAnimationsValues,
 } from 'react-native-reanimated';
 import { motion } from '../theme';
 
@@ -22,20 +23,41 @@ export const fadeOut = FadeOut.duration(exitMs)
   .easing(exit)
   .reduceMotion(ReduceMotion.Never);
 
-export const sheetEnter = (reduced: boolean) =>
-  reduced
-    ? fadeIn
-    : SlideInDown.duration(motion.medium)
-        .easing(enter)
-        .reduceMotion(ReduceMotion.Never);
+const slide = (toValue: number, duration: number, easing: typeof enter) => {
+  'worklet';
+  return withTiming(toValue, {
+    duration,
+    easing,
+    reduceMotion: ReduceMotion.Never,
+  });
+};
+
+// Moves by the sheet's own height: SlideInDown travels a whole screen (a short sheet stays out of
+// view, then jumps in) and animates the layout instead of a transform.
+const slideUp = (values: EntryAnimationsValues) => {
+  'worklet';
+  return {
+    initialValues: { transform: [{ translateY: values.targetHeight }] },
+    animations: {
+      transform: [{ translateY: slide(0, motion.medium, enter) }],
+    },
+  };
+};
+const slideDown = (values: ExitAnimationsValues) => {
+  'worklet';
+  return {
+    initialValues: { transform: [{ translateY: 0 }] },
+    animations: {
+      transform: [{ translateY: slide(values.currentHeight, exitMs, exit) }],
+    },
+  };
+};
+
+export const sheetEnter = (reduced: boolean) => (reduced ? fadeIn : slideUp);
 
 // A sheet dragged down fades out: sliding would first snap it back to its rest position.
 export const sheetExit = (reduced: boolean, dragged: boolean) =>
-  reduced || dragged
-    ? fadeOut
-    : SlideOutDown.duration(exitMs)
-        .easing(exit)
-        .reduceMotion(ReduceMotion.Never);
+  reduced || dragged ? fadeOut : slideDown;
 
 // DESIGN.md › "Cả phòng thở ra": the new phase's label slides up 8 as the old one fades.
 export const phaseLabelIn = (reduced: boolean) =>

@@ -8,7 +8,7 @@ import { space, useTheme } from '../../../shared/theme';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { useChatClock } from '../../chat/hooks/useChatClock';
-import { Block, GroupHead } from '../components/GroupHead';
+import { GroupHead } from '../components/GroupHead';
 import { HistoryLines } from '../components/HistoryLines';
 import { useTaskHistory } from '../hooks/useTaskDetail';
 import { historyDayText } from '../taskText';
@@ -43,9 +43,9 @@ export function TaskHistoryScreen({
           renderItem={({ item }) => (
             <>
               <GroupHead label={historyDayText(t, item.day)} />
-              <Block style={styles.block}>
+              <View>
                 <HistoryLines entries={item.entries} stamp={(e) => e.time} />
-              </Block>
+              </View>
             </>
           )}
         />
@@ -62,6 +62,5 @@ export function TaskHistoryScreen({
 
 const styles = StyleSheet.create({
   screen: { flex: 1 },
-  block: { paddingVertical: space[2] },
   skeleton: { padding: space[3], gap: space[3] },
 });

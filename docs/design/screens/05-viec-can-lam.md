@@ -7,7 +7,7 @@ Tab Việc: mọi việc của mình từ mọi server, chi tiết một việc 
 - Hành vi chốt 19/10/2026 khi viết spec này: nhóm "7 ngày tới" thay "Tuần này"; nhóm "Đã xong" (7 ngày gần nhất — **thay bằng "giữ mọi việc" ở v1.9**); đổi trạng thái tự do, chạm ô ở danh sách = Xong kèm Hoàn tác; hạn mặc định 23:59, không đặt hạn đã qua; chỉ thêm việc từ Task Board; dòng phụ = hạn · tên server; trùng hạn xếp theo thời điểm tạo; chọn người: "Tôi" đầu, ẩn tài khoản chờ xóa; thao tác theo vai trò; Lịch sử mới nhất trên cùng (3 dòng + xem toàn bộ); offline vào outbox.
 - **(v1.9, CR-20, CR-21)** Hạn ở danh sách luôn có giờ; hàng Xong ghi lúc xong; đổi trạng thái gửi ngay, Hoàn tác là một lần đổi mới (DEC-41 sửa); nhóm Đã xong giữ mọi việc, 50 việc / lần (DEC-40 sửa); tìm việc theo tiêu đề; nhấn giữ hàng mở menu; hàng Người tạo ở chi tiết; mở chi tiết từ mục `task_assigned` của hộp thư (06).
 - Nhãn UI: tab "Việc", tiêu đề "Việc cần làm" (README › Thuật ngữ). Trạng thái task: "Cần làm" / "Đang làm" / "Xong" (cùng nhãn nhóm của Task Board ở 02 › S-HOME-03).
-- **(24/12/2026)** Danh sách tách rõ từng nhóm: mỗi nhóm là một khối `surface-1` rộng hết màn, hàng trong khối cách nhau bằng đường kẻ. Tiêu đề nhóm `headline` viết thường ("Quá hạn", "Hôm nay") kèm số việc trong viên tròn, thay cho "QUÁ HẠN — 1"; nhóm Đã xong có mũi tên mở ở bên phải. Các chỗ dưới đây ghi "QUÁ HẠN — 1" đọc theo dòng này. Frame trong `Des/nezfocus.pen` chưa vẽ lại.
+- **(24/12/2026)** Danh sách tách rõ từng nhóm: hàng trong nhóm cách nhau bằng đường kẻ, nền `bg` như các màn khác (28/12/2026: bỏ khối `surface-1`). Tiêu đề nhóm `headline` viết thường ("Quá hạn", "Hôm nay") kèm số việc trong viên tròn, thay cho "QUÁ HẠN — 1"; nhóm Đã xong có mũi tên mở ở bên phải. Các chỗ dưới đây ghi "QUÁ HẠN — 1" đọc theo dòng này. Frame trong `Des/nezfocus.pen` chưa vẽ lại.
 
 ## Quy ước chung của khu vực
 
@@ -118,14 +118,14 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 │ Nộp báo cáo giữa kỳ                      │  title-1, xuống dòng
 │ 📅 Hạn Thứ 6, 23/10 · 23:59              │  quá hạn mà chưa xong: "Quá hạn · 16/10 · 23:59" `danger`
 │ [● Cần làm | Đang làm | Xong]            │  SegmentedControl (C-20), trạng thái chung
-│ Mô tả                                    │  tên nhóm `headline`; mỗi nhóm một khối surface-1
+│ Mô tả                                    │  tên nhóm `headline`, cách nhóm trước 24; nền `bg`
 │ Mỗi người viết 2 chương, gộp file trước  │  body; trống thì "Chưa có mô tả" `text-tertiary`
 │ 20:00 thứ 5 để kịp đọc lại.              │
 │ Người được giao (2)                      │  số người trong viên surface-3
 │ (A) An (bạn)                             │  MemberRow · username (C-28, 22/10/2026)
 │     an.nguyen                            │
 │ (B) Bình                                 │
-│ [ Thêm người ] [ Rút khỏi việc này ]     │  Button · text, cuối khối
+│ [ Thêm người ] [ Rút khỏi việc này ]     │  Button · text, cuối nhóm
 │ Thông tin khác                           │
 │ ☺  Người tạo                      Bình › │  SettingsRow (C-15) → S-HOME-10
 │ #  Kênh        #viec-nhom · Ôn thi GT2 › │  SettingsRow nav → kênh
@@ -165,7 +165,7 @@ Không áp dụng: `error` (luôn có cache; lỗi tải lại dùng `Toast` "Kh
 Không áp dụng: `empty` (việc luôn có tiêu đề), `os-permission`.
 
 ### Checklist duyệt
-- [ ] 10 state (+ bản sáng và khung 360 của `assignee`); mọi state có thân việc đều có dòng Người tạo ở khối Thông tin khác.
+- [ ] 10 state (+ bản sáng và khung 360 của `assignee`); mọi state có thân việc đều có dòng Người tạo ở nhóm Thông tin khác.
 - [ ] Lịch sử khớp trạng thái hiện tại và Assignee hiện tại.
 - [ ] Chỉ hiện thao tác người xem có quyền (không hiện nút vô hiệu).
 
@@ -222,7 +222,7 @@ Không áp dụng: `loading` (form trống / dữ liệu có sẵn), `empty`, `f
 Bảng hỏi của #32, chủ dự án chọn theo khuyến nghị. Phần hành vi / API: `SRS_v1.2_change_notes.md` CR-28 #50.
 
 **Chi tiết việc (S-TASK-02)**
-- (28/12/2026) Xếp lại theo thứ tự thành viên cần đọc: tên việc và hạn, trạng thái, mô tả, người được giao, thông tin khác (người tạo, kênh), lịch sử; mỗi nhóm một khối như S-TASK-01. Quá hạn mà chưa xong thì hạn màu `danger` kèm chữ "Quá hạn" (thay chốt #166). Người tạo là một dòng, không username, không chấm trạng thái. Lịch sử là dòng thời gian (cả màn `history`, mỗi ngày một khối); chuyển sang Xong thì biểu tượng màu `success`.
+- (28/12/2026) Xếp lại theo thứ tự thành viên cần đọc: tên việc và hạn, trạng thái, mô tả, người được giao, thông tin khác (người tạo, kênh), lịch sử; nhóm tách bằng tên nhóm `headline` và khoảng cách, nền `bg` như các màn khác. Quá hạn mà chưa xong thì hạn màu `danger` kèm chữ "Quá hạn" (thay chốt #166). Người tạo là một dòng, không username, không chấm trạng thái. Lịch sử là dòng thời gian (cả màn `history`, mỗi ngày một nhóm); chuyển sang Xong thì biểu tượng màu `success`.
 - ⋯ có "Sửa" · "Sao chép link việc" · "Xóa việc"; "Sửa" và "Xóa việc" chỉ với người tạo / `MANAGE_TASKS`. Người chỉ xem vẫn có ⋯ với một mục "Sao chép link việc".
 - "Thêm người" mở cùng sheet chọn người của S-TASK-03 `assignee-picker`, chỉ liệt kê người chưa được giao; "Xong" lưu ngay, không Toast.
 - Gỡ người (`x`) và "Rút khỏi việc này": không hỏi lại, không Hoàn tác; `Toast` "Đã gỡ {Tên} khỏi việc" / "Đã rút khỏi việc". "Tôi làm" khi offline: `disabled` kèm dòng lý do như "Nhận việc".

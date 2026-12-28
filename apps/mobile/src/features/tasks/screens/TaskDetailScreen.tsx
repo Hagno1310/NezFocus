@@ -46,7 +46,7 @@ import { useMembers } from '../../servers/hooks/useMembers';
 import { useServerAccess } from '../../servers/hooks/useServerAccess';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import { AssigneePicker } from '../components/AssigneePicker';
-import { Block, GroupHead } from '../components/GroupHead';
+import { GroupHead } from '../components/GroupHead';
 import { HistoryLines } from '../components/HistoryLines';
 import { DeleteTaskDialog, TaskMenu } from '../components/TaskMenu';
 import { useTaskDetail, useTaskHistory } from '../hooks/useTaskDetail';
@@ -256,26 +256,26 @@ function Detail({
           </View>
         ) : null}
         {!can.status && (
-          <Block style={styles.facts}>
+          <View style={styles.facts}>
             <SettingsRow
               icon={Circle}
               label={t('tasks.status')}
               value={statusLabel(t, task.status)}
               chevron={false}
             />
-          </Block>
+          </View>
         )}
         <GroupHead label={t('tasks.descriptionGroup')} />
-        <Block style={styles.padded}>
+        <View style={styles.padded}>
           <Text color={task.description ? 'text-primary' : 'text-tertiary'}>
             {task.description || t('tasks.noDescription')}
           </Text>
-        </Block>
+        </View>
         <GroupHead
           label={t('tasks.assigneesGroup')}
           count={assignees.length || undefined}
         />
-        <Block>
+        <View>
           {assignees.length === 0 && (
             <Text color="text-secondary" style={styles.padded}>
               {t('tasks.unassigned')}
@@ -317,9 +317,9 @@ function Detail({
               )}
             </View>
           )}
-        </Block>
+        </View>
         <GroupHead label={t('tasks.moreGroup')} />
-        <Block style={styles.rows}>
+        <View style={styles.rows}>
           <Creator task={task} meId={meId} />
           <SettingsRow
             icon={Hash}
@@ -330,11 +330,11 @@ function Detail({
             })}
             onPress={() => onOpenChannel(task)}
           />
-        </Block>
+        </View>
         {entries.length > 0 && (
           <>
             <GroupHead label={t('tasks.historyGroup')} />
-            <Block style={styles.history}>
+            <View style={styles.history}>
               <HistoryLines
                 entries={entries.slice(0, HISTORY_SHORT)}
                 stamp={(e) =>
@@ -350,7 +350,7 @@ function Detail({
                   />
                 </View>
               )}
-            </Block>
+            </View>
           </>
         )}
       </ScrollView>
@@ -459,7 +459,6 @@ function Assignee({
       deleted={name === null}
       presence={name ? presence.status : undefined}
       variant="username"
-      surface="surface-1"
       onPress={
         name ? () => openMemberProfile(person.id, { serverId }) : undefined
       }
@@ -509,7 +508,7 @@ const styles = StyleSheet.create({
   // C-15: the screen sets the row padding.
   rows: { paddingHorizontal: space[3] },
   facts: { marginTop: space[2], paddingHorizontal: space[3] },
-  padded: { paddingHorizontal: space[3], paddingVertical: space[2] + space[1] },
+  padded: { paddingHorizontal: space[3] },
   history: { paddingVertical: space[2] },
   right: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   actions: {

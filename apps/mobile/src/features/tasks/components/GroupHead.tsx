@@ -1,13 +1,6 @@
 import { ChevronDown, ChevronRight } from 'lucide-react-native';
-import type { ReactNode } from 'react';
-import {
-  Pressable,
-  StyleSheet,
-  View,
-  type StyleProp,
-  type ViewStyle,
-} from 'react-native';
-import { radius, size, space, useTheme } from '../../../shared/theme';
+import { Pressable, StyleSheet, View } from 'react-native';
+import { radius, space, useTheme } from '../../../shared/theme';
 import { Icon } from '../../../shared/ui/Icon';
 import { Text } from '../../../shared/ui/Text';
 
@@ -56,33 +49,7 @@ export function GroupHead({
   );
 }
 
-// Edge to edge on `surface-1` like the groups of S-TASK-01.
-export function Block({
-  style,
-  children,
-}: {
-  style?: StyleProp<ViewStyle>;
-  children: ReactNode;
-}) {
-  const { colors } = useTheme();
-  return (
-    <View
-      style={[
-        styles.block,
-        { backgroundColor: colors['surface-1'], borderColor: colors.border },
-        style,
-      ]}
-    >
-      {children}
-    </View>
-  );
-}
-
 const styles = StyleSheet.create({
-  block: {
-    borderTopWidth: size.hairline,
-    borderBottomWidth: size.hairline,
-  },
   head: {
     flexDirection: 'row',
     alignItems: 'center',

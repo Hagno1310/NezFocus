@@ -50,9 +50,11 @@ describe('toFcmMessage (SRS 5.6)', () => {
     expect(message.data).toMatchObject({
       type: 'call',
       heading: call.title,
-      body: call.body,
+      detail: call.body,
     });
     expect(message.data).not.toHaveProperty('title');
+    // #338: expo-notifications turns a data `body` into `dataString`, which the app read as JSON.
+    expect(message.data).not.toHaveProperty('body');
   });
 });
 

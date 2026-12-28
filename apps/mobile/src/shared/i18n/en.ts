@@ -1034,6 +1034,7 @@ export const en: Strings = {
     soundAndVibrationHint:
       'Set Messages, Calls and Study reminders separately in your phone settings',
     logout: 'Log out',
+    usernameFixed: 'It can’t be changed after sign-up.',
     logoutTitle: 'Log out of this device?',
     logoutUnsent: 'Unsent messages on this device will be deleted.',
     cancel: 'Cancel',

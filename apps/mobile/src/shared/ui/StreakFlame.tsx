@@ -1,3 +1,4 @@
+import { Flame } from 'lucide-react-native';
 import { useId } from 'react';
 import Animated, {
   useAnimatedProps,
@@ -146,9 +147,12 @@ export function StreakFlame({
 
   if (!palette)
     return (
-      <Svg width={size} height={size} viewBox="0 0 24 24">
-        <Path d={flame(11, 17, 0)} fill={colors['text-tertiary']} />
-      </Svg>
+      // The still outline of our flame alone reads as a water drop.
+      <Flame
+        size={size}
+        color={colors['text-tertiary']}
+        fill={colors['text-tertiary']}
+      />
     );
 
   return (

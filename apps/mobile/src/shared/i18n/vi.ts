@@ -1030,6 +1030,7 @@ export const vi = {
     soundAndVibrationHint:
       'Chỉnh riêng cho Tin nhắn, Cuộc gọi, Nhắc học tập trong Cài đặt của máy',
     logout: 'Đăng xuất',
+    usernameFixed: 'Không đổi được sau khi tạo tài khoản.',
     logoutTitle: 'Đăng xuất khỏi thiết bị này?',
     logoutUnsent: 'Tin nhắn chưa gửi trên máy này sẽ bị xóa.',
     cancel: 'Hủy',

@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Pressable, StyleSheet, useWindowDimensions, View } from 'react-native';
 import { radius, space, useTheme, type ColorToken } from '../theme';
 import { Icon, type IconComponent } from './Icon';
@@ -19,8 +19,8 @@ export type NotificationRowVisual =
   | { kind: 'system'; icon: IconComponent };
 
 // C-31 NotificationRow: picture · title (≤ 2 lines, 600 when unread) · unread dot top right ·
-// body (≤ 2) · source (1 line) with the time at its right · optional buttons. The whole row is one
-// button; the buttons (`children`) stay separate elements.
+// body (≤ 2) · source (1 line) with the time at its right · optional buttons. The whole row,
+// around the buttons too, is one touch area; the buttons (`children`) stay separate elements.
 export function NotificationRow({
   visual,
   title,
@@ -60,16 +60,28 @@ export function NotificationRow({
       {body}
     </Text>
   );
+  // Two touch areas act as one: the outer takes the space around the buttons, the inner is what the
+  // screen reader stops at (an accessible outer would hide the buttons from it).
+  const [pressed, setPressed] = useState(false);
+  const touch = {
+    onPress,
+    onPressIn: () => setPressed(true),
+    onPressOut: () => setPressed(false),
+  };
   return (
-    <View style={styles.outer}>
+    <Pressable
+      accessible={false}
+      {...touch}
+      style={[
+        styles.outer,
+        pressed && { backgroundColor: colors['surface-2'] },
+      ]}
+    >
       <Pressable
         accessibilityRole="button"
         accessibilityLabel={label}
-        onPress={onPress}
-        style={({ pressed }) => [
-          styles.row,
-          pressed && { backgroundColor: colors['surface-2'] },
-        ]}
+        {...touch}
+        style={styles.row}
       >
         <Picture visual={visual} />
         <View style={styles.text}>
@@ -116,7 +128,7 @@ export function NotificationRow({
         </Text>
       )}
       <View style={[styles.divider, { backgroundColor: colors.border }]} />
-    </View>
+    </Pressable>
   );
 }
 

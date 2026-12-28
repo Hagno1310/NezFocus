@@ -22,6 +22,7 @@ Dành cho cả nhóm, kể cả người không tham gia deploy: vào server, xe
   - [5.3. App Android](#vh-5-3)
   - [5.4. Đổi cấu hình trong `.env.prod`](#vh-5-4)
   - [5.5. Quay về bản trước](#vh-5-5)
+  - [5.6. Trang giới thiệu](#vh-5-6)
 - [6. Tài khoản](#vh-6)
 - [7. Database](#vh-7)
   - [7.1. DBeaver (khuyên dùng)](#vh-7-1)
@@ -63,6 +64,7 @@ Trên server, mọi thứ nằm ở `/home/deploy/nezfocus` (bản clone của r
 | `infra/seaweedfs/s3.prod.json` | Khóa của kho tệp (không có trong git)            |
 | `infra/admin-dist/`            | Web quản trị đã build (không có trong git)       |
 | `infra/download/nezfocus.apk`  | APK cho nút tải ở trang mời (không có trong git) |
+| `infra/landing/`               | Trang giới thiệu (không có trong git, mục 5.6)   |
 | `infra/update.sh`              | Đưa bản `main` mới nhất lên (mục 5)              |
 | `infra/backup/backup.sh`       | Backup, cron chạy 3:30 sáng mỗi ngày             |
 | `/home/deploy/backups/`        | Bản backup, giữ 7 ngày                           |
@@ -197,6 +199,16 @@ dc up -d backend
 ```
 
 Migration không chạy ngược: bản mới đã đổi bảng (xóa / đổi tên cột) thì bản cũ có thể lỗi theo. Khi đó sửa tiến (PR sửa lỗi) thay vì quay lui. Sửa xong nhớ đặt lại `BACKEND_IMAGE=…:latest`.
+
+### <a id="vh-5-6"></a>5.6. Trang giới thiệu
+
+Trang giới thiệu (`apps/landing/prototype/`) nằm ở gốc domain app: `https://nezfocus.campusgig.tech/`. Đây là file tĩnh đã đóng gói sẵn, không cần build. Caddy chỉ trả file ở `/`, `/img/`, `/fonts/`, `/shots/`, `/scene.bundle.js`, `robots.txt` và `sitemap.xml`; các đường dẫn khác (`/invite/...`, `/terms`, `/privacy`, `/nezfocus.apk`) vẫn như cũ. Mỗi lần trang đổi, **trên máy mình**, ở thư mục repo, trên `main` mới nhất:
+
+```sh
+scp -r apps/landing/prototype/. nezfocus-vps:nezfocus/infra/landing/
+```
+
+Không cần khởi động lại gì. Nút tải trên trang trỏ tới `/nezfocus.apk`, nên có bản app mới chỉ cần chép APK như mục 5.3. Lần đầu: chép file trước rồi mới chạy `update.sh` (nếu chưa có `infra/landing/` thì Docker tạo một thư mục rỗng do root sở hữu).
 
 ## <a id="vh-6"></a>6. Tài khoản
 

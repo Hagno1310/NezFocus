@@ -70,6 +70,8 @@ services:
       - ./admin-dist:/srv/admin:ro
       # The preview APK behind APP_DOWNLOAD_URL (CR-32), copied by hand like admin-dist.
       - ./download:/srv/download:ro
+      # apps/landing/prototype, copied by hand like admin-dist (docs/van-hanh.md 5.6).
+      - ./landing:/srv/landing:ro
       - caddy_data:/data
     depends_on: [backend]
 

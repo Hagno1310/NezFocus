@@ -67,7 +67,7 @@ describe('Admin audit log (e2e)', () => {
   const ownDay = async (hour = 21, last = false) => {
     const today = last
       ? addDays(await lastDay(), 2)
-      : addDays('2040-01-01', randomInt(0, 20_000));
+      : addDays('2110-01-01', randomInt(0, 20_000)); // past admin-overview's days (2040 to 2095)
     now = vn(today, hour);
     const signed = await signInAdmin(app);
     const get = (query: string) =>

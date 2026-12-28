@@ -45,7 +45,7 @@ export function useActiveRooms() {
   const home = useStore(homeStore);
   const meId = useStore(sessionStore, (s) => s.user?.id ?? '');
   const byUser = useStore(friendsStore, (s) => s.byUser);
-  const now = useNow(1000).getTime();
+  const now = useNow(Object.keys(byChannel).length ? 1000 : null).getTime();
 
   const friendIds = useMemo(
     () =>

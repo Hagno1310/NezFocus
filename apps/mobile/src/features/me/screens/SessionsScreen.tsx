@@ -16,7 +16,7 @@ import {
 } from '../../../domain/account/sessions';
 import { size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
-import { Skeleton } from '../../../shared/ui/Feedback';
+import { LoadError, Skeleton } from '../../../shared/ui/Feedback';
 import { Icon } from '../../../shared/ui/Icon';
 import { Dialog } from '../../../shared/ui/Overlay';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
@@ -105,8 +105,10 @@ export function SessionsScreen({ onBack }: { onBack: () => void }) {
       <ScreenHeader title={t('me.sessions')} onBack={onBack} />
       <ConnectionBanner />
       <ScrollView contentContainerStyle={styles.content}>
-        {sessions.isPending ? (
+        {sessions.isPending || (!sessions.data && sessions.isFetching) ? (
           <Skeleton width="100%" height={size.settingsRow} />
+        ) : sessions.isLoadingError ? (
+          <LoadError onRetry={sessions.refetch} />
         ) : (
           <>
             <SectionLabel>{t('me.thisDevice')}</SectionLabel>

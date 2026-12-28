@@ -89,7 +89,7 @@ export function useRoomLines(): (channelId: string) => RoomLine | null {
   const { t } = useTranslation();
   const byChannel = useStore(roomSessionsStore, (s) => s.byChannel);
   const offsetMs = useStore(roomSessionsStore, (s) => s.offsetMs);
-  const now = useNow(1000).getTime();
+  const now = useNow(Object.keys(byChannel).length ? 1000 : null).getTime();
   return (channelId) => {
     const f = byChannel[channelId];
     if (!f) return null;

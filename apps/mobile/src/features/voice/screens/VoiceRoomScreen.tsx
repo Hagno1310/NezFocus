@@ -172,6 +172,9 @@ export function VoiceRoomScreen({
   );
 
   const act = useRoomAction();
+  const actFailed = {
+    onError: () => showToast({ message: t('room.confirm.failed') }),
+  };
   const hasSessionElsewhere = useStore(
     roomSessionsStore,
     (s) =>
@@ -464,10 +467,13 @@ export function VoiceRoomScreen({
         icon={paused ? Play : Pause}
         label={t(paused ? 'study.resume' : 'study.pause')}
         onPress={() =>
-          act.mutate({
-            id: session.id,
-            action: { action: paused ? 'resume' : 'pause' },
-          })
+          act.mutate(
+            {
+              id: session.id,
+              action: { action: paused ? 'resume' : 'pause' },
+            },
+            actFailed,
+          )
         }
       />
     );
@@ -767,14 +773,19 @@ export function VoiceRoomScreen({
           }
           onSkip={() => {
             setControlling(false);
-            act.mutate({ id: session.id, action: { action: 'skip' } });
+            act.mutate(
+              { id: session.id, action: { action: 'skip' } },
+              actFailed,
+            );
           }}
           onEdit={() => {
             setControlling(false);
+            act.reset(); // an earlier failure is not this sheet's
             setEditing(true);
           }}
           onStop={() => {
             setControlling(false);
+            act.reset();
             setConfirm({ kind: 'stop' });
           }}
           onDismiss={() => setControlling(false)}
@@ -787,6 +798,7 @@ export function VoiceRoomScreen({
           mode="edit"
           initial={session.next_cycle_config ?? session.cycle_config}
           loading={act.isPending}
+          error={act.isError ? t('room.confirm.failed') : null}
           onSubmit={(cycle_config) =>
             act.mutate(
               { id: session.id, action: { action: 'config', cycle_config } },
@@ -830,7 +842,11 @@ export function VoiceRoomScreen({
         }
         // Frames S-ROOM-05 / S-ROOM-06: the two buttons side by side.
         row
-        error={act.isError ? t('room.confirm.failed') : null}
+        error={
+          confirm?.kind === 'stop' && act.isError
+            ? t('room.confirm.failed')
+            : null
+        }
         confirm={
           confirm?.kind === 'solo-join' || confirm?.kind === 'solo-start'
             ? {

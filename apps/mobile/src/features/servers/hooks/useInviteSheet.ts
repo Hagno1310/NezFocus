@@ -16,6 +16,7 @@ import {
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { firstTextChannel } from '../../../domain/servers/createServer';
 import { homeStore } from '../../../domain/servers/homeStore';
+import { showToast } from '../../../shared/ui/Toast';
 import { useOnline } from '../../gateway/hooks/useOnline';
 
 export type InviteSheetState =
@@ -128,6 +129,11 @@ export function useInviteSheet(serverId: string) {
       setBusy(false);
       // A failed revoke leaves the link as it was; the server still accepts it.
       if (result.ok) setState('revoked');
+      else
+        showToast({
+          message: t('servers.moderation.failed'),
+          overOverlay: true,
+        });
     },
   };
 }

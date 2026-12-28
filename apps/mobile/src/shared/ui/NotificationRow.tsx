@@ -18,8 +18,8 @@ export type NotificationRowVisual =
     }
   | { kind: 'system'; icon: IconComponent };
 
-// C-31 NotificationRow: picture · title (≤ 2 lines, 600 when unread) · time top right with the
-// unread dot under it · body (≤ 2) · source (1 line) · optional buttons. The whole row is one
+// C-31 NotificationRow: picture · title (≤ 2 lines, 600 when unread) · unread dot top right ·
+// body (≤ 2) · source (1 line) with the time at its right · optional buttons. The whole row is one
 // button; the buttons (`children`) stay separate elements.
 export function NotificationRow({
   visual,
@@ -50,6 +50,16 @@ export function NotificationRow({
   const label = [unread ? unreadLabel + title : title, body, source, time]
     .filter(Boolean)
     .join(', ');
+  const bodyText = !!body && (
+    <Text
+      variant="body-sm"
+      color="text-secondary"
+      numberOfLines={2}
+      style={styles.body}
+    >
+      {body}
+    </Text>
+  );
   return (
     <View style={styles.outer}>
       <Pressable
@@ -71,37 +81,28 @@ export function NotificationRow({
             >
               {title}
             </Text>
-            <View style={styles.right}>
-              <Text variant="label" color="text-tertiary">
-                {time}
-              </Text>
-              {unread && (
-                <View
-                  style={[styles.dot, { backgroundColor: colors.primary }]}
-                />
-              )}
-            </View>
+            {unread && (
+              <View style={[styles.dot, { backgroundColor: colors.primary }]} />
+            )}
           </View>
-          {!!body && (
-            <Text
-              variant="body-sm"
-              color="text-secondary"
-              numberOfLines={2}
-              style={[styles.body, unread && styles.besideDot]}
-            >
-              {body}
+          {!!source && bodyText}
+          <View style={styles.last}>
+            {source ? (
+              <Text
+                variant="label"
+                color="text-tertiary"
+                numberOfLines={1}
+                style={styles.grow}
+              >
+                {source}
+              </Text>
+            ) : (
+              <View style={styles.grow}>{bodyText}</View>
+            )}
+            <Text variant="label" color="text-tertiary">
+              {time}
             </Text>
-          )}
-          {!!source && (
-            <Text
-              variant="label"
-              color="text-tertiary"
-              numberOfLines={1}
-              style={unread && styles.besideDot}
-            >
-              {source}
-            </Text>
-          )}
+          </View>
         </View>
       </Pressable>
       {children && (
@@ -181,17 +182,9 @@ const styles = StyleSheet.create({
   text: { flex: 1, minWidth: 0, gap: 2 },
   top: { flexDirection: 'row', alignItems: 'flex-start', gap: space[2] },
   title: { flex: 1, minWidth: 0 },
-  right: { alignItems: 'flex-end', gap: space[1], paddingTop: 2 },
-  // Positioned so it doesn't push the lines below down.
-  dot: {
-    position: 'absolute',
-    top: '100%',
-    marginTop: space[1],
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  besideDot: { paddingRight: space[3] },
+  dot: { marginTop: space[2], width: 8, height: 8, borderRadius: 4 },
+  last: { flexDirection: 'row', alignItems: 'flex-end', gap: space[2] },
+  grow: { flex: 1, minWidth: 0 },
   body: { marginTop: 2 },
   actions: {
     flexDirection: 'row',

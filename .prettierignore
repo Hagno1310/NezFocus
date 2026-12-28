@@ -24,3 +24,6 @@ docs/api/openapi.json
 
 # Sinh bằng pnpm ac-coverage (scripts/ac-coverage.mjs)
 docs/do-phu-ac.md
+
+# Trang giới thiệu bản thử, có tệp đóng gói sẵn
+apps/landing/prototype/

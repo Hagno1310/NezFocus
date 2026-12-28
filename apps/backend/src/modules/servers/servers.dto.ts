@@ -94,6 +94,7 @@ export const toRoleResponse = (r: RoleRow): RoleResponse => ({
   permissions: toPermissionBitmap(r.permissions),
   position: r.position,
   is_mentionable: r.isMentionable,
+  color: r.color,
 });
 
 export const toServerResponse = (s: FullServer): ServerResponse => ({

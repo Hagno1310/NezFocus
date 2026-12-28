@@ -6,6 +6,7 @@ import {
   type PermissionRole,
 } from '../permissions/permissions.js';
 import { SnowflakeId } from '../snowflake.js';
+import { ROLE_COLORS } from './role-colors.js';
 import { RoleName } from './role-names.js';
 
 // Paths are relative to /api/v1 (SRS 5.3 Role). Hierarchy (8.5.2): a caller who is not the
@@ -23,14 +24,24 @@ export const RoleRoutes = {
 // REQ-ROLE-01: at most 250 roles per server, @everyone included.
 export const MAX_ROLES_PER_SERVER = 250;
 
-// REQ-ROLE-01 (v1.7): name, permissions and is_mentionable; colour and hoist are v1.x and
-// never sent.
+// 0 = no colour.
+const RoleColor = z
+  .number()
+  .int()
+  .refine(
+    (c) => c === 0 || (ROLE_COLORS as readonly number[]).includes(c),
+    'not a role colour',
+  );
+
+// REQ-ROLE-01: name, permissions, is_mentionable and colour (CR-34); hoist is v1.x and never
+// sent.
 export const RoleResponse = z.object({
   id: SnowflakeId, // @everyone has the server's id
   name: z.string(),
   permissions: PermissionBitmap,
   position: z.number().int(), // @everyone = 0, higher = more senior
   is_mentionable: z.boolean(),
+  color: z.number().int().optional(), // a server older than CR-34 leaves it out
 });
 export type RoleResponse = z.infer<typeof RoleResponse>;
 
@@ -40,9 +51,12 @@ export const RoleListResponse = z.array(
 );
 export type RoleListResponse = z.infer<typeof RoleListResponse>;
 
-// A new role has no permission and sits right below the creator's highest role (the Owner
-// or someone with no role: at the top).
-export const CreateRoleRequest = z.object({ name: RoleName });
+// A new role starts with newRolePermissions and sits right below the creator's highest role
+// (the Owner or someone with no role: at the top).
+export const CreateRoleRequest = z.object({
+  name: RoleName,
+  color: RoleColor.optional(),
+});
 export type CreateRoleRequest = z.infer<typeof CreateRoleRequest>;
 
 // `permissions` is the whole bitmap; the backend keeps the hidden bits (keepHiddenPermissions).
@@ -51,6 +65,7 @@ export const UpdateRoleRequest = z
     name: RoleName.optional(),
     permissions: DefinedPermissionBitmap.optional(),
     is_mentionable: z.boolean().optional(),
+    color: RoleColor.optional(),
   })
   .refine((body) => Object.keys(body).length > 0, 'nothing to update');
 export type UpdateRoleRequest = z.infer<typeof UpdateRoleRequest>;

@@ -27,6 +27,7 @@ import {
 import { space } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
 import { Banner, SystemBanner } from '../../../shared/ui/Feedback';
+import { AuthHero } from '../components/AuthHero';
 import { PendingDeletionDialog } from '../components/PendingDeletionDialog';
 import { SuspendedDialog } from '../components/SuspendedDialog';
 import { PendingInviteBanner } from '../components/PendingInviteBanner';
@@ -207,8 +208,15 @@ export function SignInScreen({ navigation, route }: Props) {
       }
       banner={banner}
     >
+      <AuthHero
+        mood="wink"
+        people={[1, 0, 3]}
+        greeting={t('auth.signIn.greeting')}
+      />
       {!passwordMode && (
-        <Text color="text-secondary">{t('auth.signIn.otpBody')}</Text>
+        <Text color="text-secondary" style={styles.center}>
+          {t('auth.signIn.otpBody')}
+        </Text>
       )}
       <TextField
         ref={emailInput}
@@ -300,6 +308,7 @@ export function SignInScreen({ navigation, route }: Props) {
 }
 
 const styles = StyleSheet.create({
+  center: { textAlign: 'center' },
   passwordBlock: { gap: space[2] },
   forgot: { alignItems: 'flex-end' },
 });

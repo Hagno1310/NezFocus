@@ -178,7 +178,11 @@ export function CreateServerScreen({
                 accessibilityLabel={t('servers.create.addPhoto')}
                 disabled={create.pending}
                 onPress={() => void pickIcon()}
-                style={[styles.picker, { borderColor: colors['border-input'] }]}
+                style={({ pressed }) => [
+                  styles.picker,
+                  { borderColor: colors['border-input'] },
+                  pressed && { backgroundColor: colors['overlay-pressed'] },
+                ]}
               >
                 {icon ? (
                   <Image
@@ -278,11 +282,15 @@ function TemplateCard({
       accessibilityState={{ checked: selected }}
       accessibilityLabel={`${title}. ${body}`}
       onPress={onPress}
-      style={[
+      style={({ pressed }) => [
         styles.card,
         {
           borderColor: selected ? colors.primary : colors.border,
-          backgroundColor: selected ? colors['surface-1'] : undefined,
+          backgroundColor: pressed
+            ? colors['overlay-pressed']
+            : selected
+              ? colors['surface-1']
+              : undefined,
         },
       ]}
     >

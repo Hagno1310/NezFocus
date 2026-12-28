@@ -332,7 +332,9 @@ export function TaskFormScreen({
           set({ due });
           // DEC-42: shown as soon as the sheet closes on a passed moment.
           setDueError(
-            !!due && passed(zonedMoment(due.date, due.time, timeZone)),
+            !!due &&
+              dueChanged(old, dueAtOf(due, timeZone)) &&
+              passed(zonedMoment(due.date, due.time, timeZone)),
           );
         }}
       />

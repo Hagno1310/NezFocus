@@ -71,9 +71,11 @@ export const roleShape = (r: {
   permissions: bigint;
   position: number;
   isMentionable: boolean;
+  color: number;
 }) => ({
   name: r.name,
   permissions: r.permissions.toString(),
   position: r.position,
   is_mentionable: r.isMentionable,
+  color: r.color,
 });

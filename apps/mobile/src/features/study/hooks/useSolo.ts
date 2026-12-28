@@ -175,15 +175,17 @@ export function useCloseSolo() {
 }
 
 // 250 ms: countdown digits turn on the backend's second, so a 1 s tick could lag by up to a second.
-export function useNow(ms = 250) {
+// null: nothing on screen needs the clock, so no tick.
+export function useNow(ms: number | null = 250) {
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {
+    if (ms === null) return;
     let id: ReturnType<typeof setTimeout>;
     const tick = () => {
       setNow(new Date());
       id = setTimeout(tick, ms - (Date.now() % ms));
     };
-    id = setTimeout(tick, ms - (Date.now() % ms));
+    tick(); // the last value may be from before a pause
     return () => clearTimeout(id);
   }, [ms]);
   return now;

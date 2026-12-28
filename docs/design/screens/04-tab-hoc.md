@@ -105,7 +105,7 @@ Mọi Study Room đang có phiên học trong các server của user mà user c�
 | `long-cycle` 🆕 | Kiểm chữ dài: chu kỳ dài nhất có nghỉ dài | "Chu kỳ 120/30 · nghỉ dài 60" |
 | `many-rooms` 🆕 | 5 phòng: 3 hàng theo ví dụ ở mục Sắp xếp (Phòng học im lặng, Phòng ôn tập 2 — 2 phòng cùng server Ôn thi GT2 — rồi Phòng thảo luận nhóm) + `Button · text` "Xem tất cả (5)"; tiêu đề "5 phòng" | → S-STUDY-06 |
 | `no-active-rooms` | Mục phòng thành `EmptyState · inline` (không mascot) | "Chưa có phòng nào đang học" · "Vào một Phòng học và bấm Bắt đầu phiên học, hoặc học một mình bên dưới." |
-| `no-server` | User chưa ở server nào: mục phòng thành `EmptyState · inline` | "Bạn chưa ở server nào" · nút `secondary` "Tạo Study Server" |
+| `no-server` | User chưa ở server nào: mục phòng thành `EmptyState · inline` | "Bạn chưa ở server nào" · nút `secondary` "Tạo server học nhóm" |
 | `never-studied` | Chưa từng học: mục "Tuần này" thành `EmptyState` có Runtime neutral 96. Màn chỉ có **một** nút primary là "Bắt đầu" của khối Solo; nút của EmptyState là `Button · secondary` (chốt 22/10/2026) | "Chưa có phút học nào" · "Học 15 phút để bắt đầu chuỗi ngày đầu tiên." · "Bắt đầu Tập trung 25 phút" (SRS 3.5) → mở Solo với 25/5 |
 | `streak-zero` | Hôm qua không đủ 15 phút: số streak "0"; dòng phụ trung tính, **không mascot**; thanh "Hôm nay 0 / 15 phút" rỗng; biểu đồ (T7 10, CN 0) có vạch 15 phút nằm trên cột T7 | "Học 15 phút hôm nay để bắt đầu chuỗi mới" |
 | `solo-running` | User đang Solo (50/10, còn 32:10 lúc 21:47): khối Solo thành `PhaseBadge · S · list` "Tập trung · còn 32 phút" + nút `secondary` "Mở" (v1.9, CR-23: ghi phút, không đếm giây); `MiniPlayer · solo` "Tập trung 32:10"; khối "Tuần này" theo nhánh Solo: CN 31 phút (14 + 17), tuần 4 giờ 21 phút, "Hôm nay 31 phút · đã đủ 15 phút" | Tạm dừng: "Tạm dừng"; đang chờ: "Hết giờ nghỉ · còn 8 phút để học tiếp" + "Mở" (03 › S-ROOM-08 `solo-waiting`) |
@@ -131,7 +131,7 @@ Mọi Study Room đang có phiên học trong các server của user mà user c�
 - [ ] Khối Solo đang chạy không có số đếm giây (chỉ `MiniPlayer` đếm giây).
 
 ### Chốt khi làm code
-- (29/11/2026, đồng bộ frame) `no-server`: `EmptyState · inline` chỉ có tiêu đề "Bạn chưa ở server nào" và `Button · secondary` "Tạo Study Server", không có câu mô tả.
+- (29/11/2026, đồng bộ frame) `no-server`: `EmptyState · inline` chỉ có tiêu đề "Bạn chưa ở server nào" và `Button · secondary` "Tạo server học nhóm", không có câu mô tả.
 - (29/11/2026, đồng bộ frame) `cycle-sheet`: nút chính "Bắt đầu" không có icon (nút "Bắt đầu" của khối Học một mình vẫn có «play»).
 - (29/11/2026, đồng bộ frame) Avatar bạn bè chồng trong hàng phòng cỡ **20** (C-13 › Cỡ "20 (chồng trong hàng)", như code `RoomRows`); thang avatar không có cỡ 22. Dòng "{N} bạn đang học lúc này" của S-STUDY-02 vẫn 24 (chốt 20/11/2026).
 - (29/11/2026, đồng bộ frame) Lựa chọn chu kỳ ở `cycle-sheet` và S-STUDY-02 `edit-cycle-sheet` là `SegmentedControl`, số Unbounded 600, ghi chú `text-secondary` (03 › S-ROOM-03 › Chốt khi làm code).

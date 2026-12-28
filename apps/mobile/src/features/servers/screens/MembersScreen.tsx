@@ -6,8 +6,9 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStore } from 'zustand';
 import { gatewayStore } from '../../../domain/gateway/gatewayStore';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { size, space, useTheme } from '../../../shared/theme';
-import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
+import { LoadError, Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SectionLabel } from '../../../shared/ui/SectionLabel';
 import { Text } from '../../../shared/ui/Text';
@@ -35,7 +36,8 @@ export function MembersScreen({
   const access = useServerAccess(serverId);
   const listLoaded = useServerListLoaded();
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const members = useMembers(serverId);
   const [query, setQuery] = useState('');
 
@@ -48,6 +50,7 @@ export function MembersScreen({
   }, [lost]);
   if (!access) return null;
 
+  const loadError = members.isLoadingError && !members.isFetching;
   const all = members.data ?? [];
   const searching = query.trim().length > 0;
   const shown = all.filter((m) => matchesMember(m, query));
@@ -75,6 +78,8 @@ export function MembersScreen({
                 ? t('servers.members.results', { count: shown.length })
                 : t('servers.members.count', { count: all.length })}
             </SectionLabel>
+          ) : loadError ? (
+            <LoadError onRetry={members.refetch} />
           ) : (
             <View style={styles.loading}>
               {Array.from({ length: 8 }, (_, i) => (

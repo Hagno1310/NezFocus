@@ -1,9 +1,12 @@
 import type { INestApplication } from '@nestjs/common';
 import {
   ChannelRoutes,
+  DEFAULT_EVERYONE_PERMISSIONS,
   ErrorCode,
+  HIDDEN_ROLE_PERMISSIONS,
   MAX_ROLES_PER_SERVER,
   Permission as P,
+  ROLE_COLORS,
   RoleRoutes,
   ServerRoutes,
   toPermissionBitmap,
@@ -154,18 +157,24 @@ describe('Roles (e2e)', () => {
         .where(eq(roles.id, BigInt(id)))
     )[0]?.position;
 
-  it('a new role has no permission and goes right below the creator’s highest role', async () => {
+  it('a new role starts with the everyday permissions, takes a colour, and goes right below the creator’s highest role', async () => {
     const s = await sampleServer();
     expect(
       [s.dieuPhoi, s.truongNhom, s.quanTri].map((r) => r.position),
     ).toEqual([1, 2, 3]);
     const made = (
-      await s.tuan.post(s.list).send({ name: 'Nhóm ôn đề' }).expect(201)
+      await s.tuan
+        .post(s.list)
+        .send({ name: 'Nhóm ôn đề', color: ROLE_COLORS[2] })
+        .expect(201)
     ).body as RoleResponse;
     expect(made).toMatchObject({
-      permissions: '0',
+      permissions: toPermissionBitmap(
+        DEFAULT_EVERYONE_PERMISSIONS & ~HIDDEN_ROLE_PERMISSIONS,
+      ),
       position: 3,
       is_mentionable: false,
+      color: ROLE_COLORS[2],
     });
     expect(await positionOf(s.quanTri.id)).toBe(4);
     expect(events.map((e) => e.t)).toEqual([

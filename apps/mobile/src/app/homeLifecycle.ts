@@ -1,4 +1,5 @@
 import { Hash } from 'lucide-react-native';
+import { localMessages } from '../data/messages';
 import { serverRepository } from '../data/servers';
 import { homePrefs } from '../data/servers/homePrefs';
 import { dmView } from '../domain/dm/dmStore';
@@ -11,6 +12,7 @@ import {
   homeStore,
   openChannel,
   resetHome,
+  selectServer,
   setServerDetail,
   setCollapsed,
 } from '../domain/servers/homeStore';
@@ -44,7 +46,21 @@ export function startHomeLifecycle() {
       .finally(() => fetching.delete(serverId));
   };
 
+  // SRS 3.1: launch reopens the channel seen last. Read once per sign-in, before any default.
+  let last: { serverId: string; channelId: string } | null = null;
+  let restore: 'todo' | 'reading' | 'done' = 'todo';
+  const readLast = async () => {
+    restore = 'reading';
+    last = await localMessages.lastChannel().catch(() => null);
+    restore = 'done';
+    const s = homeStore.getState();
+    const known = last && s.servers?.some((x) => x.id === last!.serverId);
+    if (known && !s.open) selectServer(last!.serverId);
+    sync(homeStore.getState());
+  };
+
   const sync = (s: HomeState, prev?: HomeState) => {
+    if (s.servers?.length && restore === 'todo') void readLast();
     // The shown server, and the one of the open channel (its name heads the channel screen).
     for (const serverId of new Set([s.selectedServerId, s.open?.serverId]))
       if (serverId && !s.channels[serverId] && !fetching.has(serverId))
@@ -63,20 +79,26 @@ export function startHomeLifecycle() {
     ) {
       void homePrefs.setCollapsed(id, s.collapsed[id]!);
     }
-    // Signed in with servers but nothing open yet: the first text channel of the shown server.
+    // Signed in with servers but nothing open yet: the last one, else the first text channel.
     // Not over a DM a link or push opened at launch (it would close it, dmLifecycle).
     const channels = s.channels[id];
     const first =
+      restore === 'done' &&
       !s.open &&
       !dmView.getState().open &&
       channels &&
-      firstTextChannel(channels);
+      (channels.find((c) => c.id === last?.channelId && c.type === 'text') ??
+        firstTextChannel(channels));
     if (first) openChannel({ serverId: id, channelId: first.id });
   };
   const stopStore = homeStore.subscribe(sync);
 
   const stopSession = sessionStore.subscribe((s, prev) => {
-    if (prev.status === 'signed-in' && s.status !== 'signed-in') resetHome();
+    if (prev.status === 'signed-in' && s.status !== 'signed-in') {
+      restore = 'todo';
+      last = null;
+      resetHome();
+    }
   });
 
   return () => {

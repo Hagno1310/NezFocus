@@ -113,6 +113,7 @@ function ServerHead({
   onServerMenu: () => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const subtitle =
     server.template === 'study_server'
       ? t('servers.drawer.subtitleStudy', { count: server.member_count })
@@ -125,19 +126,24 @@ function ServerHead({
         accessibilityRole="button"
         accessibilityLabel={reports.label}
         onPress={onServerMenu}
-        style={styles.headRow}
+        style={({ pressed }) => [
+          styles.headButton,
+          pressed && { backgroundColor: colors['overlay-pressed'] },
+        ]}
       >
-        <View style={[styles.flex, styles.headName]}>
-          <Text variant="headline" numberOfLines={1} style={styles.shrink}>
-            {server.name}
-          </Text>
-          <Badge count={reports.count} tone="neutral" />
+        <View style={styles.headRow}>
+          <View style={[styles.flex, styles.headName]}>
+            <Text variant="headline" numberOfLines={1} style={styles.shrink}>
+              {server.name}
+            </Text>
+            <Badge count={reports.count} tone="neutral" />
+          </View>
+          <Icon as={ChevronDown} size="base" color="text-secondary" />
         </View>
-        <Icon as={ChevronDown} size="base" color="text-secondary" />
+        <Text variant="label" color="text-tertiary" numberOfLines={1}>
+          {subtitle}
+        </Text>
       </Pressable>
-      <Text variant="label" color="text-tertiary" numberOfLines={1}>
-        {subtitle}
-      </Text>
       {onInvite && (
         <View style={styles.invite}>
           <Button
@@ -169,6 +175,7 @@ function CategoryHeader({
   onAdd?: () => void;
 }) {
   const { t } = useTranslation();
+  const { colors } = useTheme();
   const title = name.toLocaleUpperCase('vi');
   return (
     <Pressable
@@ -178,7 +185,10 @@ function CategoryHeader({
       onPress={onPress}
       onLongPress={onLongPress ?? onPress}
       disabled={!onPress}
-      style={styles.category}
+      style={({ pressed }) => [
+        styles.category,
+        pressed && { backgroundColor: colors['overlay-pressed'] },
+      ]}
     >
       <Icon
         as={collapsed ? ChevronRight : ChevronDown}
@@ -577,16 +587,24 @@ const styles = StyleSheet.create({
   },
   list: { paddingVertical: space[2] + space[1], paddingHorizontal: space[2] },
   head: {
-    paddingTop: space[1],
     paddingHorizontal: space[2],
     paddingBottom: space[2],
+  },
+  // Name and member count are one target: the name alone is too short for 48.
+  headButton: {
+    minHeight: size.touch,
+    justifyContent: 'center',
+    paddingTop: space[1],
     gap: space[1] / 2,
+    borderRadius: radius.input,
   },
   headRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   headName: { flexDirection: 'row', alignItems: 'center', gap: space[2] },
   shrink: { flexShrink: 1 },
   invite: { paddingTop: space[2], alignItems: 'flex-start' },
   category: {
+    minHeight: size.touch,
+    borderRadius: radius.input,
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[1],

@@ -1,4 +1,8 @@
-import { DEFAULT_EVERYONE_PERMISSIONS, ErrorCode } from '@nezfocus/shared';
+import {
+  DEFAULT_EVERYONE_PERMISSIONS,
+  ErrorCode,
+  ROLE_COLORS,
+} from '@nezfocus/shared';
 import { describe, expect, it } from 'vitest';
 import {
   createFakeServerRepository,
@@ -158,8 +162,12 @@ describe('FakeServerRepository channels (REQ-SRV-02)', () => {
       ['@everyone', 24],
     ]);
     expect((await fresh.getServer('100')).me.role_ids).toEqual([roles[1]!.id]);
-    const created = await fresh.createRole('100', { name: 'Thư ký' });
-    expect(created).toMatchObject({ position: 4, permissions: '0' });
+    const created = await fresh.createRole('100', {
+      name: 'Thư ký',
+      color: ROLE_COLORS[0],
+    });
+    expect(created).toMatchObject({ position: 4, color: ROLE_COLORS[0] });
+    expect(created.permissions).not.toBe('0');
     const field = (p: Promise<unknown>) =>
       p.catch(
         (e: { code?: number; errors?: Record<string, { code: string }[]> }) =>

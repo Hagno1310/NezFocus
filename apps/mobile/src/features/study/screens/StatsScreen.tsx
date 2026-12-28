@@ -75,7 +75,6 @@ import {
 
 type T = TFunction;
 
-const NBSP = String.fromCharCode(0xa0);
 // 4-week grid: reached days in three shades of `primary` (15–44, 45–89, 90+ minutes).
 const LEVEL_OPACITY = { 1: 0.35, 2: 0.65, 3: 1 } as const;
 
@@ -283,11 +282,9 @@ function Current({ stats }: { stats: StudyStatsResponse }) {
         <StreakFlame size={size.icon.xl} streak={streak} />
         <StatText text={`${streak} ${t('study.streakUnit')}`} />
       </View>
-      {/* STUDY-03 AC2: neutral, no mascot. Frames: plain label text; "Dài nhất: 14 ngày" never splits. */}
+      {/* STUDY-03 AC2: neutral, no mascot. Frames: plain label text; "Dài nhất: 14 ngày" on its own line. */}
       <Text variant="label" color="text-secondary">
-        {streak
-          ? longest
-          : `${t('study.streakZero')} · ${longest.replaceAll(' ', NBSP)}`}
+        {streak ? longest : `${t('study.streakZero')}\n${longest}`}
       </Text>
       <Today minutes={stats.today_minutes} />
     </View>

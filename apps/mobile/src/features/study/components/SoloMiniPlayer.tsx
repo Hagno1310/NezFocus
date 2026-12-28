@@ -23,7 +23,7 @@ export function SoloNotificationOpener({ onOpen }: { onOpen: () => void }) {
 export function SoloMiniPlayer({ onOpen }: { onOpen: () => void }) {
   const { t } = useTranslation();
   const snap = useSolo();
-  const now = useNow();
+  const now = useNow(snap ? 250 : null);
   const action = useSoloAction();
   const timer = snap && timerOf(snap, now);
   useToastAnchor(timer ? size.miniPlayer : 0);

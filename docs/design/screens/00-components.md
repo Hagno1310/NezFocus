@@ -131,7 +131,7 @@ Nhãn là động từ cụ thể, tối đa 2 dòng ở 200%: "Bắt đầu", "
 
 ### Checklist duyệt
 - [ ] Đủ 5 biến thể × 4 state, cả hai theme.
-- [ ] Nhãn dài nhất ("Tạo Study Server") vừa ở 360 × 800; ở 200% xuống 2 dòng, nút cao lên, không cắt chữ.
+- [ ] Nhãn dài nhất ("Tạo server học nhóm") vừa ở 360 × 800; ở 200% xuống 2 dòng, nút cao lên, không cắt chữ.
 - [ ] `IconButton` có vùng chạm 48 dù icon 22.
 
 **Xem ở màn (22/10/2026, không vẽ lại trên bảng):** `IconButton` `pressed` / `disabled` chưa có frame riêng (luật ở bảng trạng thái đủ để code). `focused` chỉ xuất hiện khi dùng bàn phím ngoài / Switch Access — không vẽ frame, code theo luật "viền 2 `primary` cách 2".
@@ -550,6 +550,8 @@ Hình dạng, màu, cỡ và nơi được hiện: theo DESIGN.md › Colors ›
 ```
 Căn giữa (ngoại lệ có chủ đích: một khối duy nhất trên màn hình trống). Câu chữ lấy từ SRS 3.5. Biến thể `inline` (không mascot, trong một khu vực của màn hình, ví dụ "Chưa có phòng nào đang học"); (chốt 02/12/2026, #32, theo frame Việc) tiêu đề `headline`, nội dung `body-sm`.
 
+**Danh sách tải lỗi, chưa có dữ liệu cũ** (24/12/2026, #311): "Chưa tải được danh sách" + `Button · secondary` "Thử lại", không mascot; bấm thì hiện lại Skeleton. Còn dữ liệu cũ thì giữ dữ liệu cũ. Dùng ở S-SET-03, S-SET-04 (danh sách cấm, link mời), S-SET-08, S-ME-03 (phiên đăng nhập), S-HOME-03 (tab Thành viên).
+
 ### Skeleton
 Khối `surface-2` đúng hình dạng nội dung thật (hàng kênh, hàng task, tin nhắn), `rounded.badge`. Chuyển động nhịp sáng nhẹ 1.2 giây; **tắt** khi bật Giảm chuyển động. Không spinner toàn màn hình quá 1 giây (SRS 3.5).
 
@@ -674,7 +676,7 @@ Lưới 2 cột `ParticipantTile · video` (3:4), cách `space-2`; quá 6 ô th�
 ```
 - Mục đang chọn: nền `surface-1` (theme sáng) / `surface-3` kèm viền 1 `border-input` (theme tối: `surface-1` tối hơn track nên trông lõm), chữ `text-primary` đậm 600; mục khác giữ viền 1 trong suốt để chữ không xê dịch khi đổi mục; mục khác: chữ `text-secondary`. Không dùng `primary` hay màu pha.
 - Mục có thể kèm icon 14 và số đếm (theo master `Segment/item`, 06/11/2026): thứ tự nhãn · icon · "· 3", số đếm cùng kiểu chữ với nhãn (`body-sm`).
-- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ; khi đó các mục còn lại cũng bắt đầu từ độ rộng chữ của mình rồi chia phần dư — 07/12/2026, chia đều cứng làm "Trực tuyến" ở S-FRIEND bị cắt "Trực tuy…" trong khi "Tất cả" còn dư chỗ).
+- State: `default`, `pressed`, `disabled` (một mục), chữ dài cắt `…` (mỗi mục chia đều chiều ngang; mục có số đếm rộng theo chữ; khi đó các mục còn lại cũng bắt đầu từ độ rộng chữ của mình rồi chia phần dư — 07/12/2026, chia đều cứng làm "Trực tuyến" ở S-FRIEND bị cắt "Trực tuy…" trong khi "Tất cả" còn dư chỗ). (24/12/2026, #304) Drawer phải: các mục luôn chia theo độ rộng chữ, để "Thành viên" không bị cắt ở 360.
 - Cỡ chữ 200% (chốt 20/10/2026, area 09): nhãn chỉ phóng tối đa ×1.3 (như nhãn `TabBar`, `RoomControl`), vẫn một hàng, thiếu chỗ thì cắt `…`; nhấn giữ hiện tooltip nhãn đầy đủ.
 - Accessibility: `accessibilityRole="tablist"`, mỗi mục là `tab` có `selected`.
 
@@ -742,7 +744,7 @@ Bảng `C-21` trong Pencil có thêm `OS/StatusBar` — thanh trạng thái củ
 
 Chữ dài (sửa 19/10/2026 — bản cũ để cột nhãn giãn nên giá trị dài ép nhãn "Kênh" xuống từng chữ ở S-TASK-02): **hàng một dòng** — nhãn giữ đủ độ rộng, không bao giờ xuống dòng; giá trị chiếm phần còn lại, căn phải, 1 dòng, cắt `…` (frame ghi sẵn chuỗi đã cắt, vd "#viec-nhom · Nhóm đồ á…"). **Hàng có mô tả** — cột nhãn + mô tả giãn hết chiều ngang, giá trị rộng theo chữ. Ở 200% giá trị xuống dưới nhãn.
 
-(29/11/2026, đồng bộ frame) Nhãn hàng đậm 500 ở mọi biến thể, kể cả `nav` (bỏ ghi đè 600 ở hàng "Tạo Study Server") — theo code.
+(29/11/2026, đồng bộ frame) Nhãn hàng đậm 500 ở mọi biến thể, kể cả `nav` (bỏ ghi đè 600 ở hàng "Tạo server học nhóm") — theo code.
 
 ---
 
@@ -991,7 +993,7 @@ Tệp bị chặn **trước khi vào khay** (tệp thực thi / cài đặt, me
 | Phần | Luật |
 |---|---|
 | Ô trạng thái | `todo`: vòng rỗng `border-input` · `doing`: vòng nửa đặc `primary` · `done`: vòng đặc `success` + `check`, tiêu đề gạch ngang `text-tertiary` (canvas pen.dev không giữ gạch ngang nên frame chỉ có `text-tertiary`; code vẫn gạch). Chạm ô → đổi trạng thái (nếu có quyền; không có quyền thì ô không bấm được, không hiện) |
-| Deadline | Dạng **"ngày · giờ"**, **luôn có giờ** (chốt 22/10/2026; v1.9, CR-20 #5): hôm nay "Hôm nay · 21:00" · ngày mai "Ngày mai · 23:59" · trong 7 ngày tới "Thứ 6, 23/10 · 23:59" · xa hơn "05/11 · 23:59"; ghi năm chỉ khi khác năm hiện tại ("05/01/2027 · 09:00"); không có hạn: icon `calendar-off` + "Không hạn". Quá hạn: icon `alarm-clock-off` + "Quá hạn · 16/10 · 23:59"; quá hạn trong hôm nay: "Quá hạn · Hôm nay · 21:00" — màu `danger` (icon + chữ, không chỉ màu). Không dùng dấu phẩy giữa ngày và giờ |
+| Deadline | Dạng **"ngày · giờ"**, **luôn có giờ** (chốt 22/10/2026; v1.9, CR-20 #5): hôm nay "Hôm nay · 21:00" · ngày mai "Ngày mai · 23:59" · trong 7 ngày tới "Thứ 6, 23/10 · 23:59" · xa hơn "05/11 · 23:59"; ghi năm chỉ khi khác năm hiện tại ("05/01/2027 · 09:00"); không có hạn: icon `calendar-off` + "Không hạn". Quá hạn: icon `alarm-clock-off` + "Quá hạn · 16/10 · 23:59"; quá hạn trong hôm nay: "Quá hạn · Hôm nay · 21:00" — màu `danger` (icon + chữ, không chỉ màu). Trong nhóm "Quá hạn" của S-TASK-01 bỏ chữ "Quá hạn · " vì tiêu đề nhóm đã nói: "16/10 · 23:59"; trình đọc màn hình vẫn đọc đủ (25/12/2026). Không dùng dấu phẩy giữa ngày và giờ |
 | Hàng Xong (v1.9, CR-20 #6) | Việc Xong **không bao giờ** "Quá hạn": dòng phụ là icon `check` + "Xong · {ngày} · {giờ}" theo `completed_at` ("Xong · Hôm nay · 20:12", "Xong · 15/10 · 21:40", năm khi khác năm) **thay** cho hạn, `text-secondary` (không `danger`, không `success`). Hạn của việc Xong chỉ ở S-TASK-02 |
 | Dòng phụ một dòng (v1.9, CR-20 #5) | Thiếu chỗ (khung 360) thì **cắt tên server trước** ("Quá hạn · 16/10 · 23:59 · Nhóm đồ…"); phần hạn / "Xong · …" không bao giờ bị cắt |
 | Assignee | Tối đa 3 `Avatar` 20 chồng (An luôn đầu, nền `primary`), người thứ 4 trở đi gộp thành "+N" (`label` đậm 600, `text-secondary`, cách avatar cuối 10 — không chồng lên avatar); chưa giao: chữ "Chưa giao" `label` `text-tertiary` thay avatar |
@@ -1060,7 +1062,7 @@ State: `users`, `roles` (v1.9: gõ "@tr" → THÀNH VIÊN Bình (`binh.tran`), M
 
 ## C-28 · MemberRow (18/10/2026, area 02)
 
-Hàng trong danh sách thành viên (drawer Thành viên S-HOME-03, S-HOME-08): `Avatar` 32 + `PresenceDot` 10 · **dòng 1:** tên `body` (offline: `text-secondary`) + username `label` `text-tertiary` cùng dòng (v1.9, CR-25 #14) · bên phải role cao nhất `label` `text-tertiary` — Owner ghi "Owner", không có role ngoài @everyone thì để trống (chốt 21/10/2026, area 08). Thiếu chỗ: cắt username `…` trước, rồi tới tên; role cắt `…` sau username. **Dòng 2** (v1.9, CR-25 #15): `ActivityLine · short` (C-40) khi người đó đang học và người xem được thấy; hàng có dòng 2 cao **56**, không có thì **48**. Thay luật "danh sách chỉ để xem giữ một dòng" (22/10/2026).
+Hàng trong danh sách thành viên (drawer Thành viên S-HOME-03, S-HOME-08): `Avatar` 32 + `PresenceDot` 10 · **dòng 1:** tên `body` (offline: `text-secondary`) + username `label` `text-tertiary` cùng dòng (v1.9, CR-25 #14) · bên phải role cao nhất `label` `text-tertiary` — Owner ghi "Chủ server", không có role ngoài @everyone thì để trống (chốt 21/10/2026, area 08). Thiếu chỗ: cắt username `…` trước, rồi tới tên; role cắt `…` sau username. **Dòng 2** (v1.9, CR-25 #15): `ActivityLine · short` (C-40) khi người đó đang học và người xem được thấy; hàng có dòng 2 cao **56**, không có thì **48**. Thay luật "danh sách chỉ để xem giữ một dòng" (22/10/2026).
 
 **Biến thể `username`** (22/10/2026, master `MemberRow/username`; giữ nguyên ở v1.9): hàng 56, username nằm **dưới** tên, `label` `text-tertiary`, cắt 1 dòng; không có dòng hoạt động. **Luật:** mọi danh sách để **chọn hoặc xử lý** một người dùng biến thể này (08 thành viên / chọn Owner / thêm vào vai trò / quyền kênh, 05 chọn và danh sách người được giao, hàng "Người tạo" ở S-TASK-02 — v1.9, CR-20 #7, 09 thành viên nhóm / S-DM-03) để phân biệt người trùng tên. **Danh sách chọn nhiều người:** `Checkbox` nằm **bên phải** hàng (05 chọn người được giao, 08 thêm vào vai trò, 09 tạo nhóm).
 
@@ -1128,9 +1130,9 @@ Cao 36 (vùng chạm 48), đệm ngang 14, `rounded.full`. Thường: viền 1 `
 **Mục đích:** một mục trong hộp thư tab Thông báo (S-NOTI-01). **REQ:** NOTIF-05.
 
 ```
- (C)@  Chi nhắc tới bạn                     20:01   ← avatar 40 + icon loại 20 · tiêu đề body (≤ 2 dòng) · giờ gửi label, căn phải
-       @An thứ 4 họp nhóm lúc 9h ở thư…       ●     ← nội dung body-sm text-secondary, ≤ 2 dòng, cắt … · chấm chưa đọc dưới giờ
-       #viec-nhom · Nhóm đồ án Mobile                ← nguồn label text-tertiary, 1 dòng (cắt tên server trước)
+ (C)@  Chi nhắc tới bạn                       ●     ← avatar 40 + icon loại 20 · tiêu đề body (≤ 2 dòng) · chấm chưa đọc
+       @An thứ 4 họp nhóm lúc 9h ở thư…             ← nội dung body-sm text-secondary, ≤ 2 dòng, cắt …
+       #viec-nhom · Nhóm đồ án Mobile       20:01   ← nguồn label text-tertiary, 1 dòng (cắt tên server trước) · giờ gửi, căn phải
        [ Chấp nhận ]  [ Từ chối ]                       ← chỉ friend_request chưa trả lời
 ```
 
@@ -1138,10 +1140,10 @@ Cao 36 (vùng chạm 48), đệm ngang 14, `rounded.full`. Thường: viền 1 `
 |---|---|
 | Hình bên trái | Loại có người gây ra: `Avatar` 40 + ô icon loại 20 (icon 12) ở góc dưới phải (nền `surface-3`, viền 2 màu nền): `mention` `at-sign` · `reply` `reply` · `friend_request` `user-plus` · `missed_call` `phone-missed` (icon `danger`) · `task_assigned` `list-checks` (avatar người giao — v1.9, CR-21 #1) · `friend_accepted` `user-check` (avatar người chấp nhận — v1.9, CR-21 #6). Loại hệ thống: ô vuông 40 `rounded.input` nền `surface-2`, icon 20 `text-secondary`: `task_reminder` `alarm-clock` · `task_unassigned` `user-x` · `owner_transferred` `crown` · `moderation` `shield-alert` (thêm 22/10/2026) · `report_reviewed` `flag` · `reports_pending` `flag` (v1.9, CR-18 #7, #8) |
 | Tiêu đề | `body`, một kiểu chữ cho cả dòng (không in đậm riêng tên); tối đa 2 dòng (200%: 3 dòng), cắt `…`. Tên kênh không nằm trong tiêu đề mà ở dòng nguồn. Câu chữ từng loại: 06 › Nội dung chữ |
-| Cột phải (chốt 20/10/2026) | Giờ gửi `label` `text-tertiary` căn phải, cùng dòng tiêu đề; chấm chưa đọc ngay dưới giờ. Cột rộng theo giờ, mọi hàng thẳng một cột |
+| Giờ gửi (đổi 25/12/2026) | `label` `text-tertiary` căn phải ở **dòng cuối** (dòng nguồn; không có nguồn thì dòng nội dung), để tiêu đề dùng hết bề rộng. Chấm chưa đọc ở bên phải tiêu đề |
 | Nội dung · nguồn | Nội dung (preview tin, "Hạn 18/10 · 21:00", lý do; `friend_request`: **lời nhắn** của lời mời, ≤ 2 dòng cắt `…`, không có lời nhắn thì không có dòng — v1.9, CR-25 #12) ≤ 2 dòng; nguồn luôn "#{kênh} · {Server}" (hoặc username / loại cuộc gọi / "{Server}" / "Tin nhắn riêng" khi không có kênh), 1 dòng, cắt tên server trước. Chiều cao hàng có trần: cao nhất ≈ 130 (+ 46 khi có nút) |
 | Ngày giờ trong nội dung (23/10/2026; dạng sửa v1.9, CR-21 #4) | Ghi **ngày giờ tuyệt đối** kiểu "ngày · giờ": "Hạn 18/10 · 21:00" (năm khi khác năm: "Hạn 05/01/2027 · 09:00"), thay "Hạn 21:00, 18/10", vì chữ của mục đứng yên từ lúc gửi; không dùng "Hôm nay" / "Ngày mai". Tiêu đề nhắc hạn "Còn 24 giờ tới hạn: …" / "Còn 2 giờ tới hạn: …" là chữ cố định theo mốc nhắc, được dùng (bỏ luật "không ghi 'Còn N giờ'" — CR-21). Khác chủ ý với hạn trong `TaskRow` (C-12, "Hôm nay · 21:00") vì danh sách việc luôn tính lại theo giờ hiện tại |
-| Chưa đọc | Chấm 8 `primary` dưới giờ gửi + tiêu đề 600. Đã đọc: tiêu đề 400, không chấm. Không đổi nền hàng |
+| Chưa đọc | Chấm 8 `primary` bên phải tiêu đề + tiêu đề 600. Đã đọc: tiêu đề 400, không chấm. Không đổi nền hàng |
 | Nút | `friend_request` chưa trả lời: `Button · primary · S` "Chấp nhận" + `Button · secondary · S` "Từ chối" dưới dòng meta, cách 8; đã chấp nhận: một `Button · secondary · S` "Nhắn tin". `friend_accepted` (v1.9): một `Button · secondary · S` "Nhắn tin" → S-DM-02; chạm thân hàng → S-HOME-10 `friend`. 200%: hai nút xếp dọc, rộng hết cột chữ |
 | Khung | Đệm 16 ngang, 12 dọc; cột chữ cách hình 12; hàng chia bằng kẻ mảnh `border` thụt lề từ cột chữ (Operate, DESIGN.md › Layout) |
 | Accessibility | Cả hàng là một nút; `accessibilityLabel` = "Chưa đọc. " (nếu có) + tiêu đề + preview + meta; nút kết bạn là phần tử riêng |

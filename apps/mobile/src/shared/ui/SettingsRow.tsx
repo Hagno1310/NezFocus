@@ -76,9 +76,11 @@ export function SettingsRow({
     </View>
   );
 
+  const readOnly = !toggle && !onPress;
+
   return (
     <Pressable
-      accessibilityRole={toggle ? 'switch' : 'button'}
+      accessibilityRole={toggle ? 'switch' : readOnly ? undefined : 'button'}
       accessibilityLabel={[badge?.label ?? label, valueText, description]
         .filter(Boolean)
         .join(', ')}
@@ -91,7 +93,7 @@ export function SettingsRow({
         styles.row,
         // S-SET-EDGE `edit-role-large-text`: at 200% the switch keeps its size, on top.
         stacked && toggle && styles.top,
-        pressed && { backgroundColor: colors['overlay-pressed'] },
+        pressed && !readOnly && { backgroundColor: colors['overlay-pressed'] },
       ]}
     >
       {/* Leading element takes the icon's slot so labels line up. */}

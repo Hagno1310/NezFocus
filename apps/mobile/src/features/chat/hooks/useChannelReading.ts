@@ -10,7 +10,7 @@ import {
 } from 'react';
 import type { View } from 'react-native';
 import { useStore } from 'zustand';
-import { messageRepository } from '../../../data/messages';
+import { readAcks } from '../../../data/messages';
 import {
   createAckBatcher,
   seenAtBottom,
@@ -70,6 +70,7 @@ export function useChannelReading({
   items,
   myId,
   loading,
+  synced,
   reachedStart,
   loadOlder,
   atBottom,
@@ -80,6 +81,7 @@ export function useChannelReading({
   items: readonly ChatItem[];
   myId: string;
   loading: boolean;
+  synced: boolean; // what is newer than the cache has been fetched
   reachedStart: boolean;
   loadOlder: () => Promise<void>;
   atBottom: boolean;
@@ -204,7 +206,7 @@ export function useChannelReading({
   const acks = useMemo(
     () =>
       createAckBatcher({
-        send: (c, m) => void messageRepository.ack(c, m).catch(() => {}),
+        send: readAcks.ack,
         setTimer: (fn, ms) => {
           const id = setTimeout(fn, ms);
           return () => clearTimeout(id);
@@ -212,13 +214,13 @@ export function useChannelReading({
       }),
     [],
   );
-  useEffect(() => () => acks.cancel(), [acks]);
+  useEffect(() => () => acks.flush(), [acks]);
 
   const newestVisible = useRef<string | null>(null);
   const canAckNow = useRef(canAck);
   useEffect(() => {
     canAckNow.current = canAck;
-    if (!canAck) return acks.cancel();
+    if (!canAck) return acks.flush();
     // Back in front / drawer closed: one ack for what is on screen.
     if (newestVisible.current && settled())
       acks.seen(channelId, newestVisible.current, lastReadOf(channelId));
@@ -228,6 +230,15 @@ export function useChannelReading({
     if (many && canAckNow.current && newestVisible.current)
       acks.seen(channelId, newestVisible.current, lastReadOf(channelId));
   }, [many, acks, channelId]);
+
+  // Unread, but nothing new to show (the message was deleted): no line will come, so the
+  // channel is read as it stands.
+  const nothingNew = synced && !before && newFrom === null;
+  useEffect(() => {
+    if (!nothingNew || !canAck || lineReached.current) return;
+    lineReached.current = true;
+    if (isUnread(unreadStore.getState()[channelId])) markChannelRead(channelId);
+  }, [nothingNew, canAck, channelId]);
 
   const shown = useRef({ newestId, canAck });
   useEffect(() => {

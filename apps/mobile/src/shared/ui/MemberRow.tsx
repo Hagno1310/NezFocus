@@ -20,6 +20,7 @@ export function MemberRow({
   presence,
   label,
   labelColor = 'text-tertiary',
+  labelDot,
   line2,
   right,
   variant = 'inline',
@@ -35,6 +36,7 @@ export function MemberRow({
   presence?: Presence;
   label?: string | null; // "Owner" / highest role / "Tạm khóa tới 21:12"
   labelColor?: ColorToken;
+  labelDot?: string | null; // hex: the colour of that role, before its name
   line2?: ReactNode;
   right?: ReactNode; // `x`, Checkbox: in place of the label's end of the row
   variant?: 'inline' | 'username';
@@ -74,6 +76,11 @@ export function MemberRow({
       numberOfLines={1}
       style={[styles.label, inline && !stacked && styles.end]}
     >
+      {labelDot && (
+        <Text variant="label" style={{ color: labelDot }}>
+          {'● '}
+        </Text>
+      )}
       {label}
     </Text>
   ) : null;

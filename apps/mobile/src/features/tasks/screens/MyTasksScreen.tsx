@@ -40,7 +40,7 @@ import {
 import type { BoardGroup } from '../../../domain/tasks/boardRows';
 import { taskMeta } from '../../../domain/tasks/taskDates';
 import { meFirst, taskAbilities } from '../../../domain/tasks/taskPeople';
-import { size, space, useTheme } from '../../../shared/theme';
+import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button, IconButton } from '../../../shared/ui/Button';
 import { Skeleton, SystemBanner } from '../../../shared/ui/Feedback';
 import { FilterChip } from '../../../shared/ui/FilterChip';
@@ -50,6 +50,7 @@ import { SearchField } from '../../../shared/ui/TextField';
 import { TaskRow } from '../../../shared/ui/TaskRow';
 import { showToast } from '../../../shared/ui/Toast';
 import { useChatClock } from '../../chat/hooks/useChatClock';
+import { useNow } from '../../study/hooks/useSolo';
 import { useServerChannels } from '../../servers/hooks/useServerChannels';
 import {
   DeleteTaskDialog,
@@ -58,7 +59,7 @@ import {
 } from '../components/TaskMenu';
 import { useMyTasks } from '../hooks/useMyTasks';
 import { useHeldTasks, useTaskStatus } from '../hooks/useTaskStatus';
-import { metaText } from '../taskText';
+import { metaText, whenText } from '../taskText';
 
 const SEARCH_WAIT_MS = 300; // CR-20 #8
 const nowMs = () => Date.now();
@@ -72,8 +73,8 @@ const GROUP_LABEL = {
   later: 'tasks.mLater',
   noDue: 'tasks.mNoDue',
   done: 'tasks.mDone',
-  doing: 'tasks.groupDoing',
-  todo: 'tasks.groupTodo',
+  doing: 'tasks.mDoing',
+  todo: 'tasks.mTodo',
 } as const satisfies Record<MyGroup | BoardGroup, string>;
 
 // S-TASK-01 Việc cần làm, every state and Edge case of spec 05 (REQ-STUDY-08).
@@ -90,7 +91,8 @@ export function MyTasksScreen({
   const offline = useStore(gatewayStore, (s) => s.banner === 'offline');
   const meId = useStore(sessionStore, (s) => s.user?.id ?? null);
   const home = useStore(homeStore, (s) => s);
-  const { now, timeZone } = useChatClock();
+  const { timeZone } = useChatClock();
+  const now = useNow(60_000).getTime(); // a deadline or a timeout can pass while this is open
   const [searching, setSearching] = useState(false);
   const [text, setText] = useState('');
   const [q, setQ] = useState('');
@@ -331,7 +333,7 @@ export function MyTasksScreen({
     searching: isSearch,
   });
 
-  const row = (task: Task, lifted = false) => {
+  const row = (task: Task, underOverdue = false, lifted = false) => {
     const perms = channelPermsIn(home, meId, task.server_id, task.channel_id);
     const can = taskAbilities(task, meId, perms);
     const meta = taskMeta(task, now, timeZone);
@@ -345,11 +347,15 @@ export function MyTasksScreen({
         )}
         meta={meta.kind}
         // C-12: "{hạn} · {server}"; filtered to one server the name goes (`filter-server`).
+        // Under the "Quá hạn" heading the date alone is enough; a screen reader still hears both.
         metaText={
-          serverId
-            ? line
-            : t('tasks.metaServer', { meta: line, server: task.server_name })
+          underOverdue && meta.kind === 'overdue'
+            ? whenText(t, meta.when)
+            : line
         }
+        metaLabel={line}
+        place={serverId ? undefined : task.server_name}
+        surface="surface-1"
         people={meFirst(task.assignees, meId).map((a) => ({
           name: a.display_name ?? a.username ?? t('ui.deletedUser'),
           uri: a.avatar?.['128'],
@@ -376,7 +382,10 @@ export function MyTasksScreen({
             ? undefined
             : ({ top: y }) => {
                 Vibration.vibrate(10); // C-09: a light buzz as the menu opens
-                setMenu({ task, lifted: { top: y, node: row(task, true) } });
+                setMenu({
+                  task,
+                  lifted: { top: y, node: row(task, underOverdue, true) },
+                });
               }
         }
       />
@@ -403,10 +412,11 @@ export function MyTasksScreen({
             ? 'more'
             : r.task.id
       }
-      renderItem={({ item }) =>
+      renderItem={({ item, index }) =>
         item.kind === 'head' ? (
           <GroupHead
-            label={t(GROUP_LABEL[item.group], { count: item.count })}
+            label={t(GROUP_LABEL[item.group])}
+            count={item.count}
             danger={item.group === 'overdue'}
             fold={
               item.group === 'done' && !isSearch
@@ -415,7 +425,7 @@ export function MyTasksScreen({
             }
           />
         ) : item.kind === 'more' ? (
-          <View style={styles.more}>
+          <View style={[styles.more, { backgroundColor: colors['surface-1'] }]}>
             <Button
               variant="text"
               label={t('tasks.more')}
@@ -425,9 +435,26 @@ export function MyTasksScreen({
             />
           </View>
         ) : (
-          row(item.task)
+          <View
+            style={{
+              backgroundColor: colors['surface-1'],
+              borderColor: colors.border,
+              borderTopWidth:
+                rows[index - 1]?.kind === 'head' ? size.hairline : 0,
+              borderBottomWidth:
+                rows[index + 1]?.kind === 'task' ? 0 : size.hairline,
+            }}
+          >
+            {rows[index - 1]?.kind === 'task' && (
+              <View
+                style={[styles.divider, { backgroundColor: colors.border }]}
+              />
+            )}
+            {row(item.task, item.underOverdue)}
+          </View>
         )
       }
+      contentContainerStyle={styles.list}
     />,
   );
 }
@@ -446,17 +473,20 @@ function InlineEmpty({ title, body }: { title: string; body: string }) {
   );
 }
 
-// "QUÁ HẠN — 1" in `danger`; "▸ ĐÃ XONG — 3" folds with its chevron first (S-TASK-01).
+// Heads its block: "Quá hạn" + count in `danger`; "Đã xong" folds, its chevron last (S-TASK-01).
 function GroupHead({
   label,
+  count,
   danger,
   fold,
 }: {
   label: string;
+  count: number;
   danger: boolean;
   fold?: { open: boolean; toggle: () => void };
 }) {
-  const color = danger ? 'danger' : 'text-tertiary';
+  const { colors } = useTheme();
+  const color = danger ? 'danger' : 'text-primary';
   return (
     <Pressable
       accessibilityRole={fold ? 'button' : 'header'}
@@ -465,16 +495,23 @@ function GroupHead({
       onPress={fold?.toggle}
       style={styles.head}
     >
-      {fold && (
-        <Icon
-          as={fold.open ? ChevronDown : ChevronRight}
-          size="sm"
-          color={color}
-        />
-      )}
-      <Text variant="label" weight="600" color={color}>
+      <Text variant="headline" color={color}>
         {label}
       </Text>
+      <View style={[styles.count, { backgroundColor: colors['surface-3'] }]}>
+        <Text variant="label" weight="600" color="text-primary">
+          {count}
+        </Text>
+      </View>
+      {fold && (
+        <View style={styles.chevron}>
+          <Icon
+            as={fold.open ? ChevronDown : ChevronRight}
+            size="md"
+            color="text-secondary"
+          />
+        </View>
+      )}
     </Pressable>
   );
 }
@@ -507,12 +544,24 @@ const styles = StyleSheet.create({
   head: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: space[1],
-    minHeight: size.groupTitle,
-    paddingTop: space[3],
-    paddingBottom: space[1],
+    gap: space[2],
+    paddingTop: space[4],
+    paddingBottom: space[2],
     paddingHorizontal: space[3],
   },
+  count: {
+    minWidth: 24,
+    alignItems: 'center',
+    paddingHorizontal: space[2],
+    borderRadius: radius.full,
+  },
+  chevron: { marginLeft: 'auto' },
+  // Starts under the title, past the status box.
+  divider: {
+    height: size.hairline,
+    marginLeft: space[3] + 24 + space[2] + space[1],
+  },
+  list: { paddingBottom: space[4] },
   more: { alignItems: 'center', paddingVertical: space[2] },
   empty: {
     alignItems: 'center',

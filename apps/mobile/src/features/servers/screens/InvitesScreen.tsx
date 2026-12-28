@@ -21,6 +21,7 @@ import { space, typography, useTheme } from '../../../shared/theme';
 import { IconButton } from '../../../shared/ui/Button';
 import {
   EmptyState,
+  LoadError,
   Skeleton,
   SystemBanner,
 } from '../../../shared/ui/Feedback';
@@ -137,7 +138,7 @@ export function InvitesScreen({
           }
           // C-14 `loading`: 4 skeleton rows.
           ListEmptyComponent={
-            invites.isPending ? (
+            invites.isPending || (!invites.data && invites.isFetching) ? (
               <View>
                 {Array.from({ length: 4 }, (_, i) => (
                   <View key={i} style={styles.row}>
@@ -148,6 +149,8 @@ export function InvitesScreen({
                   </View>
                 ))}
               </View>
+            ) : invites.isLoadingError ? (
+              <LoadError onRetry={invites.refetch} />
             ) : undefined
           }
           renderItem={({ item }) => (

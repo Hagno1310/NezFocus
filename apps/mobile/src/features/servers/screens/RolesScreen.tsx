@@ -1,5 +1,5 @@
 import { ROLE_NAME_MAX, type RoleResponse } from '@nezfocus/shared';
-import { GripVertical, Lock, Shield, Users } from 'lucide-react-native';
+import { GripVertical, Lock, Users } from 'lucide-react-native';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ScrollView, StyleSheet, View } from 'react-native';
@@ -22,12 +22,13 @@ import { ScreenHeader } from '../../../shared/ui/ScreenHeader';
 import { SettingsRow } from '../../../shared/ui/SettingsRow';
 import { Text } from '../../../shared/ui/Text';
 import { TextField } from '../../../shared/ui/TextField';
+import { RoleColorPicker, RoleIcon } from '../components/RoleColor';
 import { RoleReorderList } from '../components/RoleReorderList';
 import { useRoles } from '../hooks/useRoles';
 
 // S-SET-02 `list`, `reorder`, `hierarchy-blocked`, `limit`, `offline`, `create-sheet`,
 // `create-name-taken`; Edge case `long-role-name`, `roles-empty`.
-// ponytail: role colours and hoist are v1.x (Q1).
+// ponytail: hoist is v1.x (Q1).
 export function RolesScreen({
   serverId,
   onBack,
@@ -147,7 +148,7 @@ export function RolesScreen({
           above.map((r) => (
             <SettingsRow
               key={r.role.id}
-              icon={r.locked ? Lock : Shield}
+              leading={<RoleIcon color={r.role.color} locked={r.locked} />}
               label={r.role.name}
               value={people(r)}
               disabled={offline}
@@ -220,10 +221,12 @@ function CreateRoleSheet({
 }) {
   const { t } = useTranslation();
   const [name, setName] = useState('');
+  const [color, setColor] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   useOnOpen(visible, () => {
     setName('');
+    setColor(0);
     setError(null);
   });
 
@@ -238,7 +241,7 @@ function CreateRoleSheet({
     const checked = checkRoleName(roles, name);
     if (!checked.ok) return setError(nameError(checked.error, checked.taken));
     setSaving(true);
-    const r = await create({ name: checked.name });
+    const r = await create({ name: checked.name, color });
     setSaving(false);
     if (r.ok) return onCreated(r.value);
     const field = nameError(r.error);
@@ -273,6 +276,7 @@ function CreateRoleSheet({
         returnKeyType="done"
         onSubmitEditing={() => void submit()}
       />
+      <RoleColorPicker value={color} onChange={setColor} />
       <Text variant="label" color="text-secondary">
         {t('servers.roles.createHint')}
       </Text>

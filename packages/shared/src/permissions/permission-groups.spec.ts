@@ -3,10 +3,13 @@ import {
   HIDDEN_ROLE_PERMISSIONS,
   ROLE_PERMISSION_GROUPS,
   keepHiddenPermissions,
+  newRolePermissions,
 } from './permission-groups.js';
 import {
   ALL_PERMISSIONS,
+  DEFAULT_EVERYONE_PERMISSIONS,
   Permission,
+  hasPermission,
   permissionBits,
   permissionNames,
 } from './permissions.js';
@@ -64,5 +67,32 @@ describe('keepHiddenPermissions (REQ-ROLE-02 v1.7)', () => {
 
   it('never lets an edit turn a hidden bit on', () => {
     expect(keepHiddenPermissions(0n, Permission.VIEW_AUDIT_LOG)).toBe(0n);
+  });
+});
+
+describe('newRolePermissions (REQ-ROLE-01, CR-34)', () => {
+  it('starts with the everyday bits of @everyone that a screen shows', () => {
+    expect(
+      newRolePermissions(DEFAULT_EVERYONE_PERMISSIONS, ALL_PERMISSIONS),
+    ).toBe(DEFAULT_EVERYONE_PERMISSIONS & ~HIDDEN_ROLE_PERMISSIONS);
+  });
+
+  it('never starts with a management bit, one @everyone lost, or one the creator lacks', () => {
+    const everyone =
+      (DEFAULT_EVERYONE_PERMISSIONS & ~Permission.SEND_MESSAGES) |
+      Permission.MENTION_EVERYONE |
+      Permission.MANAGE_ROLES;
+    const bits = newRolePermissions(
+      everyone,
+      ALL_PERMISSIONS & ~Permission.VIDEO,
+    );
+    for (const off of [
+      Permission.SEND_MESSAGES,
+      Permission.MENTION_EVERYONE,
+      Permission.MANAGE_ROLES,
+      Permission.VIDEO,
+    ])
+      expect(hasPermission(bits, off)).toBe(false);
+    expect(hasPermission(bits, Permission.VIEW_CHANNEL)).toBe(true);
   });
 });

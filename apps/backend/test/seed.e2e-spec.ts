@@ -342,8 +342,9 @@ describe('db:seed (e2e)', () => {
       'mention',
     ]);
     expect(page.unread_count).toBe(3);
-    // Newest first: the two fresh mentions (Chi after Dũng) lead the list.
-    expect(page.items.slice(0, 2).map((i) => i.type)).toEqual([
+    // Newest first: the two fresh mentions (Chi after Dũng) lead, bar a reminder that fell due just now.
+    const untimed = page.items.filter((i) => i.type !== 'task_reminder');
+    expect(untimed.slice(0, 2).map((i) => i.type)).toEqual([
       'mention',
       'mention',
     ]);

@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useStore } from 'zustand';
-import { messageRepository } from '../../../data/messages';
+import { readAcks } from '../../../data/messages';
 import {
   dmUnreadCount,
   isUnread,
@@ -30,5 +30,5 @@ export function useUnreadTotals() {
 // v1.5 "Đánh dấu đã đọc": an ack to the newest message, same endpoint as reading.
 export function markChannelRead(channelId: string) {
   const last = unreadStore.getState()[channelId]?.lastMessage;
-  if (last) void messageRepository.ack(channelId, last).catch(() => {});
+  if (last) readAcks.ack(channelId, last);
 }

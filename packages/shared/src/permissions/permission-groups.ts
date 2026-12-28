@@ -1,4 +1,8 @@
-import { permissionBits, type PermissionName } from './permissions.js';
+import {
+  DEFAULT_EVERYONE_PERMISSIONS,
+  permissionBits,
+  type PermissionName,
+} from './permissions.js';
 
 export type RolePermissionGroupId =
   'general' | 'members' | 'messages' | 'voice' | 'study';
@@ -57,3 +61,8 @@ export const HIDDEN_ROLE_PERMISSIONS = permissionBits(
 // REQ-ROLE-02 (v1.7): the bitmap to store when a role editor saves `edited` over `saved`.
 export const keepHiddenPermissions = (saved: bigint, edited: bigint) =>
   (edited & ~HIDDEN_ROLE_PERMISSIONS) | (saved & HIDDEN_ROLE_PERMISSIONS);
+
+// REQ-ROLE-01 (CR-34): a new role starts with the everyday bits @everyone has on this server,
+// never one that manages people or the server, one its creator lacks, or one no screen shows.
+export const newRolePermissions = (everyone: bigint, creator: bigint) =>
+  everyone & creator & DEFAULT_EVERYONE_PERMISSIONS & ~HIDDEN_ROLE_PERMISSIONS;

@@ -418,12 +418,12 @@ function AlertNotice() {
   return (
     <View style={styles.notice}>
       <Text variant="label" color="text-secondary" style={styles.center}>
-        {t('study.alerts.exactAlarmOff')}
+        {t('study.alerts.roomLate')}
       </Text>
       <Button
         variant="text"
         size="S"
-        label={t('study.alerts.exactAlarmAllow')}
+        label={t('study.alerts.roomLateAllow')}
         onPress={openExactAlarmSettings}
       />
     </View>
@@ -640,5 +640,11 @@ const styles = StyleSheet.create({
   gridBody: { flexGrow: 1, justifyContent: 'center', paddingBottom: space[2] },
   center: { textAlign: 'center' },
   aloneInvite: { marginTop: space[1] },
-  notice: { alignItems: 'center' },
+  // One row, so the lines under the ring keep their room; large text wraps.
+  notice: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

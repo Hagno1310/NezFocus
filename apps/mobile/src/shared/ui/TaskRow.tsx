@@ -53,6 +53,9 @@ export function TaskRow({
   statusLabel,
   meta,
   metaText,
+  metaLabel = metaText,
+  place,
+  surface = 'bg',
   people,
   unassignedLabel,
   lostAccessLabel,
@@ -68,6 +71,9 @@ export function TaskRow({
   statusLabel: string; // "Đánh dấu xong" / "Mở lại", for a screen reader
   meta: TaskRowMeta;
   metaText: string;
+  metaLabel?: string; // read out instead of `metaText`
+  place?: string; // the server, at the end of the meta line (S-TASK-01); cut first
+  surface?: 'bg' | 'surface-1'; // what the row sits on
   people: { name: string; uri?: string | null; self?: boolean }[];
   unassignedLabel: string;
   lostAccessLabel?: string; // C-12 `lost-access`
@@ -91,7 +97,7 @@ export function TaskRow({
       <AvatarStack
         people={shown}
         size={below ? 28 : 20}
-        ring={lifted ? 'surface-1' : 'bg'}
+        ring={lifted ? 'surface-1' : surface}
       />
       {more > 0 && (
         <Text
@@ -125,7 +131,7 @@ export function TaskRow({
     <Pressable
       ref={row}
       accessibilityRole="button"
-      accessibilityLabel={`${title}, ${metaText}`}
+      accessibilityLabel={[title, metaLabel, place].filter(Boolean).join(', ')}
       accessibilityActions={actions.length ? actions : undefined}
       onAccessibilityAction={(e) =>
         e.nativeEvent.actionName === 'toggle' ? onToggle?.() : longPress?.()
@@ -143,29 +149,44 @@ export function TaskRow({
         accessible={false}
         disabled={!onToggle || dimmed}
         onPress={onToggle}
-        hitSlop={space[2]}
+        // 48 around a 24 icon; the row's top padding is 10, more would reach the row above.
+        hitSlop={{ top: 10, bottom: 14, left: 12, right: 12 }}
         style={[styles.box, dimmed && { opacity: disabledOpacity + 0.1 }]}
       >
         <Icon as={look.icon} size="xl" color={look.color} />
       </Pressable>
       <View style={styles.body}>
-        <Text
-          numberOfLines={2}
-          color={status === 'done' ? 'text-tertiary' : 'text-primary'}
-          style={status === 'done' && styles.struck}
-        >
-          {title}
-        </Text>
+        {/* People share the title's line only, so the meta line keeps the whole width (#316). */}
+        <View style={styles.titleRow}>
+          <Text
+            numberOfLines={2}
+            color={status === 'done' ? 'text-tertiary' : 'text-primary'}
+            style={[styles.title, status === 'done' && styles.struck]}
+          >
+            {title}
+          </Text>
+          {!below && avatars}
+        </View>
         <View style={styles.meta}>
           <Icon as={META_ICON[meta]} size="xs" color={metaColor} />
           <Text
             variant="label"
             color={metaColor}
             numberOfLines={below ? undefined : 1}
-            style={styles.shrink}
+            style={place ? styles.keep : styles.shrink}
           >
             {metaText}
           </Text>
+          {place && (
+            <Text
+              variant="label"
+              color="text-tertiary"
+              numberOfLines={below ? undefined : 1}
+              style={styles.shrink}
+            >
+              · {place}
+            </Text>
+          )}
         </View>
         {lostAccessLabel && (
           <View style={styles.meta}>
@@ -177,7 +198,6 @@ export function TaskRow({
         )}
         {below && <View style={styles.belowAvatars}>{avatars}</View>}
       </View>
-      {!below && avatars}
     </Pressable>
   );
 }
@@ -192,9 +212,21 @@ const styles = StyleSheet.create({
   },
   box: { paddingTop: 0 },
   body: { flex: 1, minWidth: 0, gap: space[1] / 2 },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space[2] + space[1],
+  },
+  title: { flex: 1 },
   struck: { textDecorationLine: 'line-through' },
-  meta: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
+  meta: {
+    flexDirection: 'row',
+    flexWrap: 'nowrap',
+    alignItems: 'center',
+    gap: space[1],
+  },
   shrink: { flexShrink: 1 },
+  keep: { flexShrink: 0, maxWidth: '100%' },
   avatars: { flexDirection: 'row', alignItems: 'center', paddingTop: 2 },
   belowAvatars: { paddingTop: space[1], alignSelf: 'flex-start' },
   more: { marginLeft: MORE_GAP },

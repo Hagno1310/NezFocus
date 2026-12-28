@@ -212,7 +212,7 @@ function SoloBlock({
   const { colors } = useTheme();
   const { fontScale } = useWindowDimensions();
   const snap = useSolo();
-  const now = useNow(1000);
+  const now = useNow(snap ? 1000 : null);
   const [choosing, setChoosing] = useState(false);
   const inRoom = useRoomWithSession();
   const timer = snap && !endingOf(snap) ? timerOf(snap, now) : null;
@@ -272,7 +272,11 @@ function SoloBlock({
           accessibilityLabel={cycleLabel}
           onPress={() => setChoosing(true)}
           hitSlop={touchSlop(INFO_HEIGHT)}
-          style={[styles.soloInfo, !stacked && !blocked && styles.flex]}
+          style={({ pressed }) => [
+            styles.soloInfo,
+            !stacked && !blocked && styles.flex,
+            pressed && { backgroundColor: colors['overlay-pressed'] },
+          ]}
         >
           <Text weight="600">{t('study.solo')}</Text>
           <View style={styles.cycleRow}>
@@ -329,7 +333,13 @@ function WeekBlock({
   const { colors } = useTheme();
   if (!stats)
     return online ? (
-      <View style={styles.skeletons}>
+      <View
+        style={[
+          styles.week,
+          { backgroundColor: colors['surface-1'], borderColor: colors.border },
+        ]}
+      >
+        <Skeleton width="40%" height={24} />
         <Skeleton width="60%" height={40} />
         <Skeleton width="100%" height={120} />
       </View>
@@ -355,9 +365,12 @@ function WeekBlock({
       accessibilityRole="button"
       onPress={() => onOpen(stats.today)}
       // Same card as the Solo block and S-STUDY-03, so the week's numbers read as one group.
-      style={[
+      style={({ pressed }) => [
         styles.week,
-        { backgroundColor: colors['surface-1'], borderColor: colors.border },
+        {
+          backgroundColor: colors[pressed ? 'surface-2' : 'surface-1'],
+          borderColor: colors.border,
+        },
       ]}
     >
       <View style={styles.row}>
@@ -433,7 +446,13 @@ const styles = StyleSheet.create({
     padding: space[3],
     gap: 12,
   },
-  soloInfo: { gap: 2 },
+  // The pressed tint reaches past the text; the text stays where it is.
+  soloInfo: {
+    gap: 2,
+    borderRadius: radius.input,
+    padding: space[2],
+    margin: -space[2],
+  },
   stacked: { flexDirection: 'column', alignItems: 'stretch' },
   cycleRow: { flexDirection: 'row', alignItems: 'center', gap: space[1] },
   row: { flexDirection: 'row', alignItems: 'center' },

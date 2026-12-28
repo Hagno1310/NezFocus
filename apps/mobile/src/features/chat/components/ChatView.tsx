@@ -225,6 +225,7 @@ export function ChatView({
     items: view.items,
     myId,
     loading: view.loading,
+    synced: view.synced,
     reachedStart: view.reachedStart,
     loadOlder: view.loadOlder,
     atBottom: leftAt === null,

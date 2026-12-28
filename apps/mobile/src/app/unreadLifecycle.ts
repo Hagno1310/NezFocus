@@ -1,4 +1,5 @@
 import * as Notifications from 'expo-notifications';
+import { readAcks } from '../data/messages';
 import { onGatewayEvent } from '../domain/gateway/gatewayStore';
 import { concernsMe } from '../domain/messages/mentions';
 import { reduceUnread, totals, unreadStore } from '../domain/messages/unread';
@@ -10,6 +11,7 @@ import { sessionStore } from '../domain/session/sessionStore';
 // ponytail: khi cần badge trước READY (mở app khi offline): lưu vào bảng read_states cục bộ (8.7).
 export function startUnreadLifecycle() {
   const stopEvents = onGatewayEvent((event) => {
+    if (event.t === 'READY' || event.t === 'RESUMED') readAcks.resend();
     if (
       event.t !== 'READY' &&
       event.t !== 'MESSAGE_CREATE' &&
@@ -52,8 +54,11 @@ export function startUnreadLifecycle() {
   });
 
   const stopSession = sessionStore.subscribe((s, prev) => {
-    if (s.status === 'signed-out' && prev.status !== 'signed-out')
-      unreadStore.setState({}, true);
+    if (s.status === prev.status) return;
+    if (s.status === 'signed-out') unreadStore.setState({}, true);
+    // Another account must not send the last one's acks.
+    if (s.status !== 'signed-in' || prev.status === 'signed-out')
+      readAcks.reset();
   });
 
   return () => {

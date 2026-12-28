@@ -40,12 +40,13 @@ export const setRoles = (serverId: string, roles: readonly RoleResponse[]) =>
     roles: {
       ...s.roles,
       [serverId]: roles.map(
-        ({ id, name, permissions, position, is_mentionable }) => ({
+        ({ id, name, permissions, position, is_mentionable, color }) => ({
           id,
           name,
           permissions,
           position,
           is_mentionable,
+          color,
         }),
       ),
     },

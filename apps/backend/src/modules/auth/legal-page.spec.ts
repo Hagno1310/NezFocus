@@ -28,4 +28,14 @@ describe('NFR-PRIV-01 Terms / Privacy pages', () => {
     expect(renderLegalPage('terms', 'vi')).toContain('18 tuổi');
     expect(renderLegalPage('privacy', 'en')).toContain('18 or older');
   });
+
+  it('every contents entry points to a section of the page', () => {
+    for (const page of ['terms', 'privacy'] as const)
+      for (const lang of ['vi', 'en'] as const) {
+        const html = renderLegalPage(page, lang);
+        const links = [...html.matchAll(/href="#(s\d+)"/g)].map((m) => m[1]);
+        expect(links.length).toBeGreaterThan(8);
+        for (const id of links) expect(html).toContain(`id="${id}"`);
+      }
+  });
 });

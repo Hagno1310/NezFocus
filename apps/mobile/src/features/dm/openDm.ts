@@ -15,6 +15,7 @@ export function openDmWith(userId: string, then?: () => void) {
           e instanceof ApiError && e.code === ErrorCode.CannotMessageUser
             ? CANNOT_MESSAGE_TEXT
             : i18n.t('friends.addSheet.errors.generic'),
+        overOverlay: true, // may be asked from the profile sheet
       }),
     );
 }

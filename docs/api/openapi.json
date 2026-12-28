@@ -12897,6 +12897,11 @@
         "properties": {
           "name": {
             "$ref": "#/components/schemas/RoleName__in"
+          },
+          "color": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -19189,6 +19194,11 @@
             "is_mentionable": {
               "type": "boolean"
             },
+            "color": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
             "member_count": {
               "type": "integer",
               "minimum": -9007199254740991,
@@ -19228,6 +19238,11 @@
           },
           "is_mentionable": {
             "type": "boolean"
+          },
+          "color": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           }
         },
         "required": [
@@ -21305,6 +21320,11 @@
           },
           "is_mentionable": {
             "type": "boolean"
+          },
+          "color": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
           }
         }
       },

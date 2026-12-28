@@ -56,7 +56,7 @@ type Person = { id: string; name: string };
 
 type Item =
   | { kind: 'header'; key: string; text: string }
-  | { kind: 'note'; key: string; text: string }
+  | { kind: 'note'; key: string; text: string; add?: boolean }
   | { kind: 'offline'; key: string }
   | { kind: 'friend'; key: string; r: Relationship }
   | { kind: 'request'; key: string; r: Relationship; firstIncoming: boolean }
@@ -170,8 +170,8 @@ export function FriendsScreen({
     const list: Item[] = [];
     const header = (key: string, text: string) =>
       list.push({ kind: 'header', key, text });
-    const note = (text: string) =>
-      list.push({ kind: 'note', key: 'note', text });
+    const note = (text: string, add = false) =>
+      list.push({ kind: 'note', key: 'note', text, add });
     if (tab === 'online' || tab === 'all') {
       const { online, offline: away } = friendSections(
         state,
@@ -201,6 +201,7 @@ export function FriendsScreen({
             : friendCount
               ? t('friends.empty.online')
               : t('friends.empty.all'),
+          !searching,
         );
       return list;
     }
@@ -258,9 +259,19 @@ export function FriendsScreen({
       );
     if (item.kind === 'note')
       return (
-        <Text color="text-secondary" style={styles.note}>
-          {item.text}
-        </Text>
+        <EmptyState
+          title={item.text}
+          action={
+            item.add
+              ? {
+                  label: t('friends.add'),
+                  variant: 'secondary',
+                  disabled: offline,
+                  onPress: openAdd,
+                }
+              : undefined
+          }
+        />
       );
     const r = item.r;
     const name = nameOf(r.user);

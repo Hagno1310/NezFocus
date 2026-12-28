@@ -1,5 +1,6 @@
 import {
   memberName,
+  roleColorHex,
   type RoleResponse,
   type ServerMember,
   type ServerSummary,
@@ -62,6 +63,11 @@ export function MemberItem({
       avatar={avatarUri(member.user.avatar, '128')}
       presence={presence.status}
       label={label}
+      labelDot={
+        own === undefined && side?.kind === 'role'
+          ? roleColorHex(side.color)
+          : null
+      }
       labelColor={side?.kind === 'timeout' ? 'text-secondary' : undefined}
       variant={variant}
       line2={

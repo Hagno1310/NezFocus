@@ -1,5 +1,5 @@
 import type { MessageResponse } from '@nezfocus/shared';
-import { and, asc, desc, eq, inArray, lt } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNotNull, lt } from 'drizzle-orm';
 import type { LocalMessages } from '../../domain/messages/LocalMessages';
 import type {
   OutboxAttachment,
@@ -155,6 +155,23 @@ export function createLocalMessages(db: () => Promise<LocalDb>): LocalMessages {
         .orderBy(desc(cachedChannels.openedAt))
         .limit(1);
       return hit ? unpadId(hit.id) : null;
+    },
+
+    async lastChannel() {
+      const [hit] = await (
+        await db()
+      )
+        .select({
+          id: cachedChannels.channelId,
+          server: cachedChannels.serverId,
+        })
+        .from(cachedChannels)
+        .where(isNotNull(cachedChannels.serverId)) // a DM has none
+        .orderBy(desc(cachedChannels.openedAt))
+        .limit(1);
+      return hit?.server
+        ? { serverId: unpadId(hit.server), channelId: unpadId(hit.id) }
+        : null;
     },
 
     async prune(keep, maxChannels, open) {

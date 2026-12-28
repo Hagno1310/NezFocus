@@ -32,7 +32,11 @@ import {
 import { moderationErrorOf } from '../../../domain/servers/moderation';
 import { radius, size, space, useTheme } from '../../../shared/theme';
 import { Button } from '../../../shared/ui/Button';
-import { EmptyState, SystemBanner } from '../../../shared/ui/Feedback';
+import {
+  EmptyState,
+  Skeleton,
+  SystemBanner,
+} from '../../../shared/ui/Feedback';
 import { FormMessage } from '../../../shared/ui/FormMessage';
 import { ActionSheet, Dialog } from '../../../shared/ui/Overlay';
 import { Avatar } from '../../../shared/ui/People';
@@ -109,6 +113,14 @@ export function ServerReportScreen({
       <View style={[styles.screen, { backgroundColor: colors.bg }]}>
         <ScreenHeader title={t('serverReports.title')} onBack={onBack} />
         {offline && <SystemBanner kind="offline" />}
+        {!report.isError && (
+          <View style={styles.loading}>
+            <Skeleton width="45%" height={size.icon.md} />
+            <Skeleton width="100%" height={size.settingsRow} />
+            <Skeleton width="100%" height={size.settingsRow} />
+            <Skeleton width="70%" height={size.icon.md} />
+          </View>
+        )}
         {report.isError && (
           <EmptyState
             title={t('serverReports.loadFailed')}
@@ -510,6 +522,7 @@ function MessageEvidence({
 }
 
 const styles = StyleSheet.create({
+  loading: { padding: space[3], gap: space[3] },
   screen: { flex: 1 },
   flex: { flex: 1, minWidth: 0 },
   body: { padding: space[3], gap: space[2] },

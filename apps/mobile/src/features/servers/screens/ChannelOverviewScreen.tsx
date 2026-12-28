@@ -164,7 +164,11 @@ export function ChannelOverviewScreen({
           accessibilityState={{ disabled: offline }}
           disabled={offline}
           onPress={() => setConfirming(true)}
-          style={[styles.danger, offline && { opacity: disabledOpacity }]}
+          style={({ pressed }) => [
+            styles.danger,
+            offline && { opacity: disabledOpacity },
+            pressed && { backgroundColor: colors['overlay-pressed'] },
+          ]}
         >
           <Icon as={Trash2} size="lg" color="danger" />
           <Text color="danger">{t('servers.channels.delete')}</Text>

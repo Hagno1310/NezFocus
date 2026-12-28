@@ -2,6 +2,10 @@ import type { FocusPhase } from '@nezfocus/shared';
 import { Coffee, LampDesk, Pause } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
+import Animated, {
+  LayoutAnimationConfig,
+  useReducedMotion,
+} from 'react-native-reanimated';
 import Svg, { Circle, G } from 'react-native-svg';
 import {
   fontScale,
@@ -14,6 +18,7 @@ import {
 import { Moon, Icon, type IconComponent } from './Icon';
 import { arcDash, clockText } from './logic';
 import { Text } from './Text';
+import { fadeOut, phaseLabelIn } from './transitions';
 
 // Pause and the Solo wait are not phases: they keep the phase colour and stroke (C-06).
 export type PhaseState = 'running' | 'paused' | 'waiting';
@@ -164,6 +169,30 @@ export function Ring({
   );
 }
 
+// Only a phase change moves the label: not the first paint, pause / resume, or leaving the ring.
+function PhaseLabel({
+  phase,
+  state,
+  label,
+}: {
+  phase: FocusPhase;
+  state: PhaseState;
+  label: string;
+}) {
+  const reduced = useReducedMotion();
+  return (
+    <LayoutAnimationConfig skipEntering skipExiting>
+      <Animated.View
+        key={phase}
+        entering={phaseLabelIn(reduced)}
+        exiting={fadeOut}
+      >
+        <PhaseBadge phase={phase} state={state} size="M" label={label} />
+      </Animated.View>
+    </LayoutAnimationConfig>
+  );
+}
+
 // C-06 · ring. `left`/`total` drive the arc: focus empties clockwise, a break fills clockwise.
 export function FocusTimer({
   phase,
@@ -207,8 +236,11 @@ export function FocusTimer({
       style={styles.ring}
     >
       <Ring phase={phase} from={from} to={to} />
-      {mascot}
-      <PhaseBadge phase={phase} state={state} size="M" label={label} />
+      <View>
+        {/* Off the column, so the clock stays at the centre with or without it. */}
+        {mascot && <View style={styles.mascot}>{mascot}</View>}
+        <PhaseLabel phase={phase} state={state} label={label} />
+      </View>
       {minutesText ? (
         <Text variant="title-1">{minutesText}</Text>
       ) : (
@@ -261,7 +293,7 @@ export function FocusTimerCompact({
       style={styles.compact}
     >
       <View style={styles.compactRow}>
-        <PhaseBadge phase={phase} state={state} size="M" label={label} />
+        <PhaseLabel phase={phase} state={state} label={label} />
         <Text variant="stat" color={muted ? 'text-tertiary' : 'text-primary'}>
           {clockText(leftMs)}
         </Text>
@@ -408,7 +440,10 @@ export function MiniPlayer({
         accessibilityRole="button"
         accessibilityLabel={title}
         onPress={onOpen}
-        style={styles.miniText}
+        style={({ pressed }) => [
+          styles.miniText,
+          pressed && { backgroundColor: colors['overlay-pressed'] },
+        ]}
       >
         {icon}
         <View style={styles.flex}>
@@ -432,6 +467,7 @@ const styles = StyleSheet.create({
     gap: size.iconGap,
     flexShrink: 1,
   },
+  mascot: { position: 'absolute', bottom: '100%', alignSelf: 'center' },
   ring: {
     width: RING,
     height: RING,
@@ -465,6 +501,7 @@ const styles = StyleSheet.create({
   },
   miniText: {
     flex: 1,
+    alignSelf: 'stretch',
     flexDirection: 'row',
     alignItems: 'center',
     gap: space[2] + space[1],

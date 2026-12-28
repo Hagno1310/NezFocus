@@ -17,6 +17,9 @@ overrides:
   ws@>=8.0.0 <8.23.0: ^8.23.0 # @expo/cli
   node-forge@<1.4.1: ^1.4.1 # @expo/cli
   cross-spawn@>=7.0.0 <7.1.0: ^7.1.0 # @expo/cli › @expo/spawn-async
+  es-toolkit@<1.53.1: ^1.53.1 # @commitlint/cli, @nestjs/config
+  # Next major: css-select 5 only needs it as the default adapter, react-native-svg passes its own.
+  domutils@<4.1.0: ^4.1.0 # react-native-svg › css-select
 
 # NFR-SEC-10 exceptions to `pnpm audit --audit-level high` (CI): each has a reason and a review date.
 auditConfig:
